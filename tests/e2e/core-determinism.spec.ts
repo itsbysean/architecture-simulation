@@ -51,3 +51,22 @@ test('matches Node synchronous component results across seeds, batches, and paus
     expect(actual).toBe(expected);
   }
 });
+
+test('matches complete twelve-kind asynchronous results and message conservation', async ({ page }) => {
+  const model = JSON.parse(readFileSync(new URL('../../fixtures/valid/all-kinds.json', import.meta.url), 'utf8')) as Architecture;
+  model.simulation.durationMs = 100; model.workloads[0].traffic = { kind: 'constant', rps: 1000 };
+  await page.goto('/'); await page.addScriptTag({ content: source });
+  for (const seed of [0, 42, 4294967295]) {
+    model.simulation.seed = seed;
+    const expected = JSON.stringify(Engine.runSimulation(model));
+    const actual = await page.evaluate(input => {
+      const core = (globalThis as typeof globalThis & { PsimCore: typeof Engine }).PsimCore;
+      const simulation = new core.Simulation(input);
+      while (!simulation.terminal) { simulation.batch(11); simulation.pause(); simulation.resume(); }
+      const result = simulation.result(); const metrics = result.messages;
+      if (metrics.acceptedCopies !== metrics.completedCopies + metrics.failedCopies + metrics.queuedCopies + metrics.inFlightCopies) throw new Error('Message conservation failed.');
+      return JSON.stringify(result);
+    }, model);
+    expect(actual).toBe(expected);
+  }
+});

@@ -65,6 +65,15 @@ export interface MessageMetrics {
   inFlightCopies: number;
 }
 
+export interface BrokerMetrics extends MessageMetrics {
+  componentId: string;
+  maxBacklog: number;
+  backlogAreaUs: string;
+  inFlightAreaUs: string;
+  meanBacklog: number | null;
+  lag: number;
+}
+
 export interface PartitionMetrics {
   brokerId: string;
   partition: number;
@@ -105,6 +114,7 @@ export interface SimulationResult {
   http: CompletionMetrics;
   e2e: CompletionMetrics;
   messages: MessageMetrics;
+  brokers: BrokerMetrics[];
   components: ComponentMetrics[];
   partitions: PartitionMetrics[];
   consumerReplicas: ConsumerReplicaMetrics[];

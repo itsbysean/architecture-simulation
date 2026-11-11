@@ -1,5 +1,5 @@
 import { effectiveSlots, ENGINE_VERSION, LIMITS, MATH_VERSION, modelHash, SCHEMA_VERSION, validateArchitecture } from '@psim/contract';
-import type { Architecture, Component, ComponentMetrics, CutoffReason, Diagnostic, Flow, SimulationResult, SimulationSnapshot, Step } from '@psim/contract';
+import type { Architecture, BrokerMetrics, Component, ComponentMetrics, CutoffReason, Diagnostic, Flow, MessageMetrics, SimulationResult, SimulationSnapshot, Step, Subscription } from '@psim/contract';
 import { StateBudgets } from './budgets';
 import { compileDistribution } from './distribution';
 import type { DurationSampler } from './distribution';
@@ -7,7 +7,7 @@ import { Fifo } from './fifo';
 import { EventKernel } from './kernel';
 import type { TraceEvent } from './kernel';
 import { CompletionAccumulator } from './metrics';
-import { RandomStreams } from './random';
+import { fnv1a, RandomStreams } from './random';
 import { ArrivalSchedule } from './traffic';
 import type { Arrival } from './traffic';
 
@@ -53,6 +53,36 @@ interface NodeState {
   distributionClamps: number;
   drainScheduled: boolean;
   roundRobin: number;
+  replicaActive: number[];
+  replicaStarted: number[];
+  replicaAreaUs: bigint[];
+  replicaLastUs: number[];
+}
+
+type BrokerComponent = Extract<Component, { kind: 'queue' | 'pubsub' | 'event-stream' }>;
+interface Message { id: string; root: Root; ready: boolean; lane: Lane; broker: BrokerState }
+interface Lane {
+  subscription: Subscription;
+  queue: Fifo<Message>;
+  partition: number | null;
+  owner: number | null;
+  inFlight: number;
+  accepted: number;
+  completed: number;
+  failed: number;
+}
+interface BrokerState {
+  component: BrokerComponent;
+  lanes: Lane[];
+  sampler: DurationSampler;
+  roundRobin: number;
+  ownerCursors: Map<number, number>;
+  dispatchScheduled: boolean;
+  metrics: MessageMetrics;
+  lastUs: number;
+  backlogAreaUs: bigint;
+  inFlightAreaUs: bigint;
+  maxBacklog: number;
 }
 
 export interface Transition {
@@ -63,6 +93,7 @@ export interface SimulationOptions {
   trace?: (event: TraceEvent) => void;
   transition?: (event: Transition) => void;
   started?: (event: { rootId: string; componentId: string; timeUs: number; slot: number }) => void;
+  message?: (event: { action: 'accepted' | 'started' | 'completed' | 'failed'; messageId: string; rootId: string; brokerId: string; subscriptionId: string; partition: number | null; replica: number | null; timeUs: number }) => void;
 }
 
 export class ModelValidationError extends Error {
@@ -78,6 +109,8 @@ export class Simulation {
   private readonly budgets: StateBudgets;
   private readonly arrivals: ArrivalSchedule;
   private readonly nodes = new Map<string, NodeState>();
+  private readonly brokers = new Map<string, BrokerState>();
+  private readonly consumerBrokers = new Map<string, BrokerState>();
   private readonly flows = new Map<string, Flow>();
   private readonly roots = new Map<string, Root>();
   private readonly http: CompletionAccumulator;
@@ -92,10 +125,6 @@ export class Simulation {
     if (!validated.ok) throw new ModelValidationError(validated.diagnostics);
     this.model = JSON.parse(JSON.stringify(validated.model)) as Architecture;
     this.hash = modelHash(this.model);
-    // M4 adds broker execution. Never silently skip unsupported components.
-    if (this.model.components.some(component => ['message-consumer', 'queue', 'pubsub', 'event-stream'].includes(component.kind))) {
-      throw new Error('Broker execution is not implemented yet (M4).');
-    }
     this.durationUs = Math.round(this.model.simulation.durationMs * 1_000);
     const cutoffUs = this.durationUs + Math.round(this.model.simulation.drainMs * 1_000);
     this.kernel = new EventKernel(cutoffUs, this.model.simulation.budgets.maxEvents, options.trace);
@@ -107,13 +136,35 @@ export class Simulation {
     for (const flow of this.model.flows) this.flows.set(flow.id, flow);
     const components = [...this.model.components].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
     for (const component of components) {
+      if (component.kind === 'queue' || component.kind === 'pubsub' || component.kind === 'event-stream') {
+        const subscriptions = this.model.subscriptions.filter(subscription => subscription.brokerId === component.id).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+        const count = component.kind === 'event-stream' ? component.config.partitions : subscriptions.length;
+        const lanes: Lane[] = Array.from({ length: count }, (_, index) => {
+          const subscription = subscriptions[component.kind === 'event-stream' ? 0 : index]!;
+          const consumer = this.model.components.find(node => node.id === subscription.consumerId)!;
+          const replicas = 'replicas' in consumer.config ? consumer.config.replicas : 1;
+          return { subscription, queue: new Fifo(), partition: component.kind === 'event-stream' ? index : null, owner: component.kind === 'event-stream' ? index % replicas : null, inFlight: 0, accepted: 0, completed: 0, failed: 0 };
+        });
+        const broker: BrokerState = {
+          component, lanes, sampler: compileDistribution(component.config.publishLatency), roundRobin: 0, ownerCursors: new Map(), dispatchScheduled: false,
+          metrics: { publishAttempts: 0, acceptedCopies: 0, rejectedPublishes: 0, completedCopies: 0, failedCopies: 0, queuedCopies: 0, inFlightCopies: 0 },
+          lastUs: 0, backlogAreaUs: 0n, inFlightAreaUs: 0n, maxBacklog: 0
+        };
+        this.brokers.set(component.id, broker);
+        subscriptions.forEach(subscription => this.consumerBrokers.set(subscription.consumerId, broker));
+        continue;
+      }
       const sampler = component.kind === 'load-balancer' ? compileDistribution(component.config.routingLatency, true) : 'processing' in component.config ? compileDistribution(component.config.processing) : () => ({ timeUs: 1, clamped: false });
       this.nodes.set(component.id, {
         component, flow: this.model.flows.find(flow => flow.entryComponentId === component.id), sampler,
         slots: Array.from({ length: effectiveSlots(component) }, () => false), queue: new Fifo(),
         active: 0, arrivals: 0, started: 0, succeeded: 0, failed: 0, capacityRejected: 0, maxQueue: 0,
         lastUs: 0, queueAreaUs: 0n, activeAreaUs: 0n, waitSumUs: 0n,
-        cacheHits: 0, cacheMisses: 0, externalFailures: 0, distributionClamps: 0, drainScheduled: false, roundRobin: 0
+        cacheHits: 0, cacheMisses: 0, externalFailures: 0, distributionClamps: 0, drainScheduled: false, roundRobin: 0,
+        replicaActive: Array.from({ length: 'replicas' in component.config ? component.config.replicas : 1 }, () => 0),
+        replicaStarted: Array.from({ length: 'replicas' in component.config ? component.config.replicas : 1 }, () => 0),
+        replicaAreaUs: Array.from({ length: 'replicas' in component.config ? component.config.replicas : 1 }, () => 0n),
+        replicaLastUs: Array.from({ length: 'replicas' in component.config ? component.config.replicas : 1 }, () => 0)
       });
     }
     this.captureSnapshot();
@@ -167,6 +218,10 @@ export class Simulation {
     node.activeAreaUs += elapsed * BigInt(node.active);
     node.lastUs = this.nowUs;
   }
+  private integrateReplica(node: NodeState, replica: number): void {
+    node.replicaAreaUs[replica] = node.replicaAreaUs[replica]! + BigInt(this.nowUs - node.replicaLastUs[replica]!) * BigInt(node.replicaActive[replica]!);
+    node.replicaLastUs[replica] = this.nowUs;
+  }
   private changed(node: NodeState): void {
     this.options.transition?.({ timeUs: this.nowUs, componentId: node.component.id, active: node.active, queued: node.queue.length, arrivals: node.arrivals, succeeded: node.succeeded, failed: node.failed });
   }
@@ -191,6 +246,8 @@ export class Simulation {
     const node = task.node;
     this.integrate(node); node.slots[slot] = true; task.slot = slot;
     node.active++; node.started++; node.waitSumUs += BigInt(this.nowUs - task.enqueuedUs);
+    const replica = Math.floor(slot / ('concurrency' in node.component.config ? node.component.config.concurrency : 1));
+    this.integrateReplica(node, replica); node.replicaActive[replica] = node.replicaActive[replica]! + 1; node.replicaStarted[replica] = node.replicaStarted[replica]! + 1;
     this.changed(node);
     this.options.started?.({ rootId: task.root.id, componentId: node.component.id, timeUs: this.nowUs, slot });
     const flowId = node.flow?.id ?? task.flowId;
@@ -220,7 +277,7 @@ export class Simulation {
       if (!ok || index + 1 === items.length) done(ok);
       else this.kernel.schedule(this.nowUs, 1, () => this.steps(task, items, index + 1, done), `continue:${step.id}:${task.root.id}`);
     };
-    if (step.kind === 'publish') throw new Error('Broker execution is not implemented yet (M4).');
+    if (step.kind === 'publish') { this.publish(task, step, next); return; }
     this.request(task.root, step.targetId, task.node.flow!.id, step.id, outcome => {
       if (!outcome.ok) { next(false); return; }
       if (step.kind === 'cache' && !outcome.hit && step.missSteps.length > 0) {
@@ -232,9 +289,16 @@ export class Simulation {
   private finishTask(task: Task, outcome: Outcome): void {
     const node = task.node;
     this.integrate(node); node.active--;
-    if (task.slot >= 0) node.slots[task.slot] = false;
+    if (task.slot >= 0) {
+      node.slots[task.slot] = false;
+      const replica = Math.floor(task.slot / ('concurrency' in node.component.config ? node.component.config.concurrency : 1));
+      this.integrateReplica(node, replica); node.replicaActive[replica] = node.replicaActive[replica]! - 1;
+    }
     if (outcome.ok) node.succeeded++; else node.failed++;
-    this.changed(node); this.scheduleDrain(node); task.done(outcome);
+    this.changed(node); this.scheduleDrain(node);
+    const broker = this.consumerBrokers.get(node.component.id);
+    if (broker) this.scheduleDispatch(broker);
+    task.done(outcome);
   }
   private scheduleDrain(node: NodeState): void {
     if (node.drainScheduled || node.queue.length === 0) return;
@@ -246,6 +310,119 @@ export class Simulation {
         this.integrate(node); const task = node.queue.shift()!; this.start(task, slot);
       }
     }, `drain:${node.component.id}`);
+  }
+
+  private integrateBroker(broker: BrokerState): void {
+    const elapsed = BigInt(this.nowUs - broker.lastUs);
+    broker.backlogAreaUs += elapsed * BigInt(broker.metrics.queuedCopies);
+    broker.inFlightAreaUs += elapsed * BigInt(broker.metrics.inFlightCopies);
+    broker.lastUs = this.nowUs;
+  }
+  private observeMessage(message: Message, action: 'accepted' | 'started' | 'completed' | 'failed', replica: number | null): void {
+    this.options.message?.({ action, messageId: message.id, rootId: message.root.id, brokerId: message.broker.component.id, subscriptionId: message.lane.subscription.id, partition: message.lane.partition, replica, timeUs: this.nowUs });
+  }
+
+  /** Reserve all selected backlog lanes before scheduling acknowledgement. */
+  private publish(task: Task, step: Step, done: (ok: boolean) => void): void {
+    if (++task.root.hops > LIMITS.hops) throw new RangeError('Root hop budget exceeded.');
+    const broker = this.brokers.get(step.targetId)!;
+    const component = broker.component;
+    broker.metrics.publishAttempts++;
+    const ordinal = ++task.root.publishOrdinal;
+    const lanes = component.kind === 'event-stream'
+      ? [broker.lanes[component.config.partitioning === 'key-hash' ? fnv1a(task.root.id) % component.config.partitions : broker.roundRobin++ % component.config.partitions]!]
+      : broker.lanes;
+    const capacity = component.kind === 'queue' ? component.config.capacity : component.kind === 'pubsub' ? component.config.capacityPerSubscription : component.config.capacityPerPartition;
+    if (lanes.some(lane => lane.queue.length >= capacity)) {
+      broker.metrics.rejectedPublishes++;
+      this.kernel.schedule(this.nowUs, 0, () => done(false), `publish-reject:${component.id}:${task.root.id}`);
+      return;
+    }
+    if (!this.budgets.reserve('messages', lanes.length)) return;
+    this.integrateBroker(broker);
+    const messages = lanes.map(lane => {
+      const message: Message = { id: `${task.root.id}/${step.id}/${ordinal}/${lane.subscription.id}`, root: task.root, ready: false, lane, broker };
+      lane.queue.push(message); lane.accepted++;
+      broker.metrics.acceptedCopies++; broker.metrics.queuedCopies++; task.root.outstandingAsync++;
+      this.observeMessage(message, 'accepted', lane.owner);
+      return message;
+    });
+    broker.maxBacklog = Math.max(broker.maxBacklog, broker.metrics.queuedCopies);
+    const sample = broker.sampler(this.random.get(component.id, task.node.flow!.id, step.id, 'publish'));
+    this.kernel.schedule(this.nowUs + sample.timeUs, 0, () => {
+      messages.forEach(message => { message.ready = true; });
+      // Give newly eligible delivery its sequence before the publisher's next step.
+      this.scheduleDispatch(broker); done(true);
+    }, `ack:${component.id}:${task.root.id}`);
+  }
+
+  private scheduleDispatch(broker: BrokerState): void {
+    if (broker.dispatchScheduled) return;
+    broker.dispatchScheduled = true;
+    this.kernel.schedule(this.nowUs, 1, () => {
+      broker.dispatchScheduled = false;
+      if (broker.component.kind === 'event-stream') {
+        const consumer = this.nodes.get(broker.lanes[0]!.subscription.consumerId)!;
+        const config = consumer.component.config;
+        if (!('replicas' in config)) throw new Error('Event Stream requires a Consumer.');
+        for (let owner = 0; owner < config.replicas; owner++) {
+          const owned = broker.lanes.filter(lane => lane.owner === owner);
+          if (!owned.length) continue;
+          let slot: number;
+          while ((slot = this.consumerSlot(consumer, owner)) !== -1) {
+            const cursor = broker.ownerCursors.get(owner) ?? 0;
+            let selected = -1;
+            for (let offset = 0; offset < owned.length; offset++) {
+              const candidate = (cursor + offset) % owned.length;
+              const lane = owned[candidate]!;
+              if (lane.inFlight === 0 && lane.queue.peek()?.ready) { selected = candidate; break; }
+            }
+            if (selected === -1) break;
+            broker.ownerCursors.set(owner, (selected + 1) % owned.length);
+            this.startMessage(broker, owned[selected]!, consumer, slot);
+          }
+        }
+      } else {
+        for (const lane of broker.lanes) {
+          const consumer = this.nodes.get(lane.subscription.consumerId)!;
+          let slot: number;
+          while (lane.queue.peek()?.ready && (slot = this.consumerSlot(consumer, null)) !== -1) this.startMessage(broker, lane, consumer, slot);
+        }
+      }
+    }, `dispatch:${broker.component.id}`);
+  }
+
+  private consumerSlot(node: NodeState, owner: number | null): number {
+    if (owner === null) return node.slots.indexOf(false);
+    const concurrency = 'concurrency' in node.component.config ? node.component.config.concurrency : 1;
+    for (let slot = owner * concurrency; slot < (owner + 1) * concurrency; slot++) if (!node.slots[slot]) return slot;
+    return -1;
+  }
+  private startMessage(broker: BrokerState, lane: Lane, node: NodeState, slot: number): void {
+    this.integrateBroker(broker);
+    const message = lane.queue.shift()!;
+    lane.inFlight++; broker.metrics.queuedCopies--; broker.metrics.inFlightCopies++;
+    const concurrency = 'concurrency' in node.component.config ? node.component.config.concurrency : 1;
+    const replica = Math.floor(slot / concurrency);
+    this.observeMessage(message, 'started', replica);
+    if (++message.root.hops > LIMITS.hops) throw new RangeError('Root hop budget exceeded.');
+    this.integrate(node); node.arrivals++;
+    const task: Task = { root: message.root, node, enqueuedUs: this.nowUs, flowId: lane.subscription.flowId, stepId: '', slot, done: outcome => {
+      this.integrateBroker(broker);
+      lane.inFlight--; broker.metrics.inFlightCopies--;
+      if (outcome.ok) { lane.completed++; broker.metrics.completedCopies++; }
+      else { lane.failed++; broker.metrics.failedCopies++; message.root.failed = true; }
+      message.root.outstandingAsync--; this.budgets.release('messages');
+      this.observeMessage(message, outcome.ok ? 'completed' : 'failed', replica);
+      this.scheduleDispatch(broker); this.completeRoot(message.root);
+    } };
+    this.start(task, slot);
+  }
+
+  private messageTotals(): MessageMetrics {
+    const totals: MessageMetrics = { publishAttempts: 0, acceptedCopies: 0, rejectedPublishes: 0, completedCopies: 0, failedCopies: 0, queuedCopies: 0, inFlightCopies: 0 };
+    for (const broker of this.brokers.values()) for (const key of Object.keys(totals) as (keyof MessageMetrics)[]) totals[key] += broker.metrics[key];
+    return totals;
   }
 
   private startBalancer(task: Task): void {
@@ -266,7 +443,12 @@ export class Simulation {
   }
   snapshot(): SimulationSnapshot {
     if (this.cachedResult) return this.cachedResult.snapshots.at(-1)!;
-    return { atUs: this.nowUs, httpSucceeded: this.http.successCount, e2eSucceeded: this.e2e.successCount, queuedCopies: 0, inFlightCopies: 0, components: [...this.nodes.values()].map(node => ({ componentId: node.component.id, active: node.active, queued: node.queue.length })) };
+    const totals = this.messageTotals();
+    const components = [
+      ...[...this.nodes.values()].map(node => ({ componentId: node.component.id, active: node.active, queued: node.queue.length })),
+      ...[...this.brokers.values()].map(broker => ({ componentId: broker.component.id, active: broker.metrics.inFlightCopies, queued: broker.metrics.queuedCopies }))
+    ].sort((a, b) => a.componentId < b.componentId ? -1 : a.componentId > b.componentId ? 1 : 0);
+    return { atUs: this.nowUs, httpSucceeded: this.http.successCount, e2eSucceeded: this.e2e.successCount, queuedCopies: totals.queuedCopies, inFlightCopies: totals.inFlightCopies, components };
   }
   private captureSnapshot(): void {
     const snapshot = this.snapshot();
@@ -291,16 +473,29 @@ export class Simulation {
         cacheHits: node.cacheHits, cacheMisses: node.cacheMisses, externalFailures: node.externalFailures, distributionClamps: node.distributionClamps
       };
     });
+    const brokers: BrokerMetrics[] = [...this.brokers.values()].map(broker => {
+      this.integrateBroker(broker);
+      return { componentId: broker.component.id, ...broker.metrics, maxBacklog: broker.maxBacklog, backlogAreaUs: broker.backlogAreaUs.toString(), inFlightAreaUs: broker.inFlightAreaUs.toString(), meanBacklog: this.nowUs ? Number(broker.backlogAreaUs) / this.nowUs : null, lag: broker.metrics.queuedCopies + broker.metrics.inFlightCopies };
+    });
+    const consumerReplicas = [...this.nodes.values()].filter(node => node.component.kind === 'message-consumer').flatMap(node => {
+      const concurrency = 'concurrency' in node.component.config ? node.component.config.concurrency : 1;
+      return node.replicaAreaUs.map((_, replica) => {
+        this.integrateReplica(node, replica);
+        return { componentId: node.component.id, replica, activeAreaUs: node.replicaAreaUs[replica]!.toString(), occupancy: this.nowUs ? Number(node.replicaAreaUs[replica]!) / (concurrency * this.nowUs) : null, idle: node.replicaStarted[replica] === 0 };
+      });
+    });
+    const partitions = [...this.brokers.values()].flatMap(broker => broker.component.kind === 'event-stream' ? broker.lanes.map(lane => ({ brokerId: broker.component.id, partition: lane.partition!, ownerReplica: lane.owner!, accepted: lane.accepted, backlog: lane.queue.length, inFlight: lane.inFlight, completed: lane.completed, failed: lane.failed })) : []);
     this.cachedResult = {
       status: this.kernel.state === 'cancelled' ? 'cancelled' : this.kernel.state === 'limit-exceeded' ? 'limit-exceeded' : 'completed',
       schemaVersion: SCHEMA_VERSION, engineVersion: ENGINE_VERSION, mathVersion: MATH_VERSION, modelHash: this.hash, seed: this.model.simulation.seed,
       simulatedUntilUs: this.nowUs, cutoffReason: this.kernel.cutoffReason as CutoffReason,
       http: this.http.result(this.nowUs), e2e: this.e2e.result(this.nowUs),
-      messages: { publishAttempts: 0, acceptedCopies: 0, rejectedPublishes: 0, completedCopies: 0, failedCopies: 0, queuedCopies: 0, inFlightCopies: 0 },
-      components, partitions: [], consumerReplicas: [], snapshots: this.snapshots
+      messages: this.messageTotals(), brokers,
+      components, partitions, consumerReplicas, snapshots: this.snapshots
     };
     // Keep aggregate counts, not completed roots or terminal task closures.
     this.roots.clear(); for (const node of this.nodes.values()) node.queue.clear();
+    for (const broker of this.brokers.values()) for (const lane of broker.lanes) lane.queue.clear();
     return this.cachedResult;
   }
 }

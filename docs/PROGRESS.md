@@ -41,6 +41,10 @@ Node, Chromium, Firefox, and WebKit produced identical PRNG, numeric, and micros
 
 M3 implements shared bounded FIFO slots, HTTP/Processor handlers, DB/NoSQL/Object Storage, Cache miss steps, External failures, and deterministic LB routing. Tests check 10ms synchronous latency, parent occupancy, exact queue time areas, zero/full waiting capacity, simultaneous release/arrival, FIFO slots, rejection propagation, and pause/batch independence. The live-root budget now guards actual architecture execution.
 
-Start **M4-Task01**: broker subscriptions and Consumer dispatch, then Queue, atomic Pub/Sub, Event Stream owners/partitions, and root descendant accounting. Keep broker waiting out of Consumer queues.
+M3 was committed as `40e1b24` and merged into local main after 207 unit tests and nine browser tests passed.
 
-M4–M8 remain incomplete. Broker execution, CLI commands, Worker controls, simulator editing, standalone HTML, Skill packaging, installation, actual-host interviews/approval, and performance checks are not implemented. Reserved scripts for those features fail explicitly with their task IDs.
+M4 adds broker reservations and acknowledgement, Consumer-only delivery, atomic Pub/Sub copies, static Event Stream ownership with per-partition FIFO and owner concurrency, key hashing, cursor fairness, and asynchronous root descendant accounting. Resource and broker metrics are kept separate. Accepted asynchronous work continues after a later HTTP failure; one failed descendant does not finalize a root while other work remains.
+
+Start **M5-Task01**: finalize the result schema and metric contract, test interval/sample aggregation, implement the headless CLI, and measure the reference engine fixture. Verify that the point budget includes component series and that terminal state release preserves exported snapshots.
+
+M5–M8 remain incomplete. The result JSON Schema, complete metric acceptance, CLI commands, Worker controls, simulator editing, standalone HTML, Skill packaging, installation, actual-host interviews/approval, and performance checks are not implemented. Reserved scripts for those features fail explicitly with their task IDs.

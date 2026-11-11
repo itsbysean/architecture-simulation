@@ -42,3 +42,17 @@ Scale milliseconds to floating-point microsecond parameters once; quantize each 
 Ramp inversion uses `2k / (startRate + sqrt(startRate² + 2*slope*k))`, including decreasing ramps. Spike integration carries phase through each segment and through zero-rate intervals. No request is forced at t=0. Round solved arrival times once and reject rounded times at/beyond the horizon.
 
 Independent PRNG, UTF-8, and high-precision math vectors are in `tests/oracles/core-v1.json`. Unit tests also use hand-derived traces and a bisection traffic oracle. Playwright compares Node and Chromium/Firefox/WebKit on a seed set, including 4096 Lognormal samples.
+
+## Resources and messaging
+
+Compute handlers keep their slot through local processing, sequential child calls, and broker acknowledgement. Resource admission and queue draining occur at priority 1; normal completion and rejection callbacks occur at priority 0. FIFO queues hold waiting tasks only. Lowest free slot index defines replica/slot assignment. Resource time areas change on transitions, not snapshots.
+
+Broker acceptance reserves waiting capacity immediately, including time before acknowledgement. Queue and Pub/Sub dispatch only ready FIFO heads when a Consumer slot is free. No Consumer input queue is populated. Message IDs are `rootId/stepId/publishOrdinal/subscriptionId`; ordinals count publish attempts within each root, including rejected attempts. Pub/Sub checks every lane before admitting any copies. A live-message budget failure stops the run with partial status and admits no copies from that publication.
+
+Event Stream selects a partition on each publish attempt. Round-robin advances even if that attempt is rejected. Key hashing uses UTF-8 FNV-1a of the synthetic root ID. Partition `i` belongs to replica `i mod C`; each partition permits one in-flight message and owner concurrency still applies. Each owner scans its own partitions from a rotating cursor. Rejected publishes do not spill into another partition.
+
+Acknowledgement marks all admitted copies ready, then schedules broker dispatch before the publisher continuation. Both use priority 1 and the global sequence preserves that order. Later acknowledgements cannot overtake an unready FIFO head. Resource release schedules Consumer broker dispatch at priority 1.
+
+A root stays live through HTTP completion and all outstanding descendants. Register child copies at reservation time, before their publishing ancestor can complete. Async failures never change already-recorded HTTP metrics. E2E failure becomes terminal only after every descendant finishes. There is no rollback or cancellation of earlier accepted work after a later step fails.
+
+Results list slot/LB statistics in `components`, and broker statistics in `brokers`. Broker conservation counts copies rather than pretending that publishes are ordinary resource arrivals. `queuedCopies` includes pre-ack reservations; in-flight copies are separate. Event Stream partition and Consumer replica statistics expose owner/idle behavior. All stored time areas use BigInt and serialize as decimal strings.
