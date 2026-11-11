@@ -2,7 +2,7 @@
 
 pSim will turn architecture descriptions and explicitly selected repositories into offline architecture simulations. Results will describe model assumptions, not measurements or performance guarantees.
 
-M1–M4 are implemented: the workspace, model contract, deterministic engine, all twelve component kinds, and separate HTTP/asynchronous root completion. The interactive simulator, CLI, and installable Skill are not implemented yet. See [progress](docs/PROGRESS.md) and [HANDOVER.md](HANDOVER.md).
+M1–M5 are implemented: the model/result contracts, deterministic twelve-kind engine, separate HTTP/asynchronous metrics, and headless CLI. The interactive simulator and installable Skill are not implemented yet. See [progress](docs/PROGRESS.md) and [HANDOVER.md](HANDOVER.md).
 
 ## Development
 
@@ -22,7 +22,11 @@ pnpm dev
 
 The development viewer displays contract readiness. The Vite build in `dist/viewer/` is a development artifact. Single-file offline HTML will be implemented in M7.
 
-`test:determinism`, `test:performance`, `build:skill`, `publish:skill`, `verify:skill`, and `test:install` currently exit with code 1 and identify the required milestone. They do not report unfinished features as passing checks.
+`pnpm test:determinism` compares Node and three browsers. `pnpm test:performance` measures the reference run and long backlog in separate processes and writes conditions/results to `artifacts/performance.json`.
+
+`build:skill`, `publish:skill`, `verify:skill`, and `test:install` currently exit with code 1 and identify the required milestone. They do not report unfinished features as passing checks.
+
+After building, use `node dist/cli/psim.mjs --help`, `schema`, `validate --input <model.json>`, or `run --input <model.json> [--output <new-results.json>]`. Add `--json` for a structured response. See the [CLI contract](docs/contracts/cli.md).
 
 ## Model contract
 

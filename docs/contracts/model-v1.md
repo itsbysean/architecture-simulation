@@ -54,4 +54,6 @@ At most 200000 expected roots are allowed across workloads. HTTP and E2E each ne
 
 `maxEvents`, `maxActiveRoots`, and `maxMessages` are validated positive budgets with fixed upper limits. They are runtime guards, not throughput settings. Static validation does not promise that a run will fit them. M2–M5 must stop explicitly when a runtime budget is reached.
 
-`results.ts` provides shared result types for the later engine and Worker. Result serialization, metric calculations, conservation checks, and a result JSON Schema remain M5 work. Time sums use decimal strings so BigInt accumulation can be serialized without loss.
+`result.schema.json` now defines strict result structure and generates shared result types. `validateSimulationResult` checks the schema, success/failure/unfinished conservation, copy conservation, nearest-rank summary shape, throughput denominators, integrated queue/occupancy fields, and snapshot coverage/point limits. Time sums use decimal strings so BigInt accumulation can be serialized without loss. Generic canonical serialization does not impose the architecture-input byte limit on results.
+
+The 10000-point series budget counts one aggregate point plus one point per component at each timestamp. Static stride calculation reserves both initial and final snapshots. More frequent requested sampling cannot change final counters, areas, or percentiles.

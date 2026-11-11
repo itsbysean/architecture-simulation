@@ -12,6 +12,8 @@ export interface BudgetEstimate {
   rawSnapshotCount: number;
   snapshotStride: number;
   snapshotUpperBound: number;
+  pointsPerSnapshot: number;
+  seriesPointsUpperBound: number;
 }
 
 export type ValidationPurpose = 'draft' | 'execute' | 'publish';
@@ -277,10 +279,13 @@ export function validateSemantics(model: Architecture, purpose: ValidationPurpos
   const durationUs = Math.round(model.simulation.durationMs * 1_000) + Math.round(model.simulation.drainMs * 1_000);
   const intervalUs = Math.round(model.simulation.sampleIntervalMs * 1_000);
   const rawSnapshotCount = Math.ceil(durationUs / intervalUs) + 1;
-  const snapshotStride = Math.max(1, Math.ceil((rawSnapshotCount - 1) / (LIMITS.seriesPoints - 1)));
+  const pointsPerSnapshot = model.components.length + 1;
+  const maximumSnapshots = Math.floor(LIMITS.seriesPoints / pointsPerSnapshot);
+  const snapshotStride = Math.max(1, Math.ceil((rawSnapshotCount - 1) / (maximumSnapshots - 1)));
   const snapshotUpperBound = Math.ceil((rawSnapshotCount - 1) / snapshotStride) + 1;
+  const seriesPointsUpperBound = snapshotUpperBound * pointsPerSnapshot;
   if (configuredCapacity > LIMITS.configuredCapacity) error('capacity-budget', '/components', 'Configured waiting capacity exceeds 1000000, including broker multipliers.');
   if (expectedRoots > LIMITS.expectedRoots) error('arrival-budget', '/workloads', 'Expected roots across workloads exceed 200000.');
   if (latencySamplesUpperBound > LIMITS.latencySamples) error('sample-budget', '/workloads', 'Latency sample upper bound exceeds 1000000.');
-  return { diagnostics, estimate: { expectedRoots, arrivalUpperBound, latencySamplesUpperBound, configuredCapacity, totalSlots, rawSnapshotCount, snapshotStride, snapshotUpperBound } };
+  return { diagnostics, estimate: { expectedRoots, arrivalUpperBound, latencySamplesUpperBound, configuredCapacity, totalSlots, rawSnapshotCount, snapshotStride, snapshotUpperBound, pointsPerSnapshot, seriesPointsUpperBound } };
 }

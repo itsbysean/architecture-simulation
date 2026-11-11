@@ -45,6 +45,12 @@ M3 was committed as `40e1b24` and merged into local main after 207 unit tests an
 
 M4 adds broker reservations and acknowledgement, Consumer-only delivery, atomic Pub/Sub copies, static Event Stream ownership with per-partition FIFO and owner concurrency, key hashing, cursor fairness, and asynchronous root descendant accounting. Resource and broker metrics are kept separate. Accepted asynchronous work continues after a later HTTP failure; one failed descendant does not finalize a root while other work remains.
 
-Start **M5-Task01**: finalize the result schema and metric contract, test interval/sample aggregation, implement the headless CLI, and measure the reference engine fixture. Verify that the point budget includes component series and that terminal state release preserves exported snapshots.
+M4 was committed as `829cadc` and merged into local main after 225 unit, 19 integration, and 12 browser tests passed.
 
-M5–M8 remain incomplete. The result JSON Schema, complete metric acceptance, CLI commands, Worker controls, simulator editing, standalone HTML, Skill packaging, installation, actual-host interviews/approval, and performance checks are not implemented. Reserved scripts for those features fail explicitly with their task IDs.
+M5 adds generated result-schema types and semantic result validation, exact BigInt sums, nearest-rank/empty-sample checks, separate arrival/drain throughput, combined component-series point limits, and terminal state release. The CLI implements schema/validate/run/help/version, canonical stdout/files, JSON envelopes, safe error boundaries, exclusive outputs, and partial exit status. Node/three-browser replay still agrees.
+
+The 20-node/100000-root reference measured 510010 events, 124.0ms, and +31.8 MiB RSS on the recorded Node 24 Apple M4 host. The long-backlog case passed conservation/state-release checks with 99999 roots. Performance conditions and bundle/fixture hashes are recorded separately from canonical results.
+
+Start **M6-Task01**: light SVG viewer, inspector editing, Worker protocol and controls, result/import/export flows, keyboard access, 900px layout, and UI response tests. Engine execution must stay in a Blob Worker.
+
+M6–M8 remain incomplete. Interactive Worker controls, simulator editing, standalone HTML, Skill packaging, installation, actual-host interviews/approval, and UI/final distribution acceptance are not implemented. Reserved scripts for Skill features fail explicitly with their task IDs.

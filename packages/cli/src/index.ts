@@ -1,2 +1,2 @@
-// Headless commands start in M5; publication starts in M7.
-export {};
+export { main, CLI_VERSION } from './commands';
+export type { CommandIO } from './commands';

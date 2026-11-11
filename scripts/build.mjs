@@ -9,5 +9,7 @@ await esbuild({
   platform: 'neutral',
   target: 'es2023'
 });
+await esbuild({ entryPoints: ['packages/engine/src/index.ts'], outfile: 'dist/engine/index.mjs', bundle: true, format: 'esm', platform: 'neutral', target: 'es2023' });
+await esbuild({ entryPoints: ['packages/cli/src/main.ts'], outfile: 'dist/cli/psim.mjs', bundle: true, format: 'esm', platform: 'node', target: 'node24' });
 await viteBuild({ configFile: 'packages/viewer/vite.config.ts' });
-console.log('Built the M1 contract and development viewer. No engine or Skill bundle is available yet.');
+console.log('Built contract, engine, headless CLI, and development viewer. The installable Skill is not available yet.');

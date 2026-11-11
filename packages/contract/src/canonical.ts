@@ -7,7 +7,8 @@ export const asciiCompare = (left: string, right: string): number => left < righ
 
 /** JSON key order is explicit, including keys that look like array indices. */
 export function canonicalJson(value: unknown): string {
-  inspectJson(value);
+  // Architecture input limits belong to its parser/validator, not result serialization.
+  inspectJson(value, null);
   const encode = (item: unknown): string => {
     if (Array.isArray(item)) return `[${item.map(encode).join(',')}]`;
     if (item !== null && typeof item === 'object') {

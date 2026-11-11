@@ -31,7 +31,7 @@ interface Task {
   done: (outcome: Outcome) => void;
 }
 interface NodeState {
-  component: Component;
+  component: Exclude<Component, BrokerComponent>;
   flow: Flow | undefined;
   sampler: DurationSampler;
   slots: boolean[];
@@ -178,6 +178,7 @@ export class Simulation {
   get terminal(): boolean { return this.kernel.terminal; }
   get processedEvents(): number { return this.kernel.processedEvents; }
   get liveRoots(): number { return this.roots.size; }
+  get retainedWork(): number { return this.roots.size + this.kernel.pendingEvents + [...this.nodes.values()].reduce((sum, node) => sum + node.queue.length, 0) + [...this.brokers.values()].reduce((sum, broker) => sum + broker.lanes.reduce((count, lane) => count + lane.queue.length, 0), 0); }
   pause(): void { this.kernel.pause(); }
   resume(): void { this.kernel.resume(); }
   cancel(): void { this.kernel.cancel(); }
@@ -464,7 +465,7 @@ export class Simulation {
       this.integrate(node);
       const slots = node.slots.length;
       return {
-        componentId: node.component.id, slots, arrivals: node.arrivals, started: node.started, succeeded: node.succeeded, failed: node.failed,
+        componentId: node.component.id, kind: node.component.kind, slots, arrivals: node.arrivals, started: node.started, succeeded: node.succeeded, failed: node.failed,
         capacityRejected: node.capacityRejected, active: node.active, queued: node.queue.length, maxQueue: node.maxQueue,
         queueAreaUs: node.queueAreaUs.toString(), activeAreaUs: node.activeAreaUs.toString(), waitSumUs: node.waitSumUs.toString(), waitCount: node.started,
         meanQueue: this.nowUs ? Number(node.queueAreaUs) / this.nowUs : null,
@@ -491,7 +492,7 @@ export class Simulation {
       simulatedUntilUs: this.nowUs, cutoffReason: this.kernel.cutoffReason as CutoffReason,
       http: this.http.result(this.nowUs), e2e: this.e2e.result(this.nowUs),
       messages: this.messageTotals(), brokers,
-      components, partitions, consumerReplicas, snapshots: this.snapshots
+      components, partitions, consumerReplicas, snapshots: this.snapshots as SimulationResult['snapshots']
     };
     // Keep aggregate counts, not completed roots or terminal task closures.
     this.roots.clear(); for (const node of this.nodes.values()) node.queue.clear();

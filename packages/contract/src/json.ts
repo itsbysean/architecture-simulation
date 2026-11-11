@@ -105,7 +105,7 @@ export function parseJson(input: string | Uint8Array): unknown {
 }
 
 /** Check edited in-memory values too. AJV must never receive cycles or non-JSON values. */
-export function inspectJson(input: unknown): void {
+export function inspectJson(input: unknown, maxBytes: number | null = LIMITS.inputBytes): void {
   const ancestors = new Set<object>();
   const visit = (value: unknown, path: string, depth: number): void => {
     if (depth > LIMITS.jsonDepth) throw new InputError('json-depth', path, 'JSON nesting exceeds 64 levels.');
@@ -133,8 +133,8 @@ export function inspectJson(input: unknown): void {
     ancestors.delete(value);
   };
   visit(input, '', 0);
-  const serialized = JSON.stringify(input);
-  if (serialized.length > LIMITS.inputBytes || utf8ToBytes(serialized).length > LIMITS.inputBytes) {
-    throw new InputError('input-size', '', 'Input exceeds 5 MiB.');
+  if (maxBytes !== null) {
+    const serialized = JSON.stringify(input);
+    if (serialized.length > maxBytes || utf8ToBytes(serialized).length > maxBytes) throw new InputError('input-size', '', 'Input exceeds the byte limit.');
   }
 }

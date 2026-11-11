@@ -1,0 +1,79 @@
+{
+  "pass": true,
+  "measurements": [
+    {
+      "scenario": "reference",
+      "pass": true,
+      "node": "v24.22.1",
+      "platform": "darwin",
+      "osRelease": "27.2.0",
+      "arch": "arm64",
+      "cpu": "Apple M4",
+      "logicalCpus": 10,
+      "ramBytes": 25769803776,
+      "fixtureHash": "b53131532832f1bc95ebf346b4d8a1804736d12ef711311d1403acb1e344de45",
+      "engineHash": "224f0d1c78c1282eabfcb7edafef6b8fe4f86a512c11b81d78b3136c8980737d",
+      "elapsedMs": 123.96624999999999,
+      "baselineRss": 82264064,
+      "peakRss": 115654656,
+      "rssIncreaseBytes": 33390592,
+      "processedEvents": 510010,
+      "peakRetainedWork": 58,
+      "retainedWorkAfterResult": 0,
+      "status": "completed",
+      "cutoffReason": "empty",
+      "offered": 100000,
+      "succeeded": 100000,
+      "e2eUnfinished": 0,
+      "messages": {
+        "publishAttempts": 0,
+        "acceptedCopies": 0,
+        "rejectedPublishes": 0,
+        "completedCopies": 0,
+        "failedCopies": 0,
+        "queuedCopies": 0,
+        "inFlightCopies": 0
+      }
+    },
+    {
+      "scenario": "backlog",
+      "pass": true,
+      "node": "v24.22.1",
+      "platform": "darwin",
+      "osRelease": "27.2.0",
+      "arch": "arm64",
+      "cpu": "Apple M4",
+      "logicalCpus": 10,
+      "ramBytes": 25769803776,
+      "fixtureHash": "85b8485d15793e8bcb89e0c0deebf1efbb1593e104b4eec612da36ddf4d20e14",
+      "engineHash": "224f0d1c78c1282eabfcb7edafef6b8fe4f86a512c11b81d78b3136c8980737d",
+      "elapsedMs": 193.54116699999997,
+      "baselineRss": 82624512,
+      "peakRss": 264355840,
+      "rssIncreaseBytes": 181731328,
+      "processedEvents": 699794,
+      "peakRetainedWork": 199997,
+      "retainedWorkAfterResult": 0,
+      "status": "completed",
+      "cutoffReason": "drain",
+      "offered": 99999,
+      "succeeded": 99899,
+      "e2eUnfinished": 99999,
+      "messages": {
+        "publishAttempts": 99999,
+        "acceptedCopies": 99999,
+        "rejectedPublishes": 0,
+        "completedCopies": 0,
+        "failedCopies": 0,
+        "queuedCopies": 99998,
+        "inFlightCopies": 1
+      }
+    }
+  ],
+  "conditions": {
+    "warmupRuns": 0,
+    "measuredRunsPerScenario": 1,
+    "fullEventLogs": false,
+    "timingIncludes": "validation, construction, execution, result aggregation; module loading excluded"
+  }
+}

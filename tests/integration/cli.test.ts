@@ -1,0 +1,69 @@
+import { spawnSync } from 'node:child_process';
+import { buildSync } from 'esbuild';
+import { mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync, mkdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { architectureSchema, canonicalJson } from '@psim/contract';
+import type { Architecture } from '@psim/contract';
+import { runSimulation } from '../../packages/engine/src/index';
+
+const directory = mkdtempSync(join(realpathSync(tmpdir()), 'psim cli test '));
+const executable = join(directory, 'psim.mjs');
+const input = resolve('fixtures/valid/http-fixed.json');
+const execute = (...args: string[]) => spawnSync(process.execPath, [executable, ...args], { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 });
+beforeAll(() => { buildSync({ entryPoints: ['packages/cli/src/main.ts'], outfile: executable, bundle: true, format: 'esm', platform: 'node', target: 'node24' }); });
+afterAll(() => rmSync(directory, { recursive: true, force: true }));
+
+describe('headless CLI', () => {
+  it('shows brand, versions, and safe help', () => {
+    expect(execute('--help').stdout).toContain('pSim — Architecture Simulation');
+    const version = execute('--version', '--json'); expect(version.status).toBe(0);
+    const data = JSON.parse(version.stdout) as { data: { version: string; engineVersion: string } };
+    expect(data.data.version).toBe((JSON.parse(readFileSync('package.json', 'utf8')) as { version: string }).version);
+    expect(data.data.engineVersion).toBe('1.0.0');
+  });
+  it('prints the embedded local schema without writing files', () => {
+    const result = execute('schema'); expect(result.status).toBe(0); expect(JSON.parse(result.stdout)).toEqual(architectureSchema); expect(result.stderr).toBe('');
+  });
+  it('validates drafts with warnings and a structured JSON envelope', () => {
+    const result = execute('validate', '--input', input, '--json'); expect(result.status).toBe(0);
+    expect(JSON.parse(result.stdout)).toMatchObject({ ok: true, command: 'validate', data: { valid: true, reviewStatus: 'draft' }, diagnostics: [{ code: 'unaccepted-assumption', severity: 'warning' }] });
+    expect(result.stderr).toBe('');
+  });
+  it('matches direct engine bytes and writes through paths with spaces', () => {
+    const copied = join(directory, 'input model.json'); const output = join(directory, 'run results.json'); writeFileSync(copied, readFileSync(input));
+    const result = execute('run', '--input', copied, '--output', output);
+    expect(result.status).toBe(0);
+    const expected = canonicalJson(runSimulation(JSON.parse(readFileSync(input, 'utf8'))));
+    expect(result.stdout).toBe(expected); expect(readFileSync(output, 'utf8')).toBe(expected);
+  });
+  it('returns code 2 for invalid input and unknown arguments without leaking file content', () => {
+    const invalid = join(directory, 'invalid.json'); writeFileSync(invalid, '{"secret":"DO_NOT_ECHO","secret":"other"}');
+    const result = execute('validate', '--input', invalid, '--json'); expect(result.status).toBe(2);
+    expect(JSON.parse(result.stdout)).toMatchObject({ ok: false, diagnostics: [{ code: 'duplicate-key', path: '/secret' }] });
+    expect(result.stdout).not.toContain('DO_NOT_ECHO'); expect(result.stderr).toBe('');
+    expect(execute('run', '--input', input, '--unknown').status).toBe(2);
+    expect(execute('run').status).toBe(2);
+  });
+  it('returns code 3 for IO conflicts and never overwrites input or existing output', () => {
+    const output = join(directory, 'existing.json'); writeFileSync(output, 'keep');
+    expect(execute('run', '--input', input, '--output', output).status).toBe(3); expect(readFileSync(output, 'utf8')).toBe('keep');
+    const original = readFileSync(input, 'utf8'); expect(execute('run', '--input', input, '--output', input).status).toBe(3); expect(readFileSync(input, 'utf8')).toBe(original);
+    expect(execute('validate', '--input', join(directory, 'missing.json')).status).toBe(3);
+  });
+  it('rejects final input/output symlinks and symlinked output parents', () => {
+    const inputLink = join(directory, 'input-link.json'); symlinkSync(input, inputLink);
+    expect(execute('validate', '--input', inputLink).status).toBe(3);
+    const outputLink = join(directory, 'output-link.json'); symlinkSync(input, outputLink);
+    expect(execute('run', '--input', input, '--output', outputLink).status).toBe(3);
+    const real = join(directory, 'real'); mkdirSync(real); const link = join(directory, 'linked-parent'); symlinkSync(real, link);
+    expect(execute('run', '--input', input, '--output', join(link, 'output.json')).status).toBe(3);
+  });
+  it('returns code 4 and retains explicit partial results on an event limit', () => {
+    const model = JSON.parse(readFileSync(input, 'utf8')) as Architecture; model.simulation.budgets.maxEvents = 1;
+    const path = join(directory, 'limited.json'); writeFileSync(path, JSON.stringify(model));
+    const result = execute('run', '--input', path, '--json'); expect(result.status).toBe(4);
+    expect(JSON.parse(result.stdout)).toMatchObject({ ok: false, data: { status: 'limit-exceeded', cutoffReason: 'max-events' } });
+  });
+});
