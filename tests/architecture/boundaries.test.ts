@@ -21,7 +21,7 @@ describe('module boundaries', () => {
   it.each([
     "import fs from 'node:fs';", "export * from '@psim/viewer';", "await import('fs/promises');",
     "type T = import('@psim/cli').T;", "import '../../viewer/src/main';",
-    'Math.random();', "Math['random']();", 'Date.now();', 'document.title;', 'globalThis.fetch();'
+    'Math.random();', "Math['random']();", 'Math.sqrt(2);', 'Math.log(10);', 'Math.cos(1);', 'Date.now();', 'document.title;', 'globalThis.fetch();'
   ])('rejects a forbidden core dependency or API: %s', source => {
     expect(violations(source, '/packages/engine/src/index.ts', 'engine', '/packages/engine')).not.toEqual([]);
   });

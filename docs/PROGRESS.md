@@ -1,6 +1,6 @@
 # Implementation progress
 
-Date: 2026-11-12. Branch: `feat/m1-foundation-contracts`.
+Date: 2026-11-12. Scope: all MVP milestones M1–M8; Future phases are excluded. Completed work is merged into local `main` before starting the next feature branch.
 
 ## M1 — Foundation and contracts
 
@@ -31,8 +31,14 @@ Local checks on 2026-11-12:
 
 The main environment used Node 24.22.1 and pnpm 12.18.0. Node 26 used the official 26.13.0 arm64 binary. Browser startup needed macOS process permissions outside the restricted sandbox; the same tests passed without code changes. Remote CI is configured but has not run in this work.
 
+## M2 — Deterministic core
+
+M1 was committed as `7da3b48` and fast-forwarded into local main. M2 implements the integer clock/heap, fixed PRNG and independent streams, portable math, all three distributions and traffic schedules, bounded batches, pause/resume/cancel/drain, event limits, and atomic live-state budgets.
+
+Node, Chromium, Firefox, and WebKit produced identical PRNG, numeric, and microsecond sample JSON for the seed set. Independent integer/100-digit Decimal vectors and a separate bisection oracle also passed. The engine contract is recorded in `docs/contracts/engine-v1.md`. M3 will integrate these primitives with actual resource execution; M4 will use the message-state guard.
+
 ## Next work
 
-Start **M2-Task01**: integer-microsecond clock and event heap ordered by `(timeUs, priority, sequence)`. Add an independent golden trace for same-time completion, release, dispatch, arrival, and snapshots. M2-Task02 must fix seed expansion constants, portable math, and cross-browser vectors before stochastic execution is complete.
+Start **M3-Task01**: shared slots/FIFO/bounded queues and transition-based time integration, then synchronous handlers and resources. Preserve the event/PRNG/math contracts and repeat cross-runtime execution checks after component integration.
 
-M2–M8 remain incomplete. Engine execution, CLI commands, Worker controls, simulator editing, standalone HTML, Skill packaging, installation, actual-host interviews/approval, and performance checks are not implemented. Reserved scripts for those features fail explicitly with their task IDs.
+M3–M8 remain incomplete. Full architecture execution, CLI commands, Worker controls, simulator editing, standalone HTML, Skill packaging, installation, actual-host interviews/approval, and performance checks are not implemented. Reserved scripts for those features fail explicitly with their task IDs.

@@ -35,7 +35,8 @@ export function violations(source: string, file: string, module: string, package
       else failures.push('dynamic import must have a literal specifier');
     }
     if (core && ts.isIdentifier(node) && forbiddenGlobals.has(node.text)) failures.push(`forbidden global in ${module}: ${node.text}`);
-    if (core && ((ts.isPropertyAccessExpression(node) && node.expression.getText(ast) === 'Math' && node.name.text === 'random') || (ts.isElementAccessExpression(node) && node.expression.getText(ast) === 'Math' && ts.isStringLiteral(node.argumentExpression) && node.argumentExpression.text === 'random'))) failures.push('Math.random is forbidden');
+    const forbiddenMath = module === 'engine' ? ['random', 'log', 'log1p', 'exp', 'sqrt', 'sin', 'cos', 'tan', 'pow'] : ['random'];
+    if (core && ((ts.isPropertyAccessExpression(node) && node.expression.getText(ast) === 'Math' && forbiddenMath.includes(node.name.text)) || (ts.isElementAccessExpression(node) && node.expression.getText(ast) === 'Math' && ts.isStringLiteral(node.argumentExpression) && forbiddenMath.includes(node.argumentExpression.text)))) failures.push('Host random/transcendental math is forbidden');
     ts.forEachChild(node, visit);
   };
   visit(ast);
