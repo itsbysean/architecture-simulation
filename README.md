@@ -2,7 +2,7 @@
 
 pSim will turn architecture descriptions and explicitly selected repositories into offline architecture simulations. Results will describe model assumptions, not measurements or performance guarantees.
 
-M1 and M2 are implemented: the workspace, model contract, and deterministic execution primitives. Architecture component execution, the interactive simulator, CLI, and installable Skill are not implemented yet. See [progress](docs/PROGRESS.md) and [HANDOVER.md](HANDOVER.md).
+M1–M3 are implemented: the workspace, model contract, deterministic execution core, and synchronous components. Asynchronous brokers, the interactive simulator, CLI, and installable Skill are not implemented yet. See [progress](docs/PROGRESS.md) and [HANDOVER.md](HANDOVER.md).
 
 ## Development
 

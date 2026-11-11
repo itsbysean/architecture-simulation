@@ -7,3 +7,5 @@ export { RandomStream, RandomStreams, fnv1a } from './random';
 export { portableLog, portableLog1p, portableExp, portableSqrt, portableCos, TAU } from './math';
 export { compileDistribution } from './distribution';
 export { ArrivalSchedule, arrivalTimeUs } from './traffic';
+export { Simulation, runSimulation, ModelValidationError } from './simulation';
+export type { SimulationOptions, Transition } from './simulation';

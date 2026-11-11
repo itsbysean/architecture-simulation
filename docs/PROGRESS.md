@@ -39,6 +39,8 @@ Node, Chromium, Firefox, and WebKit produced identical PRNG, numeric, and micros
 
 ## Next work
 
-Start **M3-Task01**: shared slots/FIFO/bounded queues and transition-based time integration, then synchronous handlers and resources. Preserve the event/PRNG/math contracts and repeat cross-runtime execution checks after component integration.
+M3 implements shared bounded FIFO slots, HTTP/Processor handlers, DB/NoSQL/Object Storage, Cache miss steps, External failures, and deterministic LB routing. Tests check 10ms synchronous latency, parent occupancy, exact queue time areas, zero/full waiting capacity, simultaneous release/arrival, FIFO slots, rejection propagation, and pause/batch independence. The live-root budget now guards actual architecture execution.
 
-M3–M8 remain incomplete. Full architecture execution, CLI commands, Worker controls, simulator editing, standalone HTML, Skill packaging, installation, actual-host interviews/approval, and performance checks are not implemented. Reserved scripts for those features fail explicitly with their task IDs.
+Start **M4-Task01**: broker subscriptions and Consumer dispatch, then Queue, atomic Pub/Sub, Event Stream owners/partitions, and root descendant accounting. Keep broker waiting out of Consumer queues.
+
+M4–M8 remain incomplete. Broker execution, CLI commands, Worker controls, simulator editing, standalone HTML, Skill packaging, installation, actual-host interviews/approval, and performance checks are not implemented. Reserved scripts for those features fail explicitly with their task IDs.

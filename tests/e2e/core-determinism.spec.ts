@@ -1,6 +1,8 @@
 import { buildSync } from 'esbuild';
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import * as Engine from '../../packages/engine/src/index';
+import type { Architecture } from '@psim/contract';
 
 const source = buildSync({ entryPoints: ['packages/engine/src/index.ts'], bundle: true, write: false, format: 'iife', platform: 'browser', globalName: 'PsimCore', target: 'es2023' }).outputFiles[0]!.text;
 
@@ -26,4 +28,26 @@ test('matches Node PRNG, portable math, microsecond samples, and ramp arrivals',
   await page.addScriptTag({ content: source });
   const actual = await page.evaluate(`JSON.stringify((${collect.toString()})(PsimCore))`);
   expect(actual).toBe(JSON.stringify(collect(Engine)));
+});
+
+test('matches Node synchronous component results across seeds, batches, and pauses', async ({ page }) => {
+  const original = JSON.parse(readFileSync(new URL('../../fixtures/valid/all-kinds.json', import.meta.url), 'utf8')) as Architecture;
+  const model: Architecture = { ...original, components: original.components.filter(component => !['queue', 'pubsub', 'event-stream', 'message-consumer'].includes(component.kind)) as Architecture['components'], subscriptions: [] };
+  const ids = new Set(model.components.map(component => component.id));
+  model.flows = original.flows.filter(flow => ids.has(flow.entryComponentId)) as Architecture['flows'];
+  model.flows.forEach(flow => { flow.steps = flow.steps.filter(step => step.kind !== 'publish'); });
+  model.simulation.durationMs = 100;
+  model.workloads[0].traffic = { kind: 'constant', rps: 1000 };
+  await page.goto('/'); await page.addScriptTag({ content: source });
+  for (const seed of [0, 42, 4294967295]) {
+    model.simulation.seed = seed;
+    const expected = JSON.stringify(Engine.runSimulation(model));
+    const actual = await page.evaluate(input => {
+      const core = (globalThis as typeof globalThis & { PsimCore: typeof Engine }).PsimCore;
+      const simulation = new core.Simulation(input);
+      while (!simulation.terminal) { simulation.batch(17); simulation.pause(); simulation.resume(); }
+      return JSON.stringify(simulation.result());
+    }, model);
+    expect(actual).toBe(expected);
+  }
 });
