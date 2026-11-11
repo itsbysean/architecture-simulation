@@ -28,4 +28,10 @@ describe('module boundaries', () => {
   it('accepts a pure engine dependency on the public contract', () => {
     expect(violations("import type { SimulationResult } from '@psim/contract';", '/packages/engine/src/index.ts', 'engine', '/packages/engine')).toEqual([]);
   });
+  it('keeps execution out of main-thread viewer modules and limits virtual assets', () => {
+    expect(violations("import { Simulation } from '@psim/engine';", '/packages/viewer/src/app.ts', 'viewer', '/packages/viewer')).not.toEqual([]);
+    expect(violations("import { Simulation } from '@psim/engine';", '/packages/viewer/src/worker.ts', 'viewer', '/packages/viewer')).toEqual([]);
+    expect(violations("import asset from 'virtual:unknown';", '/packages/viewer/src/main.ts', 'viewer', '/packages/viewer')).not.toEqual([]);
+    expect(violations("import asset from 'virtual:psim-worker';", '/packages/viewer/src/main.ts', 'viewer', '/packages/viewer')).toEqual([]);
+  });
 });

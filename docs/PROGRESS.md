@@ -51,6 +51,8 @@ M5 adds generated result-schema types and semantic result validation, exact BigI
 
 The 20-node/100000-root reference measured 510010 events, 124.0ms, and +31.8 MiB RSS on the recorded Node 24 Apple M4 host. The long-backlog case passed conservation/state-release checks with 99999 roots. Performance conditions and bundle/fixture hashes are recorded separately from canonical results.
 
-Start **M6-Task01**: light SVG viewer, inspector editing, Worker protocol and controls, result/import/export flows, keyboard access, 900px layout, and UI response tests. Engine execution must stay in a Blob Worker.
+M6 implements the light SVG viewer, all twelve kinds, stable layout, parameter inspector, atomic validated edits, evidence demotion after edits, and original-model restore. Execution stays in a Blob Worker. Run IDs and monotonic message sequences reject stale messages; terminal transitions release Worker resources. Results separate HTTP/E2E, failures, unfinished work, and broker state. Import/export and keyboard operation are covered.
 
-M6–M8 remain incomplete. Interactive Worker controls, simulator editing, standalone HTML, Skill packaging, installation, actual-host interviews/approval, and UI/final distribution acceptance are not implemented. Reserved scripts for Skill features fail explicitly with their task IDs.
+M6 verification: lint, core/root typechecks, 239 unit tests, 41 integration tests, build, and 33 browser cases passed on Chromium, Firefox, and WebKit. The browser cases cover Worker/headless byte equality, pause/reset/cancel races, a 200-node graph, the 900px layout, Pause/Stop within 250ms, and axe WCAG A/AA smoke checks. Automated accessibility checks do not replace a screen-reader assessment. SVG accessible names use the visible kind and label, with full labels and live metrics as descriptions.
+
+Start **M7-Task01**: single-file HTML with precompiled schema validators, strict CSP, offline file:// execution, approved immutable publication, and a self-contained Skill. M7–M8 remain incomplete, including actual-host interview/approval acceptance. Reserved Skill scripts still fail explicitly until implemented.

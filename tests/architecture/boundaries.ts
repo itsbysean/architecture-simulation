@@ -1,5 +1,5 @@
 import { isBuiltin } from 'node:module';
-import { dirname, relative, resolve, sep } from 'node:path';
+import { basename, dirname, relative, resolve, sep } from 'node:path';
 import ts from 'typescript';
 
 const allowed: Record<string, string[]> = {
@@ -16,6 +16,12 @@ export function violations(source: string, file: string, module: string, package
   const core = module === 'contract' || module === 'engine';
   const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true);
   const checkImport = (specifier: string): void => {
+    if (module === 'viewer' && specifier.startsWith('virtual:')) {
+      const fileName = basename(file);
+      if ((specifier === 'virtual:psim-model' && fileName === 'main.ts') || (specifier === 'virtual:psim-worker' && ['main.ts', 'offline.ts'].includes(fileName))) return;
+      failures.push(`forbidden virtual asset in viewer: ${specifier}`); return;
+    }
+    if (module === 'viewer' && specifier === '@psim/engine' && basename(file) !== 'worker.ts') { failures.push('Engine execution must stay in the Worker entry.'); return; }
     if (specifier.startsWith('.')) {
       const target = relative(packageRoot, resolve(dirname(file), specifier));
       if (target === '..' || target.startsWith(`..${sep}`)) failures.push(`relative import escapes ${module}: ${specifier}`);

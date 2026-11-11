@@ -1,0 +1,98 @@
+import type { Architecture, SimulationSnapshot, Step } from '@psim/contract';
+import { svg } from './dom';
+
+export const kindLabels = {
+  'http-service': 'HTTP Service', 'message-consumer': 'Message Consumer', processor: 'Processor', db: 'DB', nosql: 'NoSQL', cache: 'Cache', queue: 'Queue',
+  'event-stream': 'Event Stream', pubsub: 'Pub/Sub', 'object-storage': 'Object Storage', 'external-service': 'External Service', 'load-balancer': 'Load Balancer'
+} as const;
+export interface Connection { id: string; from: string; to: string; async: boolean; label: string; flowId: string | null }
+export function connections(model: Architecture): Connection[] {
+  const edges: Connection[] = [];
+  const steps = (items: Step[], from: string, flowId: string, miss = false): void => {
+    for (const step of items) {
+      edges.push({ id: step.id, from, to: step.targetId, async: false, label: `${miss ? 'miss: ' : ''}${step.kind === 'publish' ? 'publish ack' : step.kind}`, flowId });
+      if (step.kind === 'cache') steps(step.missSteps, from, flowId, true);
+    }
+  };
+  for (const flow of model.flows) steps(flow.steps, flow.entryComponentId, flow.id);
+  for (const subscription of model.subscriptions) edges.push({ id: subscription.id, from: subscription.brokerId, to: subscription.consumerId, async: true, label: 'delivery', flowId: null });
+  for (const component of model.components) if (component.kind === 'load-balancer') component.config.targetFlowIds.forEach((target, index) => edges.push({ id: `${component.id}_${index}`, from: component.id, to: model.flows.find(flow => flow.id === target)!.entryComponentId, async: false, label: 'route', flowId: null }));
+  return edges.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+}
+
+export function layout(model: Architecture): Map<string, { x: number; y: number }> {
+  const ids = model.components.map(component => component.id).sort(); const edges = connections(model);
+  const levels = new Map(ids.map(id => [id, 0])); const incoming = new Map(ids.map(id => [id, 0]));
+  for (const edge of edges) incoming.set(edge.to, incoming.get(edge.to)! + 1);
+  const ready = ids.filter(id => incoming.get(id) === 0);
+  while (ready.length) {
+    ready.sort(); const id = ready.shift()!;
+    for (const edge of edges.filter(edge => edge.from === id)) {
+      levels.set(edge.to, Math.max(levels.get(edge.to)!, levels.get(id)! + 1)); incoming.set(edge.to, incoming.get(edge.to)! - 1);
+      if (incoming.get(edge.to) === 0) ready.push(edge.to);
+    }
+  }
+  const rows = new Map<number, number>(); const positions = new Map<string, { x: number; y: number }>();
+  for (const id of ids) { const level = levels.get(id)!; const row = rows.get(level) ?? 0; positions.set(id, { x: 24 + level * 235, y: 30 + row * 112 }); rows.set(level, row + 1); }
+  for (const position of model.view?.positions ?? []) positions.set(position.componentId, { x: Math.max(-10000, Math.min(10000, position.x)), y: Math.max(-10000, Math.min(10000, position.y)) });
+  return positions;
+}
+
+export class GraphView {
+  readonly node: SVGSVGElement;
+  private readonly groups = new Map<string, SVGGElement>();
+  private readonly captions = new Map<string, SVGTextElement>();
+  private readonly edges: { edge: Connection; path: SVGPathElement }[] = [];
+  private selected = '';
+  private scale = 1;
+  private readonly width: number;
+  private readonly height: number;
+  constructor(model: Architecture, select: (id: string) => void) {
+    const positions = layout(model); const all = [...positions.values()];
+    const minX = Math.min(0, ...all.map(point => point.x)); const minY = Math.min(0, ...all.map(point => point.y));
+    this.width = Math.max(600, ...all.map(point => point.x - minX + 220)); this.height = Math.max(300, ...all.map(point => point.y - minY + 112));
+    this.node = svg('svg', { class: 'architecture-graph', role: 'group', 'aria-label': 'Architecture components; Tab selects a node, Enter or Space inspects it', viewBox: `${minX} ${minY} ${this.width} ${this.height}`, width: this.width, height: this.height });
+    this.node.append(svg('title', {}, 'Architecture diagram'));
+    const defs = svg('defs'); const marker = svg('marker', { id: 'psim-arrow', markerWidth: 8, markerHeight: 8, refX: 7, refY: 4, orient: 'auto' }); marker.append(svg('path', { d: 'M0 0 L8 4 L0 8 Z', fill: 'currentColor' })); defs.append(marker); this.node.append(defs);
+    for (const edge of connections(model)) {
+      const from = positions.get(edge.from)!; const to = positions.get(edge.to)!;
+      const x1 = from.x + 190; const y1 = from.y + 38; const x2 = to.x; const y2 = to.y + 38;
+      const path = svg('path', { d: `M${x1},${y1} C${x1 + 30},${y1} ${x2 - 30},${y2} ${x2},${y2}`, class: edge.async ? 'edge edge-async' : 'edge', 'marker-end': 'url(#psim-arrow)' });
+      path.append(svg('title', {}, `${edge.from} → ${edge.to}: ${edge.label}`)); this.node.append(path); this.edges.push({ edge, path });
+    }
+    const components = [...model.components].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+    components.forEach((component, index) => {
+      const point = positions.get(component.id)!;
+      const uid = `psim-node-${component.id}`;
+      const group = svg('g', { transform: `translate(${point.x},${point.y})`, class: 'graph-node', role: 'button', tabindex: index === 0 ? 0 : -1, 'aria-labelledby': `${uid}-kind ${uid}-name`, 'aria-describedby': `${uid}-title ${uid}-metrics`, 'data-component-id': component.id, 'aria-pressed': 'false' });
+      group.append(svg('rect', { width: 190, height: 78, rx: 7 }));
+      group.append(svg('text', { id: `${uid}-kind`, x: 12, y: 21, class: 'node-kind' }, `${kindLabels[component.kind]} `));
+      const label = [...component.label].length > 23 ? [...component.label].slice(0, 22).join('') + '…' : component.label;
+      const clipId = `psim-label-${component.id}`; const clip = svg('clipPath', { id: clipId }); clip.append(svg('rect', { x: 12, y: 26, width: 166, height: 23 })); defs.append(clip);
+      group.append(svg('text', { id: `${uid}-name`, x: 12, y: 42, class: 'node-label', 'clip-path': `url(#${clipId})` }, label));
+      defs.append(svg('desc', { id: `${uid}-title` }, component.label));
+      const caption = svg('text', { id: `${uid}-metrics`, x: point.x + 12, y: point.y + 62, class: 'node-metrics' }, 'active 0 · waiting 0'); this.captions.set(component.id, caption);
+      const activate = (): void => { this.select(component.id); select(component.id); };
+      group.addEventListener('click', activate);
+      group.addEventListener('keydown', event => {
+        if (event.key === 'Enter') activate();
+        if (event.key === ' ') event.preventDefault();
+        if (['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown'].includes(event.key)) {
+          event.preventDefault(); const direction = event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 1;
+          const target = components[(index + direction + components.length) % components.length]!;
+          this.select(target.id); this.groups.get(target.id)?.focus(); select(target.id);
+        }
+      });
+      group.addEventListener('keyup', event => { if (event.key === ' ') { event.preventDefault(); activate(); } });
+      this.node.append(group, caption); this.groups.set(component.id, group);
+    });
+  }
+  select(id: string): void {
+    this.selected = id;
+    for (const [key, group] of this.groups) { group.setAttribute('aria-pressed', String(key === id)); group.setAttribute('tabindex', key === id ? '0' : '-1'); }
+  }
+  displayFlow(id: string): void { for (const item of this.edges) item.path.classList.toggle('edge-selected', item.edge.flowId === id); }
+  snapshot(snapshot: SimulationSnapshot): void { for (const component of snapshot.components) { const text = this.captions.get(component.componentId); if (text) text.textContent = `active ${component.active} · waiting ${component.queued}`; } }
+  zoom(factor: number): void { this.scale = Math.max(0.25, Math.min(2, this.scale * factor)); this.node.setAttribute('width', String(this.width * this.scale)); this.node.setAttribute('height', String(this.height * this.scale)); }
+  get selectedId(): string { return this.selected; }
+}

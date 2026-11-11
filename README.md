@@ -2,7 +2,7 @@
 
 pSim will turn architecture descriptions and explicitly selected repositories into offline architecture simulations. Results will describe model assumptions, not measurements or performance guarantees.
 
-M1–M5 are implemented: the model/result contracts, deterministic twelve-kind engine, separate HTTP/asynchronous metrics, and headless CLI. The interactive simulator and installable Skill are not implemented yet. See [progress](docs/PROGRESS.md) and [HANDOVER.md](HANDOVER.md).
+M1–M6 are implemented: model/result contracts, the deterministic twelve-kind engine, headless CLI, and an interactive Worker viewer with separate HTTP/asynchronous metrics. The offline builder and installable Skill remain in progress. See [progress](docs/PROGRESS.md) and [HANDOVER.md](HANDOVER.md).
 
 ## Development
 
@@ -20,7 +20,7 @@ pnpm test:e2e
 pnpm dev
 ```
 
-The development viewer displays contract readiness. The Vite build in `dist/viewer/` is a development artifact. Single-file offline HTML will be implemented in M7.
+The development viewer supports validated parameter edits, import/export, original restore, and Worker run controls. The Vite build in `dist/viewer/` is a development artifact. Single-file offline HTML will be implemented in M7.
 
 `pnpm test:determinism` compares Node and three browsers. `pnpm test:performance` measures the reference run and long backlog in separate processes and writes conditions/results to `artifacts/performance.json`.
 

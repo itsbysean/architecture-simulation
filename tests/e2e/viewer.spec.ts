@@ -1,0 +1,129 @@
+import { readFileSync } from 'node:fs';
+import { expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { canonicalJson, modelHash } from '@psim/contract';
+import type { Architecture } from '@psim/contract';
+import { runSimulation } from '../../packages/engine/src/index';
+import AxeBuilder from '@axe-core/playwright';
+
+const fixture = (name: string): Architecture => JSON.parse(readFileSync(new URL(`../../fixtures/valid/${name}.json`, import.meta.url), 'utf8')) as Architecture;
+async function load(page: Page, model: Architecture): Promise<void> {
+  await page.locator('#import-model').setInputFiles({ name: 'architecture.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(model)) });
+  await expect(page.getByRole('heading', { name: model.title, exact: true })).toBeVisible();
+  await expect(page.locator('#run-state')).toHaveAttribute('data-state', 'ready'); await expect(page.locator('#run')).toBeEnabled();
+}
+async function exportJson(page: Page, name: string): Promise<string> {
+  const pending = page.waitForEvent('download'); await page.getByRole('button', { name, exact: true }).click();
+  const downloaded = await pending; return readFileSync((await downloaded.path())!, 'utf8');
+}
+
+test.beforeEach(async ({ page }) => { await page.goto('/'); await expect(page.locator('#run-state')).toHaveAttribute('data-state', 'ready'); });
+
+test('runs in the Worker and exports exact headless results with separate HTTP/E2E', async ({ page }, testInfo) => {
+  const model = fixture('async-fixed'); await load(page, model);
+  await page.locator('#run').click(); await expect(page.getByRole('button', { name: 'Export results JSON', exact: true })).toBeEnabled();
+  const result = await exportJson(page, 'Export results JSON'); expect(result).toBe(canonicalJson(runSimulation(model)));
+  await expect(page.getByRole('radio', { name: 'HTTP', exact: true })).toBeChecked();
+  await page.getByRole('radio', { name: 'Root E2E', exact: true }).check();
+  await expect(page.getByText('Root E2E waits for HTTP and every asynchronous descendant.', { exact: false })).toBeVisible();
+  await expect(page.getByLabel('Duration (ms)', { exact: true })).toBeDisabled();
+  if (testInfo.project.name === 'chromium') await page.screenshot({ path: testInfo.outputPath('viewer.png'), fullPage: true });
+  await page.locator('#reset').click(); await expect(page.getByLabel('Duration (ms)', { exact: true })).toBeEnabled();
+});
+
+test('keeps invalid values out, clears approval after edits, and restores the embedded original', async ({ page }) => {
+  const model = fixture('http-fixed'); model.assumptions.forEach(assumption => { assumption.accepted = true; });
+  model.review = { status: 'approved', approvedModelHash: modelHash(model), approvedAt: '2026-11-12T00:00:00Z' };
+  await load(page, model);
+  const form = page.getByRole('form', { name: 'Component parameters' });
+  await form.getByLabel('Replicas', { exact: true }).fill('0'); await expect(page.locator('#run')).toBeDisabled();
+  await form.getByRole('button', { name: 'Apply changes', exact: true }).click();
+  await expect(form.getByText('Changes were not applied', { exact: false })).toBeVisible();
+  await expect(form.getByLabel('Replicas', { exact: true })).toHaveAttribute('aria-invalid', 'true');
+  await form.getByRole('button', { name: 'Discard changes', exact: true }).click();
+  expect(JSON.parse(await exportJson(page, 'Export architecture JSON'))).toEqual(model);
+  await form.getByLabel('Concurrency', { exact: true }).fill('2'); await form.getByRole('button', { name: 'Apply changes', exact: true }).click();
+  await expect(page.locator('#run')).toBeEnabled();
+  const modified = JSON.parse(await exportJson(page, 'Export architecture JSON')) as Architecture;
+  expect(modified.review).toEqual({ status: 'draft', approvedModelHash: null, approvedAt: null }); expect(modelHash(modified)).not.toBe(modelHash(model));
+  await page.getByRole('button', { name: 'Restore Original Model', exact: true }).click();
+  const restored = JSON.parse(await exportJson(page, 'Export architecture JSON')) as Architecture;
+  expect(restored.modelId).toBe('order_demo'); expect(restored.components).toHaveLength(6);
+});
+
+test('supports distribution/traffic changes and keyboard inspection of all twelve kinds', async ({ page }) => {
+  await load(page, fixture('all-kinds'));
+  await expect(page.locator('.graph-node')).toHaveCount(15);
+  await page.locator('#component-select').selectOption('lookup');
+  await expect(page.getByText('Hit ratio is fixed and independent for every lookup.', { exact: false })).toBeVisible();
+  const form = page.getByRole('form', { name: 'Component parameters' });
+  await form.getByRole('radio', { name: 'uniform', exact: true }).check();
+  await form.getByLabel('Minimum time (ms)', { exact: true }).fill('1'); await form.getByLabel('Maximum time (ms)', { exact: true }).fill('2');
+  await form.getByRole('button', { name: 'Apply changes', exact: true }).click(); await expect(page.locator('#run')).toBeEnabled();
+  const parameters = page.getByRole('form', { name: 'Simulation parameters' });
+  await parameters.getByRole('radio', { name: 'ramp', exact: true }).check();
+  await parameters.getByRole('button', { name: 'Apply changes', exact: true }).click(); await expect(page.locator('#run')).toBeEnabled();
+  const exported = JSON.parse(await exportJson(page, 'Export architecture JSON')) as Architecture;
+  expect(exported.components.find(component => component.id === 'lookup')?.config).toMatchObject({ processing: { kind: 'uniform', minMs: 1, maxMs: 2 } });
+  expect(exported.workloads[0].traffic.kind).toBe('ramp');
+  const node = page.locator('[data-component-id="worker"]'); await node.focus(); await page.keyboard.press('Space');
+  await expect(page.locator('#component-select')).toHaveValue('worker');
+});
+
+test('handles pause/reset and stop/new-run races without stale snapshots', async ({ page }) => {
+  const model = fixture('reference-20-nodes'); await load(page, model);
+  const pausedWithin = await page.evaluate(async () => {
+    const start = performance.now(); (document.querySelector('#run') as HTMLButtonElement).click(); (document.querySelector('#pause') as HTMLButtonElement).click();
+    await new Promise<void>((resolve, reject) => {
+      const poll = (): void => { if (document.querySelector('#run-state')?.getAttribute('data-state') === 'paused') resolve(); else if (performance.now() - start > 2000) reject(new Error('Pause did not acknowledge.')); else setTimeout(poll, 1); }; poll();
+    }); return performance.now() - start;
+  });
+  expect(pausedWithin).toBeLessThanOrEqual(250);
+  await page.evaluate(() => { (document.querySelector('#resume') as HTMLButtonElement).click(); (document.querySelector('#reset') as HTMLButtonElement).click(); });
+  await expect(page.locator('#run-state')).toHaveAttribute('data-state', 'ready');
+  await expect(page.getByRole('button', { name: 'Export results JSON', exact: true })).toBeDisabled();
+  await page.evaluate(() => { (document.querySelector('#run') as HTMLButtonElement).click(); (document.querySelector('#stop') as HTMLButtonElement).click(); (document.querySelector('#run') as HTMLButtonElement).click(); });
+  await expect(page.getByRole('button', { name: 'Export results JSON', exact: true })).toBeEnabled();
+  expect(await exportJson(page, 'Export results JSON')).toBe(canonicalJson(runSimulation(model)));
+});
+
+test('shows partial and unfinished work and rejects unsafe imports as plain data', async ({ page }) => {
+  const model = fixture('async-fixed'); model.simulation.durationMs = 5; model.simulation.drainMs = 0; model.workloads[0].traffic = { kind: 'constant', rps: 1000 };
+  await load(page, model); await page.locator('#run').click(); await expect(page.getByRole('button', { name: 'Export results JSON', exact: true })).toBeEnabled();
+  await expect(page.getByText('Drain ended with unfinished work', { exact: true })).toBeVisible();
+  await page.locator('#reset').click(); await expect(page.locator('#import-model')).toBeEnabled();
+  await page.locator('#import-model').setInputFiles({ name: 'invalid.json', mimeType: 'application/json', buffer: Buffer.from('{"__proto__":{}}') });
+  await expect(page.getByText('Import rejected.', { exact: false })).toBeVisible();
+  const malicious = JSON.parse(readFileSync(new URL('../../fixtures/security/plain-text-labels.json', import.meta.url), 'utf8')) as Architecture;
+  await load(page, malicious); await expect(page.locator('main img')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: malicious.title, exact: true })).toBeVisible();
+});
+
+test('places the inspector below the diagram at 900px and stays operable at 200 nodes', async ({ page }) => {
+  const model = fixture('http-fixed'); model.components = [model.components[0]]; model.flows = [{ id: 'http_flow', entryComponentId: 'api', steps: [] }];
+  for (let i = 0; i < 199; i++) model.components.push({ id: `db_${i}`, kind: 'db', label: `DB ${i}`, config: { concurrency: 1, queueCapacity: 0, processing: { kind: 'fixed', valueMs: 1 } } });
+  await load(page, model); await expect(page.locator('.graph-node')).toHaveCount(200);
+  const elapsed = await page.evaluate(() => {
+    const started = performance.now(); const select = document.querySelector('#component-select') as HTMLSelectElement; select.value = 'db_198'; select.dispatchEvent(new Event('change')); return performance.now() - started;
+  }); expect(elapsed).toBeLessThanOrEqual(250);
+  await page.setViewportSize({ width: 900, height: 900 });
+  const diagram = await page.locator('.diagram-panel').boundingBox(); const inspector = await page.locator('.inspector-panel').boundingBox();
+  expect(inspector!.y).toBeGreaterThanOrEqual(diagram!.y + diagram!.height);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
+
+test('passes accessibility smoke checks and returns explicit cancelled results within the response budget', async ({ page }) => {
+  const audit = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(audit.violations.map(violation => ({ id: violation.id, nodes: violation.nodes.map(node => node.target) }))).toEqual([]);
+  await load(page, fixture('reference-20-nodes'));
+  const stoppedWithin = await page.evaluate(async () => {
+    const start = performance.now(); (document.querySelector('#run') as HTMLButtonElement).click(); (document.querySelector('#stop') as HTMLButtonElement).click();
+    await new Promise<void>((resolve, reject) => {
+      const poll = (): void => { if (document.querySelector('#run-state')?.getAttribute('data-state') === 'cancelled') resolve(); else if (performance.now() - start > 2000) reject(new Error('Stop did not acknowledge.')); else setTimeout(poll, 1); }; poll();
+    }); return performance.now() - start;
+  });
+  expect(stoppedWithin).toBeLessThanOrEqual(250);
+  const cancelled = JSON.parse(await exportJson(page, 'Export results JSON')) as { status: string; cutoffReason: string };
+  expect(cancelled).toMatchObject({ status: 'cancelled', cutoffReason: 'cancelled' });
+  await expect(page.getByText('Partial results — cancelled: cancelled', { exact: true })).toBeVisible();
+});

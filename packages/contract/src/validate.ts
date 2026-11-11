@@ -6,9 +6,10 @@ import type { Architecture } from './generated/architecture';
 import { inspectJson, parseJson } from './json';
 import { validateSemantics } from './semantics';
 import type { BudgetEstimate, ValidationPurpose } from './semantics';
+import { schemaForCompiler } from './schema-compiler';
 
-const ajv = new Ajv2020({ allErrors: true, strict: true, strictNumbers: true, ownProperties: true });
-const structural = ajv.compile<Architecture>(schema);
+const ajv = new Ajv2020({ allErrors: true, strict: true, strictNumbers: true, ownProperties: true, discriminator: true });
+const structural = ajv.compile<Architecture>(schemaForCompiler(schema));
 
 export { schema as architectureSchema };
 

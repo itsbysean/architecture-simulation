@@ -5,7 +5,9 @@
   "type": "module",
   "license": "Apache-2.0",
   "packageManager": "pnpm@12.18.0",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "dev": "vite --config packages/viewer/vite.config.ts",
     "lint": "eslint . && node scripts/generate-types.mjs --check",
@@ -24,9 +26,10 @@
     "record:environment": "node scripts/environment.mjs"
   },
   "devDependencies": {
-    "@psim/contract": "workspace:*",
+    "@axe-core/playwright": "4.14.0",
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.65.0",
+    "@psim/contract": "workspace:*",
     "@types/node": "24.19.2",
     "esbuild": "0.28.2",
     "eslint": "10.14.0",
