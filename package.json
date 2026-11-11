@@ -1,0 +1,39 @@
+{
+  "name": "architecture-simulation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@12.18.0",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev": "vite --config packages/viewer/vite.config.ts",
+    "lint": "eslint . && node scripts/generate-types.mjs --check",
+    "typecheck": "tsc --noEmit && tsc -p packages/contract/tsconfig.json && tsc -p packages/engine/tsconfig.json",
+    "test": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "build": "node scripts/build.mjs",
+    "test:e2e": "playwright test",
+    "test:determinism": "node scripts/pending.mjs M2-M8 cross-runtime-determinism",
+    "test:performance": "node scripts/pending.mjs M5-Task04 engine-performance",
+    "build:skill": "node scripts/pending.mjs M7-Task04 skill-bundle",
+    "publish:skill": "node scripts/pending.mjs M7-Task05 local-distribution",
+    "verify:skill": "node scripts/pending.mjs M7-Task05 distribution-reproducibility",
+    "test:install": "node scripts/pending.mjs M7-Task06 clean-skill-installation",
+    "generate:types": "node scripts/generate-types.mjs",
+    "record:environment": "node scripts/environment.mjs"
+  },
+  "devDependencies": {
+    "@psim/contract": "workspace:*",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.0",
+    "@types/node": "24.19.2",
+    "esbuild": "0.28.2",
+    "eslint": "10.14.0",
+    "json-schema-to-typescript": "16.0.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.72.2",
+    "vite": "8.3.8",
+    "vitest": "5.1.0"
+  }
+}

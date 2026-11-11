@@ -1,0 +1,54 @@
+{
+  "valid/order-demo.json": {
+    "valid": true,
+    "oracle": "With mean Processor 2ms: HTTP = 2+2+5+1 = 10ms; E2E adds Consumer 10ms + NoSQL 4ms. Use independent seeded timing in M2\u2013M5."
+  },
+  "valid/http-fixed.json": {
+    "valid": true,
+    "oracle": "Uncontended HTTP = 2 + 3 + 5 = 10ms."
+  },
+  "valid/ramp.json": {
+    "valid": true,
+    "oracle": "Intensity at 1s = (0+100)/2 = 50; horizon arrivals excluded."
+  },
+  "valid/spike.json": {
+    "valid": true,
+    "oracle": "Intensity at 1s = 10\u00d70.8 + 100\u00d70.2 = 28; preserve phase."
+  },
+  "valid/all-kinds.json": {
+    "valid": true,
+    "oracle": "Contract catalog coverage; no engine oracle yet."
+  },
+  "invalid/unknown-reference.json": {
+    "valid": false,
+    "code": "unknown-reference"
+  },
+  "invalid/async-cycle.json": {
+    "valid": false,
+    "code": "execution-cycle"
+  },
+  "invalid/partition-capacity.json": {
+    "valid": false,
+    "code": "capacity-budget"
+  },
+  "security/duplicate-key.json": {
+    "valid": false,
+    "code": "duplicate-key"
+  },
+  "security/prototype-key.json": {
+    "valid": false,
+    "code": "unsafe-key"
+  },
+  "security/plain-text-labels.json": {
+    "valid": true,
+    "oracle": "Labels remain plain data; HTML XSS execution checks belong to M7."
+  },
+  "valid/async-fixed.json": {
+    "valid": true,
+    "oracle": "Uncontended HTTP = 2+1 = 3ms; root E2E = 3+10+4 = 17ms."
+  },
+  "valid/reference-20-nodes.json": {
+    "valid": true,
+    "oracle": "Ten 1000.05/s streams over 10s generate floor(10000.5) roots each: 100000 total. Uncontended HTTP = 2ms. Runtime/events/memory are not measured in M1."
+  }
+}

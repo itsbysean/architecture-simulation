@@ -1,0 +1,126 @@
+{
+  "schemaVersion": "1.0.0",
+  "modelId": "fixed_path",
+  "modelVersion": 1,
+  "title": "Assumed HTTP 2ms + Processor 3ms + DB 5ms",
+  "engine": {
+    "version": "1.0.0",
+    "mathVersion": "1.0.0"
+  },
+  "sources": [
+    {
+      "id": "src_prompt",
+      "kind": "user-statement",
+      "statement": "HTTP responds after message acceptance; consumption is asynchronous."
+    }
+  ],
+  "claims": [],
+  "assumptions": [
+    {
+      "id": "assumed_values",
+      "text": "All performance values and resource sizes are illustrative assumptions.",
+      "impact": "Cannot be used to predict measured performance.",
+      "accepted": false
+    }
+  ],
+  "limitations": [
+    "Kafka replication and rebalancing are not calculated."
+  ],
+  "review": {
+    "status": "draft",
+    "approvedModelHash": null,
+    "approvedAt": null
+  },
+  "simulation": {
+    "seed": 42,
+    "durationMs": 1000,
+    "drainMs": 1000,
+    "sampleIntervalMs": 1000,
+    "budgets": {
+      "maxEvents": 5000000,
+      "maxActiveRoots": 200000,
+      "maxMessages": 500000
+    }
+  },
+  "components": [
+    {
+      "id": "api",
+      "kind": "http-service",
+      "label": "HTTP Service",
+      "config": {
+        "replicas": 1,
+        "concurrency": 1,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 2
+        }
+      }
+    },
+    {
+      "id": "logic",
+      "kind": "processor",
+      "label": "Processor",
+      "config": {
+        "replicas": 1,
+        "concurrency": 1,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 3
+        }
+      }
+    },
+    {
+      "id": "db",
+      "kind": "db",
+      "label": "DB",
+      "config": {
+        "concurrency": 1,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 5
+        }
+      }
+    }
+  ],
+  "flows": [
+    {
+      "id": "http_flow",
+      "entryComponentId": "api",
+      "steps": [
+        {
+          "id": "step_logic",
+          "kind": "invoke",
+          "targetId": "logic"
+        }
+      ]
+    },
+    {
+      "id": "logic_flow",
+      "entryComponentId": "logic",
+      "steps": [
+        {
+          "id": "step_db",
+          "kind": "access",
+          "targetId": "db"
+        }
+      ]
+    }
+  ],
+  "subscriptions": [],
+  "workloads": [
+    {
+      "id": "orders",
+      "entryId": "api",
+      "traffic": {
+        "kind": "constant",
+        "rps": 10
+      }
+    }
+  ],
+  "view": {
+    "positions": []
+  }
+}

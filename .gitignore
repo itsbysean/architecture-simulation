@@ -147,3 +147,8 @@ vite.config.ts.timestamp-*
 
 # Turbo Repo
 .turbo
+
+# pSim development and test output
+test-results/
+playwright-report/
+environment.json

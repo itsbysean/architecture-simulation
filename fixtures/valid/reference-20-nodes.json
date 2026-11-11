@@ -1,0 +1,515 @@
+{
+  "schemaVersion": "1.0.0",
+  "modelId": "reference",
+  "modelVersion": 1,
+  "title": "Reference benchmark: 20 nodes, 100000 roots",
+  "engine": {
+    "version": "1.0.0",
+    "mathVersion": "1.0.0"
+  },
+  "sources": [
+    {
+      "id": "src_prompt",
+      "kind": "user-statement",
+      "statement": "HTTP responds after message acceptance; consumption is asynchronous."
+    }
+  ],
+  "claims": [],
+  "assumptions": [
+    {
+      "id": "assumed_values",
+      "text": "All performance values and resource sizes are illustrative assumptions.",
+      "impact": "Cannot be used to predict measured performance.",
+      "accepted": false
+    }
+  ],
+  "limitations": [
+    "Kafka replication and rebalancing are not calculated."
+  ],
+  "review": {
+    "status": "draft",
+    "approvedModelHash": null,
+    "approvedAt": null
+  },
+  "simulation": {
+    "seed": 42,
+    "durationMs": 10000,
+    "drainMs": 1000,
+    "sampleIntervalMs": 1000,
+    "budgets": {
+      "maxEvents": 1000000,
+      "maxActiveRoots": 200000,
+      "maxMessages": 500000
+    }
+  },
+  "components": [
+    {
+      "id": "api_0",
+      "kind": "http-service",
+      "label": "api_0",
+      "config": {
+        "replicas": 1,
+        "concurrency": 16,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 1
+        }
+      }
+    },
+    {
+      "id": "db_0",
+      "kind": "db",
+      "label": "db_0",
+      "config": {
+        "concurrency": 16,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 1
+        }
+      }
+    },
+    {
+      "id": "api_1",
+      "kind": "http-service",
+      "label": "api_1",
+      "config": {
+        "replicas": 1,
+        "concurrency": 16,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 1
+        }
+      }
+    },
+    {
+      "id": "db_1",
+      "kind": "db",
+      "label": "db_1",
+      "config": {
+        "concurrency": 16,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 1
+        }
+      }
+    },
+    {
+      "id": "api_2",
+      "kind": "http-service",
+      "label": "api_2",
+      "config": {
+        "replicas": 1,
+        "concurrency": 16,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 1
+        }
+      }
+    },
+    {
+      "id": "db_2",
+      "kind": "db",
+      "label": "db_2",
+      "config": {
+        "concurrency": 16,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 1
+        }
+      }
+    },
+    {
+      "id": "api_3",
+      "kind": "http-service",
+      "label": "api_3",
+      "config": {
+        "replicas": 1,
+        "concurrency": 16,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 1
+        }
+      }
+    },
+    {
+      "id": "db_3",
+      "kind": "db",
+      "label": "db_3",
+      "config": {
+        "concurrency": 16,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 1
+        }
+      }
+    },
+    {
+      "id": "api_4",
+      "kind": "http-service",
+      "label": "api_4",
+      "config": {
+        "replicas": 1,
+        "concurrency": 16,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 1
+        }
+      }
+    },
+    {
+      "id": "db_4",
+      "kind": "db",
+      "label": "db_4",
+      "config": {
+        "concurrency": 16,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 1
+        }
+      }
+    },
+    {
+      "id": "api_5",
+      "kind": "http-service",
+      "label": "api_5",
+      "config": {
+        "replicas": 1,
+        "concurrency": 16,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 1
+        }
+      }
+    },
+    {
+      "id": "db_5",
+      "kind": "db",
+      "label": "db_5",
+      "config": {
+        "concurrency": 16,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 1
+        }
+      }
+    },
+    {
+      "id": "api_6",
+      "kind": "http-service",
+      "label": "api_6",
+      "config": {
+        "replicas": 1,
+        "concurrency": 16,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 1
+        }
+      }
+    },
+    {
+      "id": "db_6",
+      "kind": "db",
+      "label": "db_6",
+      "config": {
+        "concurrency": 16,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 1
+        }
+      }
+    },
+    {
+      "id": "api_7",
+      "kind": "http-service",
+      "label": "api_7",
+      "config": {
+        "replicas": 1,
+        "concurrency": 16,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 1
+        }
+      }
+    },
+    {
+      "id": "db_7",
+      "kind": "db",
+      "label": "db_7",
+      "config": {
+        "concurrency": 16,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 1
+        }
+      }
+    },
+    {
+      "id": "api_8",
+      "kind": "http-service",
+      "label": "api_8",
+      "config": {
+        "replicas": 1,
+        "concurrency": 16,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 1
+        }
+      }
+    },
+    {
+      "id": "db_8",
+      "kind": "db",
+      "label": "db_8",
+      "config": {
+        "concurrency": 16,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 1
+        }
+      }
+    },
+    {
+      "id": "api_9",
+      "kind": "http-service",
+      "label": "api_9",
+      "config": {
+        "replicas": 1,
+        "concurrency": 16,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 1
+        }
+      }
+    },
+    {
+      "id": "db_9",
+      "kind": "db",
+      "label": "db_9",
+      "config": {
+        "concurrency": 16,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 1
+        }
+      }
+    }
+  ],
+  "flows": [
+    {
+      "id": "flow_0",
+      "entryComponentId": "api_0",
+      "steps": [
+        {
+          "id": "access_0",
+          "kind": "access",
+          "targetId": "db_0"
+        }
+      ]
+    },
+    {
+      "id": "flow_1",
+      "entryComponentId": "api_1",
+      "steps": [
+        {
+          "id": "access_1",
+          "kind": "access",
+          "targetId": "db_1"
+        }
+      ]
+    },
+    {
+      "id": "flow_2",
+      "entryComponentId": "api_2",
+      "steps": [
+        {
+          "id": "access_2",
+          "kind": "access",
+          "targetId": "db_2"
+        }
+      ]
+    },
+    {
+      "id": "flow_3",
+      "entryComponentId": "api_3",
+      "steps": [
+        {
+          "id": "access_3",
+          "kind": "access",
+          "targetId": "db_3"
+        }
+      ]
+    },
+    {
+      "id": "flow_4",
+      "entryComponentId": "api_4",
+      "steps": [
+        {
+          "id": "access_4",
+          "kind": "access",
+          "targetId": "db_4"
+        }
+      ]
+    },
+    {
+      "id": "flow_5",
+      "entryComponentId": "api_5",
+      "steps": [
+        {
+          "id": "access_5",
+          "kind": "access",
+          "targetId": "db_5"
+        }
+      ]
+    },
+    {
+      "id": "flow_6",
+      "entryComponentId": "api_6",
+      "steps": [
+        {
+          "id": "access_6",
+          "kind": "access",
+          "targetId": "db_6"
+        }
+      ]
+    },
+    {
+      "id": "flow_7",
+      "entryComponentId": "api_7",
+      "steps": [
+        {
+          "id": "access_7",
+          "kind": "access",
+          "targetId": "db_7"
+        }
+      ]
+    },
+    {
+      "id": "flow_8",
+      "entryComponentId": "api_8",
+      "steps": [
+        {
+          "id": "access_8",
+          "kind": "access",
+          "targetId": "db_8"
+        }
+      ]
+    },
+    {
+      "id": "flow_9",
+      "entryComponentId": "api_9",
+      "steps": [
+        {
+          "id": "access_9",
+          "kind": "access",
+          "targetId": "db_9"
+        }
+      ]
+    }
+  ],
+  "subscriptions": [],
+  "workloads": [
+    {
+      "id": "load_0",
+      "entryId": "api_0",
+      "traffic": {
+        "kind": "constant",
+        "rps": 1000.05
+      }
+    },
+    {
+      "id": "load_1",
+      "entryId": "api_1",
+      "traffic": {
+        "kind": "constant",
+        "rps": 1000.05
+      }
+    },
+    {
+      "id": "load_2",
+      "entryId": "api_2",
+      "traffic": {
+        "kind": "constant",
+        "rps": 1000.05
+      }
+    },
+    {
+      "id": "load_3",
+      "entryId": "api_3",
+      "traffic": {
+        "kind": "constant",
+        "rps": 1000.05
+      }
+    },
+    {
+      "id": "load_4",
+      "entryId": "api_4",
+      "traffic": {
+        "kind": "constant",
+        "rps": 1000.05
+      }
+    },
+    {
+      "id": "load_5",
+      "entryId": "api_5",
+      "traffic": {
+        "kind": "constant",
+        "rps": 1000.05
+      }
+    },
+    {
+      "id": "load_6",
+      "entryId": "api_6",
+      "traffic": {
+        "kind": "constant",
+        "rps": 1000.05
+      }
+    },
+    {
+      "id": "load_7",
+      "entryId": "api_7",
+      "traffic": {
+        "kind": "constant",
+        "rps": 1000.05
+      }
+    },
+    {
+      "id": "load_8",
+      "entryId": "api_8",
+      "traffic": {
+        "kind": "constant",
+        "rps": 1000.05
+      }
+    },
+    {
+      "id": "load_9",
+      "entryId": "api_9",
+      "traffic": {
+        "kind": "constant",
+        "rps": 1000.05
+      }
+    }
+  ],
+  "view": {
+    "positions": []
+  }
+}
