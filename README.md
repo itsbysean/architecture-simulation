@@ -1,8 +1,8 @@
 # Architecture Simulation — pSim
 
-pSim will turn architecture descriptions and explicitly selected repositories into offline architecture simulations. Results will describe model assumptions, not measurements or performance guarantees.
+pSim turns reviewed architecture descriptions into offline architecture simulations. Its AI Skill can use natural language and explicitly selected repositories. Results describe model assumptions, not measurements or performance guarantees.
 
-M1–M6 are implemented: model/result contracts, the deterministic twelve-kind engine, headless CLI, and an interactive Worker viewer with separate HTTP/asynchronous metrics. The offline builder and installable Skill remain in progress. See [progress](docs/PROGRESS.md) and [HANDOVER.md](HANDOVER.md).
+M1–M7 are implemented: model/result contracts, the deterministic twelve-kind engine, CLI, Worker viewer, standalone HTML, immutable publication, and one installable Skill bundle. M8 full acceptance, including actual-host interviews and user approval, remains in progress. See [progress](docs/PROGRESS.md) and [HANDOVER.md](HANDOVER.md).
 
 ## Development
 
@@ -20,17 +20,23 @@ pnpm test:e2e
 pnpm dev
 ```
 
-The development viewer supports validated parameter edits, import/export, original restore, and Worker run controls. The Vite build in `dist/viewer/` is a development artifact. Single-file offline HTML will be implemented in M7.
+The development viewer supports validated parameter edits, import/export, original restore, and Worker run controls. The Vite build in `dist/viewer/` is a development artifact. Use CLI `build` for single-file HTML that runs through file:// without network access.
 
 `pnpm test:determinism` compares Node and three browsers. `pnpm test:performance` measures the reference run and long backlog in separate processes and writes conditions/results to `artifacts/performance.json`.
 
-`build:skill`, `publish:skill`, `verify:skill`, and `test:install` currently exit with code 1 and identify the required milestone. They do not report unfinished features as passing checks.
+`pnpm build:skill` creates validated staging output. `pnpm publish:skill` updates the generated distribution in this checkout only. `pnpm verify:skill` compares two clean builds and the committed distribution. `pnpm test:install` checks official skills CLI discovery, copied/linked installation, and isolated offline execution. None of these commands publishes remotely.
 
-After building, use `node dist/cli/psim.mjs --help`, `schema`, `validate --input <model.json>`, or `run --input <model.json> [--output <new-results.json>]`. Add `--json` for a structured response. See the [CLI contract](docs/contracts/cli.md).
+After building, use `node dist/cli/psim.mjs --help`, `schema`, `validate`, `run`, `build`, or `publish`. Add `--json` for a structured response. See the [CLI contract](docs/contracts/cli.md).
+
+## Local Skill installation
+
+The generated [Skill](skills/architecture-simulation/SKILL.md) requires only Node.js 24+. Install from your local clone with `npx skills@1.8.1 add '/physical/path/to/architecture-simulation' --skill architecture-simulation --agent codex`. Resolve its installed directory before invoking `scripts/psim.mjs`. Current Codex project installation uses `.agents/skills/architecture-simulation/`.
+
+The source entry is `SKILL.template.md` so recursive discovery finds only the distribution entry. The copied distribution works without this checkout or node_modules. Browser use needs only the generated HTML. GitHub/skills.sh publication has not been requested or performed. See [packaging and recovery](docs/contracts/distribution.md).
 
 ## Model contract
 
-The [Draft 2020-12 schema](packages/contract/schema/architecture.schema.json) is the source for [generated TypeScript types](packages/contract/src/generated/architecture.ts). Run `pnpm generate:types` after schema edits. Lint fails if generated types are stale.
+The [Draft 2020-12 schema](packages/contract/schema/architecture.schema.json) is the source for [generated TypeScript types](packages/contract/src/generated/architecture.ts) and precompiled validators. After schema edits run `pnpm generate:types`, `pnpm generate:validators`, and `node scripts/generate-assets.mjs`. Lint checks generated freshness. Runtime validation does not use eval or compile schemas.
 
 ```ts
 import { parseArchitecture, modelHash } from '@psim/contract';

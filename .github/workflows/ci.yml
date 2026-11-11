@@ -1,4 +1,4 @@
-name: M1 checks
+name: pSim checks
 on:
   push:
   pull_request:
@@ -44,6 +44,9 @@ jobs:
       - run: pnpm test
       - run: pnpm test:integration
       - run: pnpm build
+      - run: pnpm build:skill
+      - run: pnpm verify:skill
+      - run: pnpm test:install
       - uses: actions/upload-artifact@v4
         with:
           name: environment-node-${{ matrix.node }}

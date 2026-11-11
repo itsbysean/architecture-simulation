@@ -3,7 +3,9 @@ import { setImmediate } from 'node:timers/promises';
 import { architectureSchema, canonicalJson, ENGINE_VERSION, LIMITS, MATH_VERSION, modelHash, parseArchitecture, SCHEMA_VERSION, validateSimulationResult } from '@psim/contract';
 import type { Diagnostic } from '@psim/contract';
 import { Simulation } from '@psim/engine';
-import { InputSizeError, readModelBytes, writeNewFile } from './files';
+import { buildHtml } from '@psim/builder';
+import { FileConflictError, InputSizeError, readModelBytes, writeNewFile } from './files';
+import { PublicationInputError, publish } from './publish';
 
 export const CLI_VERSION = '0.1.0';
 export interface CommandIO { stdout: (text: string) => void; stderr: (text: string) => void }
@@ -20,6 +22,8 @@ Commands:
   schema                         Print the architecture JSON Schema
   validate --input <path>         Validate a draft or reviewed model
   run --input <path> [--output <path>]  Run the deterministic engine
+  build --input <path> --output <path>  Create standalone offline HTML
+  publish --input <path> --output-root <path>  Create an approved version pair
   help, --help                   Show this help
   version, --version             Show supported versions
 
@@ -28,7 +32,6 @@ Options:
 
 Outputs are created exclusively; existing files are never overwritten.
 Run results describe model assumptions, not measured system performance.
-Standalone build and publication commands will be added in M7.
 `;
 
 function argumentsFrom(argv: string[]): Arguments {
@@ -50,9 +53,10 @@ function argumentsFrom(argv: string[]): Arguments {
     else throw new CommandError(2, [diagnostic('argument', `/argv/${index}`, 'Unknown argument.')]);
   }
   parsed.command ||= 'help';
-  if (!['help', 'version', 'schema', 'validate', 'run'].includes(parsed.command)) throw new CommandError(2, [diagnostic('command', '/argv', 'Unknown command.')]);
-  if (['validate', 'run'].includes(parsed.command) && !parsed.input) throw new CommandError(2, [diagnostic('argument', '/argv', 'This command requires --input.')]);
-  if ((!['validate', 'run'].includes(parsed.command) && parsed.input) || (parsed.command !== 'run' && parsed.output) || parsed.outputRoot) throw new CommandError(2, [diagnostic('argument', '/argv', 'Option does not apply to this command.')]);
+  if (!['help', 'version', 'schema', 'validate', 'run', 'build', 'publish'].includes(parsed.command)) throw new CommandError(2, [diagnostic('command', '/argv', 'Unknown command.')]);
+  if (['validate', 'run', 'build', 'publish'].includes(parsed.command) && !parsed.input) throw new CommandError(2, [diagnostic('argument', '/argv', 'This command requires --input.')]);
+  if ((!['validate', 'run', 'build', 'publish'].includes(parsed.command) && parsed.input) || (!['run', 'build'].includes(parsed.command) && parsed.output) || (parsed.command !== 'publish' && parsed.outputRoot)) throw new CommandError(2, [diagnostic('argument', '/argv', 'Option does not apply to this command.')]);
+  if ((parsed.command === 'build' && !parsed.output) || (parsed.command === 'publish' && !parsed.outputRoot)) throw new CommandError(2, [diagnostic('argument', '/argv', 'This command requires an output target.')]);
   if (parsed.input && parsed.output && resolve(parsed.input) === resolve(parsed.output)) throw new CommandError(3, [diagnostic('output-conflict', '/argv', 'Input and output must be different files.')]);
   return parsed;
 }
@@ -79,11 +83,29 @@ export async function main(argv: string[], io: CommandIO = { stdout: text => pro
       if (error instanceof InputSizeError) throw new CommandError(2, [diagnostic('input-size', '', 'Input exceeds 5 MiB.')]);
       throw new CommandError(3, [diagnostic('input-io', '', 'Cannot read a regular model file without following a final symlink.')]);
     }
-    const validation = parseArchitecture(bytes, args.command === 'validate' ? 'draft' : 'execute');
+    const validation = parseArchitecture(bytes, args.command === 'publish' ? 'publish' : args.command === 'validate' ? 'draft' : 'execute');
     if (!validation.ok) throw new CommandError(2, validation.diagnostics);
     if (args.command === 'validate') {
       emit(true, { valid: true, modelHash: modelHash(validation.model), reviewStatus: validation.model.review.status, estimate: validation.estimate }, validation.diagnostics, `Valid ${validation.model.review.status} model ${modelHash(validation.model)}\n`);
       return 0;
+    }
+    if (args.command === 'build' || args.command === 'publish') {
+      const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+      let data: unknown;
+      try {
+        if (args.command === 'build') {
+          const html = buildHtml(text); await writeNewFile(args.output!, html);
+          data = { output: resolve(args.output!), modelHash: modelHash(validation.model), bytes: Buffer.byteLength(html) };
+        } else data = await publish(text, args.outputRoot!);
+      } catch (error) {
+        if (error instanceof PublicationInputError) throw new CommandError(2, [diagnostic('publication-input', '/modelVersion', error.message)]);
+        if (error instanceof FileConflictError) throw new CommandError(3, [diagnostic('output-conflict', '', error.message)]);
+        const code = (error as NodeJS.ErrnoException).code;
+        if (code) throw new CommandError(3, [diagnostic('output-io', '', code === 'EEXIST' ? 'Output or publication lock exists. Preserve unknown locks; inspect their owner before manual recovery.' : 'Cannot create output in the selected real directory.')]);
+        throw error;
+      }
+      const warnings = validation.model.review.status === 'draft' ? [diagnostic('unreviewed-model', '/review/status', 'UNREVIEWED model; performance values are assumptions.', 'warning')] : [];
+      emit(true, data, [...validation.diagnostics, ...warnings], canonicalJson(data)); return 0;
     }
     const simulation = new Simulation(validation.model);
     const stop = (): void => simulation.cancel();

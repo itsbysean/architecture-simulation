@@ -1,0 +1,12 @@
+import net from 'node:net';
+import tls from 'node:tls';
+import http from 'node:http';
+import https from 'node:https';
+import dgram from 'node:dgram';
+import dns from 'node:dns';
+import { syncBuiltinESMExports } from 'node:module';
+const denied = () => { process.stderr.write('PSIM_TEST_NETWORK_DENIED\n'); throw new Error('Network access denied by test harness.'); };
+globalThis.fetch = denied; globalThis.WebSocket = class { constructor() { denied(); } };
+net.connect = denied; net.createConnection = denied; net.Socket.prototype.connect = denied; tls.connect = denied;
+http.request = denied; http.get = denied; https.request = denied; https.get = denied; dgram.createSocket = denied; dns.lookup = denied; dns.resolve = denied;
+syncBuiltinESMExports();

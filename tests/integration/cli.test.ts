@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFile
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { architectureSchema, canonicalJson } from '@psim/contract';
+import { architectureSchema, canonicalJson, modelHash } from '@psim/contract';
 import type { Architecture } from '@psim/contract';
 import { runSimulation } from '../../packages/engine/src/index';
 
@@ -65,5 +65,19 @@ describe('headless CLI', () => {
     const path = join(directory, 'limited.json'); writeFileSync(path, JSON.stringify(model));
     const result = execute('run', '--input', path, '--json'); expect(result.status).toBe(4);
     expect(JSON.parse(result.stdout)).toMatchObject({ ok: false, data: { status: 'limit-exceeded', cutoffReason: 'max-events' } });
+  });
+  it('builds draft HTML exclusively and publishes only matching reviewed version pairs', () => {
+    const preview = join(directory, 'draft preview.html');
+    const built = execute('build', '--input', input, '--output', preview, '--json'); expect(built.status).toBe(0);
+    expect(JSON.parse(built.stdout)).toMatchObject({ ok: true, command: 'build', diagnostics: expect.arrayContaining([expect.objectContaining({ code: 'unreviewed-model' })]) });
+    expect(readFileSync(preview, 'utf8')).toContain('data-file-hash='); expect(execute('build', '--input', input, '--output', preview).status).toBe(3);
+    expect(execute('build', '--input', input).status).toBe(2);
+    const outputRoot = join(directory, 'published'); expect(execute('publish', '--input', input, '--output-root', outputRoot).status).toBe(2);
+    const model = JSON.parse(readFileSync(input, 'utf8')) as Architecture; model.assumptions.forEach(assumption => { assumption.accepted = true; });
+    model.review = { status: 'approved', approvedModelHash: modelHash(model), approvedAt: '2026-11-12T00:00:00Z' };
+    const reviewed = join(directory, 'reviewed.json'); writeFileSync(reviewed, canonicalJson(model));
+    expect(execute('publish', '--input', reviewed, '--output-root', outputRoot, '--json').status).toBe(0);
+    expect(readFileSync(join(outputRoot, 'v0001/architecture.json'), 'utf8')).toBe(canonicalJson(model));
+    expect(execute('publish', '--input', reviewed, '--output-root', outputRoot).status).toBe(2);
   });
 });

@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev": "vite --config packages/viewer/vite.config.ts",
-    "lint": "eslint . && node scripts/generate-types.mjs --check",
+    "lint": "eslint . && node scripts/generate-types.mjs --check && node scripts/generate-validators.mjs --check && node scripts/generate-assets.mjs --check",
     "typecheck": "tsc --noEmit && tsc -p packages/contract/tsconfig.json && tsc -p packages/engine/tsconfig.json",
     "test": "vitest run --project unit",
     "test:integration": "vitest run --project integration",
@@ -18,11 +18,12 @@
     "test:e2e": "playwright test",
     "test:determinism": "playwright test tests/e2e/core-determinism.spec.ts",
     "test:performance": "node scripts/performance.mjs",
-    "build:skill": "node scripts/pending.mjs M7-Task04 skill-bundle",
-    "publish:skill": "node scripts/pending.mjs M7-Task05 local-distribution",
-    "verify:skill": "node scripts/pending.mjs M7-Task05 distribution-reproducibility",
-    "test:install": "node scripts/pending.mjs M7-Task06 clean-skill-installation",
+    "build:skill": "node scripts/skill-package.mjs build",
+    "publish:skill": "node scripts/skill-package.mjs publish",
+    "verify:skill": "node scripts/skill-package.mjs verify",
+    "test:install": "node scripts/test-install.mjs",
     "generate:types": "node scripts/generate-types.mjs",
+    "generate:validators": "node scripts/generate-validators.mjs",
     "record:environment": "node scripts/environment.mjs"
   },
   "devDependencies": {
@@ -34,6 +35,7 @@
     "esbuild": "0.28.2",
     "eslint": "10.14.0",
     "json-schema-to-typescript": "16.0.0",
+    "skills": "1.8.1",
     "typescript": "6.0.3",
     "typescript-eslint": "8.72.2",
     "vite": "8.3.8",

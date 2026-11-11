@@ -1,4 +1,4 @@
-import Ajv2020 from 'ajv/dist/2020.js';
+import structural from './generated/architecture-validator.mjs';
 import schema from '../schema/architecture.schema.json' with { type: 'json' };
 import { InputError, pointerToken } from './diagnostics';
 import type { Diagnostic } from './diagnostics';
@@ -6,10 +6,6 @@ import type { Architecture } from './generated/architecture';
 import { inspectJson, parseJson } from './json';
 import { validateSemantics } from './semantics';
 import type { BudgetEstimate, ValidationPurpose } from './semantics';
-import { schemaForCompiler } from './schema-compiler';
-
-const ajv = new Ajv2020({ allErrors: true, strict: true, strictNumbers: true, ownProperties: true, discriminator: true });
-const structural = ajv.compile<Architecture>(schemaForCompiler(schema));
 
 export { schema as architectureSchema };
 

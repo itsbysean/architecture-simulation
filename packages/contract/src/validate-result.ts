@@ -1,4 +1,4 @@
-import Ajv2020 from 'ajv/dist/2020.js';
+import validateShape from './generated/result-validator.mjs';
 import schema from '../schema/result.schema.json' with { type: 'json' };
 import { LIMITS } from './constants';
 import { InputError } from './diagnostics';
@@ -6,7 +6,6 @@ import type { Diagnostic } from './diagnostics';
 import type { CompletionMetrics, MessageMetrics, SimulationResult } from './results';
 import { inspectJson } from './json';
 
-const validateShape = new Ajv2020({ allErrors: true, strict: true, strictNumbers: true, ownProperties: true }).compile<SimulationResult>(schema);
 export { schema as resultSchema };
 export type ResultValidation = { ok: true; result: SimulationResult; diagnostics: Diagnostic[] } | { ok: false; diagnostics: Diagnostic[] };
 

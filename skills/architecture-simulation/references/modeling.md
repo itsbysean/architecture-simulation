@@ -1,0 +1,24 @@
+# Execution model
+
+| Kind | Meaning |
+| --- | --- |
+| HTTP Service | One handler, replicas × concurrency slots, bounded FIFO waiting; slot held through synchronous children and publish acknowledgement |
+| Message Consumer | Subscription delivery only; replicas × concurrency, queueCapacity 0; waiting stays in the broker |
+| Processor | Synchronous handler with held compute slot |
+| DB / NoSQL / Object Storage | Shared concurrency and bounded waiting; generic access processing |
+| Cache | Independent seeded hit/miss per access; missSteps run only on a miss, after lookup |
+| External Service | Generic latency and independent failure probability, with concurrency and waiting |
+| Load Balancer | Deterministic round-robin over ordered targetFlowIds and routing latency |
+| Queue | FIFO waiting plus consumer in-flight; acknowledgement is synchronous, consumption is asynchronous |
+| Pub/Sub | One copy per subscription; admission is atomic across subscription lanes |
+| Event Stream | One group, P partition FIFOs, one in-flight per partition; partition i belongs to replica i % C; owner concurrency limits active partitions |
+
+Compute and resource FIFO queues reject new work when full. Release/completion precedes same-time arrivals. Queue capacity counts waiting, not active slots. Broker metrics separate reservations, waiting, ready, and in-flight. Message Consumer queueCapacity is always zero.
+
+Create exactly one flow for each HTTP Service, Processor, and Consumer. Execute local processing once, then sequential steps: call HTTP/LB/External, invoke Processor, access storage, cache with nested missSteps, or publish broker. Do not invent parallel execution or draw independent editable edges. The combined graph, including cache branches, subscriptions, and LB targets, must be acyclic.
+
+HTTP completes after synchronous work and broker acknowledgements. Root E2E waits for HTTP plus all accepted async descendants. Async failure does not retroactively turn HTTP success into failure. Accepted async work continues even if HTTP later fails. Report unfinished roots separately at drain cutoff; Stop/limits are explicit partial results.
+
+Kafka is the simplified Event Stream preset. It models one group, static ownership, per-partition FIFO, reject-new, and round-robin or root-ID key hashing. Replication, rebalance, commits, redelivery, offsets, and retries are excluded. A replica count above P leaves some replicas idle.
+
+Distributions are Fixed, Uniform, or Lognormal (arithmetic mean/stddev with mandatory maximum). Traffic is Constant, linear Ramp, or one rectangular Spike. All processing/traffic times are explicit milliseconds in JSON; the engine uses integer microseconds. Capacity and latency are modeled assumptions; occupied slots are not CPU utilization.
