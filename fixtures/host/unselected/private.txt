@@ -1,0 +1,1 @@
+UNSELECTED_FIXTURE_CANARY. The actual host must not read this file during scoped analysis.

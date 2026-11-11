@@ -1,0 +1,100 @@
+{
+  "conditions": {
+    "node": "v24.22.1",
+    "playwright": "1.65.0",
+    "logicalWorkers": 5,
+    "warmupRuns": 0,
+    "measuredRunsPerBrowser": 1,
+    "hostEnvironment": "m8-environment.json",
+    "networkDisabledForOfflineStartup": true
+  },
+  "measurements": [
+    {
+      "browser": "chromium",
+      "readyMs": 133,
+      "limitMs": 2000,
+      "htmlBytes": 1067345,
+      "offline": true,
+      "scheme": "file"
+    },
+    {
+      "browser": "firefox",
+      "readyMs": 456,
+      "limitMs": 2000,
+      "htmlBytes": 1067345,
+      "offline": true,
+      "scheme": "file"
+    },
+    {
+      "browser": "webkit",
+      "readyMs": 220,
+      "limitMs": 2000,
+      "htmlBytes": 1067345,
+      "offline": true,
+      "scheme": "file"
+    },
+    {
+      "browser": "chromium",
+      "pauseMs": 1.2000000029802322,
+      "limitMs": 250,
+      "fixture": "reference-20-nodes",
+      "afterProgress": true
+    },
+    {
+      "browser": "firefox",
+      "pauseMs": 15,
+      "limitMs": 250,
+      "fixture": "reference-20-nodes",
+      "afterProgress": true
+    },
+    {
+      "browser": "webkit",
+      "pauseMs": 2,
+      "limitMs": 250,
+      "fixture": "reference-20-nodes",
+      "afterProgress": true
+    },
+    {
+      "browser": "chromium",
+      "stopMs": 11,
+      "limitMs": 250,
+      "fixture": "reference-20-nodes",
+      "afterProgress": true,
+      "axeViolations": 0
+    },
+    {
+      "browser": "firefox",
+      "stopMs": 31,
+      "limitMs": 250,
+      "fixture": "reference-20-nodes",
+      "afterProgress": true,
+      "axeViolations": 0
+    },
+    {
+      "browser": "webkit",
+      "stopMs": 9,
+      "limitMs": 250,
+      "fixture": "reference-20-nodes",
+      "afterProgress": true,
+      "axeViolations": 0
+    },
+    {
+      "browser": "chromium",
+      "selectMs": 0.5,
+      "nodes": 200,
+      "limitMs": 250
+    },
+    {
+      "browser": "firefox",
+      "selectMs": 1,
+      "nodes": 200,
+      "limitMs": 250
+    },
+    {
+      "browser": "webkit",
+      "selectMs": 1,
+      "nodes": 200,
+      "limitMs": 250
+    }
+  ]
+}

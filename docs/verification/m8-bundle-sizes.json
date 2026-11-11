@@ -1,0 +1,16 @@
+{
+  "limitBytes": 5242880,
+  "mjs": {
+    "bytes": 1620586,
+    "sha256": "f74a2da927af2b591fe92128dc51fb396ddb94d3403a43a720a9b0953de5c50b"
+  },
+  "html": {
+    "scenario": "repository-v1 draft",
+    "bytes": 1071853,
+    "viewerIncludingWorkerBytes": 1041277,
+    "cssBytes": 6924,
+    "base64ModelBytes": 8500,
+    "sha256": "3147ae15736223d410330d1dc86c7348d1e206fb1c63dd8d581b3de3c0acbfb6"
+  },
+  "pass": true
+}

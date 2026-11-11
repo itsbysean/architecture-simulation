@@ -36,7 +36,7 @@ export async function checkSkill(directory) {
     }
   }
   const executable = join(directory, 'scripts/psim.mjs'); const code = await readFile(executable, 'utf8');
-  if (code.includes(root) || /(?:\/\/[#@]\s*sourceMappingURL=|\/\*[#@]\s*sourceMappingURL=)|__require\(/.test(code) || Buffer.byteLength(code) > 5 * 1024 * 1024) throw new Error('Bundle path, dynamic require, source map, or size violation.');
+  if (code.includes(root) || /(?:\/\/[#@]\s*sourceMappingURL=|\/\*[#@]\s*sourceMappingURL=)|__require\(|Dynamic require of /.test(code) || Buffer.byteLength(code) > 5 * 1024 * 1024) throw new Error('Bundle path, dynamic require, source map, or size violation.');
   execFileSync(process.execPath, [executable, '--version'], { cwd: directory, env: { ...process.env, NODE_PATH: '' }, stdio: 'pipe' });
   return files;
 }

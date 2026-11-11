@@ -1,6 +1,6 @@
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { buildSync } from 'esbuild';
-import { mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync, mkdirSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSync, writeFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -79,5 +79,15 @@ describe('headless CLI', () => {
     expect(execute('publish', '--input', reviewed, '--output-root', outputRoot, '--json').status).toBe(0);
     expect(readFileSync(join(outputRoot, 'v0001/architecture.json'), 'utf8')).toBe(canonicalJson(model));
     expect(execute('publish', '--input', reviewed, '--output-root', outputRoot).status).toBe(2);
+  });
+  it('serializes two real CLI publisher processes without overwriting a version', async () => {
+    const model = JSON.parse(readFileSync(input, 'utf8')) as Architecture; model.assumptions.forEach(assumption => { assumption.accepted = true; });
+    model.review = { status: 'approved', approvedModelHash: modelHash(model), approvedAt: '2026-11-12T00:00:00Z' };
+    const source = join(directory, 'concurrent-reviewed.json'); const root = join(directory, 'concurrent-output'); const text = canonicalJson(model); writeFileSync(source, text);
+    const launch = (): Promise<number | null> => new Promise((resolve, reject) => {
+      const child = spawn(process.execPath, [executable, 'publish', '--input', source, '--output-root', root], { stdio: 'ignore' }); child.once('error', reject); child.once('exit', resolve);
+    });
+    const codes = await Promise.all([launch(), launch()]); expect(codes.filter(code => code === 0)).toHaveLength(1); expect(codes.filter(code => code === 2 || code === 3)).toHaveLength(1);
+    expect(readdirSync(root)).toEqual(['v0001']); expect(readFileSync(join(root, 'v0001/architecture.json'), 'utf8')).toBe(text);
   });
 });

@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { canonicalJson, modelHash } from '@psim/contract';
@@ -70,15 +70,18 @@ test('supports distribution/traffic changes and keyboard inspection of all twelv
   await expect(page.locator('#component-select')).toHaveValue('worker');
 });
 
-test('handles pause/reset and stop/new-run races without stale snapshots', async ({ page }) => {
+test('handles pause/reset and stop/new-run races without stale snapshots', async ({ page }, testInfo) => {
   const model = fixture('reference-20-nodes'); await load(page, model);
+  await page.locator('#run').click();
+  await page.waitForFunction(() => (document.querySelector('progress') as HTMLProgressElement).value > 0 && document.querySelector('#run-state')?.getAttribute('data-state') === 'running');
   const pausedWithin = await page.evaluate(async () => {
-    const start = performance.now(); (document.querySelector('#run') as HTMLButtonElement).click(); (document.querySelector('#pause') as HTMLButtonElement).click();
+    const start = performance.now(); (document.querySelector('#pause') as HTMLButtonElement).click();
     await new Promise<void>((resolve, reject) => {
       const poll = (): void => { if (document.querySelector('#run-state')?.getAttribute('data-state') === 'paused') resolve(); else if (performance.now() - start > 2000) reject(new Error('Pause did not acknowledge.')); else setTimeout(poll, 1); }; poll();
     }); return performance.now() - start;
   });
   expect(pausedWithin).toBeLessThanOrEqual(250);
+  writeFileSync(testInfo.outputPath('pause-response.json'), JSON.stringify({ browser: testInfo.project.name, pauseMs: pausedWithin, limitMs: 250, fixture: 'reference-20-nodes', afterProgress: true }));
   await page.evaluate(() => { (document.querySelector('#resume') as HTMLButtonElement).click(); (document.querySelector('#reset') as HTMLButtonElement).click(); });
   await expect(page.locator('#run-state')).toHaveAttribute('data-state', 'ready');
   await expect(page.getByRole('button', { name: 'Export results JSON', exact: true })).toBeDisabled();
@@ -99,30 +102,34 @@ test('shows partial and unfinished work and rejects unsafe imports as plain data
   await expect(page.getByRole('heading', { name: malicious.title, exact: true })).toBeVisible();
 });
 
-test('places the inspector below the diagram at 900px and stays operable at 200 nodes', async ({ page }) => {
+test('places the inspector below the diagram at 900px and stays operable at 200 nodes', async ({ page }, testInfo) => {
   const model = fixture('http-fixed'); model.components = [model.components[0]]; model.flows = [{ id: 'http_flow', entryComponentId: 'api', steps: [] }];
   for (let i = 0; i < 199; i++) model.components.push({ id: `db_${i}`, kind: 'db', label: `DB ${i}`, config: { concurrency: 1, queueCapacity: 0, processing: { kind: 'fixed', valueMs: 1 } } });
   await load(page, model); await expect(page.locator('.graph-node')).toHaveCount(200);
   const elapsed = await page.evaluate(() => {
     const started = performance.now(); const select = document.querySelector('#component-select') as HTMLSelectElement; select.value = 'db_198'; select.dispatchEvent(new Event('change')); return performance.now() - started;
   }); expect(elapsed).toBeLessThanOrEqual(250);
+  writeFileSync(testInfo.outputPath('graph-response.json'), JSON.stringify({ browser: testInfo.project.name, selectMs: elapsed, nodes: 200, limitMs: 250 }));
   await page.setViewportSize({ width: 900, height: 900 });
   const diagram = await page.locator('.diagram-panel').boundingBox(); const inspector = await page.locator('.inspector-panel').boundingBox();
   expect(inspector!.y).toBeGreaterThanOrEqual(diagram!.y + diagram!.height);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
-test('passes accessibility smoke checks and returns explicit cancelled results within the response budget', async ({ page }) => {
+test('passes accessibility smoke checks and returns explicit cancelled results within the response budget', async ({ page }, testInfo) => {
   const audit = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
   expect(audit.violations.map(violation => ({ id: violation.id, nodes: violation.nodes.map(node => node.target) }))).toEqual([]);
   await load(page, fixture('reference-20-nodes'));
+  await page.locator('#run').click();
+  await page.waitForFunction(() => (document.querySelector('progress') as HTMLProgressElement).value > 0 && document.querySelector('#run-state')?.getAttribute('data-state') === 'running');
   const stoppedWithin = await page.evaluate(async () => {
-    const start = performance.now(); (document.querySelector('#run') as HTMLButtonElement).click(); (document.querySelector('#stop') as HTMLButtonElement).click();
+    const start = performance.now(); (document.querySelector('#stop') as HTMLButtonElement).click();
     await new Promise<void>((resolve, reject) => {
       const poll = (): void => { if (document.querySelector('#run-state')?.getAttribute('data-state') === 'cancelled') resolve(); else if (performance.now() - start > 2000) reject(new Error('Stop did not acknowledge.')); else setTimeout(poll, 1); }; poll();
     }); return performance.now() - start;
   });
   expect(stoppedWithin).toBeLessThanOrEqual(250);
+  writeFileSync(testInfo.outputPath('stop-response.json'), JSON.stringify({ browser: testInfo.project.name, stopMs: stoppedWithin, limitMs: 250, fixture: 'reference-20-nodes', afterProgress: true, axeViolations: audit.violations.length }));
   const cancelled = JSON.parse(await exportJson(page, 'Export results JSON')) as { status: string; cutoffReason: string };
   expect(cancelled).toMatchObject({ status: 'cancelled', cutoffReason: 'cancelled' });
   await expect(page.getByText('Partial results — cancelled: cancelled', { exact: true })).toBeVisible();

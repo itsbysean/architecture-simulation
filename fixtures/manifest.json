@@ -1,4 +1,9 @@
 {
+  "host/api/package.json": {
+    "valid": false,
+    "code": "schema-required",
+    "note": "Ordinary source manifest for the scoped AI-host test; it is not an architecture model."
+  },
   "valid/order-demo.json": {
     "valid": true,
     "oracle": "With mean Processor 2ms: HTTP = 2+2+5+1 = 10ms; E2E adds Consumer 10ms + NoSQL 4ms. Use independent seeded timing in M2\u2013M5."
@@ -17,7 +22,7 @@
   },
   "valid/all-kinds.json": {
     "valid": true,
-    "oracle": "Contract catalog coverage; no engine oracle yet."
+    "oracle": "Full twelve-kind conservation and canonical replay are checked across seeds, batch sizes, pauses, installed CLI, and three browser Workers. Individual component boundaries use hand-calculated unit cases."
   },
   "invalid/unknown-reference.json": {
     "valid": false,
@@ -41,7 +46,7 @@
   },
   "security/plain-text-labels.json": {
     "valid": true,
-    "oracle": "Labels remain plain data; HTML XSS execution checks belong to M7."
+    "oracle": "Labels remain plain data; strict-CSP offline browser tests verify no code execution or external requests."
   },
   "valid/async-fixed.json": {
     "valid": true,

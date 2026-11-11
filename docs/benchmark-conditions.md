@@ -1,6 +1,6 @@
 # Benchmark conditions
 
-M1 records conditions and reference inputs. M5 measured engine execution and memory; UI response and offline-startup targets still need the later viewer/builder.
+M1 recorded conditions and reference inputs. M5 measured engine execution and memory. M8 repeats those measurements and records actual Worker response, offline startup, graph interaction, and artifact sizes.
 
 Run `pnpm record:environment` before each benchmark. It records Node, OS kernel, architecture, CPU, logical CPU count, RAM, Playwright version, and bundled browser versions. CI records one environment artifact for each Node job; its actual CPU and RAM are known only after that job runs.
 
@@ -12,8 +12,12 @@ The reference fixture is `fixtures/valid/reference-20-nodes.json`. It has ten in
 
 For M5-Task04, record the exact commit, runtime, fixture hash, CPU/RAM/OS, warm-up policy, repetition count, elapsed time, event count, and baseline/peak RSS. Disable event logs. Use the fixed seed and the same fixture for comparisons. Report results separately from canonical simulation output.
 
-The handover targets are at most 10 seconds and at most 256 MiB additional RSS. Run performance checks in a separate CI job when an engine exists. Do not fail normal CI on a 5% change. Browser controls, 200-node rendering, READY time, and HTML/mjs sizes require the later viewer and builder.
+The handover targets are at most 10 seconds and at most 256 MiB additional RSS. Performance checks run in a separate CI job. Do not fail normal CI on a 5% change. Browser controls, 200-node rendering, READY time, and HTML/mjs sizes have separate M8 checks.
 
 M5 local results are in `docs/verification/m5-performance.json`. The 20-node fixture completed 100000 roots and 510010 events in 124.0ms with 31.8 MiB RSS increase. The separate backlog case offered 99999 roots, retained 99998 queued copies and one in-flight copy at cutoff, and released all task references after result aggregation; it used 173.3 MiB additional RSS. These are implementation measurements on the recorded Apple M4 environment, not predicted architecture performance.
 
 Each case used a fresh Node 24.22.1 process, no warm-up, one measurement, and no event logs. Timing includes model validation, construction, execution, and result aggregation; it excludes module loading. The report records fixture and engine-bundle hashes. `pnpm test:performance` regenerates a current report and runs in a separate CI job. A single local measurement does not establish a performance distribution.
+
+M8 results are in `docs/verification/m8-performance.json`: reference125.4ms/+31.4MiB and backlog183.2ms/+162.2MiB, with retained work0 after aggregation. Conditions match the M5 measurement policy; the engine bundle hash identifies the updated precompiled validator.
+
+`m8-ui-performance.json` records one run per browser under five parallel Playwright workers on the same host. Pause after first progress took1.2/15/2ms, Stop11/31/9ms, moved file:// READY133/456/220ms, and 200-node selection0.5/1/1ms in Chromium/Firefox/WebKit. All250ms/2s targets passed. Axe smoke checks found zero A/AA violations. These checks do not replace screen-reader testing or define a response-time distribution. `m8-bundle-sizes.json` records the single mjs and a complete host-draft HTML, including embedded-code/CSS/model byte breakdown; both are below5MiB.

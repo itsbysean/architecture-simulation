@@ -8,7 +8,7 @@ import { canonicalJson } from '@psim/contract';
 import type { Architecture } from '@psim/contract';
 import { runSimulation } from '../../packages/engine/src/index';
 
-test('moves HTML alone and runs/imports/exports offline under strict CSP', async ({ page, context }) => {
+test('moves HTML alone and runs/imports/exports offline under strict CSP', async ({ page, context }, testInfo) => {
   const directory = mkdtempSync(join(tmpdir(), 'psim-offline-')); const copied = mkdtempSync(join(tmpdir(), 'psim-moved-'));
   try {
     const model = JSON.parse(readFileSync('fixtures/valid/async-fixed.json', 'utf8')) as Architecture;
@@ -22,7 +22,8 @@ test('moves HTML alone and runs/imports/exports offline under strict CSP', async
     page.on('pageerror', error => errors.push(error.message)); page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
     await context.setOffline(true);
     const started = Date.now(); await page.goto(pathToFileURL(join(copied, 'alone.html')).href);
-    await expect(page.locator('#run-state')).toHaveAttribute('data-state', 'ready'); expect(Date.now() - started).toBeLessThanOrEqual(2000);
+    await expect(page.locator('#run-state')).toHaveAttribute('data-state', 'ready'); const readyMs = Date.now() - started; expect(readyMs).toBeLessThanOrEqual(2000);
+    writeFileSync(testInfo.outputPath('offline-startup.json'), JSON.stringify({ browser: testInfo.project.name, readyMs, limitMs: 2000, htmlBytes: readFileSync(join(copied, 'alone.html')).byteLength, offline: true, scheme: 'file' }));
     await expect(page.getByRole('heading', { name: model.title, exact: true })).toBeVisible();
     expect(await page.evaluate(() => Object.hasOwn(globalThis, 'pwned'))).toBe(false);
     await page.locator('#run').click(); await expect(page.getByRole('button', { name: 'Export results JSON', exact: true })).toBeEnabled();

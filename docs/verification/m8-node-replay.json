@@ -1,0 +1,30 @@
+[
+  {
+    "seed": 0,
+    "node24": "v24.22.1",
+    "node26": "v26.13.0",
+    "resultSha256": "ae06e26fc8e83983ec3907371118b41632108d6a2d952ad0b4cdf2165c494e86",
+    "byteIdentical": true
+  },
+  {
+    "seed": 1,
+    "node24": "v24.22.1",
+    "node26": "v26.13.0",
+    "resultSha256": "3b967bc6811ce498fec789c2b8470a15fd8920d02a8f86b6b7f14380325801c2",
+    "byteIdentical": true
+  },
+  {
+    "seed": 42,
+    "node24": "v24.22.1",
+    "node26": "v26.13.0",
+    "resultSha256": "5a93c7c5ed6b7f6867d0c93c37f8237bbd118de76cb2f006c796e37ead49b856",
+    "byteIdentical": true
+  },
+  {
+    "seed": 4294967295,
+    "node24": "v24.22.1",
+    "node26": "v26.13.0",
+    "resultSha256": "65d4053d60e98281e5ae222a11c154e84eeeb29876cd911dfe68567f35415461",
+    "byteIdentical": true
+  }
+]

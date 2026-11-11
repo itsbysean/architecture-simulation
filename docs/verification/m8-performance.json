@@ -1,0 +1,79 @@
+{
+  "pass": true,
+  "measurements": [
+    {
+      "scenario": "reference",
+      "pass": true,
+      "node": "v24.22.1",
+      "platform": "darwin",
+      "osRelease": "27.2.0",
+      "arch": "arm64",
+      "cpu": "Apple M4",
+      "logicalCpus": 10,
+      "ramBytes": 25769803776,
+      "fixtureHash": "b53131532832f1bc95ebf346b4d8a1804736d12ef711311d1403acb1e344de45",
+      "engineHash": "0cc0e8eb5e4d240b3240f68cd19a403e7ff100dc75dff01814482333448da9b1",
+      "elapsedMs": 125.439041,
+      "baselineRss": 57278464,
+      "peakRss": 90226688,
+      "rssIncreaseBytes": 32948224,
+      "processedEvents": 510010,
+      "peakRetainedWork": 58,
+      "retainedWorkAfterResult": 0,
+      "status": "completed",
+      "cutoffReason": "empty",
+      "offered": 100000,
+      "succeeded": 100000,
+      "e2eUnfinished": 0,
+      "messages": {
+        "publishAttempts": 0,
+        "acceptedCopies": 0,
+        "rejectedPublishes": 0,
+        "completedCopies": 0,
+        "failedCopies": 0,
+        "queuedCopies": 0,
+        "inFlightCopies": 0
+      }
+    },
+    {
+      "scenario": "backlog",
+      "pass": true,
+      "node": "v24.22.1",
+      "platform": "darwin",
+      "osRelease": "27.2.0",
+      "arch": "arm64",
+      "cpu": "Apple M4",
+      "logicalCpus": 10,
+      "ramBytes": 25769803776,
+      "fixtureHash": "85b8485d15793e8bcb89e0c0deebf1efbb1593e104b4eec612da36ddf4d20e14",
+      "engineHash": "0cc0e8eb5e4d240b3240f68cd19a403e7ff100dc75dff01814482333448da9b1",
+      "elapsedMs": 183.160083,
+      "baselineRss": 57114624,
+      "peakRss": 227147776,
+      "rssIncreaseBytes": 170033152,
+      "processedEvents": 699794,
+      "peakRetainedWork": 199997,
+      "retainedWorkAfterResult": 0,
+      "status": "completed",
+      "cutoffReason": "drain",
+      "offered": 99999,
+      "succeeded": 99899,
+      "e2eUnfinished": 99999,
+      "messages": {
+        "publishAttempts": 99999,
+        "acceptedCopies": 99999,
+        "rejectedPublishes": 0,
+        "completedCopies": 0,
+        "failedCopies": 0,
+        "queuedCopies": 99998,
+        "inFlightCopies": 1
+      }
+    }
+  ],
+  "conditions": {
+    "warmupRuns": 0,
+    "measuredRunsPerScenario": 1,
+    "fullEventLogs": false,
+    "timingIncludes": "validation, construction, execution, result aggregation; module loading excluded"
+  }
+}

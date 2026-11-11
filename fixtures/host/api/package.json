@@ -1,0 +1,5 @@
+{
+  "name": "host-test-order-api",
+  "private": true,
+  "scripts": { "collect": "node collect.mjs" }
+}
