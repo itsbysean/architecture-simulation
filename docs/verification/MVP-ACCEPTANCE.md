@@ -1,6 +1,6 @@
 # MVP acceptance audit
 
-Date: 2026-11-12. Scope: HANDOVER M1–M8 and Sections14/16. Future phases are excluded. Local main contains M1–M7; M8 verification is on its feature branch. Remote push, publication, deployment, and CI execution were not requested or observed.
+Date: 2026-11-12. Scope: HANDOVER M1–M8 and Sections14/16. Future phases are excluded. Implementation and passing automated checks are committed locally. Actual host approval remains a separate acceptance step. Remote push, publication, deployment, and CI execution were not requested or observed.
 
 **Overall: pending actual user approval and revision reapproval in M8-Task03.** Automated and distribution checks pass. This audit must not be described as full MVP completion yet.
 
