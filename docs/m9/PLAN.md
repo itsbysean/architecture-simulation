@@ -1,10 +1,10 @@
 # M9 — Request Flow Visualization & MVP Completion
 
-Date: 2026-11-12. Status: Task01 documents complete; Task02–07 pending. [Research](RESEARCH.md) records the source findings. [Task01 evidence](../verification/M9-TASK01.md) records the completed scope.
+Date: 2026-11-12. Status: Task01–02 complete; Task03–07 pending. [Task01 research](RESEARCH.md) records the original source findings; [Task02 research/plan](TASK02.md), [implemented contract](../contracts/visualization-v1.md) and [verification](../verification/M9-TASK02.md) record the next stage. [Task01 evidence](../verification/M9-TASK01.md) remains unchanged.
 
 ## Scope and invariants
 
-Restore the original MVP request-flow particles in the Minimal Light Viewer. M8 technical results are accepted. Final product acceptance and Release readiness remain on hold until Task07. This execution implements only Task01. The remaining design below is a recommended, reversible implementation plan, not a claim that runtime code exists or that performance targets have passed.
+Restore the original MVP request-flow particles in the Minimal Light Viewer. M8 technical results are accepted. Final product acceptance and Release readiness remain on hold until Task07. Task01 restored requirements; Task02 implements observations, bounded collection and transport only. The remaining Task03–07 design below is a recommended, reversible plan, not a claim that particles or their performance targets already pass.
 
 Keep TypeScript, SVG, CSS, the pure DES core, the classic Blob Worker, standalone offline HTML, strict CSP, and single-mjs Skill packaging. Do not add an animation framework, new simulated latency, real network traffic, retries, Kafka features, or unlimited continuous workloads. Preserve all approved M8 JSON/HTML pairs and historical verification records.
 
@@ -26,7 +26,7 @@ Canonical engine result → existing validation/export/Metrics path (independent
 - **Protocol/controller:** validate display types, IDs, timestamps, counts, bytes, run/version, and chunk order. Reject stale/invalid display data without corrupting the calculation result. Own the bounded handoff and cleanup.
 - **Renderer:** use graph geometry plus display records, never random routes or independent traffic generation. Manage only presentation time, SVG nodes, visual states, and coverage labels. It must not import/run the engine on the main thread.
 
-Task02 will specify the internal visualization contract and its version. It may extend the Worker protocol without changing architecture/result schemaVersion 1.0.0. Contract and tests must be reviewed together before dependent tasks start.
+Task02 specifies [visualization contract 1.0.0](../contracts/visualization-v1.md) and additive Worker messages without changing architecture/result schemaVersion 1.0.0. It delivers a bounded completed-run replay package; it does not yet stream particle playback while calculation runs. Contract and tests are available before Task03.
 
 ## Event-to-display meaning
 
@@ -44,7 +44,7 @@ Names here are semantic requirements, not implemented wire types. Every record n
 | Message completion/failure | Message terminal cue and exact copy counters | One copy is not necessarily Root E2E completion. |
 | Admission rejection/Queue overflow/partition full | Rejection shape/text at the rejecting resource/edge | Never draw successful delivery for rejected work; preserve the real reason. |
 | Root E2E terminal | Separate success/failure terminal marker | All accepted descendants have finished; HTTP may have completed earlier. |
-| Cancel/budget cutoff/drain remainder | Partial/unfinished marker and exact final counters | Missing terminals remain unfinished; no fabricated response or completion. |
+| Cancel/budget cutoff/drain remainder | Partial/unfinished marker and exact final counters | Actual unfinished work stays unfinished. A terminal omitted by display sampling is a coverage gap, not a new calculation outcome. |
 
 Use shape, direction, text, and a legend in addition to color. Inspector exposes sampled event IDs, virtual times, status/reason, and coverage. Particles are a sample of observed activity, not a traffic-rate meter or one dot per request guarantee.
 
@@ -153,4 +153,4 @@ Use a single timestamp-driven requestAnimationFrame loop; cache SVG geometry and
 
 ## Delivery boundary
 
-Use a feature branch for each reviewable implementation stage and preserve local-main delivery practice. At the end of this execution, report Task01 documents and verification, then stop. Task02–07 require a later execution; they are not implemented by the plan. No architecture, broker, simulation, or approved artifact is changed in Task01.
+Use a feature branch for each reviewable implementation stage and preserve local-main delivery practice. Task01 ended after documents and verification; Task02 ends after contract/collector/transport verification and local-main merge. Task03–07 require a later execution. No new component, broker behavior, DES scheduling, approval semantics or approved artifact is changed by these tasks.

@@ -1,5 +1,5 @@
 import { effectiveSlots, ENGINE_VERSION, LIMITS, MATH_VERSION, modelHash, SCHEMA_VERSION, validateArchitecture } from '@psim/contract';
-import type { Architecture, BrokerMetrics, Component, ComponentMetrics, CutoffReason, Diagnostic, Flow, MessageMetrics, SimulationResult, SimulationSnapshot, Step, Subscription } from '@psim/contract';
+import type { Architecture, BrokerMetrics, Component, ComponentMetrics, CutoffReason, Diagnostic, Flow, MessageMetrics, ObservationInput, RequestObservation, SimulationObservation, SimulationResult, SimulationSnapshot, Step, Subscription } from '@psim/contract';
 import { StateBudgets } from './budgets';
 import { compileDistribution } from './distribution';
 import type { DurationSampler } from './distribution';
@@ -19,6 +19,8 @@ interface Root {
   outstandingAsync: number;
   publishOrdinal: number;
   hops: number;
+  entryId: string;
+  observationCalls: number;
 }
 interface Outcome { ok: boolean; hit?: boolean }
 interface Task {
@@ -29,7 +31,11 @@ interface Task {
   stepId: string;
   slot: number;
   done: (outcome: Outcome) => void;
+  callId: string;
+  origin: TaskOrigin;
+  wasQueued: boolean;
 }
+interface TaskOrigin { parentCallId: string | null; sourceComponentId: string | null; edgeId: string | null; messageId: string | null }
 interface NodeState {
   component: Exclude<Component, BrokerComponent>;
   flow: Flow | undefined;
@@ -60,7 +66,7 @@ interface NodeState {
 }
 
 type BrokerComponent = Extract<Component, { kind: 'queue' | 'pubsub' | 'event-stream' }>;
-interface Message { id: string; root: Root; ready: boolean; lane: Lane; broker: BrokerState }
+interface Message { id: string; root: Root; ready: boolean; lane: Lane; broker: BrokerState; publishId: string; sourceCallId: string; sourceComponentId: string }
 interface Lane {
   subscription: Subscription;
   queue: Fifo<Message>;
@@ -90,6 +96,8 @@ export interface Transition {
   arrivals: number; succeeded: number; failed: number;
 }
 export interface SimulationOptions {
+  /** Display-only observer. Failure disables observation, never the calculation. */
+  observation?: (event: SimulationObservation) => void;
   trace?: (event: TraceEvent) => void;
   transition?: (event: Transition) => void;
   started?: (event: { rootId: string; componentId: string; timeUs: number; slot: number }) => void;
@@ -120,6 +128,8 @@ export class Simulation {
   private readonly snapshotIntervalUs: number;
   private arrivalEvents = 0;
   private cachedResult: SimulationResult | undefined;
+  private observationOrdinal = 0;
+  private failedObservation = false;
   constructor(input: unknown, private readonly options: SimulationOptions = {}) {
     const validated = validateArchitecture(input, 'execute');
     if (!validated.ok) throw new ModelValidationError(validated.diagnostics);
@@ -177,12 +187,25 @@ export class Simulation {
   get nowUs(): number { return this.kernel.nowUs; }
   get terminal(): boolean { return this.kernel.terminal; }
   get processedEvents(): number { return this.kernel.processedEvents; }
+  get observationFailed(): boolean { return this.failedObservation; }
   get liveRoots(): number { return this.roots.size; }
   get retainedWork(): number { return this.roots.size + this.kernel.pendingEvents + [...this.nodes.values()].reduce((sum, node) => sum + node.queue.length, 0) + [...this.brokers.values()].reduce((sum, broker) => sum + broker.lanes.reduce((count, lane) => count + lane.queue.length, 0), 0); }
   pause(): void { this.kernel.pause(); }
   resume(): void { this.kernel.resume(); }
   cancel(): void { this.kernel.cancel(); }
   batch(size = 10_000): number { return this.kernel.batch(size); }
+
+  private observe(event: ObservationInput): void {
+    if (!this.options.observation || this.failedObservation) return;
+    try { this.options.observation(Object.freeze({ ...event, timeUs: this.nowUs, ordinal: ++this.observationOrdinal }) as SimulationObservation); }
+    catch { this.failedObservation = true; }
+  }
+  private task(root: Root, node: NodeState, flowId: string, stepId: string, done: Task['done'], origin: TaskOrigin = { parentCallId: null, sourceComponentId: null, edgeId: null, messageId: null }): Task {
+    return { root, node, enqueuedUs: this.nowUs, flowId, stepId, slot: -1, done, origin, wasQueued: false, callId: this.options.observation ? `${root.id}/call/${++root.observationCalls}` : '' };
+  }
+  private observeTask(task: Task, phase: RequestObservation['phase'], outcome: RequestObservation['outcome'] = null, reason: RequestObservation['reason'] = null): void {
+    this.observe({ type: 'request', phase, rootId: task.root.id, componentId: task.node.component.id, flowId: task.node.flow?.id ?? (task.flowId || null), callId: task.callId, ...task.origin, wasQueued: task.wasQueued, outcome, reason });
+  }
 
   private scheduleArrivals(): void {
     const time = this.arrivals.peekTimeUs();
@@ -196,12 +219,15 @@ export class Simulation {
 
   private arrive(arrival: Arrival): void {
     this.http.offered++; this.e2e.offered++;
-    if (!this.budgets.reserve('roots')) return;
-    const root: Root = { id: arrival.rootId, arrivedUs: arrival.timeUs, httpTerminal: false, failed: false, outstandingAsync: 0, publishOrdinal: 0, hops: 0 };
+    const admitted = this.budgets.reserve('roots');
+    this.observe({ type: 'arrival', rootId: arrival.rootId, componentId: arrival.entryId, flowId: this.nodes.get(arrival.entryId)!.flow?.id ?? null, workloadId: arrival.workloadId, admitted });
+    if (!admitted) return;
+    const root: Root = { id: arrival.rootId, arrivedUs: arrival.timeUs, httpTerminal: false, failed: false, outstandingAsync: 0, publishOrdinal: 0, hops: 0, entryId: arrival.entryId, observationCalls: 0 };
     this.roots.set(root.id, root);
     this.kernel.schedule(this.nowUs, 1, () => this.request(root, arrival.entryId, '', '', outcome => {
       root.httpTerminal = true; root.failed ||= !outcome.ok;
       this.http.complete(outcome.ok, root.arrivedUs, this.nowUs);
+      this.observe({ type: 'http-completed', rootId: root.id, componentId: root.entryId, outcome: outcome.ok ? 'success' : 'failure' });
       this.completeRoot(root);
     }), `admit:${root.id}`);
   }
@@ -209,6 +235,7 @@ export class Simulation {
   private completeRoot(root: Root): void {
     if (!root.httpTerminal || root.outstandingAsync !== 0) return;
     this.e2e.complete(!root.failed, root.arrivedUs, this.nowUs);
+    this.observe({ type: 'e2e-completed', rootId: root.id, componentId: root.entryId, outcome: root.failed ? 'failure' : 'success' });
     this.roots.delete(root.id); this.budgets.release('roots');
     if (this.roots.size === 0 && this.arrivalEvents === 0 && this.arrivals.peekTimeUs() === null) this.kernel.finish();
   }
@@ -228,19 +255,21 @@ export class Simulation {
   }
 
   /** Called at priority 1. Capacity applies before processing, never to running slots. */
-  private request(root: Root, componentId: string, flowId: string, stepId: string, done: Task['done']): void {
+  private request(root: Root, componentId: string, flowId: string, stepId: string, done: Task['done'], origin?: TaskOrigin): void {
     if (++root.hops > LIMITS.hops) throw new RangeError('Root hop budget exceeded.');
     const node = this.nodes.get(componentId)!;
-    const task: Task = { root, node, enqueuedUs: this.nowUs, flowId, stepId, slot: -1, done };
+    const task = this.task(root, node, flowId, stepId, done, origin);
     this.integrate(node); node.arrivals++;
+    this.observeTask(task, 'entered');
     if (node.component.kind === 'load-balancer') { this.startBalancer(task); return; }
     const slot = node.slots.indexOf(false);
     if (slot !== -1 && node.queue.length === 0) { this.start(task, slot); return; }
     const capacity = 'queueCapacity' in node.component.config ? node.component.config.queueCapacity : 0;
     if (node.queue.length >= capacity) {
       node.failed++; node.capacityRejected++; this.changed(node);
+      this.observeTask(task, 'rejected', 'failure', 'capacity');
       this.kernel.schedule(this.nowUs, 0, () => done({ ok: false }), `reject:${componentId}:${root.id}`);
-    } else { node.queue.push(task); node.maxQueue = Math.max(node.maxQueue, node.queue.length); this.changed(node); }
+    } else { node.queue.push(task); task.wasQueued = true; node.maxQueue = Math.max(node.maxQueue, node.queue.length); this.changed(node); this.observeTask(task, 'queued'); }
   }
 
   private start(task: Task, slot: number): void {
@@ -251,11 +280,13 @@ export class Simulation {
     this.integrateReplica(node, replica); node.replicaActive[replica] = node.replicaActive[replica]! + 1; node.replicaStarted[replica] = node.replicaStarted[replica]! + 1;
     this.changed(node);
     this.options.started?.({ rootId: task.root.id, componentId: node.component.id, timeUs: this.nowUs, slot });
+    this.observeTask(task, 'started');
     const flowId = node.flow?.id ?? task.flowId;
     const stepId = node.flow ? '' : task.stepId;
     const sample = node.sampler(this.random.get(node.component.id, flowId, stepId, 'processing'));
     if (sample.clamped) node.distributionClamps++;
     this.kernel.schedule(this.nowUs + sample.timeUs, 0, () => {
+      this.observeTask(task, 'processing-completed');
       if (node.flow) {
         if (node.flow.steps.length === 0) this.finishTask(task, { ok: true });
         else this.kernel.schedule(this.nowUs, 1, () => this.steps(task, node.flow!.steps, 0, ok => this.finishTask(task, { ok })), `steps:${node.component.id}:${task.root.id}`);
@@ -284,7 +315,7 @@ export class Simulation {
       if (step.kind === 'cache' && !outcome.hit && step.missSteps.length > 0) {
         this.kernel.schedule(this.nowUs, 1, () => this.steps(task, step.missSteps, 0, next), `cache-miss:${step.id}:${task.root.id}`);
       } else next(true);
-    });
+    }, { parentCallId: task.callId, sourceComponentId: task.node.component.id, edgeId: `step:${task.node.flow!.id}:${step.id}`, messageId: task.origin.messageId });
   }
 
   private finishTask(task: Task, outcome: Outcome): void {
@@ -296,6 +327,7 @@ export class Simulation {
       this.integrateReplica(node, replica); node.replicaActive[replica] = node.replicaActive[replica]! - 1;
     }
     if (outcome.ok) node.succeeded++; else node.failed++;
+    this.observeTask(task, 'completed', outcome.ok ? 'success' : 'failure', outcome.ok ? null : node.component.kind === 'external-service' ? 'external' : 'downstream');
     this.changed(node); this.scheduleDrain(node);
     const broker = this.consumerBrokers.get(node.component.id);
     if (broker) this.scheduleDispatch(broker);
@@ -321,6 +353,7 @@ export class Simulation {
   }
   private observeMessage(message: Message, action: 'accepted' | 'started' | 'completed' | 'failed', replica: number | null): void {
     this.options.message?.({ action, messageId: message.id, rootId: message.root.id, brokerId: message.broker.component.id, subscriptionId: message.lane.subscription.id, partition: message.lane.partition, replica, timeUs: this.nowUs });
+    this.observe({ type: 'message', phase: action === 'accepted' ? 'enqueued' : action === 'started' ? 'dequeued' : action, rootId: message.root.id, messageId: message.id, publishId: message.publishId, sourceCallId: message.sourceCallId, sourceComponentId: message.sourceComponentId, componentId: message.broker.component.id, consumerId: message.lane.subscription.consumerId, flowId: message.lane.subscription.flowId, subscriptionId: message.lane.subscription.id, partition: message.lane.partition, replica });
   }
 
   /** Reserve all selected backlog lanes before scheduling acknowledgement. */
@@ -333,16 +366,19 @@ export class Simulation {
     const lanes = component.kind === 'event-stream'
       ? [broker.lanes[component.config.partitioning === 'key-hash' ? fnv1a(task.root.id) % component.config.partitions : broker.roundRobin++ % component.config.partitions]!]
       : broker.lanes;
+    const publication = { rootId: task.root.id, componentId: component.id, sourceComponentId: task.node.component.id, flowId: task.node.flow!.id, stepId: step.id, edgeId: `step:${task.node.flow!.id}:${step.id}`, publishId: `${task.root.id}/publish/${ordinal}`, callId: task.callId, messageId: task.origin.messageId, partition: component.kind === 'event-stream' ? lanes[0]!.partition : null };
+    this.observe({ type: 'publish', phase: 'attempt', ...publication });
     const capacity = component.kind === 'queue' ? component.config.capacity : component.kind === 'pubsub' ? component.config.capacityPerSubscription : component.config.capacityPerPartition;
     if (lanes.some(lane => lane.queue.length >= capacity)) {
       broker.metrics.rejectedPublishes++;
+      this.observe({ type: 'publish', phase: 'rejected', ...publication });
       this.kernel.schedule(this.nowUs, 0, () => done(false), `publish-reject:${component.id}:${task.root.id}`);
       return;
     }
     if (!this.budgets.reserve('messages', lanes.length)) return;
     this.integrateBroker(broker);
     const messages = lanes.map(lane => {
-      const message: Message = { id: `${task.root.id}/${step.id}/${ordinal}/${lane.subscription.id}`, root: task.root, ready: false, lane, broker };
+      const message: Message = { id: `${task.root.id}/${step.id}/${ordinal}/${lane.subscription.id}`, root: task.root, ready: false, lane, broker, publishId: publication.publishId, sourceCallId: task.callId, sourceComponentId: task.node.component.id };
       lane.queue.push(message); lane.accepted++;
       broker.metrics.acceptedCopies++; broker.metrics.queuedCopies++; task.root.outstandingAsync++;
       this.observeMessage(message, 'accepted', lane.owner);
@@ -352,6 +388,7 @@ export class Simulation {
     const sample = broker.sampler(this.random.get(component.id, task.node.flow!.id, step.id, 'publish'));
     this.kernel.schedule(this.nowUs + sample.timeUs, 0, () => {
       messages.forEach(message => { message.ready = true; });
+      this.observe({ type: 'publish', phase: 'acknowledged', ...publication });
       // Give newly eligible delivery its sequence before the publisher's next step.
       this.scheduleDispatch(broker); done(true);
     }, `ack:${component.id}:${task.root.id}`);
@@ -408,7 +445,7 @@ export class Simulation {
     this.observeMessage(message, 'started', replica);
     if (++message.root.hops > LIMITS.hops) throw new RangeError('Root hop budget exceeded.');
     this.integrate(node); node.arrivals++;
-    const task: Task = { root: message.root, node, enqueuedUs: this.nowUs, flowId: lane.subscription.flowId, stepId: '', slot, done: outcome => {
+    const task = this.task(message.root, node, lane.subscription.flowId, '', outcome => {
       this.integrateBroker(broker);
       lane.inFlight--; broker.metrics.inFlightCopies--;
       if (outcome.ok) { lane.completed++; broker.metrics.completedCopies++; }
@@ -416,7 +453,8 @@ export class Simulation {
       message.root.outstandingAsync--; this.budgets.release('messages');
       this.observeMessage(message, outcome.ok ? 'completed' : 'failed', replica);
       this.scheduleDispatch(broker); this.completeRoot(message.root);
-    } };
+    }, { parentCallId: message.sourceCallId, sourceComponentId: broker.component.id, edgeId: null, messageId: message.id });
+    this.observeTask(task, 'entered');
     this.start(task, slot);
   }
 
@@ -430,11 +468,13 @@ export class Simulation {
     const node = task.node; const component = node.component;
     if (component.kind !== 'load-balancer') throw new Error('Expected Load Balancer.');
     node.started++; node.active++; this.changed(node);
+    this.observeTask(task, 'started');
     const flowId = component.config.targetFlowIds[node.roundRobin++ % component.config.targetFlowIds.length]!;
     const target = this.flows.get(flowId)!.entryComponentId;
     const sample = node.sampler(this.random.get(component.id, task.flowId, task.stepId, 'routing'));
     this.kernel.schedule(this.nowUs + sample.timeUs, 0, () => {
-      this.kernel.schedule(this.nowUs, 1, () => this.request(task.root, target, task.flowId, task.stepId, outcome => this.finishTask(task, outcome)), `route:${component.id}`);
+      this.observeTask(task, 'processing-completed');
+      this.kernel.schedule(this.nowUs, 1, () => this.request(task.root, target, task.flowId, task.stepId, outcome => this.finishTask(task, outcome), { parentCallId: task.callId, sourceComponentId: component.id, edgeId: `route:${component.id}:${flowId}`, messageId: task.origin.messageId }), `route:${component.id}`);
     }, `routed:${component.id}`);
   }
 
@@ -455,6 +495,7 @@ export class Simulation {
     const snapshot = this.snapshot();
     if (this.snapshots.at(-1)?.atUs === snapshot.atUs) this.snapshots[this.snapshots.length - 1] = snapshot;
     else this.snapshots.push(snapshot);
+    this.observe({ type: 'checkpoint' });
   }
 
   result(): SimulationResult {

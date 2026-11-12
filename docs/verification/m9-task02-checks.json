@@ -1,0 +1,606 @@
+{
+  "recordedAtUtc": "2026-11-12T02:13:27+00:00",
+  "baselineCommit": "f04f24dcaaf9b3ea1e23a9b8a6727d464319df57",
+  "scope": "M9-Task02 only; Research \u2192 Planning \u2192 Implementation \u2192 Review",
+  "runtimes": [
+    "v24.22.1",
+    "v26.13.0"
+  ],
+  "canonicalAndDisplayDataEqualAcrossNodeVersions": true,
+  "models": [
+    {
+      "name": "prompt-v1",
+      "modelHash": "8539a10e817242346fb3e88e4ffc838288310c051e541d78878e6f30b0040aee",
+      "resultSha256": "0854050d4cdf48eaeacb54b6ee1e1601f2ba49a6e55b10db3a2856f80e7653c6",
+      "canonicalMatchesM8": true,
+      "visualization": {
+        "bytes": 363426,
+        "sha256": "dd94c5ad0249c642725d6c4f84c5dccf44f2a04edbc3ee2edef85dfefe6b9318",
+        "events": 1185,
+        "frames": 11,
+        "coverage": {
+          "observedEvents": 1185,
+          "retainedEvents": 1185,
+          "omittedEvents": 0,
+          "selectedRoots": 79,
+          "omittedRoots": 0,
+          "edgeUpdatesOmitted": 0,
+          "framesOmitted": 0,
+          "byteLimited": false,
+          "details": "complete",
+          "selectedRootsWithOmissions": 0,
+          "retainedE2eTerminals": 79
+        }
+      },
+      "capped": {
+        "bytes": 30229,
+        "sha256": "57d85fa378939c2fd349c0d4c26941bc76bb4178d9bd29a55ce791dd9ea345f9",
+        "omittedEvents": 1114
+      },
+      "http": {
+        "offered": 79,
+        "succeeded": 79,
+        "failed": 0,
+        "unfinished": 0,
+        "failureRate": 0,
+        "unfinishedRatio": 0,
+        "successLatency": {
+          "count": 79,
+          "sumUs": "790000",
+          "p50Us": 10000,
+          "p95Us": 10000,
+          "p99Us": 10000,
+          "maxUs": 10000
+        },
+        "failedLatency": {
+          "count": 0,
+          "sumUs": "0",
+          "p50Us": null,
+          "p95Us": null,
+          "p99Us": null,
+          "maxUs": null
+        },
+        "arrivalInterval": {
+          "startUs": 0,
+          "endUs": 997500,
+          "succeeded": 79,
+          "perSecond": 79.19799498746868
+        },
+        "drainInterval": {
+          "startUs": 1000000,
+          "endUs": 1000000,
+          "succeeded": 0,
+          "perSecond": null
+        }
+      },
+      "e2e": {
+        "offered": 79,
+        "succeeded": 79,
+        "failed": 0,
+        "unfinished": 0,
+        "failureRate": 0,
+        "unfinishedRatio": 0,
+        "successLatency": {
+          "count": 79,
+          "sumUs": "790000",
+          "p50Us": 10000,
+          "p95Us": 10000,
+          "p99Us": 10000,
+          "maxUs": 10000
+        },
+        "failedLatency": {
+          "count": 0,
+          "sumUs": "0",
+          "p50Us": null,
+          "p95Us": null,
+          "p99Us": null,
+          "maxUs": null
+        },
+        "arrivalInterval": {
+          "startUs": 0,
+          "endUs": 997500,
+          "succeeded": 79,
+          "perSecond": 79.19799498746868
+        },
+        "drainInterval": {
+          "startUs": 1000000,
+          "endUs": 1000000,
+          "succeeded": 0,
+          "perSecond": null
+        }
+      },
+      "messages": {
+        "publishAttempts": 0,
+        "acceptedCopies": 0,
+        "rejectedPublishes": 0,
+        "completedCopies": 0,
+        "failedCopies": 0,
+        "queuedCopies": 0,
+        "inFlightCopies": 0
+      }
+    },
+    {
+      "name": "repository-v1",
+      "modelHash": "ee86740b1f4887499e95d1279299b90ad86bbd18a88f45bdeaa9e5d78c5d09d6",
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "canonicalMatchesM8": true,
+      "visualization": {
+        "bytes": 613980,
+        "sha256": "7cebea7aa90dd056b4a9b3f65b00ef1eaceaba4e6debdd147a0b8242bd1093e3",
+        "events": 1600,
+        "frames": 26,
+        "coverage": {
+          "observedEvents": 1980,
+          "retainedEvents": 1600,
+          "omittedEvents": 380,
+          "selectedRoots": 80,
+          "omittedRoots": 19,
+          "edgeUpdatesOmitted": 0,
+          "framesOmitted": 0,
+          "byteLimited": false,
+          "details": "complete",
+          "selectedRootsWithOmissions": 0,
+          "retainedE2eTerminals": 80
+        }
+      },
+      "capped": {
+        "bytes": 29033,
+        "sha256": "138d01fefa0fe6a3d2ca9d7f239937710ffbe2c98b61fc0df745bf204213580a",
+        "omittedEvents": 1918
+      },
+      "http": {
+        "offered": 99,
+        "succeeded": 99,
+        "failed": 0,
+        "unfinished": 0,
+        "failureRate": 0,
+        "unfinishedRatio": 0,
+        "successLatency": {
+          "count": 99,
+          "sumUs": "297000",
+          "p50Us": 3000,
+          "p95Us": 3000,
+          "p99Us": 3000,
+          "maxUs": 3000
+        },
+        "failedLatency": {
+          "count": 0,
+          "sumUs": "0",
+          "p50Us": null,
+          "p95Us": null,
+          "p99Us": null,
+          "maxUs": null
+        },
+        "arrivalInterval": {
+          "startUs": 0,
+          "endUs": 1000000,
+          "succeeded": 99,
+          "perSecond": 99
+        },
+        "drainInterval": {
+          "startUs": 1000000,
+          "endUs": 2488000,
+          "succeeded": 0,
+          "perSecond": 0
+        }
+      },
+      "e2e": {
+        "offered": 99,
+        "succeeded": 99,
+        "failed": 0,
+        "unfinished": 0,
+        "failureRate": 0,
+        "unfinishedRatio": 0,
+        "successLatency": {
+          "count": 99,
+          "sumUs": "75537000",
+          "p50Us": 763000,
+          "p95Us": 1438000,
+          "p99Us": 1498000,
+          "maxUs": 1498000
+        },
+        "failedLatency": {
+          "count": 0,
+          "sumUs": "0",
+          "p50Us": null,
+          "p95Us": null,
+          "p99Us": null,
+          "maxUs": null
+        },
+        "arrivalInterval": {
+          "startUs": 0,
+          "endUs": 1000000,
+          "succeeded": 39,
+          "perSecond": 39
+        },
+        "drainInterval": {
+          "startUs": 1000000,
+          "endUs": 2488000,
+          "succeeded": 60,
+          "perSecond": 40.32258064516129
+        }
+      },
+      "messages": {
+        "publishAttempts": 99,
+        "acceptedCopies": 99,
+        "rejectedPublishes": 0,
+        "completedCopies": 99,
+        "failedCopies": 0,
+        "queuedCopies": 0,
+        "inFlightCopies": 0
+      }
+    },
+    {
+      "name": "repository-v2",
+      "modelHash": "12bc56404b8506757ed58692dc8355a21135b41b98c8eef316ec76040e46c5e1",
+      "resultSha256": "4b5e42ab628366d81bdc10d4383763382f76601f6d520af1718efa40a2743ba3",
+      "canonicalMatchesM8": true,
+      "visualization": {
+        "bytes": 590846,
+        "sha256": "94891b545915ec95130ef6ffbfb739cc9b39c4604289e4cd62f1d55cb20ceb0b",
+        "events": 1545,
+        "frames": 24,
+        "coverage": {
+          "observedEvents": 3771,
+          "retainedEvents": 1545,
+          "omittedEvents": 2226,
+          "selectedRoots": 80,
+          "omittedRoots": 119,
+          "edgeUpdatesOmitted": 0,
+          "framesOmitted": 0,
+          "byteLimited": false,
+          "details": "complete",
+          "selectedRootsWithOmissions": 0,
+          "retainedE2eTerminals": 80
+        }
+      },
+      "capped": {
+        "bytes": 27825,
+        "sha256": "e3fcdbc8f47995d3f41e6cf91030bc17ec7b05b7c7ebee9ef3e9343486bf5a50",
+        "omittedEvents": 3710
+      },
+      "http": {
+        "offered": 199,
+        "succeeded": 180,
+        "failed": 19,
+        "unfinished": 0,
+        "failureRate": 0.09547738693467336,
+        "unfinishedRatio": 0,
+        "successLatency": {
+          "count": 180,
+          "sumUs": "540000",
+          "p50Us": 3000,
+          "p95Us": 3000,
+          "p99Us": 3000,
+          "maxUs": 3000
+        },
+        "failedLatency": {
+          "count": 19,
+          "sumUs": "38000",
+          "p50Us": 2000,
+          "p95Us": 2000,
+          "p99Us": 2000,
+          "maxUs": 2000
+        },
+        "arrivalInterval": {
+          "startUs": 0,
+          "endUs": 1000000,
+          "succeeded": 180,
+          "perSecond": 180
+        },
+        "drainInterval": {
+          "startUs": 1000000,
+          "endUs": 2263000,
+          "succeeded": 0,
+          "perSecond": 0
+        }
+      },
+      "e2e": {
+        "offered": 199,
+        "succeeded": 180,
+        "failed": 19,
+        "unfinished": 0,
+        "failureRate": 0.09547738693467336,
+        "unfinishedRatio": 0,
+        "successLatency": {
+          "count": 180,
+          "sumUs": "124560000",
+          "p50Us": 688000,
+          "p95Us": 1273000,
+          "p99Us": 1273000,
+          "maxUs": 1273000
+        },
+        "failedLatency": {
+          "count": 19,
+          "sumUs": "38000",
+          "p50Us": 2000,
+          "p95Us": 2000,
+          "p99Us": 2000,
+          "maxUs": 2000
+        },
+        "arrivalInterval": {
+          "startUs": 0,
+          "endUs": 1000000,
+          "succeeded": 78,
+          "perSecond": 78
+        },
+        "drainInterval": {
+          "startUs": 1000000,
+          "endUs": 2263000,
+          "succeeded": 102,
+          "perSecond": 80.76009501187649
+        }
+      },
+      "messages": {
+        "publishAttempts": 199,
+        "acceptedCopies": 180,
+        "rejectedPublishes": 19,
+        "completedCopies": 180,
+        "failedCopies": 0,
+        "queuedCopies": 0,
+        "inFlightCopies": 0
+      }
+    }
+  ],
+  "preserved": {
+    "files": 88,
+    "unchanged": true,
+    "manifestSha256": "bbfeafd3588d4be1144da1b2569bd2e9c2abb04b6aa4fe98e6b2938a12d7b576",
+    "artifacts": [
+      {
+        "path": "artifacts/host-acceptance/published/prompt/v0001/architecture.json",
+        "bytes": 7720,
+        "sha256": "d2677d6597b66639a7501711f742db93ec3fff2ca9018e0a1df7402511192db1",
+        "unchanged": true
+      },
+      {
+        "path": "artifacts/host-acceptance/published/prompt/v0001/simulation.html",
+        "bytes": 1073649,
+        "sha256": "0c768741fe31f2a93f5e0db6a04a7cd56f4303dddf6139865bf44fd45527645d",
+        "unchanged": true
+      },
+      {
+        "path": "artifacts/host-acceptance/published/repository/v0001/architecture.json",
+        "bytes": 6453,
+        "sha256": "d67e4939c4129d38bae6b46d49cb51fee77f07d9ad1903d33670073643ae152b",
+        "unchanged": true
+      },
+      {
+        "path": "artifacts/host-acceptance/published/repository/v0001/simulation.html",
+        "bytes": 1071957,
+        "sha256": "b1ee5a33ce9acf07124fa9283fb2d39fa880152327aa0dbebb7566f82977e3b1",
+        "unchanged": true
+      },
+      {
+        "path": "artifacts/host-acceptance/published/repository/v0002/architecture.json",
+        "bytes": 7011,
+        "sha256": "934b771172124888e19641f0a94cd46c16d15c12a6c14ce2c0a5586b0f540336",
+        "unchanged": true
+      },
+      {
+        "path": "artifacts/host-acceptance/published/repository/v0002/simulation.html",
+        "bytes": 1072701,
+        "sha256": "c7625dd89b4c7f5bf2c0065db6b8fb5280be82d836d276906db73d3d93705121",
+        "unchanged": true
+      }
+    ]
+  },
+  "unchangedCoreAndUiPaths": [
+    "packages/engine/src/kernel.ts",
+    "packages/engine/src/heap.ts",
+    "packages/engine/src/random.ts",
+    "packages/engine/src/math.ts",
+    "packages/engine/src/traffic.ts",
+    "packages/engine/src/budgets.ts",
+    "packages/engine/src/metrics.ts",
+    "packages/contract/src/canonical.ts",
+    "packages/contract/src/constants.ts",
+    "packages/contract/schema",
+    "packages/viewer/src/app.ts",
+    "packages/viewer/src/graph.ts",
+    "packages/viewer/src/style.css",
+    "package.json",
+    "pnpm-lock.yaml"
+  ],
+  "sizes": {
+    "html": {
+      "fixture": "docs/verification/host-candidates/repository-v1.draft.json",
+      "beforeBytes": 1071853,
+      "beforeSha256": "3147ae15736223d410330d1dc86c7348d1e206fb1c63dd8d581b3de3c0acbfb6",
+      "afterBytes": 1093668,
+      "afterSha256": "6f65480598c155c1f827360cce6e204bd7c9fb948571c181a643557b297cd888",
+      "deltaBytes": 21815
+    },
+    "mjs": {
+      "beforeBytes": 1620586,
+      "beforeSha256": "f74a2da927af2b591fe92128dc51fb396ddb94d3403a43a720a9b0953de5c50b",
+      "afterBytes": 1645493,
+      "afterSha256": "e94b3a2206a7187a66870ed45ab310d8df672cddb4f0b5fe951ba48fd34b85f3",
+      "deltaBytes": 24907
+    },
+    "limitBytes": 5242880
+  },
+  "tests": {
+    "unitEachRuntime": 297,
+    "integrationEachRuntime": 58,
+    "totalEachRuntime": 355,
+    "nodeRuntimesPass": true,
+    "typecheck": true,
+    "lintAndGeneratedFreshness": true,
+    "build": true,
+    "reproducibleSkillBuild": true,
+    "officialSkillsCopyLinkOfflineInstall": true,
+    "playwright": {
+      "startTime": "2026-11-12T02:04:41.497Z",
+      "duration": 19322.27,
+      "expected": 48,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "nativeWorkerContracts": [
+      {
+        "browser": "chromium",
+        "models": 3,
+        "passed": true,
+        "durationMs": 3373
+      },
+      {
+        "browser": "firefox",
+        "models": 3,
+        "passed": true,
+        "durationMs": 4001
+      },
+      {
+        "browser": "webkit",
+        "models": 3,
+        "passed": true,
+        "durationMs": 3540
+      }
+    ],
+    "localMarkdownLinks": {
+      "pass": true,
+      "checked": 52
+    },
+    "historicalM1M8TaskRowsUnchanged": 39,
+    "gitDiffCheck": true
+  },
+  "performanceBudgetCheck": {
+    "pass": true,
+    "measurements": [
+      {
+        "scenario": "reference",
+        "pass": true,
+        "node": "v24.22.1",
+        "platform": "darwin",
+        "osRelease": "27.2.0",
+        "arch": "arm64",
+        "cpu": "Apple M4",
+        "logicalCpus": 10,
+        "ramBytes": 25769803776,
+        "fixtureHash": "b53131532832f1bc95ebf346b4d8a1804736d12ef711311d1403acb1e344de45",
+        "engineHash": "f14d919d0a72a28c38ec076cc4a209998aeb18d8ccbfbcf7c0e403ff108fc944",
+        "elapsedMs": 475.81558400000006,
+        "baselineRss": 57344000,
+        "peakRss": 90341376,
+        "rssIncreaseBytes": 32997376,
+        "processedEvents": 510010,
+        "peakRetainedWork": 58,
+        "retainedWorkAfterResult": 0,
+        "status": "completed",
+        "cutoffReason": "empty",
+        "offered": 100000,
+        "succeeded": 100000,
+        "e2eUnfinished": 0,
+        "messages": {
+          "publishAttempts": 0,
+          "acceptedCopies": 0,
+          "rejectedPublishes": 0,
+          "completedCopies": 0,
+          "failedCopies": 0,
+          "queuedCopies": 0,
+          "inFlightCopies": 0
+        }
+      },
+      {
+        "scenario": "backlog",
+        "pass": true,
+        "node": "v24.22.1",
+        "platform": "darwin",
+        "osRelease": "27.2.0",
+        "arch": "arm64",
+        "cpu": "Apple M4",
+        "logicalCpus": 10,
+        "ramBytes": 25769803776,
+        "fixtureHash": "85b8485d15793e8bcb89e0c0deebf1efbb1593e104b4eec612da36ddf4d20e14",
+        "engineHash": "f14d919d0a72a28c38ec076cc4a209998aeb18d8ccbfbcf7c0e403ff108fc944",
+        "elapsedMs": 524.9110830000001,
+        "baselineRss": 57180160,
+        "peakRss": 251166720,
+        "rssIncreaseBytes": 193986560,
+        "processedEvents": 699794,
+        "peakRetainedWork": 199997,
+        "retainedWorkAfterResult": 0,
+        "status": "completed",
+        "cutoffReason": "drain",
+        "offered": 99999,
+        "succeeded": 99899,
+        "e2eUnfinished": 99999,
+        "messages": {
+          "publishAttempts": 99999,
+          "acceptedCopies": 99999,
+          "rejectedPublishes": 0,
+          "completedCopies": 0,
+          "failedCopies": 0,
+          "queuedCopies": 99998,
+          "inFlightCopies": 1
+        }
+      }
+    ],
+    "conditions": {
+      "warmupRuns": 0,
+      "measuredRunsPerScenario": 1,
+      "fullEventLogs": false,
+      "timingIncludes": "validation, construction, execution, result aggregation; module loading excluded"
+    }
+  },
+  "performanceNote": "Existing engine benchmark without collector, one unwarmed measurement per scenario alongside browser/packaging checks. Not a controlled visualization overhead or heap benchmark. Task06 remains required.",
+  "limits": {
+    "serializedPackageBytes": 2097152,
+    "byteMeasure": "UTF-8 canonical JSON including newline; excludes fixed transport/control envelopes; not JS heap",
+    "particlePolicy": 128,
+    "sampleRoots": 128,
+    "rootsPer100000Us": 8,
+    "eventsPerRoot": 64,
+    "lifecycleRecords": 8192,
+    "frames": 256,
+    "edgeKeys": 2048,
+    "chunkBytes": 65536,
+    "inFlightChunks": 2,
+    "minimumChunkIntervalMs": 100,
+    "handoffCleanupMs": 5000
+  },
+  "review": {
+    "resolved": [
+      "Late ERROR during handoff must preserve canonical completion",
+      "Reset inside display callback must not revive old run state",
+      "Reject oversized/shared/nonzero-offset backing buffers"
+    ],
+    "unresolved": []
+  },
+  "notImplemented": [
+    "SVG particle renderer",
+    "Particle motion",
+    "Component/edge visual states",
+    "Playback UI",
+    "Reduced-motion UI",
+    "Continuous simulation",
+    "Time Travel"
+  ],
+  "noRemotePushDeploymentOrPublicRelease": true,
+  "changedPaths": [
+    "HANDOVER.md",
+    "README.md",
+    "docs/PROGRESS.md",
+    "docs/contracts/visualization-v1.md",
+    "docs/m9/PLAN.md",
+    "docs/m9/TASK02.md",
+    "docs/verification/M9-TASK02.md",
+    "docs/verification/m9-task02-checks.json",
+    "packages/builder/src/generated/assets.ts",
+    "packages/contract/src/index.ts",
+    "packages/contract/src/visualization.ts",
+    "packages/engine/src/simulation.ts",
+    "packages/viewer/src/controller.ts",
+    "packages/viewer/src/protocol.ts",
+    "packages/viewer/src/visualization-collector.ts",
+    "packages/viewer/src/visualization-transport.ts",
+    "packages/viewer/src/worker.ts",
+    "packages/viewer/test/visualization-transport.test.ts",
+    "packages/viewer/test/visualization.test.ts",
+    "skills/architecture-simulation/scripts/psim.mjs",
+    "tests/e2e/visualization-contract.spec.ts",
+    "tests/helpers/visualization.ts",
+    "tests/integration/visualization.test.ts"
+  ]
+}

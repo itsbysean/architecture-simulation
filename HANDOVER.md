@@ -1,6 +1,6 @@
 # Architecture Simulation — HANDOVER
 
-Date: 2026-11-12 · Document version: 1.1.0 · Status: M1–M8 technical verification accepted; M9-Task01 documents complete; M9 runtime and final product acceptance pending
+Date: 2026-11-12 · Document version: 1.1.0 · Status: M1–M8 technical verification accepted; M9-Task01–02 complete; particle rendering/playback and final product acceptance pending
 
 ## 1. Purpose and decision precedence
 
@@ -31,7 +31,7 @@ The remaining execution rules, JSON fields, numeric limits, and task divisions a
 
 **M9 scope correction:** the user confirmed that request-flow particle animation was part of the original MVP. Earlier §9.1 excluded continuous animation but did not carry the request-driven particle requirement into implementation or acceptance tests. The reason and approval for that omission were not found. The current instruction restores bounded, event-based particles as mandatory MVP work. It does not add advanced simulation semantics or move work into §15. See [research](docs/m9/RESEARCH.md) and the [M9 plan](docs/m9/PLAN.md).
 
-The user accepted M8 technical verification. Preserve its reports and approved v1/v2 artifacts as historical evidence. M8 technical completion and final product acceptance are separate: the latter remains on hold until M9 passes. This execution completes documentation Task01 only; Task02–07 remain unimplemented.
+The user accepted M8 technical verification. Preserve its reports and approved v1/v2 artifacts as historical evidence. M8 technical completion and final product acceptance are separate: the latter remains on hold until M9 passes. Task01 restored the documents. Task02 implements lifecycle observations, bounded collection and transport; Task03–07 remain unimplemented. See the [visualization contract](docs/contracts/visualization-v1.md).
 
 ## 2. Product scope
 
@@ -522,7 +522,7 @@ Animate only observed request/message activity: REST arrival, actual selected ed
 
 The renderer consumes bounded display records derived from authoritative events. Sampling affects display only, never DES scheduling, PRNG streams, workload, canonical metrics, or calculation hashes. Show exact aggregate counters with explicit sample/coverage labels. Missing or capped data uses a declared aggregate fallback; do not invent per-request continuity.
 
-Show virtual simulation time separately from display playback time. Any stretched edge movement is a visual cue, not measured or simulated latency. Metrics use engine timestamps only. Preserve event causality when staging simultaneous or zero-time transfers. The [M9 plan](docs/m9/PLAN.md) defines initial limits, display semantics, and the required tests; those runtime features are pending.
+Show virtual simulation time separately from display playback time. Any stretched edge movement is a visual cue, not measured or simulated latency. Metrics use engine timestamps only. Preserve event causality when staging simultaneous or zero-time transfers. The [M9 plan](docs/m9/PLAN.md) defines initial limits, display semantics, and the required tests; particle rendering and playback remain pending. Task02 implements the [display data contract](docs/contracts/visualization-v1.md).
 
 | Area | Content |
 | --- | --- |
@@ -558,7 +558,7 @@ The Worker does not accept executable code as input. Revalidate the INIT model. 
 
 Process at most 10,000 events per batch and accept control messages between batches. Progress updates may be limited to 10Hz by wall time. Canonical results and simulation snapshot boundaries are determined by simulation time. Send aggregates and a bounded sample of visualization records, not every request state, to the UI.
 
-The protocol above is the implemented M8 baseline. M9-Task02 adds a versioned visualization contract, stable event/correlation IDs, byte/count limits, bounded transport, and explicit coverage/gap information. Display selection must depend on virtual event order, not batch boundaries, message timing, frame rate, visibility, or playback speed. No visualization history enters canonical results.json. Keep completed calculation and completed display playback as separate states, including a one-batch run. Deliver any retained display data before releasing the Worker, or mark incomplete coverage and fall back safely; never delay or invalidate the canonical result for animation.
+The protocol above is the implemented M8 baseline. M9-Task02 adds visualization contract 1.0.0 with stable event/correlation IDs, byte/count limits, bounded transport and explicit coverage/gap information. Additive VISUALIZATION_START/CHUNK/ACK/UNAVAILABLE messages and the terminal visualizationPending flag are defined in the [wire contract](docs/contracts/visualization-v1.md). Canonical results are delivered before the completed-run display package; progressive particle playback is not implemented. Display selection must depend on virtual event order, not batch boundaries, message timing, frame rate, visibility, or playback speed. No visualization history enters canonical results.json. Keep completed calculation and completed display playback as separate states, including a one-batch run. Deliver any retained display data before releasing the Worker, or mark incomplete coverage and fall back safely; never delay or invalidate the canonical result for animation.
 
 Embed Worker code as a string in the final HTML and create a classic Worker through a Blob URL. No external worker.js or ES module import may be required. Terminate unused Workers and revoke Blob URLs on reset/disposal, or after the bounded terminal display handoff. The M8 implementation releases them immediately on calculation completion; M9 must bound any handoff delay and release on timeout. If Workers are unavailable, show a clear error. Do not switch automatically to a separate main-thread engine.
 
@@ -716,7 +716,7 @@ Readiness requires one discovered candidate, a matching name, included reference
 
 ## 13. Implementation milestones and tasks
 
-Each task targets a small, reviewable change. Task IDs are stable and must not be reused after reordering. Do not complete dependent work before its prerequisite artifacts exist. Add fixtures and tests with each runtime task. M1–M8 technical verification is complete and accepted; M9-Task01 is documentation only and complete. M9-Task02–07 are pending. Historical M8 evidence is unchanged.
+Each task targets a small, reviewable change. Task IDs are stable and must not be reused after reordering. Do not complete dependent work before its prerequisite artifacts exist. Add fixtures and tests with each runtime task. M1–M8 technical verification is complete and accepted; M9-Task01 documents and M9-Task02 contract/collection/transport are complete. M9-Task03–07 are pending. Historical M8 evidence is unchanged.
 
 Before implementation, inspect the target checkout and AGENTS.md, then create a new feature branch. Preserve existing uncommitted changes. Completed stages are merged into local main. Remote push, deployment, and public Release need separate instructions.
 
@@ -803,7 +803,7 @@ M8's report is complete and its technical results are accepted. Its product HOLD
 
 ### M9 — Request Flow Visualization & MVP Completion
 
-The [detailed plan](docs/m9/PLAN.md) defines ownership boundaries, display semantics, budgets, test fixtures, and exit criteria. This table summarizes scope; it does not claim runtime implementation.
+The [detailed plan](docs/m9/PLAN.md) defines ownership boundaries, display semantics, budgets, test fixtures, and exit criteria. This table summarizes scope. Task01–02 are complete; Task03–07 runtime and final acceptance remain pending.
 
 | Task | Dependencies | Implementation scope | Required tests | Acceptance criteria |
 | --- | --- | --- | --- | --- |
@@ -951,4 +951,4 @@ Reference check date: 2026-11-12. Technical sources guide the design; project ve
 - [Worker constructor / Blob URL](https://developer.mozilla.org/en-US/docs/Web/API/Worker/Worker): reference for Blob Workers and CSP. Verify file:// compatibility through actual tests in all three browsers.
 - [Official skills creation specification](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md), [official CLI](https://www.skills.sh/docs/cli): references for frontmatter, discovery, and installation smoke tests.
 
-Current evidence: [M8 final report](docs/verification/M8-FINAL-ACCEPTANCE.md), [design-history differences](docs/verification/DESIGN-DIFFERENCES.md), [M9 research](docs/m9/RESEARCH.md), [M9 plan](docs/m9/PLAN.md), and [Task01 verification](docs/verification/M9-TASK01.md). M8 reports describe their original scope and remain unchanged. M9-Task01 changes documents only. The next runtime work is **M9-Task02**, outside this execution; product acceptance and Release readiness remain pending M9-Task07.
+Current evidence: [M8 final report](docs/verification/M8-FINAL-ACCEPTANCE.md), [design-history differences](docs/verification/DESIGN-DIFFERENCES.md), [M9 research](docs/m9/RESEARCH.md), [M9 plan](docs/m9/PLAN.md), [Task01 verification](docs/verification/M9-TASK01.md), and [Task02 verification](docs/verification/M9-TASK02.md). M8 reports describe their original scope and remain unchanged. M9-Task01 changes documents only. Task02 adds the data contract, collection and transport. The next runtime work is **M9-Task03**, outside this execution; product acceptance and Release readiness remain pending M9-Task07.

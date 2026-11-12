@@ -9,3 +9,4 @@ export type * from './generated/architecture';
 export type * from './results';
 export { resultSchema, validateSimulationResult } from './validate-result';
 export type { ResultValidation } from './validate-result';
+export * from './visualization';

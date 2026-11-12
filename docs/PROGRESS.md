@@ -1,6 +1,6 @@
 # Implementation progress
 
-Date: 2026-11-12. Scope: MVP milestones M1–M9; §15 Future phases are excluded. M1–M8 technical verification is accepted. M9 restores the original request-flow particle requirement; only Task01 documents are complete. Product acceptance/Release remains on hold. Completed work is merged into local `main` before starting the next feature branch.
+Date: 2026-11-12. Scope: MVP milestones M1–M9; §15 Future phases are excluded. M1–M8 technical verification is accepted. M9-Task01–02 are complete; particle rendering/playback remain pending. Product acceptance/Release remains on hold. Completed work is merged into local `main` before starting the next feature branch.
 
 ## Current stage — M9
 
@@ -9,14 +9,14 @@ The current user instruction resolves the scope recorded in the historical M8 en
 | Task | Status | Evidence or next gate |
 | --- | --- | --- |
 | M9-Task01 | Complete — documents only | [Research](m9/RESEARCH.md), [plan](m9/PLAN.md), [verification](verification/M9-TASK01.md); HANDOVER §9/§13/§14/§16 restored; existing M8 evidence and six artifacts preserved |
-| M9-Task02 | Not started | Authoritative lifecycle observations, deterministic bounded collector and Worker contract |
+| M9-Task02 | Complete | [Contract](contracts/visualization-v1.md), [research/plan](m9/TASK02.md), [verification](verification/M9-TASK02.md); authoritative lifecycle observations, deterministic bounded collector and validated Worker handoff |
 | M9-Task03 | Not started | Bounded SVG particles and virtual/display timeline |
 | M9-Task04 | Not started | Component/edge states, exact counters, coverage and Inspector |
 | M9-Task05 | Not started | Playback, display-only Speed, reduced motion and hidden tabs |
 | M9-Task06 | Not started | Performance/memory, size deltas, offline/CSP, installed three-browser E2E |
 | M9-Task07 | Not started | Final MVP acceptance and Release-readiness report |
 
-This execution stops after Task01. No runtime, generated distribution, approved model, or published HTML was changed. Historical M8 reports remain intact; the entries below retain their original stage context. See the current [HANDOVER](../HANDOVER.md) for the corrected requirements.
+Task01 changed documents only. Task02 adds the display contract/collector/transport and refreshes local embedded assets/Skill packaging. It stops before Task03: no renderer, visual-state, playback or reduced-motion UI changes. Approved models/published HTML and historical M8 records remain intact. The entries below retain their original stage context. See the current [HANDOVER](../HANDOVER.md) for requirements.
 
 ## M1–M8 historical progress
 
