@@ -1,23 +1,36 @@
 import type { Architecture, SimulationSnapshot, Step } from '@psim/contract';
 import { svg } from './dom';
+import { SvgParticleRenderer } from './particle-renderer';
+import type { ParticleStatus } from './particle-renderer';
+import type { FlowEdge, FlowPoint } from './flow-timeline';
 
 export const kindLabels = {
   'http-service': 'HTTP Service', 'message-consumer': 'Message Consumer', processor: 'Processor', db: 'DB', nosql: 'NoSQL', cache: 'Cache', queue: 'Queue',
   'event-stream': 'Event Stream', pubsub: 'Pub/Sub', 'object-storage': 'Object Storage', 'external-service': 'External Service', 'load-balancer': 'Load Balancer'
 } as const;
-export interface Connection { id: string; from: string; to: string; async: boolean; label: string; flowId: string | null }
+export interface Connection { id: string; visualizationId: string; from: string; to: string; async: boolean; label: string; flowId: string | null }
 export function connections(model: Architecture): Connection[] {
   const edges: Connection[] = [];
   const steps = (items: Step[], from: string, flowId: string, miss = false): void => {
     for (const step of items) {
-      edges.push({ id: step.id, from, to: step.targetId, async: false, label: `${miss ? 'miss: ' : ''}${step.kind === 'publish' ? 'publish ack' : step.kind}`, flowId });
+      edges.push({ id: step.id, visualizationId: `step:${flowId}:${step.id}`, from, to: step.targetId, async: false, label: `${miss ? 'miss: ' : ''}${step.kind === 'publish' ? 'publish ack' : step.kind}`, flowId });
       if (step.kind === 'cache') steps(step.missSteps, from, flowId, true);
     }
   };
   for (const flow of model.flows) steps(flow.steps, flow.entryComponentId, flow.id);
-  for (const subscription of model.subscriptions) edges.push({ id: subscription.id, from: subscription.brokerId, to: subscription.consumerId, async: true, label: 'delivery', flowId: null });
-  for (const component of model.components) if (component.kind === 'load-balancer') component.config.targetFlowIds.forEach((target, index) => edges.push({ id: `${component.id}_${index}`, from: component.id, to: model.flows.find(flow => flow.id === target)!.entryComponentId, async: false, label: 'route', flowId: null }));
+  for (const subscription of model.subscriptions) edges.push({ id: subscription.id, visualizationId: `subscription:${subscription.id}`, from: subscription.brokerId, to: subscription.consumerId, async: true, label: 'delivery', flowId: null });
+  for (const component of model.components) if (component.kind === 'load-balancer') component.config.targetFlowIds.forEach((target, index) => edges.push({ id: `${component.id}_${index}`, visualizationId: `route:${component.id}:${target}`, from: component.id, to: model.flows.find(flow => flow.id === target)!.entryComponentId, async: false, label: 'route', flowId: null }));
   return edges.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+}
+
+/** One cubic defines both the visible SVG edge and its particle positions. */
+export function connectionGeometry(edge: Connection, from: FlowPoint, to: FlowPoint): FlowEdge & { d: string } {
+  const x1 = from.x + 190; const y1 = from.y + 38; const x2 = to.x; const y2 = to.y + 38;
+  return { id: edge.visualizationId, from: edge.from, to: edge.to, async: edge.async, d: `M${x1},${y1} C${x1 + 30},${y1} ${x2 - 30},${y2} ${x2},${y2}`,
+    pointAt: progress => {
+      const t = Math.max(0, Math.min(1, progress)); const u = 1 - t;
+      return { x: u * u * u * x1 + 3 * u * u * t * (x1 + 30) + 3 * u * t * t * (x2 - 30) + t * t * t * x2, y: u * u * u * y1 + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * y2 };
+    } };
 }
 
 export function layout(model: Architecture): Map<string, { x: number; y: number }> {
@@ -40,14 +53,16 @@ export function layout(model: Architecture): Map<string, { x: number; y: number 
 
 export class GraphView {
   readonly node: SVGSVGElement;
+  readonly particles: SvgParticleRenderer;
   private readonly groups = new Map<string, SVGGElement>();
   private readonly captions = new Map<string, SVGTextElement>();
   private readonly edges: { edge: Connection; path: SVGPathElement }[] = [];
+  private readonly geometry = new Map<string, FlowEdge>();
   private selected = '';
   private scale = 1;
   private readonly width: number;
   private readonly height: number;
-  constructor(model: Architecture, select: (id: string) => void) {
+  constructor(model: Architecture, select: (id: string) => void, flowChanged?: (status: ParticleStatus) => void) {
     const positions = layout(model); const all = [...positions.values()];
     const minX = Math.min(0, ...all.map(point => point.x)); const minY = Math.min(0, ...all.map(point => point.y));
     this.width = Math.max(600, ...all.map(point => point.x - minX + 220)); this.height = Math.max(300, ...all.map(point => point.y - minY + 112));
@@ -56,8 +71,8 @@ export class GraphView {
     const defs = svg('defs'); const marker = svg('marker', { id: 'psim-arrow', markerWidth: 8, markerHeight: 8, refX: 7, refY: 4, orient: 'auto' }); marker.append(svg('path', { d: 'M0 0 L8 4 L0 8 Z', fill: 'currentColor' })); defs.append(marker); this.node.append(defs);
     for (const edge of connections(model)) {
       const from = positions.get(edge.from)!; const to = positions.get(edge.to)!;
-      const x1 = from.x + 190; const y1 = from.y + 38; const x2 = to.x; const y2 = to.y + 38;
-      const path = svg('path', { d: `M${x1},${y1} C${x1 + 30},${y1} ${x2 - 30},${y2} ${x2},${y2}`, class: edge.async ? 'edge edge-async' : 'edge', 'marker-end': 'url(#psim-arrow)' });
+      const geometry = connectionGeometry(edge, from, to); this.geometry.set(edge.visualizationId, geometry);
+      const path = svg('path', { d: geometry.d, class: edge.async ? 'edge edge-async' : 'edge', 'marker-end': 'url(#psim-arrow)', 'data-visualization-id': edge.visualizationId });
       path.append(svg('title', {}, `${edge.from} → ${edge.to}: ${edge.label}`)); this.node.append(path); this.edges.push({ edge, path });
     }
     const components = [...model.components].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
@@ -86,6 +101,8 @@ export class GraphView {
       group.addEventListener('keyup', event => { if (event.key === ' ') { event.preventDefault(); activate(); } });
       this.node.append(group, caption); this.groups.set(component.id, group);
     });
+    const layer = svg('g', { class: 'flow-particles', 'aria-hidden': 'true', 'pointer-events': 'none' }); this.node.append(layer);
+    this.particles = new SvgParticleRenderer(layer, id => this.geometry.get(id), flowChanged);
   }
   select(id: string): void {
     this.selected = id;
@@ -95,4 +112,5 @@ export class GraphView {
   snapshot(snapshot: SimulationSnapshot): void { for (const component of snapshot.components) { const text = this.captions.get(component.componentId); if (text) text.textContent = `active ${component.active} · waiting ${component.queued}`; } }
   zoom(factor: number): void { this.scale = Math.max(0.25, Math.min(2, this.scale * factor)); this.node.setAttribute('width', String(this.width * this.scale)); this.node.setAttribute('height', String(this.height * this.scale)); }
   get selectedId(): string { return this.selected; }
+  dispose(): void { this.particles.dispose(); this.geometry.clear(); }
 }

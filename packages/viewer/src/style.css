@@ -65,6 +65,12 @@ legend { font-weight: 600; padding: 0; margin-block-end: 0.5rem; }
 .edge { fill: none; stroke: #78889c; stroke-width: 1.3; color: #78889c; }
 .edge-async { stroke-dasharray: 6 4; }
 .edge-selected { stroke: #244fc1; stroke-width: 2.5; }
+.flow-note { font-size: 0.82rem; color: #465a70; min-block-size: 2.5rem; }
+.flow-particle { visibility: hidden; pointer-events: none; fill: #244fc1; stroke: white; stroke-width: 1; }
+.flow-return { fill: white; stroke: #244fc1; stroke-width: 1.8; }
+.flow-delivery { fill: #6b35a7; }
+.flow-failure { fill: none; stroke: #9e3617; stroke-width: 2; }
+@media (prefers-reduced-motion: no-preference) { .flow-particle { visibility: visible; } }
 .results-panel { margin-block-start: 1rem; }
 .result-scope { margin-block-end: 1rem; }
 .result-status { font-weight: 600; }

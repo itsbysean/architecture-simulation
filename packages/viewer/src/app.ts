@@ -8,6 +8,8 @@ import { GraphView, kindLabels } from './graph';
 import { DraftModel, valueAt } from './model';
 import { ResultsView } from './results-view';
 import type { ViewerState, WorkerResponse } from './protocol';
+import type { VisualizationReceipt } from './visualization-transport';
+import type { ParticleStatus } from './particle-renderer';
 
 export interface Integrity { text: string; fileHash: string; modelHash: string }
 const stateLabels: Record<ViewerState, string> = { loading: 'Starting Worker…', ready: 'Ready', running: 'Running', pausing: 'Pausing…', paused: 'Paused', stopping: 'Stopping…', completed: 'Completed', cancelled: 'Cancelled — partial results', 'limit-exceeded': 'Limit reached — partial results', error: 'Worker error — simulation unavailable' };
@@ -21,6 +23,8 @@ export class Viewer {
   private selected: string;
   private workload = 0;
   private hasRun = false;
+  private disposed = false;
+  private previewEnabled = false;
   private importing = false;
   private importGeneration = 0;
   private currentText: string;
@@ -35,6 +39,7 @@ export class Viewer {
   private readonly parameters = element('section', undefined, 'parameters-panel');
   private readonly inspector = element('aside', undefined, 'inspector-panel');
   private readonly diagram = element('div', undefined, 'diagram-scroll');
+  private readonly flowNote = element('p', 'Edge replay starts after calculation.', 'flow-note');
   private readonly workloadSelect = element('select');
   private readonly componentSelect = element('select');
   private readonly flowSelect = element('select');
@@ -48,12 +53,13 @@ export class Viewer {
   private readonly exportModel = button('Export architecture JSON', () => this.exportArchitecture());
   private readonly exportResults = button('Export results JSON', () => { if (this.result) download('results.json', canonicalJson(this.result)); });
   private readonly run = button('Run', () => {
-    if (this.pending()) return;
+    if (this.disposed || this.pending()) return;
+    this.graph.particles.reset(); this.previewEnabled = true;
     this.hasRun = true; this.result = undefined; this.results.clear(); this.controller.run();
   }, 'primary');
   private readonly pause = button('Pause', () => this.controller.pause());
   private readonly resume = button('Resume', () => this.controller.resume());
-  private readonly stop = button('Stop', () => this.controller.cancel());
+  private readonly stop = button('Stop', () => { this.previewEnabled = false; this.graph.particles.stop(); this.controller.cancel(); });
 
   constructor(private readonly root: HTMLElement, input: unknown, workerSource: string, integrity?: Integrity) {
     if (integrity) {
@@ -62,10 +68,14 @@ export class Viewer {
     }
     this.draft = new DraftModel(input); this.selected = this.draft.model.components[0].id;
     this.originalText = integrity?.text ?? canonicalJson(this.draft.original); this.currentText = this.originalText;
-    this.controller = new WorkerController(workerSource, (state, message) => this.workerUpdate(state, message));
+    this.controller = new WorkerController(workerSource, (state, message) => this.workerUpdate(state, message), undefined, receipt => this.visualizationUpdate(receipt));
     this.build(); this.renderModel(); this.controller.configure(this.draft.model);
   }
-  dispose(): void { this.controller.dispose(); }
+  dispose(): void {
+    if (this.disposed) return;
+    this.disposed = true; this.importGeneration++; this.graph.dispose(); this.controller.dispose();
+    this.root.querySelectorAll<HTMLButtonElement | HTMLInputElement | HTMLSelectElement>('button,input,select').forEach(control => { control.disabled = true; });
+  }
   private pending(): boolean { return Boolean(this.parameterForm?.dirty || this.componentForm?.dirty); }
   private announce(text: string): void { if (this.notice.textContent !== text) this.notice.textContent = text; }
   private build(): void {
@@ -103,7 +113,8 @@ export class Viewer {
     const zoom = element('div', undefined, 'diagram-controls');
     zoom.append(button('Zoom out', () => this.graph.zoom(0.8)), button('Zoom in', () => this.graph.zoom(1.25)), button('Pan left', () => this.diagram.scrollBy({ left: -200 })), button('Pan right', () => this.diagram.scrollBy({ left: 200 })), button('Pan up', () => this.diagram.scrollBy({ top: -150 })), button('Pan down', () => this.diagram.scrollBy({ top: 150 })));
     this.diagram.setAttribute('aria-labelledby', diagramTitle.id); this.diagram.tabIndex = 0; this.diagram.setAttribute('role', 'group');
-    central.append(diagramTitle, zoom, element('p', 'Solid: synchronous call or publish acknowledgement. Dashed: asynchronous delivery. Select a node with click, Enter, or Space.', 'diagram-legend'), this.diagram);
+    this.flowNote.id = 'flow-replay';
+    central.append(diagramTitle, zoom, element('p', 'Solid: synchronous call or publish acknowledgement. Dashed: asynchronous delivery. Select a node with click, Enter, or Space.', 'diagram-legend'), element('p', 'Filled dots: request/publish. Hollow dots: response/ack. Diamonds: async delivery. X: failed return. Movement is stretched for display, not latency. Metrics and node occupancy show final calculation values during replay. Stop ends the preview.', 'diagram-legend'), this.flowNote, this.diagram);
     this.inspector.append(element('h2', 'Inspector'));
     const componentLabel = element('label', 'Component'); this.componentSelect.id = 'component-select'; componentLabel.htmlFor = this.componentSelect.id;
     this.componentSelect.addEventListener('change', () => this.select(this.componentSelect.value));
@@ -120,7 +131,8 @@ export class Viewer {
     this.componentSelect.replaceChildren(); for (const component of [...model.components].sort((a, b) => a.id < b.id ? -1 : 1)) { const option = element('option', `${component.label} (${kindLabels[component.kind]})`); option.value = component.id; this.componentSelect.append(option); }
     this.flowSelect.replaceChildren(); const all = element('option', 'All flows'); all.value = ''; this.flowSelect.append(all);
     for (const flow of model.flows) { const option = element('option', flow.id); option.value = flow.id; this.flowSelect.append(option); }
-    this.graph = new GraphView(model, id => this.select(id)); this.diagram.replaceChildren(this.graph.node); this.graph.select(this.selected);
+    this.graph?.dispose(); this.previewEnabled = false;
+    this.graph = new GraphView(model, id => this.select(id), status => this.flowUpdate(status)); this.diagram.replaceChildren(this.graph.node); this.graph.select(this.selected);
     this.sourceNotes.replaceChildren();
     const sources = element('ul');
     for (const source of model.sources.slice(0, 50)) sources.append(element('li', source.kind === 'repository' ? `${source.repoAlias}/${source.path} · lines ${source.startLine ?? '?'}–${source.endLine ?? '?'} · revision ${source.revision ?? 'unavailable'} · SHA-256 ${source.contentHash}` : `${source.kind}: ${source.statement}`));
@@ -209,18 +221,20 @@ export class Viewer {
   }
   private reset(): void {
     this.importGeneration++; this.importing = false;
+    this.previewEnabled = false; this.graph.particles.reset();
     this.hasRun = false; this.result = undefined; this.results.clear(); this.progress.value = 0;
     this.renderParameters(); this.renderInspector(); this.controller.reset(); this.announce('Simulation reset with the current draft and seed.');
   }
   private updateControls(): void {
     const state = this.controller.state;
     this.run.disabled = this.importing || this.pending() || !['ready', 'completed', 'cancelled', 'limit-exceeded', 'stopping'].includes(state);
-    this.pause.disabled = state !== 'running'; this.resume.disabled = state !== 'paused'; this.stop.disabled = !['running', 'pausing', 'paused'].includes(state);
+    this.pause.disabled = state !== 'running'; this.resume.disabled = state !== 'paused'; this.stop.disabled = !['running', 'pausing', 'paused'].includes(state) && this.graph?.particles.status.state !== 'playing';
     this.exportModel.disabled = this.importing || this.pending(); this.exportResults.disabled = !this.result;
     this.importInput.disabled = this.hasRun || this.importing; this.parameterForm?.lock(this.hasRun || this.importing); this.componentForm?.lock(this.hasRun || this.importing);
     this.workloadSelect.disabled = this.hasRun || this.importing;
   }
   private workerUpdate(state: ViewerState, message?: WorkerResponse): void {
+    if (this.disposed) return;
     const unfinished = message?.type === 'COMPLETED' && (message.result.http.unfinished > 0 || message.result.e2e.unfinished > 0);
     const label = unfinished && state === 'completed' ? 'Drain ended — unfinished work remains' : stateLabels[state]; if (this.status.textContent !== label) this.status.textContent = label;
     this.status.dataset['state'] = state;
@@ -228,6 +242,31 @@ export class Viewer {
     if (message?.type === 'SNAPSHOT' || message?.type === 'PAUSED') this.graph.snapshot(message.snapshot);
     if (message?.type === 'COMPLETED' || message?.type === 'CANCELLED') { this.result = message.result; this.results.set(message.result); this.graph.snapshot(message.result.snapshots.at(-1)!); this.progress.value = message.result.status === 'completed' ? 1 : this.progress.value; }
     if (state === 'error') this.announce(message?.type === 'ERROR' ? this.diagnostics(message.diagnostics) : 'A Web Worker could not start. Simulation requires Web Worker support.');
+    this.updateControls();
+  }
+  private visualizationUpdate(receipt: VisualizationReceipt): void {
+    if (this.disposed || !this.graph) return;
+    if (receipt.status === 'ready') {
+      try {
+        if (receipt.data.modelHash !== this.draft.hash) throw new Error('Stale replay model.');
+        this.graph.particles.load(receipt.data, this.previewEnabled);
+        if (!this.previewEnabled) this.graph.particles.stop();
+      } catch { this.graph.particles.reset(); this.flowNote.textContent = 'Edge replay unavailable. Final Metrics remain available.'; }
+    } else {
+      this.graph.particles.reset();
+      if (receipt.status === 'receiving') this.flowNote.textContent = 'Preparing sampled edge replay. Final Metrics are ready.';
+      if (receipt.status === 'unavailable') this.flowNote.textContent = 'Edge replay unavailable. Final Metrics remain available.';
+    }
+  }
+  private flowUpdate(status: ParticleStatus): void {
+    if (this.disposed) return;
+    const coverage = status.timeline?.coverage;
+    const omitted = coverage ? coverage.gappedCues + coverage.capOmissions + coverage.invalidCues : 0;
+    const partial = Boolean(coverage && (coverage.sourceOmittedEvents || omitted || coverage.invalidRoots || status.geometryFaults));
+    this.flowNote.dataset['state'] = status.state; this.flowNote.dataset['active'] = String(status.active); this.flowNote.dataset['pooled'] = String(status.pooled);
+    this.flowNote.dataset['virtualUs'] = String(status.frame?.timeUs ?? 0); this.flowNote.dataset['presentationMs'] = String(status.frame?.presentationMs ?? 0);
+    this.flowNote.dataset['omittedCues'] = String(omitted);
+    this.flowNote.textContent = status.reducedMotion ? 'Motion reduced. Final Metrics remain available.' : status.timeline ? `Edge replay ${status.state} · virtual ${((status.frame?.timeUs ?? 0) / 1000).toFixed(1)} ms · ${status.active} active ${status.active === 1 ? 'particle' : 'particles'}. ${partial ? 'Partial display coverage; Metrics include all work.' : 'Observed, sampled event cues.'}` : 'Edge replay starts after calculation.';
     this.updateControls();
   }
   private diagnostics(items: Diagnostic[]): string { return items.slice(0, 3).map(item => `${item.path || '/'}: ${item.message}`).join(' '); }

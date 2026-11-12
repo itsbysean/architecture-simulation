@@ -1,10 +1,10 @@
 # M9 — Request Flow Visualization & MVP Completion
 
-Date: 2026-11-12. Status: Task01–02 complete; Task03–07 pending. [Task01 research](RESEARCH.md) records the original source findings; [Task02 research/plan](TASK02.md), [implemented contract](../contracts/visualization-v1.md) and [verification](../verification/M9-TASK02.md) record the next stage. [Task01 evidence](../verification/M9-TASK01.md) remains unchanged.
+Date: 2026-11-12. Status: Task01–03 complete; Task04–07 pending. [Task01 research](RESEARCH.md) records the original source findings; [Task02 research/plan](TASK02.md), [implemented contract](../contracts/visualization-v1.md) and [verification](../verification/M9-TASK02.md) record the next stage. [Task01 evidence](../verification/M9-TASK01.md) remains unchanged.
 
 ## Scope and invariants
 
-Restore the original MVP request-flow particles in the Minimal Light Viewer. M8 technical results are accepted. Final product acceptance and Release readiness remain on hold until Task07. Task01 restored requirements; Task02 implements observations, bounded collection and transport only. The remaining Task03–07 design below is a recommended, reversible plan, not a claim that particles or their performance targets already pass.
+Restore the original MVP request-flow particles in the Minimal Light Viewer. M8 technical results are accepted. Final product acceptance and Release readiness remain on hold until Task07. Task01 restored requirements; Task02 implements observations, bounded collection and transport; Task03 implements [bounded edge particles](../contracts/particle-renderer.md). The remaining Task04–07 design below is a recommended, reversible plan, not a claim that particles or their performance targets already pass.
 
 Keep TypeScript, SVG, CSS, the pure DES core, the classic Blob Worker, standalone offline HTML, strict CSP, and single-mjs Skill packaging. Do not add an animation framework, new simulated latency, real network traffic, retries, Kafka features, or unlimited continuous workloads. Preserve all approved M8 JSON/HTML pairs and historical verification records.
 
@@ -30,7 +30,7 @@ Task02 specifies [visualization contract 1.0.0](../contracts/visualization-v1.md
 
 ## Event-to-display meaning
 
-Names here are semantic requirements, not implemented wire types. Every record needs virtual `timeUs`, a stable observation ordinal, applicable root/call/message IDs, component/edge IDs, and outcome/reason. Its envelope supplies run/model identity. Message records also carry subscription, partition, and replica when applicable. Step IDs alone may be ambiguous across flows: use a qualified edge/call identity.
+Names here describe semantics; the implemented wire types are in the contract. Every record needs virtual `timeUs`, a stable observation ordinal, applicable root/call/message IDs, component/edge IDs, and outcome/reason. Its envelope supplies run/model identity. Message records also carry subscription, partition, and replica when applicable. Model IDs are globally unique under the current validator; use the existing flow-qualified visualization edge identity to match the wire contract.
 
 | Authoritative observation | Display meaning | Required distinction |
 | --- | --- | --- |
@@ -53,7 +53,7 @@ Use shape, direction, text, and a legend in addition to color. Inspector exposes
 1. **Virtual time:** integer microseconds from the DES. All displayed latency values and canonical Metrics use these timestamps. Equal-time observations keep their ordinal/causal order.
 2. **Presentation time:** monotonic frame timestamps drive a view-only playback cursor. Initial Speed choices are 0.25×, 0.5×, 1×, 2×, and 4×; 1× maps virtual intervals to equal wall intervals before visual staging. Speed does not alter engine batching, simulated duration, or any model field.
 
-Recommend 120ms edge movement for an instantaneous transfer cue. This is presentation staging, not an added virtual duration. Hold the virtual cursor while showing an instantaneous causal stage; stage unrelated moves together within the particle cap. Queue/processing intervals follow their actual virtual start/end at the selected speed. Separate these intervals from transfer staging. Task03 must specify and test the exact monotonic mapping, including same-time causal chains and speed changes; no renderer-specific timing may enter display records or calculation results.
+Recommend 120ms edge movement for an instantaneous transfer cue. This is presentation staging, not an added virtual duration. Hold the virtual cursor while showing an instantaneous causal stage; stage unrelated moves together within the particle cap. Queue/processing intervals follow their actual virtual start/end at the selected speed. Separate these intervals from transfer staging. Task03 specifies and tests the base monotonic mapping, including same-time causal chains. Task05 adds speed changes to that mapping. No renderer-specific timing may enter display records or calculation results.
 
 Show a persistent explanation: **“Event replay; movement may be stretched. Latency uses simulation time.”** Show the virtual cursor and the last aggregate frame's `asOfUs`/ordinal. Counters at a retained frame are exact, not scaled from particle counts. Between frames hold the last exact values and label their time; do not interpolate integer counts or imply they describe a later particle stage. Final Metrics remain labelled final calculation results, separate from replay counters. When frame coverage is unavailable, show exact final Metrics or the last known frame with its time and a coverage warning.
 
@@ -153,4 +153,4 @@ Use a single timestamp-driven requestAnimationFrame loop; cache SVG geometry and
 
 ## Delivery boundary
 
-Use a feature branch for each reviewable implementation stage and preserve local-main delivery practice. Task01 ended after documents and verification; Task02 ends after contract/collector/transport verification and local-main merge. Task03–07 require a later execution. No new component, broker behavior, DES scheduling, approval semantics or approved artifact is changed by these tasks.
+Use a feature branch for each reviewable implementation stage and preserve local-main delivery practice. Task01 ended after documents and verification; Task02 ends after contract/collector/transport verification and local-main merge. Task03 ends after bounded SVG replay verification and local-main merge. Task04–07 require a later execution. No new component, broker behavior, DES scheduling, approval semantics or approved artifact is changed by these tasks.
