@@ -2,7 +2,7 @@
 
 Date: 2026-11-12. Scope: HANDOVER M1–M8 and Sections14/16. Future phases are excluded. Implementation and passing automated checks are committed locally. Actual host approval remains a separate acceptance step. Remote push, publication, deployment, and CI execution were not requested or observed.
 
-**Overall: pending actual user approval and revision reapproval in M8-Task03.** Automated and distribution checks pass. This audit must not be described as full MVP completion yet.
+**Overall: v1 approval/publication verified; pending separate v2 reapproval in M8-Task03.** Automated and distribution checks pass. This audit must not be described as full MVP completion yet.
 
 ## Task audit
 
@@ -43,17 +43,17 @@ Date: 2026-11-12. Scope: HANDOVER M1–M8 and Sections14/16. Future phases are e
 | M7-Task04 | PASS | Single executable, embedded assets/notices, metafile/runtime/link/inventory checks |
 | M7-Task05 | PASS | Two clean byte-identical builds; intentional stale-distribution rejection; copied runtime |
 | M7-Task06 | PASS | Official skills1.8.1 one-candidate discovery, copy/link installed paths and Node-only CLI |
-| M8-Task01 | AUTOMATED PASS | 45 browser cases; install→publish→delete installation→offline Worker/export; real host approval still pending |
+| M8-Task01 | PASS | 45 browser cases plus actual approved v1 publication and nine standalone artifact/browser checks |
 | M8-Task02 | PASS | 24 generated twelve-kind scenarios, set reversal, batch/pause replay, four runtime seeds |
-| M8-Task03 | PENDING | Prompt-only/multiple-repository/missing/conflict/malicious cases observed; actual approval and v2 reapproval pending |
+| M8-Task03 | PENDING V2 APPROVAL | Actual v1 approval/publication observed; changed v2 draft rejected from publication and submitted for separate reapproval |
 | M8-Task04 | PENDING FINAL SIGN-OFF | Performance/security/distribution evidence passes; final docs/main completion follows host approval |
 
 ## Section14 E2E audit
 
 | Scenario | Status | Evidence |
 | --- | --- | --- |
-| E2E-01 | PENDING HOST APPROVAL | Official installation and automated approved publication pass; actual prompt model approval pending |
-| E2E-02 | PENDING HOST APPROVAL | Two explicit aliases, six unchanged source hashes, unresolved connection/boundary surfaced; no target execution |
+| E2E-01 | PASS | Actual user approved the prompt model/output; JSON/HTML pair generated, embedded bytes and hash verified |
+| E2E-02 | PASS | Two explicit aliases, six unchanged source hashes; user accepted the proposed connection/boundary assumption; no target execution |
 | E2E-03 | PASS | Hand-calculated10ms path; CLI/Worker/source replay |
 | E2E-04 | PASS | Cache bounds, three storage kinds, External/LB, all twelve-kind installed replay |
 | E2E-05 | PASS | Queue ack/E2E/backlog cases and host draft HTTP3ms versus E2E waiting |
@@ -72,6 +72,8 @@ Date: 2026-11-12. Scope: HANDOVER M1–M8 and Sections14/16. Future phases are e
 
 Local environment is [recorded](m8-environment.json). Unit264 and integration52 tests pass on both Node24 and Node26, including two real publisher processes. Three-browser45 cases pass. Clean copied checkout passed cached offline frozen install, lint, typecheck, unit264, integration52, build, verify:skill, and test:install. The offline install cache was prepared first; an initial missing metadata attempt was a development cache issue. Timing evidence uses the main checkout on the same recorded host, with no runtime semantic change.
 
+After actual v1 approval, [the approved-artifact verifier](HOST-V1-VERIFICATION.md) passed nine cases across Chromium/Firefox/WebKit for two published v1 models and the unapproved v2 draft. It checked every Inspector numeric field, displayed HTTP/E2E and broker metrics, exact exports, CLI/Worker/Reset replay, and v1 file hashes. An independent Python integer calendar matched the Queue counts, time areas and percentiles, including a separate zero-drain diagnostic with102 unfinished E2E roots. Continuous request animation is excluded by HANDOVER9.1; aggregate progress/captions were verified. WebKit screenshot-helper CSP injection is documented separately; app execution passes without screenshots and CSP remains enforced.
+
 Official skills CLI1.8.1 reports one candidate. Copied and linked paths are recorded in [the current installation report](m8-installation.json); the M7 report remains historical evidence. Its Node network APIs were denied during local installation/runtime checks and telemetry was disabled. Browser contexts were offline; tests recorded attempted HTTP/WS and external file requests. No operating-system sandbox claim is made for the AI host.
 
 Reference engine:100000 roots,510010 events,125.4ms,31.4MiB extra RSS; long backlog:99999 roots,183.2ms,162.2MiB, all retained task references released after result. See [performance](m8-performance.json). These measure pSim's implementation, not a modeled real architecture. One fresh process per case, no warm-up, one repetition, module loading excluded.
@@ -82,9 +84,9 @@ Publication uses private owned roots and cooperative locks. Node path APIs canno
 
 ## Section16 completion checklist
 
-- [ ] Every M1–M8 task accepted: actual approval/reapproval remains.
+- [ ] Every M1–M8 task accepted: separate v2 reapproval remains.
 - [x] Twelve kinds, three traffic types, three distributions agree across schema/engine/UI/fixtures.
-- [ ] Actual host read-only analysis/interview/user approval: analysis/interview pass; approval pending.
+- [x] Actual host read-only analysis/interview/user approval: v1 approval and immutable publication verified.
 - [x] Separate HTTP/E2E, failure/unfinished, backlog/in-flight.
 - [x] Canonical Node/three-browser replay with pause/batch/seed variations.
 - [x] Moved single HTML file:// offline run/import/export.

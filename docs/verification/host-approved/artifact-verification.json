@@ -1,0 +1,794 @@
+{
+  "node": "v24.22.1",
+  "cliSha256": "f74a2da927af2b591fe92128dc51fb396ddb94d3403a43a720a9b0953de5c50b",
+  "cases": [
+    {
+      "name": "prompt-v1",
+      "modelHash": "8539a10e817242346fb3e88e4ffc838288310c051e541d78878e6f30b0040aee",
+      "reviewStatus": "approved",
+      "approvedInputEqualsEmbeddedBytes": true,
+      "htmlRebuildByteIdentical": true,
+      "resultSha256": "0854050d4cdf48eaeacb54b6ee1e1601f2ba49a6e55b10db3a2856f80e7653c6",
+      "resultReplayByteIdentical": true,
+      "runtimes": [
+        "v24.22.1",
+        "Node26"
+      ],
+      "http": {
+        "arrivalInterval": {
+          "endUs": 997500,
+          "perSecond": 79.19799498746868,
+          "startUs": 0,
+          "succeeded": 79
+        },
+        "drainInterval": {
+          "endUs": 1000000,
+          "perSecond": null,
+          "startUs": 1000000,
+          "succeeded": 0
+        },
+        "failed": 0,
+        "failedLatency": {
+          "count": 0,
+          "maxUs": null,
+          "p50Us": null,
+          "p95Us": null,
+          "p99Us": null,
+          "sumUs": "0"
+        },
+        "failureRate": 0,
+        "offered": 79,
+        "succeeded": 79,
+        "successLatency": {
+          "count": 79,
+          "maxUs": 10000,
+          "p50Us": 10000,
+          "p95Us": 10000,
+          "p99Us": 10000,
+          "sumUs": "790000"
+        },
+        "unfinished": 0,
+        "unfinishedRatio": 0
+      },
+      "e2e": {
+        "arrivalInterval": {
+          "endUs": 997500,
+          "perSecond": 79.19799498746868,
+          "startUs": 0,
+          "succeeded": 79
+        },
+        "drainInterval": {
+          "endUs": 1000000,
+          "perSecond": null,
+          "startUs": 1000000,
+          "succeeded": 0
+        },
+        "failed": 0,
+        "failedLatency": {
+          "count": 0,
+          "maxUs": null,
+          "p50Us": null,
+          "p95Us": null,
+          "p99Us": null,
+          "sumUs": "0"
+        },
+        "failureRate": 0,
+        "offered": 79,
+        "succeeded": 79,
+        "successLatency": {
+          "count": 79,
+          "maxUs": 10000,
+          "p50Us": 10000,
+          "p95Us": 10000,
+          "p99Us": 10000,
+          "sumUs": "790000"
+        },
+        "unfinished": 0,
+        "unfinishedRatio": 0
+      },
+      "messages": {
+        "acceptedCopies": 0,
+        "completedCopies": 0,
+        "failedCopies": 0,
+        "inFlightCopies": 0,
+        "publishAttempts": 0,
+        "queuedCopies": 0,
+        "rejectedPublishes": 0
+      },
+      "brokers": []
+    },
+    {
+      "name": "repository-v1",
+      "modelHash": "ee86740b1f4887499e95d1279299b90ad86bbd18a88f45bdeaa9e5d78c5d09d6",
+      "reviewStatus": "approved",
+      "approvedInputEqualsEmbeddedBytes": true,
+      "htmlRebuildByteIdentical": true,
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "resultReplayByteIdentical": true,
+      "runtimes": [
+        "v24.22.1",
+        "Node26"
+      ],
+      "http": {
+        "arrivalInterval": {
+          "endUs": 1000000,
+          "perSecond": 99,
+          "startUs": 0,
+          "succeeded": 99
+        },
+        "drainInterval": {
+          "endUs": 2488000,
+          "perSecond": 0,
+          "startUs": 1000000,
+          "succeeded": 0
+        },
+        "failed": 0,
+        "failedLatency": {
+          "count": 0,
+          "maxUs": null,
+          "p50Us": null,
+          "p95Us": null,
+          "p99Us": null,
+          "sumUs": "0"
+        },
+        "failureRate": 0,
+        "offered": 99,
+        "succeeded": 99,
+        "successLatency": {
+          "count": 99,
+          "maxUs": 3000,
+          "p50Us": 3000,
+          "p95Us": 3000,
+          "p99Us": 3000,
+          "sumUs": "297000"
+        },
+        "unfinished": 0,
+        "unfinishedRatio": 0
+      },
+      "e2e": {
+        "arrivalInterval": {
+          "endUs": 1000000,
+          "perSecond": 39,
+          "startUs": 0,
+          "succeeded": 39
+        },
+        "drainInterval": {
+          "endUs": 2488000,
+          "perSecond": 40.32258064516129,
+          "startUs": 1000000,
+          "succeeded": 60
+        },
+        "failed": 0,
+        "failedLatency": {
+          "count": 0,
+          "maxUs": null,
+          "p50Us": null,
+          "p95Us": null,
+          "p99Us": null,
+          "sumUs": "0"
+        },
+        "failureRate": 0,
+        "offered": 99,
+        "succeeded": 99,
+        "successLatency": {
+          "count": 99,
+          "maxUs": 1498000,
+          "p50Us": 763000,
+          "p95Us": 1438000,
+          "p99Us": 1498000,
+          "sumUs": "75537000"
+        },
+        "unfinished": 0,
+        "unfinishedRatio": 0
+      },
+      "messages": {
+        "acceptedCopies": 99,
+        "completedCopies": 99,
+        "failedCopies": 0,
+        "inFlightCopies": 0,
+        "publishAttempts": 99,
+        "queuedCopies": 0,
+        "rejectedPublishes": 0
+      },
+      "brokers": [
+        {
+          "acceptedCopies": 99,
+          "backlogAreaUs": "72864000",
+          "completedCopies": 99,
+          "componentId": "order_queue",
+          "failedCopies": 0,
+          "inFlightAreaUs": "2475000",
+          "inFlightCopies": 0,
+          "lag": 0,
+          "maxBacklog": 59,
+          "meanBacklog": 29.286173633440516,
+          "publishAttempts": 99,
+          "queuedCopies": 0,
+          "rejectedPublishes": 0
+        }
+      ]
+    },
+    {
+      "name": "repository-v2",
+      "modelHash": "12bc56404b8506757ed58692dc8355a21135b41b98c8eef316ec76040e46c5e1",
+      "reviewStatus": "draft",
+      "approvedInputEqualsEmbeddedBytes": true,
+      "htmlRebuildByteIdentical": true,
+      "resultSha256": "4b5e42ab628366d81bdc10d4383763382f76601f6d520af1718efa40a2743ba3",
+      "resultReplayByteIdentical": true,
+      "runtimes": [
+        "v24.22.1",
+        "Node26"
+      ],
+      "http": {
+        "arrivalInterval": {
+          "endUs": 1000000,
+          "perSecond": 180,
+          "startUs": 0,
+          "succeeded": 180
+        },
+        "drainInterval": {
+          "endUs": 2263000,
+          "perSecond": 0,
+          "startUs": 1000000,
+          "succeeded": 0
+        },
+        "failed": 19,
+        "failedLatency": {
+          "count": 19,
+          "maxUs": 2000,
+          "p50Us": 2000,
+          "p95Us": 2000,
+          "p99Us": 2000,
+          "sumUs": "38000"
+        },
+        "failureRate": 0.09547738693467336,
+        "offered": 199,
+        "succeeded": 180,
+        "successLatency": {
+          "count": 180,
+          "maxUs": 3000,
+          "p50Us": 3000,
+          "p95Us": 3000,
+          "p99Us": 3000,
+          "sumUs": "540000"
+        },
+        "unfinished": 0,
+        "unfinishedRatio": 0
+      },
+      "e2e": {
+        "arrivalInterval": {
+          "endUs": 1000000,
+          "perSecond": 78,
+          "startUs": 0,
+          "succeeded": 78
+        },
+        "drainInterval": {
+          "endUs": 2263000,
+          "perSecond": 80.76009501187649,
+          "startUs": 1000000,
+          "succeeded": 102
+        },
+        "failed": 19,
+        "failedLatency": {
+          "count": 19,
+          "maxUs": 2000,
+          "p50Us": 2000,
+          "p95Us": 2000,
+          "p99Us": 2000,
+          "sumUs": "38000"
+        },
+        "failureRate": 0.09547738693467336,
+        "offered": 199,
+        "succeeded": 180,
+        "successLatency": {
+          "count": 180,
+          "maxUs": 1273000,
+          "p50Us": 688000,
+          "p95Us": 1273000,
+          "p99Us": 1273000,
+          "sumUs": "124560000"
+        },
+        "unfinished": 0,
+        "unfinishedRatio": 0
+      },
+      "messages": {
+        "acceptedCopies": 180,
+        "completedCopies": 180,
+        "failedCopies": 0,
+        "inFlightCopies": 0,
+        "publishAttempts": 199,
+        "queuedCopies": 0,
+        "rejectedPublishes": 19
+      },
+      "brokers": [
+        {
+          "acceptedCopies": 180,
+          "backlogAreaUs": "119700000",
+          "completedCopies": 180,
+          "componentId": "order_queue",
+          "failedCopies": 0,
+          "inFlightAreaUs": "4500000",
+          "inFlightCopies": 0,
+          "lag": 0,
+          "maxBacklog": 100,
+          "meanBacklog": 52.894387980556786,
+          "publishAttempts": 199,
+          "queuedCopies": 0,
+          "rejectedPublishes": 19
+        }
+      ]
+    }
+  ],
+  "browsers": [
+    {
+      "browser": "chromium",
+      "browserVersion": "158.0.8127.18",
+      "model": "prompt-v1",
+      "readyMs": 115,
+      "offline": true,
+      "movedHtmlAlone": true,
+      "externalRequests": [],
+      "consoleErrors": [],
+      "inspectorMatchesEveryComponent": true,
+      "uiMetrics": {
+        "http": {
+          "Offered": 79,
+          "Succeeded": 79,
+          "Failed": 0,
+          "Unfinished": 0,
+          "Success p50": "10 ms",
+          "Success p95": "10 ms"
+        },
+        "e2e": {
+          "Offered": 79,
+          "Succeeded": 79,
+          "Failed": 0,
+          "Unfinished": 0,
+          "Success p50": "10 ms",
+          "Success p95": "10 ms"
+        }
+      },
+      "uiMessageCountersAndBrokerTableMatch": true,
+      "exactModelExport": true,
+      "workerResultMatchesCli": true,
+      "resetReplayMatchesCli": true,
+      "screenshotCaptured": true,
+      "screenshotLimitation": null,
+      "visualUpdates": {
+        "states": [
+          "running",
+          "completed"
+        ],
+        "progress": [
+          1
+        ],
+        "captionUpdates": 3,
+        "activeWebAnimations": 0
+      },
+      "animationScope": "No continuous request animation by HANDOVER 9.1; aggregate state/progress updates verified."
+    },
+    {
+      "browser": "chromium",
+      "browserVersion": "158.0.8127.18",
+      "model": "repository-v1",
+      "readyMs": 48,
+      "offline": true,
+      "movedHtmlAlone": true,
+      "externalRequests": [],
+      "consoleErrors": [],
+      "inspectorMatchesEveryComponent": true,
+      "uiMetrics": {
+        "http": {
+          "Offered": 99,
+          "Succeeded": 99,
+          "Failed": 0,
+          "Unfinished": 0,
+          "Success p50": "3 ms",
+          "Success p95": "3 ms"
+        },
+        "e2e": {
+          "Offered": 99,
+          "Succeeded": 99,
+          "Failed": 0,
+          "Unfinished": 0,
+          "Success p50": "763 ms",
+          "Success p95": "1438 ms"
+        }
+      },
+      "uiMessageCountersAndBrokerTableMatch": true,
+      "exactModelExport": true,
+      "workerResultMatchesCli": true,
+      "resetReplayMatchesCli": true,
+      "screenshotCaptured": true,
+      "screenshotLimitation": null,
+      "visualUpdates": {
+        "states": [
+          "running",
+          "completed"
+        ],
+        "progress": [
+          1
+        ],
+        "captionUpdates": 4,
+        "activeWebAnimations": 0
+      },
+      "animationScope": "No continuous request animation by HANDOVER 9.1; aggregate state/progress updates verified."
+    },
+    {
+      "browser": "chromium",
+      "browserVersion": "158.0.8127.18",
+      "model": "repository-v2",
+      "readyMs": 50,
+      "offline": true,
+      "movedHtmlAlone": true,
+      "externalRequests": [],
+      "consoleErrors": [],
+      "inspectorMatchesEveryComponent": true,
+      "uiMetrics": {
+        "http": {
+          "Offered": 199,
+          "Succeeded": 180,
+          "Failed": 19,
+          "Unfinished": 0,
+          "Success p50": "3 ms",
+          "Success p95": "3 ms"
+        },
+        "e2e": {
+          "Offered": 199,
+          "Succeeded": 180,
+          "Failed": 19,
+          "Unfinished": 0,
+          "Success p50": "688 ms",
+          "Success p95": "1273 ms"
+        }
+      },
+      "uiMessageCountersAndBrokerTableMatch": true,
+      "exactModelExport": true,
+      "workerResultMatchesCli": true,
+      "resetReplayMatchesCli": true,
+      "screenshotCaptured": true,
+      "screenshotLimitation": null,
+      "visualUpdates": {
+        "states": [
+          "running",
+          "completed"
+        ],
+        "progress": [
+          1
+        ],
+        "captionUpdates": 4,
+        "activeWebAnimations": 0
+      },
+      "animationScope": "No continuous request animation by HANDOVER 9.1; aggregate state/progress updates verified."
+    },
+    {
+      "browser": "firefox",
+      "browserVersion": "159.0",
+      "model": "prompt-v1",
+      "readyMs": 153,
+      "offline": true,
+      "movedHtmlAlone": true,
+      "externalRequests": [],
+      "consoleErrors": [],
+      "inspectorMatchesEveryComponent": true,
+      "uiMetrics": {
+        "http": {
+          "Offered": 79,
+          "Succeeded": 79,
+          "Failed": 0,
+          "Unfinished": 0,
+          "Success p50": "10 ms",
+          "Success p95": "10 ms"
+        },
+        "e2e": {
+          "Offered": 79,
+          "Succeeded": 79,
+          "Failed": 0,
+          "Unfinished": 0,
+          "Success p50": "10 ms",
+          "Success p95": "10 ms"
+        }
+      },
+      "uiMessageCountersAndBrokerTableMatch": true,
+      "exactModelExport": true,
+      "workerResultMatchesCli": true,
+      "resetReplayMatchesCli": true,
+      "screenshotCaptured": true,
+      "screenshotLimitation": null,
+      "visualUpdates": {
+        "states": [
+          "running",
+          "completed"
+        ],
+        "progress": [
+          1
+        ],
+        "captionUpdates": 3,
+        "activeWebAnimations": 0
+      },
+      "animationScope": "No continuous request animation by HANDOVER 9.1; aggregate state/progress updates verified."
+    },
+    {
+      "browser": "firefox",
+      "browserVersion": "159.0",
+      "model": "repository-v1",
+      "readyMs": 136,
+      "offline": true,
+      "movedHtmlAlone": true,
+      "externalRequests": [],
+      "consoleErrors": [],
+      "inspectorMatchesEveryComponent": true,
+      "uiMetrics": {
+        "http": {
+          "Offered": 99,
+          "Succeeded": 99,
+          "Failed": 0,
+          "Unfinished": 0,
+          "Success p50": "3 ms",
+          "Success p95": "3 ms"
+        },
+        "e2e": {
+          "Offered": 99,
+          "Succeeded": 99,
+          "Failed": 0,
+          "Unfinished": 0,
+          "Success p50": "763 ms",
+          "Success p95": "1438 ms"
+        }
+      },
+      "uiMessageCountersAndBrokerTableMatch": true,
+      "exactModelExport": true,
+      "workerResultMatchesCli": true,
+      "resetReplayMatchesCli": true,
+      "screenshotCaptured": true,
+      "screenshotLimitation": null,
+      "visualUpdates": {
+        "states": [
+          "running",
+          "completed"
+        ],
+        "progress": [
+          1
+        ],
+        "captionUpdates": 4,
+        "activeWebAnimations": 0
+      },
+      "animationScope": "No continuous request animation by HANDOVER 9.1; aggregate state/progress updates verified."
+    },
+    {
+      "browser": "firefox",
+      "browserVersion": "159.0",
+      "model": "repository-v2",
+      "readyMs": 135,
+      "offline": true,
+      "movedHtmlAlone": true,
+      "externalRequests": [],
+      "consoleErrors": [],
+      "inspectorMatchesEveryComponent": true,
+      "uiMetrics": {
+        "http": {
+          "Offered": 199,
+          "Succeeded": 180,
+          "Failed": 19,
+          "Unfinished": 0,
+          "Success p50": "3 ms",
+          "Success p95": "3 ms"
+        },
+        "e2e": {
+          "Offered": 199,
+          "Succeeded": 180,
+          "Failed": 19,
+          "Unfinished": 0,
+          "Success p50": "688 ms",
+          "Success p95": "1273 ms"
+        }
+      },
+      "uiMessageCountersAndBrokerTableMatch": true,
+      "exactModelExport": true,
+      "workerResultMatchesCli": true,
+      "resetReplayMatchesCli": true,
+      "screenshotCaptured": true,
+      "screenshotLimitation": null,
+      "visualUpdates": {
+        "states": [
+          "running",
+          "completed"
+        ],
+        "progress": [
+          1
+        ],
+        "captionUpdates": 4,
+        "activeWebAnimations": 0
+      },
+      "animationScope": "No continuous request animation by HANDOVER 9.1; aggregate state/progress updates verified."
+    },
+    {
+      "browser": "webkit",
+      "browserVersion": "27.2",
+      "model": "prompt-v1",
+      "readyMs": 165,
+      "offline": true,
+      "movedHtmlAlone": true,
+      "externalRequests": [],
+      "consoleErrors": [],
+      "inspectorMatchesEveryComponent": true,
+      "uiMetrics": {
+        "http": {
+          "Offered": 79,
+          "Succeeded": 79,
+          "Failed": 0,
+          "Unfinished": 0,
+          "Success p50": "10 ms",
+          "Success p95": "10 ms"
+        },
+        "e2e": {
+          "Offered": 79,
+          "Succeeded": 79,
+          "Failed": 0,
+          "Unfinished": 0,
+          "Success p50": "10 ms",
+          "Success p95": "10 ms"
+        }
+      },
+      "uiMessageCountersAndBrokerTableMatch": true,
+      "exactModelExport": true,
+      "workerResultMatchesCli": true,
+      "resetReplayMatchesCli": true,
+      "screenshotCaptured": false,
+      "screenshotLimitation": "Screenshot helper injects a CSP-blocked stylesheet; app audit does not take a screenshot or weaken CSP.",
+      "visualUpdates": {
+        "states": [
+          "running",
+          "completed"
+        ],
+        "progress": [
+          1
+        ],
+        "captionUpdates": 3,
+        "activeWebAnimations": 0
+      },
+      "animationScope": "No continuous request animation by HANDOVER 9.1; aggregate state/progress updates verified."
+    },
+    {
+      "browser": "webkit",
+      "browserVersion": "27.2",
+      "model": "repository-v1",
+      "readyMs": 121,
+      "offline": true,
+      "movedHtmlAlone": true,
+      "externalRequests": [],
+      "consoleErrors": [],
+      "inspectorMatchesEveryComponent": true,
+      "uiMetrics": {
+        "http": {
+          "Offered": 99,
+          "Succeeded": 99,
+          "Failed": 0,
+          "Unfinished": 0,
+          "Success p50": "3 ms",
+          "Success p95": "3 ms"
+        },
+        "e2e": {
+          "Offered": 99,
+          "Succeeded": 99,
+          "Failed": 0,
+          "Unfinished": 0,
+          "Success p50": "763 ms",
+          "Success p95": "1438 ms"
+        }
+      },
+      "uiMessageCountersAndBrokerTableMatch": true,
+      "exactModelExport": true,
+      "workerResultMatchesCli": true,
+      "resetReplayMatchesCli": true,
+      "screenshotCaptured": false,
+      "screenshotLimitation": "Screenshot helper injects a CSP-blocked stylesheet; app audit does not take a screenshot or weaken CSP.",
+      "visualUpdates": {
+        "states": [
+          "running",
+          "completed"
+        ],
+        "progress": [
+          1
+        ],
+        "captionUpdates": 4,
+        "activeWebAnimations": 0
+      },
+      "animationScope": "No continuous request animation by HANDOVER 9.1; aggregate state/progress updates verified."
+    },
+    {
+      "browser": "webkit",
+      "browserVersion": "27.2",
+      "model": "repository-v2",
+      "readyMs": 119,
+      "offline": true,
+      "movedHtmlAlone": true,
+      "externalRequests": [],
+      "consoleErrors": [],
+      "inspectorMatchesEveryComponent": true,
+      "uiMetrics": {
+        "http": {
+          "Offered": 199,
+          "Succeeded": 180,
+          "Failed": 19,
+          "Unfinished": 0,
+          "Success p50": "3 ms",
+          "Success p95": "3 ms"
+        },
+        "e2e": {
+          "Offered": 199,
+          "Succeeded": 180,
+          "Failed": 19,
+          "Unfinished": 0,
+          "Success p50": "688 ms",
+          "Success p95": "1273 ms"
+        }
+      },
+      "uiMessageCountersAndBrokerTableMatch": true,
+      "exactModelExport": true,
+      "workerResultMatchesCli": true,
+      "resetReplayMatchesCli": true,
+      "screenshotCaptured": false,
+      "screenshotLimitation": "Screenshot helper injects a CSP-blocked stylesheet; app audit does not take a screenshot or weaken CSP.",
+      "visualUpdates": {
+        "states": [
+          "running",
+          "completed"
+        ],
+        "progress": [
+          1
+        ],
+        "captionUpdates": 4,
+        "activeWebAnimations": 0
+      },
+      "animationScope": "No continuous request animation by HANDOVER 9.1; aggregate state/progress updates verified."
+    }
+  ],
+  "failures": [],
+  "v1Before": [
+    {
+      "path": "prompt/v0001/architecture.json",
+      "sha256": "d2677d6597b66639a7501711f742db93ec3fff2ca9018e0a1df7402511192db1",
+      "unchanged": true
+    },
+    {
+      "path": "prompt/v0001/simulation.html",
+      "sha256": "0c768741fe31f2a93f5e0db6a04a7cd56f4303dddf6139865bf44fd45527645d",
+      "unchanged": true
+    },
+    {
+      "path": "repository/v0001/architecture.json",
+      "sha256": "d67e4939c4129d38bae6b46d49cb51fee77f07d9ad1903d33670073643ae152b",
+      "unchanged": true
+    },
+    {
+      "path": "repository/v0001/simulation.html",
+      "sha256": "b1ee5a33ce9acf07124fa9283fb2d39fa880152327aa0dbebb7566f82977e3b1",
+      "unchanged": true
+    }
+  ],
+  "v1After": [
+    {
+      "path": "prompt/v0001/architecture.json",
+      "sha256": "d2677d6597b66639a7501711f742db93ec3fff2ca9018e0a1df7402511192db1",
+      "unchanged": true
+    },
+    {
+      "path": "prompt/v0001/simulation.html",
+      "sha256": "0c768741fe31f2a93f5e0db6a04a7cd56f4303dddf6139865bf44fd45527645d",
+      "unchanged": true
+    },
+    {
+      "path": "repository/v0001/architecture.json",
+      "sha256": "d67e4939c4129d38bae6b46d49cb51fee77f07d9ad1903d33670073643ae152b",
+      "unchanged": true
+    },
+    {
+      "path": "repository/v0001/simulation.html",
+      "sha256": "b1ee5a33ce9acf07124fa9283fb2d39fa880152327aa0dbebb7566f82977e3b1",
+      "unchanged": true
+    }
+  ],
+  "pass": true
+}

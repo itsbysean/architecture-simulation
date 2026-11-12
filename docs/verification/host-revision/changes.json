@@ -1,0 +1,33 @@
+{
+  "fromModelVersion": 1,
+  "toModelVersion": 2,
+  "previousApprovedModelHash": "ee86740b1f4887499e95d1279299b90ad86bbd18a88f45bdeaa9e5d78c5d09d6",
+  "newModelHash": "12bc56404b8506757ed58692dc8355a21135b41b98c8eef316ec76040e46c5e1",
+  "review": {
+    "status": "draft",
+    "approvedModelHash": null,
+    "approvedAt": null
+  },
+  "calculationChanges": [
+    {
+      "path": "/components/2/config/replicas",
+      "before": 1,
+      "after": 2
+    },
+    {
+      "path": "/workloads/0/traffic/rps",
+      "before": 100,
+      "after": 200
+    }
+  ],
+  "unchangedCalculationFieldsVerified": true,
+  "assumptions": {
+    "previouslyAcceptedUnchanged": [
+      "same_broker",
+      "http_acceptance_boundary",
+      "assumed_timing",
+      "assumed_run"
+    ],
+    "changedAndNotAccepted": "assumed_resources"
+  }
+}

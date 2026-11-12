@@ -1,0 +1,20 @@
+{
+  "pass": true,
+  "cases": [
+    {
+      "name": "prompt-v1",
+      "onlyApprovalMetadataChanged": true,
+      "reviewedResultEqualsApprovedResult": true,
+      "resultSha256": "0854050d4cdf48eaeacb54b6ee1e1601f2ba49a6e55b10db3a2856f80e7653c6"
+    },
+    {
+      "name": "repository-v1",
+      "onlyApprovalMetadataChanged": true,
+      "reviewedResultEqualsApprovedResult": true,
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f"
+    }
+  ],
+  "v1FileHashesUnchangedAfterV2Verification": true,
+  "versionDirectoriesContainExactlyJsonHtml": true,
+  "finalFileCheckRecordedAtUtc": "2026-11-12T00:35:32Z"
+}

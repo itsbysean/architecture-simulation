@@ -1,0 +1,1 @@
+{"command":"publish","data":null,"diagnostics":[{"code":"unaccepted-assumption","message":"Publication approval requires accepted assumptions.","path":"/assumptions/3/accepted","severity":"error"},{"code":"approval-required","message":"Publication requires user approval recorded by the AI host.","path":"/review/status","severity":"error"}],"ok":false}

@@ -1,0 +1,75 @@
+{
+  "pass": true,
+  "oracle": "tests/oracles/host_queue.py",
+  "comparisons": [
+    {
+      "scenario": "repository-v1",
+      "pass": true,
+      "independentExpected": {
+        "offered": 99,
+        "httpSucceeded": 99,
+        "failed": 0,
+        "e2eSucceeded": 99,
+        "e2eUnfinished": 0,
+        "queuedCopies": 0,
+        "inFlightCopies": 0,
+        "maxBacklog": 59,
+        "backlogAreaUs": "72864000",
+        "inFlightAreaUs": "2475000",
+        "simulatedUntilUs": 2488000,
+        "e2eSuccessLatency": {
+          "p50Us": 763000,
+          "p95Us": 1438000,
+          "p99Us": 1498000,
+          "maxUs": 1498000
+        }
+      }
+    },
+    {
+      "scenario": "repository-v2",
+      "pass": true,
+      "independentExpected": {
+        "offered": 199,
+        "httpSucceeded": 180,
+        "failed": 19,
+        "e2eSucceeded": 180,
+        "e2eUnfinished": 0,
+        "queuedCopies": 0,
+        "inFlightCopies": 0,
+        "maxBacklog": 100,
+        "backlogAreaUs": "119700000",
+        "inFlightAreaUs": "4500000",
+        "simulatedUntilUs": 2263000,
+        "e2eSuccessLatency": {
+          "p50Us": 688000,
+          "p95Us": 1273000,
+          "p99Us": 1273000,
+          "maxUs": 1273000
+        }
+      }
+    },
+    {
+      "scenario": "diagnostic-drain0",
+      "pass": true,
+      "independentExpected": {
+        "offered": 199,
+        "httpSucceeded": 180,
+        "failed": 19,
+        "e2eSucceeded": 78,
+        "e2eUnfinished": 102,
+        "queuedCopies": 100,
+        "inFlightCopies": 2,
+        "maxBacklog": 100,
+        "backlogAreaUs": "57400000",
+        "inFlightAreaUs": "1979000",
+        "simulatedUntilUs": 1000000,
+        "e2eSuccessLatency": {
+          "p50Us": 313000,
+          "p95Us": 583000,
+          "p99Us": 598000,
+          "maxUs": 598000
+        }
+      }
+    }
+  ]
+}

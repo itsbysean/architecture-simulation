@@ -1,0 +1,27 @@
+{
+  "recordedAtUtc": "2026-11-12T00:22:10Z",
+  "algorithm": "SHA-256",
+  "base": "artifacts/host-acceptance/published",
+  "files": [
+    {
+      "path": "prompt/v0001/architecture.json",
+      "bytes": 7720,
+      "sha256": "d2677d6597b66639a7501711f742db93ec3fff2ca9018e0a1df7402511192db1"
+    },
+    {
+      "path": "prompt/v0001/simulation.html",
+      "bytes": 1073649,
+      "sha256": "0c768741fe31f2a93f5e0db6a04a7cd56f4303dddf6139865bf44fd45527645d"
+    },
+    {
+      "path": "repository/v0001/architecture.json",
+      "bytes": 6453,
+      "sha256": "d67e4939c4129d38bae6b46d49cb51fee77f07d9ad1903d33670073643ae152b"
+    },
+    {
+      "path": "repository/v0001/simulation.html",
+      "bytes": 1071957,
+      "sha256": "b1ee5a33ce9acf07124fa9283fb2d39fa880152327aa0dbebb7566f82977e3b1"
+    }
+  ]
+}

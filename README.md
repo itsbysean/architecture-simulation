@@ -2,7 +2,7 @@
 
 pSim turns reviewed architecture descriptions into offline architecture simulations. Its AI Skill can use natural language and explicitly selected repositories. Results describe model assumptions, not measurements or performance guarantees.
 
-M1–M7 are implemented: model/result contracts, the deterministic twelve-kind engine, CLI, Worker viewer, standalone HTML, immutable publication, and one installable Skill bundle. M8 full acceptance, including actual-host interviews and user approval, remains in progress. See [progress](docs/PROGRESS.md) and [HANDOVER.md](HANDOVER.md).
+M1–M7 are implemented: model/result contracts, the deterministic twelve-kind engine, CLI, Worker viewer, standalone HTML, immutable publication, and one installable Skill bundle. M8 has verified actual-host interviews, approved v1 publication, and offline browser replay. Separate approval of the changed v2 model remains pending. See [progress](docs/PROGRESS.md), [v1 verification](docs/verification/HOST-V1-VERIFICATION.md), and [HANDOVER.md](HANDOVER.md).
 
 ## Development
 
