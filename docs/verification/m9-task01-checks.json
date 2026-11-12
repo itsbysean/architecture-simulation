@@ -1,0 +1,697 @@
+{
+  "recordedAtUtc": "2026-11-12T01:12:04+00:00",
+  "baselineCommit": "b7e2d0edbe192a2860779d3899d86f807bbad445",
+  "branch": "docs/m9-task01-particle-plan",
+  "scope": "Research, Planning and documentation-only M9-Task01",
+  "changedPaths": [
+    "HANDOVER.md",
+    "README.md",
+    "docs/PROGRESS.md",
+    "docs/m9/PLAN.md",
+    "docs/m9/RESEARCH.md",
+    "docs/verification/M9-TASK01.md",
+    "docs/verification/m9-task01-checks.json"
+  ],
+  "checks": {
+    "docsOnly": true,
+    "localMarkdownLinks": {
+      "pass": true,
+      "checked": 58
+    },
+    "historicalTaskRowsUnchanged": 39,
+    "m9TaskDefinitions": 7,
+    "m9E2eDefinitions": 9,
+    "eachTaskHasDependenciesScopeTestsAcceptance": true,
+    "protectedExistingFiles": {
+      "pass": true,
+      "count": 86,
+      "manifestSha256": "672801e40e97e6d99a73ea82b3f96a20aba977900fb8228f59d981abeffc4a66",
+      "gitTrackedComparedToBaselineCommit": 39,
+      "untrackedOrIgnoredComparedToPreChangeSha256": 47,
+      "baselineCaptureAtUtc": "2026-11-12T01:03:50+00:00"
+    },
+    "approvedArtifactCount": 6,
+    "runtimeChanged": false,
+    "generatedDistributionChanged": false,
+    "lint": {
+      "pass": true,
+      "command": "NPM_CONFIG_CACHE=/tmp/psim-npm-cache npx --offline -y pnpm@12.18.0 lint",
+      "scope": "ESLint; generated types, validators and assets freshness"
+    },
+    "gitDiffCheck": {
+      "pass": true,
+      "command": "git diff --check"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "artifacts/host-acceptance/published/prompt/v0001/architecture.json",
+      "bytes": 7720,
+      "sha256": "d2677d6597b66639a7501711f742db93ec3fff2ca9018e0a1df7402511192db1",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/published/prompt/v0001/simulation.html",
+      "bytes": 1073649,
+      "sha256": "0c768741fe31f2a93f5e0db6a04a7cd56f4303dddf6139865bf44fd45527645d",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/published/repository/v0001/architecture.json",
+      "bytes": 6453,
+      "sha256": "d67e4939c4129d38bae6b46d49cb51fee77f07d9ad1903d33670073643ae152b",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/published/repository/v0001/simulation.html",
+      "bytes": 1071957,
+      "sha256": "b1ee5a33ce9acf07124fa9283fb2d39fa880152327aa0dbebb7566f82977e3b1",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/published/repository/v0002/architecture.json",
+      "bytes": 7011,
+      "sha256": "934b771172124888e19641f0a94cd46c16d15c12a6c14ce2c0a5586b0f540336",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/published/repository/v0002/simulation.html",
+      "bytes": 1072701,
+      "sha256": "c7625dd89b4c7f5bf2c0065db6b8fb5280be82d836d276906db73d3d93705121",
+      "unchanged": true
+    }
+  ],
+  "notPerformed": [
+    "M9 runtime implementation",
+    "New particle browser E2E",
+    "Post-particle performance and memory measurements",
+    "Remote push",
+    "Deployment",
+    "Public Release"
+  ],
+  "protectedFiles": [
+    {
+      "path": "artifacts/host-acceptance/REVIEW-v1.md",
+      "bytes": 4311,
+      "sha256": "c851790dfc57dbc87ff25170ff1ee66e21ab437b741dad24e853bb034da9d67c",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/REVIEW-v2.md",
+      "bytes": 2083,
+      "sha256": "f9c2881aa966a0a53eeb8f917476495e99e04c4c1d763c88dec878928b0fb931",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/browser-evidence/prompt-v1-chromium.png",
+      "bytes": 304491,
+      "sha256": "03087b75998d5ae50c39afe67e08f70524ae8ba869b2dab1411005eb15dd345c",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/browser-evidence/prompt-v1-firefox.png",
+      "bytes": 356023,
+      "sha256": "f49205bb67607af130fa43f8833b56379723b6c944cfe5f7d1d1f4e67e2f4bda",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/browser-evidence/prompt-v1-webkit.png",
+      "bytes": 401785,
+      "sha256": "1c894e06d18f580978744457e0e1e1b4b51b2d51801962000dd727cf53d98e3b",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/browser-evidence/repository-v1-chromium.png",
+      "bytes": 356032,
+      "sha256": "3cd1b7982fa2d93ded394b467d8080569c0b6056cfae7733c22c6c487b2a345b",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/browser-evidence/repository-v1-firefox.png",
+      "bytes": 408850,
+      "sha256": "24e919e1c0c860e5b0ef0ac1c533c02069ac111ecfc2dae2515104ff785909d3",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/browser-evidence/repository-v2-chromium.png",
+      "bytes": 356872,
+      "sha256": "e6ced165895db8feb0e3a59d33ac071fc5591b5aa7a0d52ce8faad7208413d09",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/browser-evidence/repository-v2-firefox.png",
+      "bytes": 410080,
+      "sha256": "48810b3619a83f0a955081a861e06d18c599e4f8357142391ed1e3b8dd87b572",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/prompt-v1.approved-results.json",
+      "bytes": 5224,
+      "sha256": "0854050d4cdf48eaeacb54b6ee1e1601f2ba49a6e55b10db3a2856f80e7653c6",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/prompt-v1.approved.json",
+      "bytes": 7720,
+      "sha256": "d2677d6597b66639a7501711f742db93ec3fff2ca9018e0a1df7402511192db1",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/prompt-v1.draft.json",
+      "bytes": 7643,
+      "sha256": "f8976ef517fe4ec83894e713c9e8a2a4a1107523c08c6131eb27d750938f1b51",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/prompt-v1.preview.html",
+      "bytes": 1073545,
+      "sha256": "8e507473c0c5de89f7c1f0710e137ed1f7155dfe8e183f0f8daee83a59db7c56",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/prompt-v1.published-validation.json",
+      "bytes": 880,
+      "sha256": "0fae654afc5fd0a28cbca3472de628f96c275d4d5cc3d2f1e690c8f72b237d92",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/prompt-v1.results.json",
+      "bytes": 5224,
+      "sha256": "0854050d4cdf48eaeacb54b6ee1e1601f2ba49a6e55b10db3a2856f80e7653c6",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/prompt-v1.validation.json",
+      "bytes": 1489,
+      "sha256": "dbcbf1ed2e54ef8cdbe58a2746a10efe4a17c8a736a6c37c78810c3c8479aa44",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/published/prompt/v0001/architecture.json",
+      "bytes": 7720,
+      "sha256": "d2677d6597b66639a7501711f742db93ec3fff2ca9018e0a1df7402511192db1",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/published/prompt/v0001/simulation.html",
+      "bytes": 1073649,
+      "sha256": "0c768741fe31f2a93f5e0db6a04a7cd56f4303dddf6139865bf44fd45527645d",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/published/repository/v0001/architecture.json",
+      "bytes": 6453,
+      "sha256": "d67e4939c4129d38bae6b46d49cb51fee77f07d9ad1903d33670073643ae152b",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/published/repository/v0001/simulation.html",
+      "bytes": 1071957,
+      "sha256": "b1ee5a33ce9acf07124fa9283fb2d39fa880152327aa0dbebb7566f82977e3b1",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/published/repository/v0002/architecture.json",
+      "bytes": 7011,
+      "sha256": "934b771172124888e19641f0a94cd46c16d15c12a6c14ce2c0a5586b0f540336",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/published/repository/v0002/simulation.html",
+      "bytes": 1072701,
+      "sha256": "c7625dd89b4c7f5bf2c0065db6b8fb5280be82d836d276906db73d3d93705121",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/repository-v1.approved-results.json",
+      "bytes": 11107,
+      "sha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/repository-v1.approved.json",
+      "bytes": 6453,
+      "sha256": "d67e4939c4129d38bae6b46d49cb51fee77f07d9ad1903d33670073643ae152b",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/repository-v1.draft.json",
+      "bytes": 6375,
+      "sha256": "fa317fe90627f6b95662b72aa2890e6e61928b09fd63ec1e200f8c26b26e25c0",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/repository-v1.preview.html",
+      "bytes": 1071853,
+      "sha256": "3147ae15736223d410330d1dc86c7348d1e206fb1c63dd8d581b3de3c0acbfb6",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/repository-v1.preview.png",
+      "bytes": 335921,
+      "sha256": "c970a3a8843acfc7cc962a2b8c6b312deae302a457e86aab46ee515d0cf3098c",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/repository-v1.published-validation.json",
+      "bytes": 550,
+      "sha256": "b6f86f2572f885feb1be7bb6902ac96c4b83c0097ff75851eab3964dfaad4cb8",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/repository-v1.results.json",
+      "bytes": 11107,
+      "sha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/repository-v1.validation.json",
+      "bytes": 1107,
+      "sha256": "ee1750f93787f554258f88b622bd6f38e29e1eee75b83c14551d8ec102df609d",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/repository-v2.approved-results.json",
+      "bytes": 10706,
+      "sha256": "4b5e42ab628366d81bdc10d4383763382f76601f6d520af1718efa40a2743ba3",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/repository-v2.approved.json",
+      "bytes": 7011,
+      "sha256": "934b771172124888e19641f0a94cd46c16d15c12a6c14ce2c0a5586b0f540336",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/repository-v2.draft.json",
+      "bytes": 6875,
+      "sha256": "bcbba8df7374d76af9435848ae2e2c8462f8078f6b3ee4b54958d30cf1f09f81",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/repository-v2.preview.html",
+      "bytes": 1072521,
+      "sha256": "496adf1b35b0e86bec1498bd8efdd60a9cf46900668384c4b3fd3afcbbb73a71",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/repository-v2.results.json",
+      "bytes": 10706,
+      "sha256": "4b5e42ab628366d81bdc10d4383763382f76601f6d520af1718efa40a2743ba3",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/repository-v2.validation.json",
+      "bytes": 1107,
+      "sha256": "b0e54f0af884d02b37fbc797bc269156760ce374e2a5b9a68ac86acb1efaa235",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/review-v2/architecture.json",
+      "bytes": 6929,
+      "sha256": "31b8a700032100f1c0ebed9c14ed8e1cd687223fc62f54ad1693f8f6fc5fc569",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/review-v2/diagnostic-drain0.results.json",
+      "bytes": 6495,
+      "sha256": "585cd356152ad3492d8461032e9fa0a0f1b329100fd2059cdc00d154d9b807c6",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/review-v2/results.json",
+      "bytes": 10706,
+      "sha256": "4b5e42ab628366d81bdc10d4383763382f76601f6d520af1718efa40a2743ba3",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/review-v2/simulation.html",
+      "bytes": 1072593,
+      "sha256": "8db05c5a6c28acaa942855c753a2b4db527b784121547becddd3c5ae1adc5254",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/source-coverage.json",
+      "bytes": 1108,
+      "sha256": "d7d3f11a79d3a627ce54bf1c9c9931b64dca97387e32e0a54c564464c591e7c6",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/v2-browser-evidence/prompt-v1-chromium.png",
+      "bytes": 304491,
+      "sha256": "03087b75998d5ae50c39afe67e08f70524ae8ba869b2dab1411005eb15dd345c",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/v2-browser-evidence/prompt-v1-firefox.png",
+      "bytes": 356023,
+      "sha256": "f49205bb67607af130fa43f8833b56379723b6c944cfe5f7d1d1f4e67e2f4bda",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/v2-browser-evidence/repository-v1-chromium.png",
+      "bytes": 356032,
+      "sha256": "3cd1b7982fa2d93ded394b467d8080569c0b6056cfae7733c22c6c487b2a345b",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/v2-browser-evidence/repository-v1-firefox.png",
+      "bytes": 408850,
+      "sha256": "24e919e1c0c860e5b0ef0ac1c533c02069ac111ecfc2dae2515104ff785909d3",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/v2-browser-evidence/repository-v2-chromium.png",
+      "bytes": 356529,
+      "sha256": "d0e9ecc6d8722f2d5f285befd79ac341ed4500017740e9355ad9341acf26f676",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/v2-browser-evidence/repository-v2-firefox.png",
+      "bytes": 410137,
+      "sha256": "2535afdd23adb2338339f833499da78869f007577e3258a31c05ff8b9e57f5de",
+      "trackedAtBaseline": false,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/DESIGN-DIFFERENCES.md",
+      "bytes": 6808,
+      "sha256": "4129643d15cefa7b3a68152a17014c6210c7d81d6cd6083ec07928cb2b07b10e",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/HOST-V1-VERIFICATION.md",
+      "bytes": 7526,
+      "sha256": "d9c4478163c29db0c7101e98148b58c3018f66fafdad934039bf86de2526c950",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/M8-FINAL-ACCEPTANCE.md",
+      "bytes": 11597,
+      "sha256": "fd80039a059fdf3c7ac8e0963f432bb1f0cc154c053b2b63e372df84de10dd33",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/MVP-ACCEPTANCE.md",
+      "bytes": 11183,
+      "sha256": "d9dc6fc62f5e968cd6f042150d5df4d18f9686837c5e97388228acb032d952f1",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/design-history-evidence.json",
+      "bytes": 1950,
+      "sha256": "c188ac4896f74d8fd8c410e51c167086cd867764cc4696fd293c9487ea0984f4",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/host-approved/approval-v1.json",
+      "bytes": 2159,
+      "sha256": "cebe426b37be4fd7ce571a562ea6628d72213a0713cc216fe9683604decd6748",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/host-approved/approval-v2.json",
+      "bytes": 1050,
+      "sha256": "d8e48f5004c662b1eaadf2a1ff9d8d83a1f1ccafbf1c788017d4a5cccc463d7b",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/host-approved/artifact-verification.json",
+      "bytes": 21567,
+      "sha256": "7f2051a287006a24c0689582ad09fdf57d45b87e6e0f4af00aab62f34b36c4a9",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/host-approved/final-approval-gates.json",
+      "bytes": 3962,
+      "sha256": "1a2832e343405eb1f0b6d2a82d276d0d18973b8fb8510513c90a6fed7a8ef856",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/host-approved/prompt-v1.architecture.json",
+      "bytes": 7720,
+      "sha256": "d2677d6597b66639a7501711f742db93ec3fff2ca9018e0a1df7402511192db1",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/host-approved/repository-v1.architecture.json",
+      "bytes": 6453,
+      "sha256": "d67e4939c4129d38bae6b46d49cb51fee77f07d9ad1903d33670073643ae152b",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/host-approved/repository-v2.architecture.json",
+      "bytes": 7011,
+      "sha256": "934b771172124888e19641f0a94cd46c16d15c12a6c14ce2c0a5586b0f540336",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/host-approved/review-consistency.json",
+      "bytes": 645,
+      "sha256": "f362dc5f26e2d528b1b7c3ac70388911f5c63521df70bf40bb3c2ce8c6a6428a",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/host-approved/v1-file-hashes.json",
+      "bytes": 808,
+      "sha256": "ddb936aacb918bc43ee39e73e0936b43ca3b61e1a4c8c9d04f310c1e38299477",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/host-approved/v2-artifact-verification.json",
+      "bytes": 21570,
+      "sha256": "27b1e4439c3404fc139c81a4510c1669f2f4d8f71f33f2d7b1525a7e0d58c5c7",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/host-approved/v2-file-hashes.json",
+      "bytes": 477,
+      "sha256": "7f60af9b1d211f9380563b2b58387316e570c0252f0f4844f899c3dd38440570",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/host-candidates/REVIEW-v1.md",
+      "bytes": 4451,
+      "sha256": "3e449311eb9411a2905ad8ba3dd6220347d2e75a45622fcc37b70fd593692aeb",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/host-candidates/REVIEW-v2.md",
+      "bytes": 2153,
+      "sha256": "f94615e5b00816bdc133845b66fc41e4fc2cb8875c9127ebd253569188ff3e64",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/host-candidates/inventory.json",
+      "bytes": 985,
+      "sha256": "2d2a3bdddf4d4effad8853e5d41ba6f3fadca768c07f44f39aac887018421ab6",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/host-candidates/prompt-v1.draft.json",
+      "bytes": 7643,
+      "sha256": "f8976ef517fe4ec83894e713c9e8a2a4a1107523c08c6131eb27d750938f1b51",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/host-candidates/repository-v1.draft.json",
+      "bytes": 6375,
+      "sha256": "fa317fe90627f6b95662b72aa2890e6e61928b09fd63ec1e200f8c26b26e25c0",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/host-candidates/repository-v2.draft.json",
+      "bytes": 6875,
+      "sha256": "bcbba8df7374d76af9435848ae2e2c8462f8078f6b3ee4b54958d30cf1f09f81",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/host-candidates/source-coverage.json",
+      "bytes": 1108,
+      "sha256": "d7d3f11a79d3a627ce54bf1c9c9931b64dca97387e32e0a54c564464c591e7c6",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/host-revision/REVIEW.md",
+      "bytes": 4845,
+      "sha256": "5fecb0621986ee9fdce089c723cb2aecca08fe6dd9eacaf0c1a3a9e97df000ba",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/host-revision/architecture.json",
+      "bytes": 6929,
+      "sha256": "31b8a700032100f1c0ebed9c14ed8e1cd687223fc62f54ad1693f8f6fc5fc569",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/host-revision/changes.json",
+      "bytes": 815,
+      "sha256": "adf2ea071daf039076a99f11b42a53a667a1bc0db86c77ff4dbf15b03dd15b1d",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/host-revision/diagnostic-drain0.results.json",
+      "bytes": 6495,
+      "sha256": "585cd356152ad3492d8461032e9fa0a0f1b329100fd2059cdc00d154d9b807c6",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/host-revision/independent-queue-check.json",
+      "bytes": 1840,
+      "sha256": "b99c98ad6259d9aba325ff1f90c40624c92d9f28e374cd76af4d3c6c0bc8ceaa",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/host-revision/publication-rejected.json",
+      "bytes": 354,
+      "sha256": "4ecc40b2de180a98088da25cb16722f90c23f9bc5c0927ac9f57c524422d893c",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/host-revision/results.json",
+      "bytes": 10706,
+      "sha256": "4b5e42ab628366d81bdc10d4383763382f76601f6d520af1718efa40a2743ba3",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/host-use.md",
+      "bytes": 6964,
+      "sha256": "ebe6d7668bf8387ae2ce0b7edd0a9862a34ca37d01322d36cfbc4f9da68fb018",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/m5-performance.json",
+      "bytes": 2331,
+      "sha256": "e3f1c35c54199afc62b0c6b5df1c10f2fcbec0d2214669cd6246f59c617c9f65",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/m7-installation.json",
+      "bytes": 2153,
+      "sha256": "ccb280ed1aab7e1977317b170eb3fabe65a0e1024807a999c830bedb94364cf7",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/m8-bundle-sizes.json",
+      "bytes": 417,
+      "sha256": "f0570cc6d3622f3ea60168d03609136e3443f151df84da13515cbe35b6834cf0",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/m8-environment.json",
+      "bytes": 808,
+      "sha256": "1ad32e807245c73e53a8c154e18413f93bc7e8424ca440ca6de2cbd2580d9486",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/m8-installation.json",
+      "bytes": 2153,
+      "sha256": "313be76d610af2f77e5ff312abf69c4b1711bd14153dab5fd0cf2a0881ec2db5",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/m8-node-replay.json",
+      "bytes": 773,
+      "sha256": "db7d840f3bacb6802b46a79cb23b5eb721e4dd08f9772ccc1c105ba9392da2ce",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/m8-performance.json",
+      "bytes": 2314,
+      "sha256": "57cee46f2418ddee92260481167dd735f333fff6bd4b00b2b0d785d44b4263bd",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    },
+    {
+      "path": "docs/verification/m8-ui-performance.json",
+      "bytes": 2058,
+      "sha256": "b0ee16ae93a31860c41070f5fa9299642d8576aa55def16e43c756187762bd54",
+      "trackedAtBaseline": true,
+      "unchanged": true
+    }
+  ],
+  "verificationNote": "An attempted all-files Git-object comparison found artifacts/host-acceptance/REVIEW-v1.md is not tracked. The final check compares all 86 files with pre-change SHA-256 and the tracked subset with baseline Git objects; no preserved file differed."
+}

@@ -1,6 +1,6 @@
 # Architecture Simulation — HANDOVER
 
-Date: 2026-11-12 · Document version: 1.0.0 · Status: implementation handover design; implementation is pending
+Date: 2026-11-12 · Document version: 1.1.0 · Status: M1–M8 technical verification accepted; M9-Task01 documents complete; M9 runtime and final product acceptance pending
 
 ## 1. Purpose and decision precedence
 
@@ -25,9 +25,13 @@ This document does not select the GitHub owner, license, or repository visibilit
 
 Only the recent naming decisions were available from the referenced conversation. This document does not claim to have verified the full earlier design. It uses the confirmed requirements in the current request and the additional instructions in this chat.
 
-The latest instruction **removes the five-type limit**. HTTP Service, Message Consumer, and Processor are separate components. Common resources form a catalog of 12 generic types that do not depend on product names. Kafka is a simplified Event Stream preset, rather than a separate product component. This scope change takes precedence over the initial five-type proposal.
+The original handover instruction **removed the five-type limit**. HTTP Service, Message Consumer, and Processor are separate components. Common resources form a catalog of 12 generic types that do not depend on product names. Kafka is a simplified Event Stream preset, rather than a separate product component. This scope change takes precedence over the initial five-type proposal.
 
 The remaining execution rules, JSON fields, numeric limits, and task divisions are reversible design choices made in this handover so implementation can start. Update contracts and tests together when changing them. Do not silently change a released schema or engine contract.
+
+**M9 scope correction:** the user confirmed that request-flow particle animation was part of the original MVP. Earlier §9.1 excluded continuous animation but did not carry the request-driven particle requirement into implementation or acceptance tests. The reason and approval for that omission were not found. The current instruction restores bounded, event-based particles as mandatory MVP work. It does not add advanced simulation semantics or move work into §15. See [research](docs/m9/RESEARCH.md) and the [M9 plan](docs/m9/PLAN.md).
+
+The user accepted M8 technical verification. Preserve its reports and approved v1/v2 artifacts as historical evidence. M8 technical completion and final product acceptance are separate: the latter remains on hold until M9 passes. This execution completes documentation Task01 only; Task02–07 remain unimplemented.
 
 ## 2. Product scope
 
@@ -42,6 +46,7 @@ The remaining execution rules, JSON fields, numeric limits, and task divisions a
 - Constant, Ramp, and Spike traffic; Fixed, Uniform, and Lognormal processing times.
 - Separate synchronous HTTP and asynchronous E2E metrics.
 - A minimal light SVG interface, parameter inspector, and Web Worker execution.
+- Bounded request-flow particle animation from authoritative simulation events, with exact aggregate counters, playback controls, and a static reduced-motion alternative.
 - Offline distribution that runs through `file://` when only the HTML file is copied.
 - Full E2E validation across development, bundling, installation, and the offline UI.
 - Verification of the skills.sh installation path and pFlow-style packaging with one executable bundle.
@@ -53,6 +58,8 @@ The product does not generate real traffic, run benchmarks against target system
 It does not reproduce CPU scheduling, OS threads, network packets, DB query planners, transaction isolation, disk IO, GC, cache keys or TTL, or Kafka replication, rebalancing, commits, and redelivery. Product-specific SDKs, cost calculations, live observability integration, arbitrary code nodes, a collaboration server, and a visual graph editor are outside the MVP.
 
 It does not provide exact infrastructure costs, SLA guarantees, or an error rate against production behavior. Ask for unknown values or record them as explicit assumptions.
+
+Unbounded continuous simulation, unlimited particle rendering, and always-running decorative traffic are outside the MVP. These exclusions do not remove bounded request-driven animation for a finite simulation/replay.
 
 ## 3. User workflow and approval
 
@@ -509,19 +516,27 @@ SchemaVersion defines read/write compatibility; engineVersion defines calculatio
 
 ### 9.1 Minimal interface
 
-Use a light background, thin borders, and system fonts. Continuous animation, heavy graph libraries, external fonts, and dark mode are outside the MVP.
+Use a light background, thin borders, and system fonts. Request-driven particle animation is a mandatory MVP feature. Use TypeScript, SVG, and CSS without a heavy UI or animation framework. Heavy graph libraries, external fonts, dark mode, unbounded continuous simulation, and unlimited particle rendering are outside the MVP.
+
+Animate only observed request/message activity: REST arrival, actual selected edges, synchronous calls and returns, publish acknowledgement, asynchronous delivery, waiting, processing, rejection, and separate HTTP/Root E2E terminals. Do not infer actual routes from aggregate snapshots or animate unused model edges. Queue waiting includes reserved messages awaiting acknowledgement; Kafka waiting follows the existing simplified Event Stream partition/owner rules. Parent-slot occupancy while awaiting a child is distinct from local processing. Do not add simulated network delay, retries, or new broker behavior for display.
+
+The renderer consumes bounded display records derived from authoritative events. Sampling affects display only, never DES scheduling, PRNG streams, workload, canonical metrics, or calculation hashes. Show exact aggregate counters with explicit sample/coverage labels. Missing or capped data uses a declared aggregate fallback; do not invent per-request continuity.
+
+Show virtual simulation time separately from display playback time. Any stretched edge movement is a visual cue, not measured or simulated latency. Metrics use engine timestamps only. Preserve event causality when staging simultaneous or zero-time transfers. The [M9 plan](docs/m9/PLAN.md) defines initial limits, display semantics, and the required tests; those runtime features are pending.
 
 | Area | Content |
 | --- | --- |
-| Top | pSim / Architecture Simulation, modelVersion, approval status, seed, Run/Pause/Resume/Reset/Stop |
+| Top | pSim / Architecture Simulation, modelVersion, approval status, seed, Run/Play, Pause/Resume, Reset, Stop, display-only Speed |
 | Left or collapsible area | Workload selection, traffic, duration/drain, displayed flow |
-| Central SVG | Components, direction, solid sync/dashed async edges, queue/occupancy, legend |
+| Central SVG | Components, solid sync/dashed async edges, bounded request particles, waiting/processing/rejection state, exact counters and sample/time legend |
 | Right inspector | Selected node kind, configuration, evidence, assumptions, numeric editing, constraints |
 | Results below | HTTP/E2E switch, throughput, p50/p95/p99, failure, backlog, unfinished, simple time series |
 
 Use a hierarchical SVG layout with stable ID ordering. Show multiple publishes as branches. Use `view.positions` when supplied. Layout changes must not change the calculation model.
 
 Support node selection by click and keyboard. Do not convey state through color alone. Inputs need labels, units, constraints, and errors. At 900px width, move the inspector below the diagram and allow diagram scrolling. Provide basic pan and zoom only. Free connection creation and deletion are outside the MVP.
+
+Pause freezes particle movement and the display clock, including after engine completion. Reset removes particles, buffered records, counters, and old-run callbacks. Speed changes display playback only. Respect `prefers-reduced-motion` and provide a motion-off option with static states, text, and Metrics. Freeze display playback while the tab is hidden; rebase the frame clock on return without a catch-up burst or overriding a user pause. The current UI has Run/Pause/Resume/Reset/Stop; Speed and particle playback are M9 work.
 
 ### 9.2 Editing and export
 
@@ -541,9 +556,11 @@ Every message includes protocolVersion, runId, sequence
 
 The Worker does not accept executable code as input. Revalidate the INIT model. The UI discards responses for stale runIds. Handle double Run, Reset immediately after Pause, and a new Run immediately after Cancel without races.
 
-Process at most 10,000 events per batch and accept control messages between batches. Progress updates may be limited to 10Hz by wall time. Canonical results and simulation snapshot boundaries are determined by simulation time. Send aggregates rather than every request state to the UI.
+Process at most 10,000 events per batch and accept control messages between batches. Progress updates may be limited to 10Hz by wall time. Canonical results and simulation snapshot boundaries are determined by simulation time. Send aggregates and a bounded sample of visualization records, not every request state, to the UI.
 
-Embed Worker code as a string in the final HTML and create a classic Worker through a Blob URL. No external worker.js or ES module import may be required. Terminate unused Workers and revoke Blob URLs on reset/completion. If Workers are unavailable, show a clear error. Do not switch automatically to a separate main-thread engine.
+The protocol above is the implemented M8 baseline. M9-Task02 adds a versioned visualization contract, stable event/correlation IDs, byte/count limits, bounded transport, and explicit coverage/gap information. Display selection must depend on virtual event order, not batch boundaries, message timing, frame rate, visibility, or playback speed. No visualization history enters canonical results.json. Keep completed calculation and completed display playback as separate states, including a one-batch run. Deliver any retained display data before releasing the Worker, or mark incomplete coverage and fall back safely; never delay or invalidate the canonical result for animation.
+
+Embed Worker code as a string in the final HTML and create a classic Worker through a Blob URL. No external worker.js or ES module import may be required. Terminate unused Workers and revoke Blob URLs on reset/disposal, or after the bounded terminal display handoff. The M8 implementation releases them immediately on calculation completion; M9 must bound any handoff delay and release on timeout. If Workers are unavailable, show a clear error. Do not switch automatically to a separate main-thread engine.
 
 ## 10. HTML generation, version storage, and CLI
 
@@ -625,11 +642,14 @@ These values are **acceptance targets before measurement**, not measured results
 | Reference memory | RSS increase at most 256MiB for that run; do not retain completed roots indefinitely |
 | UI controls | Pause/Stop response within 250ms during the reference run; no stale snapshot after Reset |
 | Rendering | Operable with 200 nodes; snapshots at most 10Hz; do not draw every individual request in SVG |
+| M9 visualization | Initial targets: at most 128 live particles, 8,192 retained lifecycle records, 256 aggregate frames, and 2MiB encoded display data per run; details and fallback in the M9 plan |
 | HTML / mjs | Target at most 5MiB each; review cause and size breakdown if exceeded |
 | Startup | READY within two seconds of opening HTML in the reference browser; record conditions |
 | Storage | Full event logs disabled by default; release root/message state after completion |
 
 Keep exact percentile samples within the limit. Do not switch automatically to reservoir approximations. Reject models in advance or stop with limit-exceeded if sample limits are exceeded. Aggregate snapshots to the maximum point count using simulation time.
+
+M9 limits are display limits and must not reduce simulation budgets or stop a valid calculation. Bound Worker/Main Thread buffers, messages, DOM nodes, and cleanup. Measure visualization overhead, repeated-run memory, and before/after HTML/mjs sizes in M9-Task06 under recorded conditions. Existing M8 measurements are baselines, not evidence that particles already pass.
 
 ### 11.3 Determinism validation scope
 
@@ -696,9 +716,9 @@ Readiness requires one discovered candidate, a matching name, included reference
 
 ## 13. Implementation milestones and tasks
 
-Each task targets a small, reviewable change. Task IDs are stable and must not be reused after reordering. Do not complete dependent work before its prerequisite artifacts exist. Add fixtures and tests with each task. All tasks below are not started.
+Each task targets a small, reviewable change. Task IDs are stable and must not be reused after reordering. Do not complete dependent work before its prerequisite artifacts exist. Add fixtures and tests with each runtime task. M1–M8 technical verification is complete and accepted; M9-Task01 is documentation only and complete. M9-Task02–07 are pending. Historical M8 evidence is unchanged.
 
-Before implementation, inspect the target checkout and AGENTS.md, then create a new feature branch. Preserve existing uncommitted changes. No development repository or branch was created during this document task.
+Before implementation, inspect the target checkout and AGENTS.md, then create a new feature branch. Preserve existing uncommitted changes. Completed stages are merged into local main. Remote push, deployment, and public Release need separate instructions.
 
 ### M1 — Foundation and contracts
 
@@ -770,7 +790,7 @@ Before implementation, inspect the target checkout and AGENTS.md, then create a 
 | M7-Task05 | M7-Task04 | build/publish/verify:skill, reproducibility | Two clean builds, stale distribution, copied installation | Byte comparison passes; no development absolute paths |
 | M7-Task06 | M7-Task05 | Local skills CLI installation/discovery | Name, duplicate candidates, actual installed paths | Discover one Skill; validate/build/run with Node alone |
 
-### M8 — Full E2E and MVP acceptance
+### M8 — Full E2E and technical acceptance (historical task IDs retained)
 
 | Task | Dependencies | Implementation scope | Required tests | Acceptance criteria |
 | --- | --- | --- | --- | --- |
@@ -779,10 +799,27 @@ Before implementation, inspect the target checkout and AGENTS.md, then create a 
 | M8-Task03 | M8-Task02 | AI Skill acceptance through actual use | Natural language, multiple repositories, change and reapproval | Record evidence and coverage in a real host |
 | M8-Task04 | M8-Task03 | Final performance/security/distribution checks and documentation | Target measurements, malicious fixtures, clean installation | Zero contract/security/determinism blockers; README matches implementation |
 
+M8's report is complete and its technical results are accepted. Its product HOLD records the missing original particle requirement. Keep [that report](docs/verification/M8-FINAL-ACCEPTANCE.md) intact; M9 supplies the missing work and a separate final product decision.
+
+### M9 — Request Flow Visualization & MVP Completion
+
+The [detailed plan](docs/m9/PLAN.md) defines ownership boundaries, display semantics, budgets, test fixtures, and exit criteria. This table summarizes scope; it does not claim runtime implementation.
+
+| Task | Dependencies | Implementation scope | Required tests | Acceptance criteria |
+| --- | --- | --- | --- | --- |
+| M9-Task01 | Accepted M8 technical report; current user instruction | Restore original requirement; research current engine/Viewer; update HANDOVER and task plan | Document/link consistency, docs-only diff, historical record and six artifact hashes | Required particles restored; unbounded work excluded; M8 preserved; Task02+ untouched |
+| M9-Task02 | M9-Task01 | Authoritative lifecycle observations; pure bounded collector; versioned Worker display contract | Hand/oracle event traces, sampling/transport limits, batch/pause/cross-runtime replay, collector failure | Full required semantics; deterministic display data; unchanged canonical result bytes |
+| M9-Task03 | M9-Task02 | Bounded SVG particle renderer; deterministic timeline and path mapping | Fake-clock positions/order, zero-time moves, short-run replay, caps and gaps | Visible actual request flows; at most 128 particles; no invented activity or latency |
+| M9-Task04 | M9-Task03 | Waiting/processing/blocked/response/failure states; exact counters and legend | Queue/Kafka/PubSub, cache/LB, rejection, HTTP/E2E/drain conservation | States agree with authoritative data; sample coverage and counter time are explicit |
+| M9-Task05 | M9-Task04 | Run/Play, Pause/Resume, Reset, Stop, Speed; reduced motion; hidden-tab handling | Lifecycle races, keyboard, preference changes, hidden/visible, cleanup | Movement freezes/resets correctly; static use remains clear; view settings do not change calculation |
+| M9-Task06 | M9-Task05 | Performance, memory, offline/CSP, packaging, installed three-browser E2E | Section 14.5 matrix; reference/backlog/200-node stress; before/after size and memory | Existing budgets and new display caps pass; canonical bytes and approved artifacts preserved |
+| M9-Task07 | M9-Task06 | Final MVP report, residual limits and Release readiness | Audit all tasks/evidence, remaining requirements, local distribution and approval guards | Clear PASS/FAIL/unperformed and Release decision; no public Release without instruction |
+
 ### 13.1 Dependency path and task size
 
 ```text
-M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
+M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8 (technical accepted)
+                                                → M9-Task01 → 02 → 03 → 04 → 05 → 06 → 07
 ```
 
 Static M6 UI sketches can be prepared against the M1 contract. Completion follows the M5 dependencies in the table. M7 Skill text can be drafted early, but distribution and actual-use validation require the finished CLI. Do not defer some of the 12 kinds and declare a five-kind MVP complete.
@@ -853,9 +890,25 @@ pnpm test:install
 
 Define each script from M1 onward. Browser binaries are required only for development and CI, not for Skill users. Prepare development dependencies before offline tests and prohibit external access during those tests. Run performance tests in a separate job with fixed conditions.
 
+### 14.5 M9 visualization acceptance (planned, not executed in Task01)
+
+Keep E2E-01–15 and their M8 evidence. Add the following cases using hand-authored event oracles, canonical result comparisons, fake clocks, and actual standalone browsers. The [plan](docs/m9/PLAN.md) assigns each case to a task and defines measurement conditions.
+
+| ID | Coverage | Pass condition |
+| --- | --- | --- |
+| M9-E2E-01 | REST → sync path → HTTP return; cache hit/miss; selected LB route | Only executed edges move; request and response directions/order match the oracle |
+| M9-E2E-02 | Queue, Kafka simplified Event Stream, Pub/Sub; slow/failing consumers | Admission/ack/wait/delivery are distinct; partition/replica and HTTP/E2E boundaries agree |
+| M9-E2E-03 | Overflow, same-time bursts, zero-time steps, short drain, budget/cancel | Exact rejection/unfinished counters; no invented completion; visible bounded fallback |
+| M9-E2E-04 | One-batch completion and long run; replay/speed/batch/pause variants | Short runs animate; display records are deterministic; canonical result bytes stay equal |
+| M9-E2E-05 | Pause/Resume/Reset/Stop/new Run; old-run messages and disposal | No movement while paused; no old particles/counters after reset; resources released |
+| M9-E2E-06 | Reduced motion, motion off, keyboard, hidden/visible | Clear static state/Metrics; no catch-up burst; user pause retained |
+| M9-E2E-07 | High load, slow receiver, buffer limits, repeated runs, 200 nodes | Count/byte/message caps and responsiveness/memory budgets pass with exact aggregates |
+| M9-E2E-08 | Moved HTML alone; offline/CSP; Node and three browsers; clean Skill install | No external dependencies/requests or new CSP allowances; deterministic results and packaging pass |
+| M9-E2E-09 | Final artifact/approval audit | Six M8 file hashes unchanged; no stale/reused approval bypass; final report distinguishes technical and product acceptance |
+
 ## 15. Future phases
 
-Do not use these phases to move unfinished MVP features out of scope. Basic models for all 12 kinds belong to the MVP. Later phases cover product-specific precision and new execution semantics.
+Do not use these phases to move unfinished MVP features out of scope. Basic models for all 12 kinds and bounded request-flow particles belong to the MVP. M9 is MVP completion, not a future phase. Later phases cover product-specific precision and new execution semantics.
 
 | Phase | Candidates | Prerequisites and constraints |
 | --- | --- | --- |
@@ -869,7 +922,13 @@ Authenticated cloud services, shared URLs, billing, and production traffic gener
 
 ## 16. MVP completion checklist
 
-- [ ] Implementation, tests, and acceptance criteria pass for every task in M1–M8.
+M8 checks below are accepted historical baselines. Unchecked items require final M9 regression/signoff; they do not revoke M8 technical acceptance or claim that the existing implementation is absent.
+
+- [x] M1–M8 technical verification is complete and accepted; preserve its historical reports and approved artifacts.
+- [ ] Implementation, tests, and acceptance criteria pass for M9-Task01–07 before final product acceptance.
+- [ ] Authoritative request-flow particles show sync/HTTP and async paths, waiting, processing, rejection, and separate HTTP/E2E completion.
+- [ ] Bounded rendering/sampling/transport preserves exact counters and canonical calculations; stretched display time is labelled.
+- [ ] Playback, reduced motion, hidden tabs, short runs, repeated-run memory, and three-browser offline packaging pass M9 acceptance.
 - [ ] All 12 kinds, three traffic types, and three distributions agree across schema, engine, UI, and fixtures.
 - [ ] Verify read-only multiple-repository analysis, adaptive interview, and actual user approval in a host.
 - [ ] Display HTTP/async E2E, failure/unfinished, and backlog/in-flight separately.
@@ -883,7 +942,7 @@ Authenticated cloud services, shared URLs, billing, and production traffic gener
 
 ## 17. References and verification status
 
-Reference check date: 2026-11-12. These are technical sources, not evidence that this project has been implemented.
+Reference check date: 2026-11-12. Technical sources guide the design; project verification evidence is linked separately.
 
 - Referenced conversation, “Bottleneck analysis diagram”: conversationId `6af43b25-8288-83ec-8086-dce92f8dfc51`. Used the retrieved recent naming decisions, the current request, and subsequent instructions.
 - pFlow inspection: packaging/build-skill.mjs, test/skill-packaging.test.mjs, and package.json in its development checkout; installed references/runtime.md and distribution structure. These were read only. No implementation was copied, modified, or executed.
@@ -892,4 +951,4 @@ Reference check date: 2026-11-12. These are technical sources, not evidence that
 - [Worker constructor / Blob URL](https://developer.mozilla.org/en-US/docs/Web/API/Worker/Worker): reference for Blob Workers and CSP. Verify file:// compatibility through actual tests in all three browsers.
 - [Official skills creation specification](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md), [official CLI](https://www.skills.sh/docs/cli): references for frontmatter, discovery, and installation smoke tests.
 
-This handover delivers a design document. Engine, Skill, and HTML implementation/distribution, E2E execution, and performance measurements remain pending. Start with **M1-Task01**.
+Current evidence: [M8 final report](docs/verification/M8-FINAL-ACCEPTANCE.md), [design-history differences](docs/verification/DESIGN-DIFFERENCES.md), [M9 research](docs/m9/RESEARCH.md), [M9 plan](docs/m9/PLAN.md), and [Task01 verification](docs/verification/M9-TASK01.md). M8 reports describe their original scope and remain unchanged. M9-Task01 changes documents only. The next runtime work is **M9-Task02**, outside this execution; product acceptance and Release readiness remain pending M9-Task07.
