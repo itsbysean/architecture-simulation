@@ -1,6 +1,6 @@
 # Architecture Simulation — HANDOVER
 
-Date: 2026-11-12 · Document version: 1.1.0 · Status: M1–M8 technical verification accepted; M9-Task01–04 complete; full playback and final product acceptance pending
+Date: 2026-11-12 · Document version: 1.1.0 · Status: M1–M8 technical verification accepted; M9-Task01–05 complete; final performance/product acceptance pending
 
 ## 1. Purpose and decision precedence
 
@@ -31,7 +31,7 @@ The remaining execution rules, JSON fields, numeric limits, and task divisions a
 
 **M9 scope correction:** the user confirmed that request-flow particle animation was part of the original MVP. Earlier §9.1 excluded continuous animation but did not carry the request-driven particle requirement into implementation or acceptance tests. The reason and approval for that omission were not found. The current instruction restores bounded, event-based particles as mandatory MVP work. It does not add advanced simulation semantics or move work into §15. See [research](docs/m9/RESEARCH.md) and the [M9 plan](docs/m9/PLAN.md).
 
-The user accepted M8 technical verification. Preserve its reports and approved v1/v2 artifacts as historical evidence. M8 technical completion and final product acceptance are separate: the latter remains on hold until M9 passes. Task01 restored the documents. Task02 implements lifecycle observations, bounded collection and transport. Task03 implements bounded existing-edge particles. Task04 adds lifecycle cues, exact saved counters and sampled Inspector records; Task05–07 remain pending. See the [visualization contract](docs/contracts/visualization-v1.md).
+The user accepted M8 technical verification. Preserve its reports and approved v1/v2 artifacts as historical evidence. M8 technical completion and final product acceptance are separate: the latter remains on hold until M9 passes. Task01 restored the documents. Task02 implements lifecycle observations, bounded collection and transport. Task03 implements bounded existing-edge particles. Task04 adds lifecycle cues, exact saved counters and sampled Inspector records. Task05 integrates playback/accessibility; Task06–07 remain pending. See the [visualization contract](docs/contracts/visualization-v1.md).
 
 ## 2. Product scope
 
@@ -522,7 +522,7 @@ Animate only observed request/message activity: REST arrival, actual selected ed
 
 The renderer consumes bounded display records derived from authoritative events. Sampling affects display only, never DES scheduling, PRNG streams, workload, canonical metrics, or calculation hashes. Show exact aggregate counters with explicit sample/coverage labels. Missing or capped data uses a declared aggregate fallback; do not invent per-request continuity.
 
-Show virtual simulation time separately from display playback time. Any stretched edge movement is a visual cue, not measured or simulated latency. Metrics use engine timestamps only. Preserve event causality when staging simultaneous or zero-time transfers. The [M9 plan](docs/m9/PLAN.md) defines initial limits, display semantics, and the required tests; Task02 implements the [display data contract](docs/contracts/visualization-v1.md), and Task03 implements the [bounded edge renderer](docs/contracts/particle-renderer.md). Task04 adds lifecycle states and exact saved counters. Full playback UI remains pending.
+Show virtual simulation time separately from display playback time. Any stretched edge movement is a visual cue, not measured or simulated latency. Metrics use engine timestamps only. Preserve event causality when staging simultaneous or zero-time transfers. The [M9 plan](docs/m9/PLAN.md) defines initial limits, display semantics, and the required tests; Task02 implements the [display data contract](docs/contracts/visualization-v1.md), and Task03 implements the [bounded edge renderer](docs/contracts/particle-renderer.md). Task04 adds lifecycle states and exact saved counters. Task05 implements the [playback lifecycle](docs/contracts/playback.md); final performance and product acceptance remain pending.
 
 | Area | Content |
 | --- | --- |
@@ -536,7 +536,7 @@ Use a hierarchical SVG layout with stable ID ordering. Show multiple publishes a
 
 Support node selection by click and keyboard. Do not convey state through color alone. Inputs need labels, units, constraints, and errors. At 900px width, move the inspector below the diagram and allow diagram scrolling. Provide basic pan and zoom only. Free connection creation and deletion are outside the MVP.
 
-Pause freezes particle movement and the display clock, including after engine completion. Reset removes particles, buffered records, counters, and old-run callbacks. Speed changes display playback only. Respect `prefers-reduced-motion` and provide a motion-off option with static states, text, and Metrics. Freeze display playback while the tab is hidden; rebase the frame clock on return without a catch-up burst or overriding a user pause. The current UI has Run/Pause/Resume/Reset/Stop. Task03 adds edge replay and makes Stop halt that preview; full post-calculation Pause/Resume, Speed and accessibility/visibility policy remain Task05 work. Existing node occupancy and Metrics stay labelled final during Task03 replay.
+Pause freezes particle movement and the display clock, including after engine completion. Reset removes particles, buffered records, counters, and old-run callbacks. Speed changes display playback only. Respect `prefers-reduced-motion` and provide a motion-off option with static states, text, and Metrics. Freeze display playback while the tab is hidden; rebase the frame clock on return without a catch-up burst or overriding a user pause. The current UI separates Run/Reset Simulation from prepared Play/Replay, Reset playback and Show results. Pause/Resume apply to the Renderer and a live calculation when applicable. Speeds are 0.5×, 1×, 2×, 4× and 8×. Hidden tabs require manual Resume on return. OS reduced motion or Motion=Off shows exact static final state. Node counts use labelled saved aggregate times; Metrics remain final calculation values. See the [Task05 playback contract](docs/contracts/playback.md).
 
 ### 9.2 Editing and export
 
@@ -716,7 +716,7 @@ Readiness requires one discovered candidate, a matching name, included reference
 
 ## 13. Implementation milestones and tasks
 
-Each task targets a small, reviewable change. Task IDs are stable and must not be reused after reordering. Do not complete dependent work before its prerequisite artifacts exist. Add fixtures and tests with each runtime task. M1–M8 technical verification is complete and accepted; M9-Task01 documents, Task02 contract/collection/transport and Task03 bounded edge particles are complete. M9-Task04–07 are pending. Historical M8 evidence is unchanged.
+Each task targets a small, reviewable change. Task IDs are stable and must not be reused after reordering. Do not complete dependent work before its prerequisite artifacts exist. Add fixtures and tests with each runtime task. M1–M8 technical verification is complete and accepted; M9-Task01 documents, Task02 contract/collection/transport, Task03 bounded edge particles, Task04 state projection and Task05 playback/accessibility are complete. M9-Task06–07 are pending. Historical M8 evidence is unchanged.
 
 Before implementation, inspect the target checkout and AGENTS.md, then create a new feature branch. Preserve existing uncommitted changes. Completed stages are merged into local main. Remote push, deployment, and public Release need separate instructions.
 
@@ -803,7 +803,7 @@ M8's report is complete and its technical results are accepted. Its product HOLD
 
 ### M9 — Request Flow Visualization & MVP Completion
 
-The [detailed plan](docs/m9/PLAN.md) defines ownership boundaries, display semantics, budgets, test fixtures, and exit criteria. This table summarizes scope. Task01–03 are complete; Task04–07 state/playback/performance and final acceptance remain pending.
+The [detailed plan](docs/m9/PLAN.md) defines ownership boundaries, display semantics, budgets, test fixtures, and exit criteria. This table summarizes scope. Task01–05 are complete; Task06–07 performance and final acceptance remain pending.
 
 | Task | Dependencies | Implementation scope | Required tests | Acceptance criteria |
 | --- | --- | --- | --- | --- |

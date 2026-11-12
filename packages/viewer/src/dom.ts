@@ -4,8 +4,8 @@ export function element<K extends keyof HTMLElementTagNameMap>(tag: K, text?: st
   if (className) node.className = className;
   return node;
 }
-export function button(text: string, action: () => void, className?: string): HTMLButtonElement {
-  const node = element('button', text, className); node.type = 'button'; node.addEventListener('click', action); return node;
+export function button(text: string, action: () => void, className?: string, signal?: AbortSignal): HTMLButtonElement {
+  const node = element('button', text, className); node.type = 'button'; node.addEventListener('click', action, signal ? { signal } : undefined); return node;
 }
 export function svg<K extends keyof SVGElementTagNameMap>(tag: K, attributes: Record<string, string | number> = {}, text?: string): SVGElementTagNameMap[K] {
   const node = document.createElementNS('http://www.w3.org/2000/svg', tag);

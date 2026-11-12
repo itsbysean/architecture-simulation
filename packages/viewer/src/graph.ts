@@ -54,6 +54,8 @@ export function layout(model: Architecture): Map<string, { x: number; y: number 
 }
 
 export class GraphView {
+  private readonly interactions = new AbortController();
+  private disposed = false;
   readonly node: SVGSVGElement;
   readonly particles: SvgParticleRenderer;
   private readonly groups = new Map<string, SVGGElement>();
@@ -92,7 +94,7 @@ export class GraphView {
       const caption = svg('text', { id: `${uid}-metrics`, x: point.x + 12, y: point.y + 62, class: 'node-metrics' }, 'active 0 · waiting 0'); this.captions.set(component.id, caption);
       const observation = svg('text', { x: point.x + 5, y: point.y + 94, class: 'node-observation', 'aria-hidden': 'true' }); this.observations.set(component.id, observation);
       const activate = (): void => { this.select(component.id); select(component.id); };
-      group.addEventListener('click', activate);
+      group.addEventListener('click', activate, { signal: this.interactions.signal });
       group.addEventListener('keydown', event => {
         if (event.key === 'Enter') activate();
         if (event.key === ' ') event.preventDefault();
@@ -101,20 +103,22 @@ export class GraphView {
           const target = components[(index + direction + components.length) % components.length]!;
           this.select(target.id); this.groups.get(target.id)?.focus(); select(target.id);
         }
-      });
-      group.addEventListener('keyup', event => { if (event.key === ' ') { event.preventDefault(); activate(); } });
+      }, { signal: this.interactions.signal });
+      group.addEventListener('keyup', event => { if (event.key === ' ') { event.preventDefault(); activate(); } }, { signal: this.interactions.signal });
       this.node.append(group, caption, observation); this.groups.set(component.id, group);
     });
     const layer = svg('g', { class: 'flow-particles', 'aria-hidden': 'true', 'pointer-events': 'none' }); this.node.append(layer);
     this.particles = new SvgParticleRenderer(layer, id => this.geometry.get(id), flowChanged);
   }
   select(id: string): void {
+    if (this.disposed) return;
     this.selected = id;
     for (const [key, group] of this.groups) { group.setAttribute('aria-pressed', String(key === id)); group.setAttribute('tabindex', key === id ? '0' : '-1'); }
   }
-  displayFlow(id: string): void { for (const item of this.edges) item.path.classList.toggle('edge-selected', item.edge.flowId === id); }
-  snapshot(snapshot: SimulationSnapshot): void { for (const component of snapshot.components) { const text = this.captions.get(component.componentId); if (text) text.textContent = `active ${component.active} · waiting ${component.queued}`; } }
+  displayFlow(id: string): void { if (!this.disposed) for (const item of this.edges) item.path.classList.toggle('edge-selected', item.edge.flowId === id); }
+  snapshot(snapshot: SimulationSnapshot): void { if (!this.disposed) for (const component of snapshot.components) { const text = this.captions.get(component.componentId); if (text) text.textContent = `active ${component.active} · waiting ${component.queued}`; } }
   replay(state: ReplayState): void {
+    if (this.disposed) return;
     const counters = state.aggregate?.counters;
     const components = new Map(counters?.components.map(item => [item.componentId, item]));
     const brokers = new Map(counters?.brokers.map(item => [item.componentId, item]));
@@ -150,8 +154,12 @@ export class GraphView {
     for (const group of this.groups.values()) { group.classList.remove('node-failure'); for (const name of ['data-observed', 'data-processing', 'data-blocked', 'data-waiting']) group.removeAttribute(name); }
     for (const item of this.edges) { item.path.classList.remove('edge-observed', 'edge-failed'); item.path.removeAttribute('data-observed'); item.path.querySelector('title')!.textContent = `${item.edge.from} → ${item.edge.to}: ${item.edge.label}`; }
   }
-  zoom(factor: number): void { this.scale = Math.max(0.25, Math.min(2, this.scale * factor)); this.node.setAttribute('width', String(this.width * this.scale)); this.node.setAttribute('height', String(this.height * this.scale)); }
+  zoom(factor: number): void { if (!this.disposed) { this.scale = Math.max(0.25, Math.min(2, this.scale * factor)); this.node.setAttribute('width', String(this.width * this.scale)); this.node.setAttribute('height', String(this.height * this.scale)); } }
   get selectedId(): string { return this.selected; }
-  connectedEdges(id: string): string[] { return this.edges.filter(item => item.edge.from === id || item.edge.to === id).map(item => item.edge.visualizationId); }
-  dispose(): void { this.particles.dispose(); this.geometry.clear(); }
+  connectedEdges(id: string): string[] { return this.disposed ? [] : this.edges.filter(item => item.edge.from === id || item.edge.to === id).map(item => item.edge.visualizationId); }
+  dispose(): void {
+    if (this.disposed) return;
+    this.disposed = true; this.interactions.abort(); this.particles.dispose(); this.clearReplay(); this.geometry.clear();
+    for (const group of this.groups.values()) { group.setAttribute('tabindex', '-1'); group.setAttribute('aria-disabled', 'true'); }
+  }
 }

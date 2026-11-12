@@ -1,6 +1,6 @@
 # Implementation progress
 
-Date: 2026-11-12. Scope: MVP milestones M1–M9; §15 Future phases are excluded. M1–M8 technical verification is accepted. M9-Task01–04 are complete; full playback UI remains pending. Product acceptance/Release remains on hold. Completed work is merged into local `main` before starting the next feature branch.
+Date: 2026-11-12. Scope: MVP milestones M1–M9; §15 Future phases are excluded. M1–M8 technical verification is accepted. M9-Task01–05 are complete; final performance and product acceptance remain pending. Product acceptance/Release remains on hold. Completed work is merged into local `main` before starting the next feature branch.
 
 ## Current stage — M9
 
@@ -12,11 +12,11 @@ The current user instruction resolves the scope recorded in the historical M8 en
 | M9-Task02 | Complete | [Contract](contracts/visualization-v1.md), [research/plan](m9/TASK02.md), [verification](verification/M9-TASK02.md); authoritative lifecycle observations, deterministic bounded collector and validated Worker handoff |
 | M9-Task03 | Complete | [Renderer contract](contracts/particle-renderer.md), [research/plan](m9/TASK03.md), [verification](verification/M9-TASK03.md); bounded SVG edge cues, virtual/presentation stages and lifecycle cleanup |
 | M9-Task04 | Complete | [Research/plan](m9/TASK04.md), [verification](verification/M9-TASK04.md); lifecycle cues, exact saved frame/counters and bounded sampled Inspector |
-| M9-Task05 | Not started | Playback, display-only Speed, reduced motion and hidden tabs |
+| M9-Task05 | Complete | [Research/plan](m9/TASK05.md), [playback contract](contracts/playback.md), [verification](verification/M9-TASK05.md); one clock/lifecycle, speed, Show results, reduced motion and manual visibility resume |
 | M9-Task06 | Not started | Performance/memory, size deltas, offline/CSP, installed three-browser E2E |
 | M9-Task07 | Not started | Final MVP acceptance and Release-readiness report |
 
-Task01 changed documents only. Task02 adds the display contract/collector/transport and refreshes local embedded assets/Skill packaging. Task03 adds bounded existing-edge particles, shared geometry, Stop/reduced-motion safety guards and cleanup. Task04 adds lifecycle cues, exact saved counters and sampled Inspector records. Full playback/accessibility UI remains Task05. Approved models/published HTML and historical M8 records remain intact. The entries below retain their original stage context. See the current [HANDOVER](../HANDOVER.md) for requirements.
+Task01 changed documents only. Task02 adds the display contract/collector/transport and refreshes local embedded assets/Skill packaging. Task03 adds bounded existing-edge particles, shared geometry, Stop/reduced-motion safety guards and cleanup. Task04 adds lifecycle cues, exact saved counters and sampled Inspector records. Task05 integrates playback/accessibility with the same Renderer clock. Task06/07 require separate approval and were not executed. Approved models/published HTML and historical M8 records remain intact. The entries below retain their original stage context. See the current [HANDOVER](../HANDOVER.md) for requirements.
 
 ## M1–M8 historical progress
 

@@ -1,12 +1,12 @@
 # Bounded SVG particle rendering
 
-M9-Task03/04 consume [visualization-v1](visualization-v1.md). It does not change that contract, DES scheduling, canonical Metrics, model hashing or approval. The source package remains separate from presentation state.
+M9-Task03–05 consume [visualization-v1](visualization-v1.md). It does not change that contract, DES scheduling, canonical Metrics, model hashing or approval. The source package remains separate from presentation state.
 
 ## Responsibilities and integration
 
 | Owner | Responsibility |
 | --- | --- |
-| Viewer | Consume the existing `WorkerController` fourth callback. Check `ready.data.modelHash` against the current draft; clear replay before a new run, Reset, model replacement or disposal. |
+| Viewer | Consume the existing `WorkerController` fourth callback. Check `ready.data.modelHash` against the current draft; clear replay before a new run, Reset Simulation, model replacement or disposal; Reset playback retains the same data. |
 | `FlowTimeline` | Select retained edge/lifecycle cues, resolve identities, plan bounded presentation waves and expose a deterministic virtual cursor at a presentation time. No DOM or engine execution. |
 | `GraphView` | Own the existing SVG and its geometry registry. Keep legacy connection IDs; add the contract's qualified visualization key. One cubic definition supplies both SVG `d` and `pointAt(t)`. |
 | `SvgParticleRenderer` | Own the overlay, reusable SVG paths and one requestAnimationFrame loop. Update transforms, hide/reuse completed sprites, cancel callbacks and remove owned DOM on teardown. |
@@ -59,16 +59,19 @@ Cubic parameter t is linear over each 120ms cue, reversed for returns. It lies o
 | `play()` | Start/resume presentation; restart at zero after completion/Stop |
 | `pause()` | Cancel RAF and freeze the current display position |
 | `stop()` | Cancel RAF, hide particles and rewind display time; retain the plan for an explicit restart |
-| `reset()` | Clear the plan, clock, faults and particle DOM |
+| `reset()` | Clear the plan, clock, faults and particle DOM (full simulation reset/new data) |
+| `rewind()` | Clear presentation/pool/markers, retain the same timeline/data and return to ready |
+| `showResults()` | Clear RAF/pool and select the exact final frame; complete replay without DES work |
+| `setSpeed / setMotionOff / policyChanged / visibilityChanged` | Apply view-only clock/policies; see the playback contract |
 | `dispose()` | Terminal cleanup and overlay removal; later load/play are no-ops |
 | `status` | State, current presentation/virtual frame, active/pooled counts, coverage through the timeline, geometry faults and reduced-motion guard |
 
-The existing Stop button stops the preview even after calculation completion. Full Pause/Resume/Speed UI remains Task05. A reduced-motion guard prevents/stops spatial autoplay; CSS defaults to static and opts into visibility only for `no-preference`. Final Metrics and Inspector remain present. There is no new motion-settings UI or automatic restart after preference changes.
+The existing Stop button stops the preview even after calculation completion. Task05 integrates Play/Replay, Pause/Resume, Reset playback, Show results and Speed with this same renderer. OS reduced motion or the Motion=Off option selects the exact static final state with no RAF/pool; CSS still defaults to static and opts into visibility only for `no-preference`. Final Metrics and Inspector remain present. Restoring motion never auto-restarts. See the [playback contract](playback.md).
 
-Background/visibility playback policy, full playback/accessibility behavior and final performance profiling are pending Task05–06. Exact frame-driven component/broker/edge counters and static lifecycle cues are implemented in Task04. A background RAF gap can currently advance the presentation cursor on return; it cannot exceed the sprite cap or change canonical results. No continuous simulation, seek/Time Travel or comparison UI is implemented.
+Task05 implements playback/accessibility and visibility policy: hidden freezes the last visible cursor; returning stays paused until manual Resume, with no catch-up burst. Exact frame-driven component/broker/edge counters and static lifecycle cues are implemented in Task04. Final heap/frame profiling remains Task06. No continuous simulation, seek/Time Travel or comparison UI is implemented.
 
 ## Task04 state integration
 
 `replayState(data, cursor)` is pure. Its `aggregate` references an existing frame, its `basis` is saved/final/unavailable, and its `observed` map contains the last retained or staged event per component. Missing samples never create terminal events. A staged event is shown with its own time/ordinal while the aggregate cursor remains before that wave. `edgeCountersComplete` prevents partial per-edge updates being labelled exact. Final Metrics and global counts include all work.
 
-`ReplayView.setData/update/clear` owns text and native Inspector controls/tables, with no per-event live region. The root table has at most 64 retained rows; gap and absent-terminal warnings do not infer outcomes. `GraphView.connectedEdges` supplies existing edge IDs for Inspector selection. `GraphView.clearReplay` removes observation/edge state on reset/replacement. Task05 will connect these same APIs to full playback and static motion-off policy.
+`ReplayView.setData/update/clear` owns text and native Inspector controls/tables, with no per-event live region. The root table has at most 64 retained rows; gap and absent-terminal warnings do not infer outcomes. `GraphView.connectedEdges` supplies existing edge IDs for Inspector selection. `GraphView.clearReplay` removes observation/edge state on reset/replacement. Task05 connects these same APIs to playback and static motion-off policy. An unstarted/rewound Renderer has a zero cursor with no staged observation, then Play uses the unchanged FlowTimeline origin. Missing initial aggregate frames are labelled unavailable, not fabricated.

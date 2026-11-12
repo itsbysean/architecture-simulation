@@ -106,3 +106,9 @@ input[type=file] { min-inline-size: 0; max-inline-size: 100%; }
 .replay-summary h3 { margin-block-start: 0.75rem; }
 .replay-asof, .replay-root-coverage { font-weight: 600; }
 .replay-inspector { font-size: 0.82rem; }
+.playback-options { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.playback-options > div { flex: 1; min-inline-size: 9rem; }
+.playback-options select { margin-block-end: 0; }
+.playback-state { font-weight: 600; }
+.playback-time { font-size: 0.82rem; color: #465a70; }
+.playback-progress { inline-size: 100%; }

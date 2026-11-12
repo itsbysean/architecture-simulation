@@ -1,0 +1,774 @@
+{
+  "recordedAtUtc": "2026-11-12T08:19:11.997469+00:00",
+  "node": "v24.22.1",
+  "baselineCommit": "49d25c472feb1007916428e09d6003cfe92f716a",
+  "models": [
+    {
+      "name": "prompt-v1",
+      "virtual": {
+        "configuredArrivalMs": 1000,
+        "drainAllowanceMs": 1000,
+        "simulatedUntilUs": 997500
+      },
+      "encodedVisualizationBytes": 363426,
+      "modelHash": "8539a10e817242346fb3e88e4ffc838288310c051e541d78878e6f30b0040aee",
+      "resultSha256": "0854050d4cdf48eaeacb54b6ee1e1601f2ba49a6e55b10db3a2856f80e7653c6",
+      "visualizationSha256": "dd94c5ad0249c642725d6c4f84c5dccf44f2a04edbc3ee2edef85dfefe6b9318",
+      "unchangedResultAndVisualization": true,
+      "timelineSha256": "7c8617f798a5406e07957e8c2b44acca673dbc8dec898b29472c39a4e6a80898",
+      "timelineDurationMs": 143185,
+      "waves": 1185,
+      "maxWaveParticles": 1,
+      "coverage": {
+        "sourceOmittedEvents": 0,
+        "gappedRoots": 0,
+        "gappedCues": 0,
+        "invalidRoots": 0,
+        "invalidCues": 0,
+        "missingEdges": 0,
+        "cappedRoots": 0,
+        "capOmissions": 0,
+        "retainedCues": 316
+      },
+      "review": {
+        "html": "artifacts/m9-task05/review/prompt-v1/simulation.html",
+        "bytes": 1130806,
+        "sha256": "9218308a596dc389e828f18a26d0621ee195394339bd02f259d6c898f8882e11",
+        "screenshot": "artifacts/m9-task05/review/prompt-v1/chromium.png",
+        "screenshotSha256": "4fff9834b448e21b0980787b07726958fbc4c07035ed4d8e28c1341607dfab4c",
+        "browser": "158.0.8127.18",
+        "observedMaxPooled": 1,
+        "observedMaxActive": 1
+      }
+    },
+    {
+      "name": "repository-v1",
+      "virtual": {
+        "configuredArrivalMs": 1000,
+        "drainAllowanceMs": 2000,
+        "simulatedUntilUs": 2488000
+      },
+      "encodedVisualizationBytes": 613980,
+      "modelHash": "ee86740b1f4887499e95d1279299b90ad86bbd18a88f45bdeaa9e5d78c5d09d6",
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "visualizationSha256": "7cebea7aa90dd056b4a9b3f65b00ef1eaceaba4e6debdd147a0b8242bd1093e3",
+      "unchangedResultAndVisualization": true,
+      "timelineSha256": "abbda6b5587431d92cc507542161cfeba5331dd03ff2c4520f215165f5ee779a",
+      "timelineDurationMs": 182238,
+      "waves": 1498,
+      "maxWaveParticles": 1,
+      "coverage": {
+        "sourceOmittedEvents": 380,
+        "gappedRoots": 0,
+        "gappedCues": 0,
+        "invalidRoots": 0,
+        "invalidCues": 0,
+        "missingEdges": 0,
+        "cappedRoots": 0,
+        "capOmissions": 0,
+        "retainedCues": 400
+      },
+      "review": {
+        "html": "artifacts/m9-task05/review/repository-v1/simulation.html",
+        "bytes": 1129114,
+        "sha256": "f72df97dc928c1654352891283d671ea51c62b1e8edd818790e20bb3138756a0",
+        "screenshot": "artifacts/m9-task05/review/repository-v1/chromium.png",
+        "screenshotSha256": "d56a94d290cfc6bc9b23a934f27fadf3ec53cadd94b3bf9ca08535950eb3788d",
+        "browser": "158.0.8127.18",
+        "observedMaxPooled": 1,
+        "observedMaxActive": 1
+      }
+    },
+    {
+      "name": "repository-v2",
+      "virtual": {
+        "configuredArrivalMs": 1000,
+        "drainAllowanceMs": 2000,
+        "simulatedUntilUs": 2263000
+      },
+      "encodedVisualizationBytes": 590846,
+      "modelHash": "12bc56404b8506757ed58692dc8355a21135b41b98c8eef316ec76040e46c5e1",
+      "resultSha256": "4b5e42ab628366d81bdc10d4383763382f76601f6d520af1718efa40a2743ba3",
+      "visualizationSha256": "94891b545915ec95130ef6ffbfb739cc9b39c4604289e4cd62f1d55cb20ceb0b",
+      "unchangedResultAndVisualization": true,
+      "timelineSha256": "66108489d358cfbf70b501e2bd3190f11aead524fe0a9a52b34e33eac3869b2a",
+      "timelineDurationMs": 169178,
+      "waves": 1391,
+      "maxWaveParticles": 1,
+      "coverage": {
+        "sourceOmittedEvents": 2226,
+        "gappedRoots": 0,
+        "gappedCues": 0,
+        "invalidRoots": 0,
+        "invalidCues": 0,
+        "missingEdges": 0,
+        "cappedRoots": 0,
+        "capOmissions": 0,
+        "retainedCues": 385
+      },
+      "review": {
+        "html": "artifacts/m9-task05/review/repository-v2/simulation.html",
+        "bytes": 1129858,
+        "sha256": "87c53469e9f3a4e1a39501e6c5aee99be4d92fc4862742ac917d83718f3daa1d",
+        "screenshot": "artifacts/m9-task05/review/repository-v2/chromium.png",
+        "screenshotSha256": "9b60341e519c578e136a16ab395c1c13959ab6c6f0dd233de90d6927ca05ece0",
+        "browser": "158.0.8127.18",
+        "observedMaxPooled": 1,
+        "observedMaxActive": 1
+      }
+    }
+  ],
+  "preserved": {
+    "files": 132,
+    "artifacts": [
+      {
+        "path": "artifacts/host-acceptance/published/prompt/v0001/architecture.json",
+        "bytes": 7720,
+        "sha256": "d2677d6597b66639a7501711f742db93ec3fff2ca9018e0a1df7402511192db1",
+        "unchanged": true
+      },
+      {
+        "path": "artifacts/host-acceptance/published/prompt/v0001/simulation.html",
+        "bytes": 1073649,
+        "sha256": "0c768741fe31f2a93f5e0db6a04a7cd56f4303dddf6139865bf44fd45527645d",
+        "unchanged": true
+      },
+      {
+        "path": "artifacts/host-acceptance/published/repository/v0001/architecture.json",
+        "bytes": 6453,
+        "sha256": "d67e4939c4129d38bae6b46d49cb51fee77f07d9ad1903d33670073643ae152b",
+        "unchanged": true
+      },
+      {
+        "path": "artifacts/host-acceptance/published/repository/v0001/simulation.html",
+        "bytes": 1071957,
+        "sha256": "b1ee5a33ce9acf07124fa9283fb2d39fa880152327aa0dbebb7566f82977e3b1",
+        "unchanged": true
+      },
+      {
+        "path": "artifacts/host-acceptance/published/repository/v0002/architecture.json",
+        "bytes": 7011,
+        "sha256": "934b771172124888e19641f0a94cd46c16d15c12a6c14ce2c0a5586b0f540336",
+        "unchanged": true
+      },
+      {
+        "path": "artifacts/host-acceptance/published/repository/v0002/simulation.html",
+        "bytes": 1072701,
+        "sha256": "c7625dd89b4c7f5bf2c0065db6b8fb5280be82d836d276906db73d3d93705121",
+        "unchanged": true
+      }
+    ],
+    "task04ReviewHtmlAndImagesUnchanged": true,
+    "unchanged": true,
+    "allVerificationApprovedAndPriorReviewFilesUnchanged": true
+  },
+  "sizes": {
+    "html": {
+      "fixture": "docs/verification/host-candidates/repository-v1.draft.json",
+      "beforeBytes": 1118189,
+      "beforeSha256": "23288d2cfd91b463131b97824771f1baab133386a5cb9f1a545b1db15a9f3f86",
+      "afterBytes": 1129010,
+      "afterSha256": "878dfda18a91f152e9ae90c619949ddbedf5d9c02f71331deecde94121f64a27",
+      "deltaBytes": 10821
+    },
+    "mjs": {
+      "beforeBytes": 1670232,
+      "beforeSha256": "36cb4ab38beed0af98a6362d3d3af92dea961a0d674b1898a40bb9a2e199dcdd",
+      "afterBytes": 1681075,
+      "afterSha256": "0af0aeec816dd89875c63cdc7d47aa131de844256851adbe75b3bbc5284328fe",
+      "deltaBytes": 10843
+    },
+    "limitBytes": 5242880
+  },
+  "scope": "Task05 only; exact baseline 49d25c4; Task06/07 and remote actions excluded",
+  "runtimes": [
+    "v24.22.1",
+    "v26.13.0"
+  ],
+  "canonicalPackageAndTimelineUnchangedAcrossNodeVersions": true,
+  "unchangedCoreContractTransportAndApprovalPaths": [
+    "packages/engine",
+    "packages/contract",
+    "packages/viewer/src/worker.ts",
+    "packages/viewer/src/protocol.ts",
+    "packages/viewer/src/controller.ts",
+    "packages/viewer/src/visualization-collector.ts",
+    "packages/viewer/src/visualization-transport.ts",
+    "packages/viewer/src/flow-timeline.ts",
+    "packages/builder/src/index.ts",
+    "packages/cli",
+    "skill-src",
+    "package.json",
+    "pnpm-lock.yaml"
+  ],
+  "tests": {
+    "unitEachRuntime": 339,
+    "integrationEachRuntime": 65,
+    "totalEachRuntime": 404,
+    "newPlaybackUnitCases": 17,
+    "newPlaybackIntegrationCases": 4,
+    "newPlaybackBrowserCases": 18,
+    "functionalBrowser": {
+      "startTime": "2026-11-12T08:11:55.687Z",
+      "duration": 42867.827,
+      "expected": 87,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "realDurationBrowser": {
+      "startTime": "2026-11-12T08:13:32.508Z",
+      "duration": 188046.954,
+      "expected": 12,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "typecheck": "PASS",
+    "lintGeneratedFreshness": "PASS",
+    "build": "PASS",
+    "reproducibleSkillBuild": "PASS",
+    "officialInstallAndOfflineCli": "PASS",
+    "documentation": {
+      "resolvedLocalLinks": 85,
+      "unchangedM1ToM8TaskRows": 39,
+      "gitDiffCheck": true
+    }
+  },
+  "clock": {
+    "speeds": [
+      0.5,
+      1,
+      2,
+      4,
+      8
+    ],
+    "logicalStageMs": 120,
+    "oneRafLoop": true,
+    "maximumParticlesAndPool": 128,
+    "viewStatePeriodicWallIntervalMs": 100,
+    "desChanges": false,
+    "timelineChanges": false
+  },
+  "durationMeasurements": [
+    {
+      "model": "prompt-v1",
+      "path": "artifacts/m9-task05/durations/prompt-v1-1x.json",
+      "recordedAtUtc": "2026-11-12T08:16:01.483Z",
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "modelHash": "8539a10e817242346fb3e88e4ffc838288310c051e541d78878e6f30b0040aee",
+      "resultSha256": "0854050d4cdf48eaeacb54b6ee1e1601f2ba49a6e55b10db3a2856f80e7653c6",
+      "htmlSha256": "9218308a596dc389e828f18a26d0621ee195394339bd02f259d6c898f8882e11",
+      "configuredArrivalMs": 1000,
+      "drainAllowanceMs": 1000,
+      "simulatedUntilUs": 997500,
+      "presentationDurationMs": 143185,
+      "speed": 1,
+      "expectedWallMs": 143185,
+      "actualWallMs": 143199.79999998212,
+      "showResults": {
+        "handlerMs": 0.19999998807907104,
+        "afterTwoFramesMs": 20,
+        "state": "completed",
+        "particles": 0
+      },
+      "reducedMotion": {
+        "state": "completed",
+        "spatialParticles": 0,
+        "sameFinalCounters": true
+      },
+      "finalText": "Roots offered 79; budget admitted 79, denied 0. HTTP: success 79, failure 0, unfinished 0. Root E2E: success 79, failure 0, unfinished 0.",
+      "copies": "Message copies: accepted 0 = queued 0 + in flight 0 + completed 0 + failed 0. Publish attempts 0; capacity rejections 0. Queued includes pre-ack reservations.",
+      "offline": true,
+      "consoleErrors": [],
+      "externalRequests": []
+    },
+    {
+      "model": "prompt-v1",
+      "path": "artifacts/m9-task05/durations/prompt-v1-2x.json",
+      "recordedAtUtc": "2026-11-12T08:14:49.989Z",
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "modelHash": "8539a10e817242346fb3e88e4ffc838288310c051e541d78878e6f30b0040aee",
+      "resultSha256": "0854050d4cdf48eaeacb54b6ee1e1601f2ba49a6e55b10db3a2856f80e7653c6",
+      "htmlSha256": "9218308a596dc389e828f18a26d0621ee195394339bd02f259d6c898f8882e11",
+      "configuredArrivalMs": 1000,
+      "drainAllowanceMs": 1000,
+      "simulatedUntilUs": 997500,
+      "presentationDurationMs": 143185,
+      "speed": 2,
+      "expectedWallMs": 71592.5,
+      "actualWallMs": 71608.90000000596,
+      "showResults": {
+        "handlerMs": 0.4000000059604645,
+        "afterTwoFramesMs": 18.599999994039536,
+        "state": "completed",
+        "particles": 0
+      },
+      "reducedMotion": {
+        "state": "completed",
+        "spatialParticles": 0,
+        "sameFinalCounters": true
+      },
+      "finalText": "Roots offered 79; budget admitted 79, denied 0. HTTP: success 79, failure 0, unfinished 0. Root E2E: success 79, failure 0, unfinished 0.",
+      "copies": "Message copies: accepted 0 = queued 0 + in flight 0 + completed 0 + failed 0. Publish attempts 0; capacity rejections 0. Queued includes pre-ack reservations.",
+      "offline": true,
+      "consoleErrors": [],
+      "externalRequests": []
+    },
+    {
+      "model": "prompt-v1",
+      "path": "artifacts/m9-task05/durations/prompt-v1-4x.json",
+      "recordedAtUtc": "2026-11-12T08:14:12.990Z",
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "modelHash": "8539a10e817242346fb3e88e4ffc838288310c051e541d78878e6f30b0040aee",
+      "resultSha256": "0854050d4cdf48eaeacb54b6ee1e1601f2ba49a6e55b10db3a2856f80e7653c6",
+      "htmlSha256": "9218308a596dc389e828f18a26d0621ee195394339bd02f259d6c898f8882e11",
+      "configuredArrivalMs": 1000,
+      "drainAllowanceMs": 1000,
+      "simulatedUntilUs": 997500,
+      "presentationDurationMs": 143185,
+      "speed": 4,
+      "expectedWallMs": 35796.25,
+      "actualWallMs": 35811,
+      "showResults": {
+        "handlerMs": 0.29999998211860657,
+        "afterTwoFramesMs": 31.599999994039536,
+        "state": "completed",
+        "particles": 0
+      },
+      "reducedMotion": {
+        "state": "completed",
+        "spatialParticles": 0,
+        "sameFinalCounters": true
+      },
+      "finalText": "Roots offered 79; budget admitted 79, denied 0. HTTP: success 79, failure 0, unfinished 0. Root E2E: success 79, failure 0, unfinished 0.",
+      "copies": "Message copies: accepted 0 = queued 0 + in flight 0 + completed 0 + failed 0. Publish attempts 0; capacity rejections 0. Queued includes pre-ack reservations.",
+      "offline": true,
+      "consoleErrors": [],
+      "externalRequests": []
+    },
+    {
+      "model": "prompt-v1",
+      "path": "artifacts/m9-task05/durations/prompt-v1-8x.json",
+      "recordedAtUtc": "2026-11-12T08:13:56.506Z",
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "modelHash": "8539a10e817242346fb3e88e4ffc838288310c051e541d78878e6f30b0040aee",
+      "resultSha256": "0854050d4cdf48eaeacb54b6ee1e1601f2ba49a6e55b10db3a2856f80e7653c6",
+      "htmlSha256": "9218308a596dc389e828f18a26d0621ee195394339bd02f259d6c898f8882e11",
+      "configuredArrivalMs": 1000,
+      "drainAllowanceMs": 1000,
+      "simulatedUntilUs": 997500,
+      "presentationDurationMs": 143185,
+      "speed": 8,
+      "expectedWallMs": 17898.125,
+      "actualWallMs": 17910.40000000596,
+      "showResults": {
+        "handlerMs": 0.800000011920929,
+        "afterTwoFramesMs": 27,
+        "state": "completed",
+        "particles": 0
+      },
+      "reducedMotion": {
+        "state": "completed",
+        "spatialParticles": 0,
+        "sameFinalCounters": true
+      },
+      "finalText": "Roots offered 79; budget admitted 79, denied 0. HTTP: success 79, failure 0, unfinished 0. Root E2E: success 79, failure 0, unfinished 0.",
+      "copies": "Message copies: accepted 0 = queued 0 + in flight 0 + completed 0 + failed 0. Publish attempts 0; capacity rejections 0. Queued includes pre-ack reservations.",
+      "offline": true,
+      "consoleErrors": [],
+      "externalRequests": []
+    },
+    {
+      "model": "repository-v1",
+      "path": "artifacts/m9-task05/durations/repository-v1-1x.json",
+      "recordedAtUtc": "2026-11-12T08:16:40.468Z",
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "modelHash": "ee86740b1f4887499e95d1279299b90ad86bbd18a88f45bdeaa9e5d78c5d09d6",
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "htmlSha256": "f72df97dc928c1654352891283d671ea51c62b1e8edd818790e20bb3138756a0",
+      "configuredArrivalMs": 1000,
+      "drainAllowanceMs": 2000,
+      "simulatedUntilUs": 2488000,
+      "presentationDurationMs": 182238,
+      "speed": 1,
+      "expectedWallMs": 182238,
+      "actualWallMs": 182242.40000000596,
+      "showResults": {
+        "handlerMs": 0.30000001192092896,
+        "afterTwoFramesMs": 22.900000005960464,
+        "state": "completed",
+        "particles": 0
+      },
+      "reducedMotion": {
+        "state": "completed",
+        "spatialParticles": 0,
+        "sameFinalCounters": true
+      },
+      "finalText": "Roots offered 99; budget admitted 99, denied 0. HTTP: success 99, failure 0, unfinished 0. Root E2E: success 99, failure 0, unfinished 0.",
+      "copies": "Message copies: accepted 99 = queued 0 + in flight 0 + completed 99 + failed 0. Publish attempts 99; capacity rejections 0. Queued includes pre-ack reservations.",
+      "offline": true,
+      "consoleErrors": [],
+      "externalRequests": []
+    },
+    {
+      "model": "repository-v1",
+      "path": "artifacts/m9-task05/durations/repository-v1-2x.json",
+      "recordedAtUtc": "2026-11-12T08:15:09.618Z",
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "modelHash": "ee86740b1f4887499e95d1279299b90ad86bbd18a88f45bdeaa9e5d78c5d09d6",
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "htmlSha256": "f72df97dc928c1654352891283d671ea51c62b1e8edd818790e20bb3138756a0",
+      "configuredArrivalMs": 1000,
+      "drainAllowanceMs": 2000,
+      "simulatedUntilUs": 2488000,
+      "presentationDurationMs": 182238,
+      "speed": 2,
+      "expectedWallMs": 91119,
+      "actualWallMs": 91135.69999998808,
+      "showResults": {
+        "handlerMs": 0.30000001192092896,
+        "afterTwoFramesMs": 26.599999994039536,
+        "state": "completed",
+        "particles": 0
+      },
+      "reducedMotion": {
+        "state": "completed",
+        "spatialParticles": 0,
+        "sameFinalCounters": true
+      },
+      "finalText": "Roots offered 99; budget admitted 99, denied 0. HTTP: success 99, failure 0, unfinished 0. Root E2E: success 99, failure 0, unfinished 0.",
+      "copies": "Message copies: accepted 99 = queued 0 + in flight 0 + completed 99 + failed 0. Publish attempts 99; capacity rejections 0. Queued includes pre-ack reservations.",
+      "offline": true,
+      "consoleErrors": [],
+      "externalRequests": []
+    },
+    {
+      "model": "repository-v1",
+      "path": "artifacts/m9-task05/durations/repository-v1-4x.json",
+      "recordedAtUtc": "2026-11-12T08:14:24.097Z",
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "modelHash": "ee86740b1f4887499e95d1279299b90ad86bbd18a88f45bdeaa9e5d78c5d09d6",
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "htmlSha256": "f72df97dc928c1654352891283d671ea51c62b1e8edd818790e20bb3138756a0",
+      "configuredArrivalMs": 1000,
+      "drainAllowanceMs": 2000,
+      "simulatedUntilUs": 2488000,
+      "presentationDurationMs": 182238,
+      "speed": 4,
+      "expectedWallMs": 45559.5,
+      "actualWallMs": 45569.19999998808,
+      "showResults": {
+        "handlerMs": 0.30000001192092896,
+        "afterTwoFramesMs": 24.69999998807907,
+        "state": "completed",
+        "particles": 0
+      },
+      "reducedMotion": {
+        "state": "completed",
+        "spatialParticles": 0,
+        "sameFinalCounters": true
+      },
+      "finalText": "Roots offered 99; budget admitted 99, denied 0. HTTP: success 99, failure 0, unfinished 0. Root E2E: success 99, failure 0, unfinished 0.",
+      "copies": "Message copies: accepted 99 = queued 0 + in flight 0 + completed 99 + failed 0. Publish attempts 99; capacity rejections 0. Queued includes pre-ack reservations.",
+      "offline": true,
+      "consoleErrors": [],
+      "externalRequests": []
+    },
+    {
+      "model": "repository-v1",
+      "path": "artifacts/m9-task05/durations/repository-v1-8x.json",
+      "recordedAtUtc": "2026-11-12T08:14:01.330Z",
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "modelHash": "ee86740b1f4887499e95d1279299b90ad86bbd18a88f45bdeaa9e5d78c5d09d6",
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "htmlSha256": "f72df97dc928c1654352891283d671ea51c62b1e8edd818790e20bb3138756a0",
+      "configuredArrivalMs": 1000,
+      "drainAllowanceMs": 2000,
+      "simulatedUntilUs": 2488000,
+      "presentationDurationMs": 182238,
+      "speed": 8,
+      "expectedWallMs": 22779.75,
+      "actualWallMs": 22783,
+      "showResults": {
+        "handlerMs": 0.4000000059604645,
+        "afterTwoFramesMs": 25,
+        "state": "completed",
+        "particles": 0
+      },
+      "reducedMotion": {
+        "state": "completed",
+        "spatialParticles": 0,
+        "sameFinalCounters": true
+      },
+      "finalText": "Roots offered 99; budget admitted 99, denied 0. HTTP: success 99, failure 0, unfinished 0. Root E2E: success 99, failure 0, unfinished 0.",
+      "copies": "Message copies: accepted 99 = queued 0 + in flight 0 + completed 99 + failed 0. Publish attempts 99; capacity rejections 0. Queued includes pre-ack reservations.",
+      "offline": true,
+      "consoleErrors": [],
+      "externalRequests": []
+    },
+    {
+      "model": "repository-v2",
+      "path": "artifacts/m9-task05/durations/repository-v2-1x.json",
+      "recordedAtUtc": "2026-11-12T08:16:28.075Z",
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "modelHash": "12bc56404b8506757ed58692dc8355a21135b41b98c8eef316ec76040e46c5e1",
+      "resultSha256": "4b5e42ab628366d81bdc10d4383763382f76601f6d520af1718efa40a2743ba3",
+      "htmlSha256": "87c53469e9f3a4e1a39501e6c5aee99be4d92fc4862742ac917d83718f3daa1d",
+      "configuredArrivalMs": 1000,
+      "drainAllowanceMs": 2000,
+      "simulatedUntilUs": 2263000,
+      "presentationDurationMs": 169178,
+      "speed": 1,
+      "expectedWallMs": 169178,
+      "actualWallMs": 169191.59999999404,
+      "showResults": {
+        "handlerMs": 0.3999999761581421,
+        "afterTwoFramesMs": 25.399999976158142,
+        "state": "completed",
+        "particles": 0
+      },
+      "reducedMotion": {
+        "state": "completed",
+        "spatialParticles": 0,
+        "sameFinalCounters": true
+      },
+      "finalText": "Roots offered 199; budget admitted 199, denied 0. HTTP: success 180, failure 19, unfinished 0. Root E2E: success 180, failure 19, unfinished 0.",
+      "copies": "Message copies: accepted 180 = queued 0 + in flight 0 + completed 180 + failed 0. Publish attempts 199; capacity rejections 19. Queued includes pre-ack reservations.",
+      "offline": true,
+      "consoleErrors": [],
+      "externalRequests": []
+    },
+    {
+      "model": "repository-v2",
+      "path": "artifacts/m9-task05/durations/repository-v2-2x.json",
+      "recordedAtUtc": "2026-11-12T08:15:03.042Z",
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "modelHash": "12bc56404b8506757ed58692dc8355a21135b41b98c8eef316ec76040e46c5e1",
+      "resultSha256": "4b5e42ab628366d81bdc10d4383763382f76601f6d520af1718efa40a2743ba3",
+      "htmlSha256": "87c53469e9f3a4e1a39501e6c5aee99be4d92fc4862742ac917d83718f3daa1d",
+      "configuredArrivalMs": 1000,
+      "drainAllowanceMs": 2000,
+      "simulatedUntilUs": 2263000,
+      "presentationDurationMs": 169178,
+      "speed": 2,
+      "expectedWallMs": 84589,
+      "actualWallMs": 84601.5,
+      "showResults": {
+        "handlerMs": 0.30000001192092896,
+        "afterTwoFramesMs": 23.30000001192093,
+        "state": "completed",
+        "particles": 0
+      },
+      "reducedMotion": {
+        "state": "completed",
+        "spatialParticles": 0,
+        "sameFinalCounters": true
+      },
+      "finalText": "Roots offered 199; budget admitted 199, denied 0. HTTP: success 180, failure 19, unfinished 0. Root E2E: success 180, failure 19, unfinished 0.",
+      "copies": "Message copies: accepted 180 = queued 0 + in flight 0 + completed 180 + failed 0. Publish attempts 199; capacity rejections 19. Queued includes pre-ack reservations.",
+      "offline": true,
+      "consoleErrors": [],
+      "externalRequests": []
+    },
+    {
+      "model": "repository-v2",
+      "path": "artifacts/m9-task05/durations/repository-v2-4x.json",
+      "recordedAtUtc": "2026-11-12T08:14:21.157Z",
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "modelHash": "12bc56404b8506757ed58692dc8355a21135b41b98c8eef316ec76040e46c5e1",
+      "resultSha256": "4b5e42ab628366d81bdc10d4383763382f76601f6d520af1718efa40a2743ba3",
+      "htmlSha256": "87c53469e9f3a4e1a39501e6c5aee99be4d92fc4862742ac917d83718f3daa1d",
+      "configuredArrivalMs": 1000,
+      "drainAllowanceMs": 2000,
+      "simulatedUntilUs": 2263000,
+      "presentationDurationMs": 169178,
+      "speed": 4,
+      "expectedWallMs": 42294.5,
+      "actualWallMs": 42311.5,
+      "showResults": {
+        "handlerMs": 0.5999999940395355,
+        "afterTwoFramesMs": 34.19999998807907,
+        "state": "completed",
+        "particles": 0
+      },
+      "reducedMotion": {
+        "state": "completed",
+        "spatialParticles": 0,
+        "sameFinalCounters": true
+      },
+      "finalText": "Roots offered 199; budget admitted 199, denied 0. HTTP: success 180, failure 19, unfinished 0. Root E2E: success 180, failure 19, unfinished 0.",
+      "copies": "Message copies: accepted 180 = queued 0 + in flight 0 + completed 180 + failed 0. Publish attempts 199; capacity rejections 19. Queued includes pre-ack reservations.",
+      "offline": true,
+      "consoleErrors": [],
+      "externalRequests": []
+    },
+    {
+      "model": "repository-v2",
+      "path": "artifacts/m9-task05/durations/repository-v2-8x.json",
+      "recordedAtUtc": "2026-11-12T08:13:59.498Z",
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "modelHash": "12bc56404b8506757ed58692dc8355a21135b41b98c8eef316ec76040e46c5e1",
+      "resultSha256": "4b5e42ab628366d81bdc10d4383763382f76601f6d520af1718efa40a2743ba3",
+      "htmlSha256": "87c53469e9f3a4e1a39501e6c5aee99be4d92fc4862742ac917d83718f3daa1d",
+      "configuredArrivalMs": 1000,
+      "drainAllowanceMs": 2000,
+      "simulatedUntilUs": 2263000,
+      "presentationDurationMs": 169178,
+      "speed": 8,
+      "expectedWallMs": 21147.25,
+      "actualWallMs": 21159,
+      "showResults": {
+        "handlerMs": 0.5,
+        "afterTwoFramesMs": 21.900000005960464,
+        "state": "completed",
+        "particles": 0
+      },
+      "reducedMotion": {
+        "state": "completed",
+        "spatialParticles": 0,
+        "sameFinalCounters": true
+      },
+      "finalText": "Roots offered 199; budget admitted 199, denied 0. HTTP: success 180, failure 19, unfinished 0. Root E2E: success 180, failure 19, unfinished 0.",
+      "copies": "Message copies: accepted 180 = queued 0 + in flight 0 + completed 180 + failed 0. Publish attempts 199; capacity rejections 19. Queued includes pre-ack reservations.",
+      "offline": true,
+      "consoleErrors": [],
+      "externalRequests": []
+    }
+  ],
+  "visibility": [
+    {
+      "browser": "chromium",
+      "method": "synthetic visibilityState + visibilitychange; native headless tab switch stayed visible",
+      "nativeHidden": false
+    },
+    {
+      "browser": "firefox",
+      "method": "synthetic visibilityState + visibilitychange; native headless tab switch stayed visible",
+      "nativeHidden": false
+    },
+    {
+      "browser": "webkit",
+      "method": "synthetic visibilityState + visibilitychange; native headless tab switch stayed visible",
+      "nativeHidden": false
+    }
+  ],
+  "environment": {
+    "recordedAtUtc": "2026-11-12T07:54:55.229Z",
+    "platform": "darwin",
+    "release": "27.2.0",
+    "arch": "arm64",
+    "cpu": "Apple M4",
+    "logicalCpus": 10,
+    "ramBytes": 25769803776,
+    "node": "v24.22.1",
+    "measuredBrowser": "Chromium headless, Playwright 1.65.0",
+    "measuredDurationCases": 12,
+    "maximumParallelDurationWorkers": 12,
+    "conditions": "Fresh offline file:// HTML per case; same approved models; real RAF timestamps; no fake clock; no warmup; one run per model/speed; overlapping contexts; functionality/timing check, not final performance profiling"
+  },
+  "reviewFixes": [
+    "Clear presentation markers/status on disposal",
+    "Reentrant/stale callback guards",
+    "Expose pending Pause/Resume during package handoff immediately",
+    "Abort owned Viewer/Inspector/Canvas DOM handlers and disable disposed Canvas input"
+  ],
+  "knownLimits": [
+    "Native headless tab switches stayed visible in all three engines; synthetic visibility state/events verified policy, OS minimization remains unverified",
+    "Sparse exact frames hold saved values; gapped trace remains labelled aggregate fallback",
+    "High-speed frames may skip cues, without modifying retained data or counters",
+    "Final heap/frame/long-run sampling performance belongs to Task06"
+  ],
+  "task06Executed": false,
+  "task07Executed": false,
+  "noRemotePushDeploymentOrRelease": true,
+  "evidenceFiles": {
+    "artifacts/m9-task05/evidence/node24-tests.json": {
+      "bytes": 137431,
+      "sha256": "ad7996149d4f38f529e01a198943dc852dce5f8e714f06a3330f0068dd55a5c0"
+    },
+    "artifacts/m9-task05/evidence/node26-tests.json": {
+      "bytes": 137460,
+      "sha256": "6740d39729cd3c81edf7bcdac135e4b3e0d463c998800f92cc6010f3684c803a"
+    },
+    "artifacts/m9-task05/evidence/browser-full.json": {
+      "bytes": 82264,
+      "sha256": "b1f2f6f06b41b2c17b116d2f7779313c78e48e6698cdb86ab58c2c4644abe226"
+    },
+    "artifacts/m9-task05/evidence/durations-browser.json": {
+      "bytes": 17226,
+      "sha256": "b69493b654c0bdf6b8fa6aac6c7fb87ad2d0f6341ed1cfccff0884390ed32019"
+    },
+    "artifacts/m9-task05/evidence/node24-models.json": {
+      "bytes": 6872,
+      "sha256": "9384ed246d0675cf500d2148674f94a6b6ea5d14c8f7f36c029adc9e6c119846"
+    },
+    "artifacts/m9-task05/evidence/node26-models.json": {
+      "bytes": 6872,
+      "sha256": "0a3eb4d71b26308483fb60a878567a9a46da5719d6f6e40844c6cfe488666772"
+    },
+    "artifacts/m9-task05/evidence/baseline.json": {
+      "bytes": 25084,
+      "sha256": "611bd69c1f6f22b8234f914c286356d6cb97485d11b2faee473efc6655641e90"
+    }
+  },
+  "runtimeSourceSha256": {
+    "packages/viewer/src/particle-renderer.ts": "486854ecb1a2621136572ba9e66d890c801bc5213506001582015db5cb3f7207",
+    "packages/viewer/src/app.ts": "ddcab9701d12469df1640a13965241747a00ce43d320f7d3eed6c98cd4d9d2a1",
+    "packages/viewer/src/graph.ts": "57e50842c19cb76dc4d39327dd7b42d5f8c24ba76b9db1e1719104e233727f75",
+    "packages/viewer/src/dom.ts": "fe9013e6c3005ea61ef73dc3f69fdec21b83c1fa1b619c3c21c08a2c50980f80",
+    "packages/viewer/src/replay-view.ts": "f037de8b0b19d44d49be44c37102ee7e7c8dab238518eff679af60c0404fba31",
+    "packages/viewer/src/style.css": "5139f598b40e6538f291722bd2f8303e5e7f4a6a0ab17aa7b5eaaa5a53d0aac1",
+    "packages/builder/src/generated/assets.ts": "dfa2332d5be6ccac2e9d89c355620d1b97ae7bbf203cde8e82338f1581471960",
+    "skills/architecture-simulation/scripts/psim.mjs": "0af0aeec816dd89875c63cdc7d47aa131de844256851adbe75b3bbc5284328fe"
+  },
+  "acceptanceCriteria": {
+    "singleLifecycleControlsAndReplay": "PASS — injected clock and actual UI controls, no DES rerun",
+    "viewOnlySpeed": "PASS — exact arithmetic/order/package/result hashes and 12 real wall runs",
+    "showExactFinalWithoutWaiting": "PASS — identical final counters/results and zero particles/RAF",
+    "sameCursorForParticlesAndComponentEdgeStates": "PASS — pause poses/as-of state remain fixed",
+    "reducedMotionAndStaticMeaning": "PASS — OS priority/user Off, exact final state/Inspector/Metrics",
+    "visibilitySafety": "PASS for event/clock/UI policy; native OS hidden scheduling remains unverified and disclosed",
+    "keyboardAndBasicAccessibility": "PASS — native names/focus and axe smoke in all three engines",
+    "canonicalApprovalArtifactPreservation": "PASS — all three model/result/package/timeline hashes; six approved artifacts; 132 protected files",
+    "unitIntegrationThreeBrowsers": "PASS — 404 per Node runtime; 87 functional + 12 real-duration browser cases",
+    "task06IntegrationPoints": "PASS — environment/status/clock interfaces documented; profiling not executed"
+  },
+  "changedPaths": [
+    "HANDOVER.md",
+    "README.md",
+    "docs/PROGRESS.md",
+    "docs/contracts/particle-renderer.md",
+    "docs/contracts/playback.md",
+    "docs/m9/PLAN.md",
+    "docs/m9/TASK05.md",
+    "docs/verification/M9-TASK05.md",
+    "docs/verification/m9-task05-checks.json",
+    "packages/builder/src/generated/assets.ts",
+    "packages/viewer/src/app.ts",
+    "packages/viewer/src/dom.ts",
+    "packages/viewer/src/graph.ts",
+    "packages/viewer/src/particle-renderer.ts",
+    "packages/viewer/src/replay-view.ts",
+    "packages/viewer/src/style.css",
+    "packages/viewer/test/particles.test.ts",
+    "packages/viewer/test/playback.test.ts",
+    "skills/architecture-simulation/scripts/psim.mjs",
+    "tests/e2e/playback-duration.spec.ts",
+    "tests/e2e/playback.spec.ts",
+    "tests/helpers/particles.ts",
+    "tests/integration/playback.test.ts"
+  ]
+}

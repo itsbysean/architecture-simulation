@@ -9,6 +9,7 @@ const at = (frame: VisualizationFrame): string => `${(frame.timeUs / 1000).toFix
 
 /** Static text/tables stay readable without spatial animation. No live per-event announcements. */
 export class ReplayView {
+  private readonly interactions = new AbortController();
   readonly summary = element('section', undefined, 'replay-summary');
   readonly inspector = element('section', undefined, 'replay-inspector');
   private readonly asOf = element('p', '', 'replay-asof');
@@ -36,9 +37,10 @@ export class ReplayView {
     const details = element('details'); details.append(element('summary', 'Sampled request/message events'), label, this.rootSelect, this.rootCoverage, scroll);
     const edgeLabel = element('label', 'Connected edge counters'); edgeLabel.htmlFor = 'replay-edge'; this.edgeSelect.id = edgeLabel.htmlFor;
     this.inspector.append(element('h3', 'Replay details'), this.component, this.edgeDetail, edgeLabel, this.edgeSelect, this.edgeCounts, details);
-    this.edgeSelect.addEventListener('change', () => this.renderEdge());
-    this.rootSelect.addEventListener('change', () => this.renderEvents()); this.clear();
+    this.edgeSelect.addEventListener('change', () => this.renderEdge(), { signal: this.interactions.signal });
+    this.rootSelect.addEventListener('change', () => this.renderEvents(), { signal: this.interactions.signal }); this.clear();
   }
+  dispose(): void { this.interactions.abort(); this.clear(); }
   clear(): void {
     this.data = undefined; this.summary.hidden = true; this.inspector.hidden = true;
     this.rootSelect.replaceChildren(); this.eventRows.replaceChildren();

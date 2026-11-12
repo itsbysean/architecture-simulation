@@ -101,7 +101,7 @@ describe('single-loop bounded SVG lifecycle', () => {
   });
   it('stops on detached DOM and respects reduced motion without hiding final data', () => {
     const { data, clock, layer, renderer } = setup(); clock.allowed = false; renderer.load(data);
-    expect(renderer.status).toMatchObject({ state: 'paused', reducedMotion: true, active: 0 }); expect(clock.pending.size).toBe(0); expect(renderer.status.timeline?.data.final).toBe(data.final);
+    expect(renderer.status).toMatchObject({ state: 'completed', completionReason: 'reduced-motion', reducedMotion: true, active: 0 }); expect(clock.pending.size).toBe(0); expect(renderer.status.timeline?.data.final).toBe(data.final);
     clock.allowed = true; renderer.play(); clock.tick(0); layer.isConnected = false; clock.tick(60);
     expect(clock.pending.size).toBe(0); expect(layer.children).toEqual([]); renderer.dispose();
   });

@@ -22,12 +22,12 @@ export class TestLayer {
 }
 export class TestFrames {
   readonly pending = new Map<number, FrameRequestCallback>();
-  now = 0; created = 0; requests = 0; cancelled = 0; allowed = true;
+  now = 0; created = 0; requests = 0; cancelled = 0; allowed = true; hidden = false;
   readonly environment: ParticleEnvironment = {
     request: callback => { const id = ++this.requests; this.pending.set(id, callback); return id; },
     cancel: id => { this.pending.delete(id); this.cancelled++; },
     create: () => { this.created++; return new TestPath() as unknown as SVGPathElement; },
-    motionAllowed: () => this.allowed
+    motionAllowed: () => this.allowed, now: () => this.now, hidden: () => this.hidden
   };
   tick(time = this.now): void { this.now = time; const callbacks = [...this.pending.values()]; this.pending.clear(); callbacks.forEach(callback => callback(time)); }
 }
