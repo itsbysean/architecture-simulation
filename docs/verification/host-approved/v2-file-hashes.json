@@ -1,0 +1,17 @@
+{
+  "recordedAtUtc": "2026-11-12T00:44:16Z",
+  "algorithm": "SHA-256",
+  "base": "artifacts/host-acceptance/published",
+  "files": [
+    {
+      "path": "repository/v0002/architecture.json",
+      "bytes": 7011,
+      "sha256": "934b771172124888e19641f0a94cd46c16d15c12a6c14ce2c0a5586b0f540336"
+    },
+    {
+      "path": "repository/v0002/simulation.html",
+      "bytes": 1072701,
+      "sha256": "c7625dd89b4c7f5bf2c0065db6b8fb5280be82d836d276906db73d3d93705121"
+    }
+  ]
+}

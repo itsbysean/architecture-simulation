@@ -1,5 +1,7 @@
 # 저장소 모델 v2 — 별도 승인 요청
 
+> 이 문서는 승인 전 검토 기록입니다. 이후 사용자가 v2를 독립 승인했으며2026-11-12T00:44:16Z에 승인 기록과 v0002 발행을 완료했습니다. [승인 기록](../host-approved/approval-v2.json)과 [최종 M8 보고서](../M8-FINAL-ACCEPTANCE.md)를 참고하십시오. 아래 draft JSON과 결과는 당시 검토 증거로 보존합니다.
+
 **현재 상태: draft, 미발행. v1 모델 승인을 재사용하지 않았습니다.** approvedModelHash와 approvedAt은 null입니다. 승인된 기존 연결·HTTP 경계·시간·실행 가정은 그대로이며, 내용이 바뀐 자원 가정은 accepted=false입니다. 기존 가정의 수락 이력은 새 계산 모델에 대한 승인을 대신하지 않습니다.
 
 [v2 JSON](architecture.json) · [standalone HTML 미리보기](../../../artifacts/host-acceptance/review-v2/simulation.html) · [계산 결과](results.json) · [정확한 변경 목록](changes.json)

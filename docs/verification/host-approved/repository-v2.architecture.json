@@ -1,0 +1,232 @@
+{
+  "schemaVersion": "1.0.0",
+  "modelId": "repository_acceptance",
+  "modelVersion": 2,
+  "title": "Order notification: HTTP acceptance and asynchronous completion",
+  "engine": {
+    "version": "1.0.0",
+    "mathVersion": "1.0.0"
+  },
+  "sources": [
+    {
+      "id": "api_publish_source",
+      "kind": "repository",
+      "repoAlias": "repo_api",
+      "path": "routes.ts",
+      "startLine": 2,
+      "endLine": 4,
+      "revision": null,
+      "contentHash": "6bd1bcac8d38f7ad35aac0cf15883a21ac518d8e0966a377b821c5baf2faf56a"
+    },
+    {
+      "id": "notification_source",
+      "kind": "repository",
+      "repoAlias": "repo_worker",
+      "path": "consumer.ts",
+      "startLine": 3,
+      "endLine": 6,
+      "revision": null,
+      "contentHash": "c29631df1ed650ecf64d8a0541db18dd15bd6f1cbdeb0e6c2e64e0e8e4ab7a8e"
+    },
+    {
+      "id": "requested_comparison",
+      "kind": "prompt",
+      "statement": "Compare HTTP and total root E2E at 100 requests/s for one second. The initial description says HTTP waits for notification; the proposed acceptance-boundary interpretation requires explicit confirmation."
+    },
+    {
+      "id": "user_v2_revision",
+      "kind": "user-statement",
+      "statement": "The user requests traffic 200 requests/s and notification consumer replicas 2, with all other calculation settings unchanged. Submit a v2 draft for separate approval; do not reuse v1 model approval."
+    }
+  ],
+  "claims": [
+    {
+      "id": "api_publish_claim",
+      "path": "/flows/0/steps/0/kind",
+      "classification": "observed",
+      "sourceIds": [
+        "api_publish_source"
+      ],
+      "note": "The function awaits broker.publish; the promise resolution and deployed broker identity are not shown."
+    },
+    {
+      "id": "notification_claim",
+      "path": "/flows/1/steps/0/kind",
+      "classification": "observed",
+      "sourceIds": [
+        "notification_source"
+      ],
+      "note": "The subscribed handler awaits mailer.send; protocol and runtime performance are unspecified."
+    },
+    {
+      "id": "traffic_claim",
+      "path": "/workloads/0/traffic",
+      "classification": "user-provided",
+      "sourceIds": [
+        "user_v2_revision"
+      ],
+      "note": "The actual user revision request supplies 200 requests/s."
+    },
+    {
+      "id": "user_v2_replicas",
+      "path": "/components/2/config/replicas",
+      "classification": "user-provided",
+      "sourceIds": [
+        "user_v2_revision"
+      ],
+      "note": "The actual user revision request supplies two consumer replicas."
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "same_broker",
+      "text": "The selected API and worker use the same deployed Queue for orders.created. Matching topic names alone do not prove this.",
+      "impact": "Without confirmation, the cross-repository subscription must be removed.",
+      "accepted": true
+    },
+    {
+      "id": "http_acceptance_boundary",
+      "text": "Use HTTP completion after broker acknowledgement; notification completion affects root E2E. This resolves the initial description in favor of the proposed asynchronous interpretation.",
+      "impact": "HTTP does not include consumer or mail-provider waiting and processing.",
+      "accepted": true
+    },
+    {
+      "id": "assumed_timing",
+      "text": "Illustrative fixed times: API 2ms, broker acknowledgement 1ms, consumer local work 5ms, external mail call 20ms; provider failure probability 0.",
+      "impact": "These are explicit unmeasured assumptions, not production predictions.",
+      "accepted": true
+    },
+    {
+      "id": "assumed_resources",
+      "text": "API replicas1/concurrency1/waiting100; Queue capacity100; consumer replicas2/concurrency1/waiting0; external mail concurrency2/waiting100. Reject new work when full.",
+      "impact": "Finite slots and waiting determine rejection and backlog; consumer waiting remains in the broker.",
+      "accepted": true
+    },
+    {
+      "id": "assumed_run",
+      "text": "Seed42; duration1000ms; drain2000ms; sample100ms; standard budgets 5000000 events, 200000 active roots, 500000 messages.",
+      "impact": "Drain may leave work unfinished; seed replay is deterministic.",
+      "accepted": true
+    }
+  ],
+  "limitations": [
+    "No registered HTTP route, broker adapter, or deployed connection is present in these synthetic source files.",
+    "No measured performance, retries, timeouts, redelivery, provider internals, CPU scheduling, or production benchmark is represented.",
+    "Only explicitly selected synthetic API and worker roots were analyzed; sibling roots and secrets are excluded."
+  ],
+  "review": {
+    "status": "approved",
+    "approvedModelHash": "12bc56404b8506757ed58692dc8355a21135b41b98c8eef316ec76040e46c5e1",
+    "approvedAt": "2026-11-12T00:44:16Z"
+  },
+  "simulation": {
+    "seed": 42,
+    "durationMs": 1000,
+    "drainMs": 2000,
+    "sampleIntervalMs": 100,
+    "budgets": {
+      "maxEvents": 5000000,
+      "maxActiveRoots": 200000,
+      "maxMessages": 500000
+    }
+  },
+  "components": [
+    {
+      "id": "order_api",
+      "kind": "http-service",
+      "label": "Order API",
+      "config": {
+        "replicas": 1,
+        "concurrency": 1,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 2
+        }
+      }
+    },
+    {
+      "id": "order_queue",
+      "kind": "queue",
+      "label": "orders.created",
+      "config": {
+        "capacity": 100,
+        "publishLatency": {
+          "kind": "fixed",
+          "valueMs": 1
+        }
+      }
+    },
+    {
+      "id": "notification",
+      "kind": "message-consumer",
+      "label": "Notification consumer",
+      "config": {
+        "replicas": 2,
+        "concurrency": 1,
+        "queueCapacity": 0,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 5
+        }
+      }
+    },
+    {
+      "id": "mail_provider",
+      "kind": "external-service",
+      "label": "Mail provider",
+      "config": {
+        "concurrency": 2,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 20
+        },
+        "failureProbability": 0
+      }
+    }
+  ],
+  "flows": [
+    {
+      "id": "order_handler",
+      "entryComponentId": "order_api",
+      "steps": [
+        {
+          "id": "publish_order",
+          "kind": "publish",
+          "targetId": "order_queue"
+        }
+      ]
+    },
+    {
+      "id": "notification_handler",
+      "entryComponentId": "notification",
+      "steps": [
+        {
+          "id": "send_mail",
+          "kind": "call",
+          "targetId": "mail_provider"
+        }
+      ]
+    }
+  ],
+  "subscriptions": [
+    {
+      "id": "order_subscription",
+      "brokerId": "order_queue",
+      "consumerId": "notification",
+      "flowId": "notification_handler",
+      "groupId": null
+    }
+  ],
+  "workloads": [
+    {
+      "id": "incoming_orders",
+      "entryId": "order_api",
+      "traffic": {
+        "kind": "constant",
+        "rps": 200
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "recordedAtUtc": "2026-11-12T00:44:16Z",
+  "source": "Explicit latest user approval of v2 in this chat; independently approved after v1.",
+  "modelId": "repository_acceptance",
+  "modelVersion": 2,
+  "modelHash": "12bc56404b8506757ed58692dc8355a21135b41b98c8eef316ec76040e46c5e1",
+  "approvedAt": "2026-11-12T00:44:16Z",
+  "newlyAcceptedAssumptions": [
+    "assumed_resources"
+  ],
+  "allAcceptedAssumptionIds": [
+    "same_broker",
+    "http_acceptance_boundary",
+    "assumed_timing",
+    "assumed_resources",
+    "assumed_run"
+  ],
+  "outputRoot": "/Users/sean/Documents/projects/architecture-simulation/artifacts/host-acceptance/published/repository",
+  "publishedDirectory": "/Users/sean/Documents/projects/architecture-simulation/artifacts/host-acceptance/published/repository/v0002",
+  "inputFileHash": "934b771172124888e19641f0a94cd46c16d15c12a6c14ce2c0a5586b0f540336",
+  "approvedInputEqualsPublishedBytes": true,
+  "embeddedBytesEqualPublishedJson": true,
+  "embeddedModelHashMatchesApproval": true,
+  "remotePushOrDeployment": false
+}

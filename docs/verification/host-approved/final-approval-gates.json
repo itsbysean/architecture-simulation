@@ -1,0 +1,138 @@
+{
+  "pass": true,
+  "actualV2ApprovalIndependentOfV1": true,
+  "approvedV2ResultEqualsReviewedDraftBytes": true,
+  "cases": [
+    {
+      "name": "draft-with-accepted-assumptions",
+      "exitCode": 2,
+      "expectedDiagnostic": "approval-required",
+      "diagnostics": [
+        {
+          "code": "approval-required",
+          "message": "Publication requires user approval recorded by the AI host.",
+          "path": "/review/status",
+          "severity": "error"
+        }
+      ],
+      "outputCreated": false
+    },
+    {
+      "name": "changed-traffic-with-old-approval",
+      "exitCode": 2,
+      "expectedDiagnostic": "approval-hash",
+      "diagnostics": [
+        {
+          "code": "approval-hash",
+          "message": "Approval hash differs from the calculation model.",
+          "path": "/review/approvedModelHash",
+          "severity": "error"
+        }
+      ],
+      "outputCreated": false
+    },
+    {
+      "name": "changed-replicas-with-old-approval",
+      "exitCode": 2,
+      "expectedDiagnostic": "approval-hash",
+      "diagnostics": [
+        {
+          "code": "approval-hash",
+          "message": "Approval hash differs from the calculation model.",
+          "path": "/review/approvedModelHash",
+          "severity": "error"
+        }
+      ],
+      "outputCreated": false
+    },
+    {
+      "name": "reuse-v1-review-on-v2",
+      "exitCode": 2,
+      "expectedDiagnostic": "approval-hash",
+      "diagnostics": [
+        {
+          "code": "approval-hash",
+          "message": "Approval hash differs from the calculation model.",
+          "path": "/review/approvedModelHash",
+          "severity": "error"
+        }
+      ],
+      "outputCreated": false
+    },
+    {
+      "name": "unaccepted-assumption",
+      "exitCode": 2,
+      "expectedDiagnostic": "unaccepted-assumption",
+      "diagnostics": [
+        {
+          "code": "unaccepted-assumption",
+          "message": "Publication approval requires accepted assumptions.",
+          "path": "/assumptions/0/accepted",
+          "severity": "error"
+        }
+      ],
+      "outputCreated": false
+    },
+    {
+      "name": "existing-approved-v2-never-overwritten",
+      "exitCode": 2,
+      "diagnostics": [
+        {
+          "code": "publication-input",
+          "message": "Candidate modelVersion must equal the next version 3.",
+          "path": "/modelVersion",
+          "severity": "error"
+        }
+      ]
+    }
+  ],
+  "metadataOnlyValidation": {
+    "changes": [
+      "modelVersion",
+      "title"
+    ],
+    "exitCode": 0,
+    "calculationHashUnchanged": true,
+    "published": false,
+    "contract": "HANDOVER 8.6 excludes metadata from calculation approval; full-file SHA-256 covers raw bytes."
+  },
+  "unchangedFiles": [
+    {
+      "path": "prompt/v0001/architecture.json",
+      "bytes": 7720,
+      "sha256": "d2677d6597b66639a7501711f742db93ec3fff2ca9018e0a1df7402511192db1",
+      "unchanged": true
+    },
+    {
+      "path": "prompt/v0001/simulation.html",
+      "bytes": 1073649,
+      "sha256": "0c768741fe31f2a93f5e0db6a04a7cd56f4303dddf6139865bf44fd45527645d",
+      "unchanged": true
+    },
+    {
+      "path": "repository/v0001/architecture.json",
+      "bytes": 6453,
+      "sha256": "d67e4939c4129d38bae6b46d49cb51fee77f07d9ad1903d33670073643ae152b",
+      "unchanged": true
+    },
+    {
+      "path": "repository/v0001/simulation.html",
+      "bytes": 1071957,
+      "sha256": "b1ee5a33ce9acf07124fa9283fb2d39fa880152327aa0dbebb7566f82977e3b1",
+      "unchanged": true
+    },
+    {
+      "path": "repository/v0002/architecture.json",
+      "bytes": 7011,
+      "sha256": "934b771172124888e19641f0a94cd46c16d15c12a6c14ce2c0a5586b0f540336",
+      "unchanged": true
+    },
+    {
+      "path": "repository/v0002/simulation.html",
+      "bytes": 1072701,
+      "sha256": "c7625dd89b4c7f5bf2c0065db6b8fb5280be82d836d276906db73d3d93705121",
+      "unchanged": true
+    }
+  ],
+  "versionDirectoriesContainExactlyJsonHtml": true
+}

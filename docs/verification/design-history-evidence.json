@@ -1,0 +1,46 @@
+{
+  "sources": [
+    {
+      "name": "current",
+      "path": "HANDOVER.md",
+      "sha256": "c16b7375a7f519465bfaa00b02c97b2a5eaafe5c9cad2007f74fe128c775646c",
+      "animationExclusionLine": 512
+    },
+    {
+      "name": "original_ko",
+      "path": "/Users/sean/Documents/Codex/2026-11-12/referenced-chatgpt-conversation-this-is-an/outputs/HANDOVER.md",
+      "sha256": "ef2bfaee58a4b15da3f14486c96f2a7885127bcdf3421c8f35eead096612d7a9",
+      "animationExclusionLine": 512
+    },
+    {
+      "name": "original_en",
+      "path": "/Users/sean/Documents/Codex/2026-11-12/referenced-chatgpt-conversation-this-is-an/outputs/HANDOVER.en.md",
+      "sha256": "c16b7375a7f519465bfaa00b02c97b2a5eaafe5c9cad2007f74fe128c775646c",
+      "animationExclusionLine": 512
+    }
+  ],
+  "checkoutEqualsOriginalEnglish": true,
+  "firstCheckoutCommitWithHandover": "7da3b48",
+  "referencedConversation": {
+    "id": "6af43b25-8288-83ec-8086-dce92f8dfc51",
+    "title": "병목 분석 다이어그램",
+    "readThreadReturnedTurns": 5,
+    "hasMore": false,
+    "originalParticleAgreementTurnsAvailable": false
+  },
+  "handoverAuthoringUserDecisions": [
+    {
+      "atUtc": "2026-11-11T11:12:53.429Z",
+      "proposal": "HTTP Service, Database, Cache, Queue, Kafka",
+      "answer": "제안한 5종으로 완성"
+    },
+    {
+      "atUtc": "2026-11-11T11:16:26.850Z",
+      "question": "Whether Cache and generic Queue should be excluded after separating HTTP Service, Message Consumer, Processor.",
+      "answer": "일반적으로 많이 쓰이는 리소스들은 전부 추가하자. 대신 db, nosql 이렇게 제네릭하게."
+    }
+  ],
+  "particleRequirementConfirmedByCurrentUser": true,
+  "specificReasonOrUserApprovalForParticleExclusionFound": false,
+  "evidenceLimit": "Available handover sources and returned conversation do not contain the original particle agreement or an explicit exclusion decision. Do not infer a performance/CSP rationale."
+}

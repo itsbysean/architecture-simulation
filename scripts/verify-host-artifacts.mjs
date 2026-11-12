@@ -13,12 +13,13 @@ const root = resolve('.'); const base = join(root, 'artifacts/host-acceptance');
 const cli = join(root, 'skills/architecture-simulation/scripts/psim.mjs');
 const guard = join(root, 'tests/helpers/network-denied.mjs');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+const publishedV2 = process.argv.includes('--published-v2');
 const cases = [
   { name: 'prompt-v1', directory: join(base, 'published/prompt/v0001'), reviewed: true },
   { name: 'repository-v1', directory: join(base, 'published/repository/v0001'), reviewed: true },
-  { name: 'repository-v2', directory: join(base, 'review-v2'), reviewed: false }
+  { name: 'repository-v2', directory: join(base, publishedV2 ? 'published/repository/v0002' : 'review-v2'), reviewed: publishedV2 }
 ];
-const evidence = join(base, 'browser-evidence'); mkdirSync(evidence, { recursive: true });
+const evidence = join(base, publishedV2 ? 'v2-browser-evidence' : 'browser-evidence'); mkdirSync(evidence, { recursive: true });
 const report = { node: process.version, cliSha256: sha(readFileSync(cli)), cases: [], browsers: [], failures: [] };
 const execute = (args, runtime = process.execPath) => {
   const result = spawnSync(runtime, ['--import', guard, cli, ...args], { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024, timeout: 30000, env: { ...process.env, NODE_PATH: '' } });
@@ -127,6 +128,6 @@ try {
 } catch (error) { report.pass = false; report.failures.push(error.message); process.exitCode = 1; }
 finally {
   rmSync(scratch, { recursive: true, force: true });
-  writeFileSync('docs/verification/host-approved/artifact-verification.json', JSON.stringify(report, null, 2) + '\n');
+  writeFileSync(`docs/verification/host-approved/${publishedV2 ? 'v2-artifact-verification' : 'artifact-verification'}.json`, JSON.stringify(report, null, 2) + '\n');
 }
 console.log(JSON.stringify({ pass: report.pass, modelCases: report.cases.length, browserCases: report.browsers.length, failures: report.failures }));

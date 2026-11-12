@@ -1,8 +1,8 @@
 # MVP acceptance audit
 
-Date: 2026-11-12. Scope: HANDOVER M1–M8 and Sections14/16. Future phases are excluded. Implementation and passing automated checks are committed locally. Actual host approval remains a separate acceptance step. Remote push, publication, deployment, and CI execution were not requested or observed.
+Date: 2026-11-12. Scope: HANDOVER M1–M8 and Sections14/16, with the user's confirmed original particle requirement tracked separately. Future phases are excluded. Actual v1/v2 approvals and local publication are verified. Remote push, public release, deployment, and remote CI execution were not requested or observed.
 
-**Overall: v1 approval/publication verified; pending separate v2 reapproval in M8-Task03.** Automated and distribution checks pass. This audit must not be described as full MVP completion yet.
+**Overall: v1/v2 approval and technical verification PASS; product acceptance/Release HOLD.** Original MVP particle animation is missing and its exclusion decision is unverified. See the [final M8 report](M8-FINAL-ACCEPTANCE.md) and [design differences](DESIGN-DIFFERENCES.md). This audit must not be described as full product MVP completion.
 
 ## Task audit
 
@@ -45,8 +45,8 @@ Date: 2026-11-12. Scope: HANDOVER M1–M8 and Sections14/16. Future phases are e
 | M7-Task06 | PASS | Official skills1.8.1 one-candidate discovery, copy/link installed paths and Node-only CLI |
 | M8-Task01 | PASS | 45 browser cases plus actual approved v1 publication and nine standalone artifact/browser checks |
 | M8-Task02 | PASS | 24 generated twelve-kind scenarios, set reversal, batch/pause replay, four runtime seeds |
-| M8-Task03 | PENDING V2 APPROVAL | Actual v1 approval/publication observed; changed v2 draft rejected from publication and submitted for separate reapproval |
-| M8-Task04 | PENDING FINAL SIGN-OFF | Performance/security/distribution evidence passes; final docs/main completion follows host approval |
+| M8-Task03 | PASS | Actual v1 and independent v2 approvals/publications observed; unapproved/stale-hash attempts rejected; immutable pairs verified |
+| M8-Task04 | REPORT COMPLETE / PRODUCT HOLD | Technical evidence and final report complete; original particle requirement prevents unqualified product acceptance |
 
 ## Section14 E2E audit
 
@@ -74,6 +74,8 @@ Local environment is [recorded](m8-environment.json). Unit264 and integration52 
 
 After actual v1 approval, [the approved-artifact verifier](HOST-V1-VERIFICATION.md) passed nine cases across Chromium/Firefox/WebKit for two published v1 models and the unapproved v2 draft. It checked every Inspector numeric field, displayed HTTP/E2E and broker metrics, exact exports, CLI/Worker/Reset replay, and v1 file hashes. An independent Python integer calendar matched the Queue counts, time areas and percentiles, including a separate zero-drain diagnostic with102 unfinished E2E roots. Continuous request animation is excluded by HANDOVER9.1; aggregate progress/captions were verified. WebKit screenshot-helper CSP injection is documented separately; app execution passes without screenshots and CSP remains enforced.
 
+The user then independently approved v2. Its approval was recorded at2026-11-12T00:44:16Z and v0002 was published. [Nine final artifact/browser cases](host-approved/v2-artifact-verification.json) passed with all three models approved; reviewed draft and approved v2 result bytes are identical. [Six negative publication cases](host-approved/final-approval-gates.json) confirm draft, stale calculation approval, reused v1 approval, unaccepted assumptions, and occupied version protection. All six published artifact hashes remain unchanged. The particle exclusion sentence above describes the handover baseline; it is not evidence of a user-approved change to the original particle requirement.
+
 Official skills CLI1.8.1 reports one candidate. Copied and linked paths are recorded in [the current installation report](m8-installation.json); the M7 report remains historical evidence. Its Node network APIs were denied during local installation/runtime checks and telemetry was disabled. Browser contexts were offline; tests recorded attempted HTTP/WS and external file requests. No operating-system sandbox claim is made for the AI host.
 
 Reference engine:100000 roots,510010 events,125.4ms,31.4MiB extra RSS; long backlog:99999 roots,183.2ms,162.2MiB, all retained task references released after result. See [performance](m8-performance.json). These measure pSim's implementation, not a modeled real architecture. One fresh process per case, no warm-up, one repetition, module loading excluded.
@@ -84,7 +86,7 @@ Publication uses private owned roots and cooperative locks. Node path APIs canno
 
 ## Section16 completion checklist
 
-- [ ] Every M1–M8 task accepted: separate v2 reapproval remains.
+- [ ] Full product acceptance: original particle requirement and its scope decision remain unresolved; technical handover tasks/report are verified.
 - [x] Twelve kinds, three traffic types, three distributions agree across schema/engine/UI/fixtures.
 - [x] Actual host read-only analysis/interview/user approval: v1 approval and immutable publication verified.
 - [x] Separate HTTP/E2E, failure/unfinished, backlog/in-flight.
@@ -94,4 +96,4 @@ Publication uses private owned roots and cooperative locks. Node path APIs canno
 - [x] Clean Node24-only runtime and one executable.
 - [x] Official skills discovery/install/run, without a remote-publication claim.
 - [x] Performance targets measured with stated scope and limits.
-- [ ] Final performed/unperformed docs and local main synchronized after acceptance.
+- [x] Performed/unperformed evidence and the final report distinguish technical passes from the unresolved product requirement; local delivery preserves this HOLD status.
