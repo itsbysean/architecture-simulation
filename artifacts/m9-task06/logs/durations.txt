@@ -1,0 +1,56 @@
+Progress prompt-v1/1x {"virtualUs":"212799","presentationMs":"29360.3"}
+Progress prompt-v1/1x {"virtualUs":"422500","presentationMs":"59342.5"}
+Progress prompt-v1/1x {"virtualUs":"627000","presentationMs":"89357.9"}
+Progress prompt-v1/1x {"virtualUs":"835000","presentationMs":"119356.7"}
+Duration prompt-v1/1x: 143190.2ms PASS
+Progress prompt-v1/2x {"virtualUs":"414500","presentationMs":"58706.80000001192"}
+Progress prompt-v1/2x {"virtualUs":"830000","presentationMs":"118804.60000001192"}
+Duration prompt-v1/2x: 71604.4ms PASS
+Progress prompt-v1/4x {"virtualUs":"822500","presentationMs":"117540.39999992847"}
+Duration prompt-v1/4x: 35804.6ms PASS
+Duration prompt-v1/8x: 17909.2ms PASS
+Progress repository-v1/1x {"virtualUs":"222000","presentationMs":"28921"}
+Progress repository-v1/1x {"virtualUs":"453000","presentationMs":"58869.8"}
+Progress repository-v1/1x {"virtualUs":"710000","presentationMs":"88885.3"}
+Progress repository-v1/1x {"virtualUs":"943000","presentationMs":"118934.1"}
+Progress repository-v1/1x {"virtualUs":"1618000","presentationMs":"148916.2"}
+Progress repository-v1/1x {"virtualUs":"2368000","presentationMs":"178965"}
+Duration repository-v1/1x: 182251.4ms PASS
+Progress repository-v1/2x {"virtualUs":"450000","presentationMs":"57943.599999976155"}
+Progress repository-v1/2x {"virtualUs":"938000","presentationMs":"117841.19999997616"}
+Progress repository-v1/2x {"virtualUs":"2343000","presentationMs":"177871.99999997616"}
+Duration repository-v1/2x: 91122.2ms PASS
+Progress repository-v1/4x {"virtualUs":"922000","presentationMs":"115679.6"}
+Duration repository-v1/4x: 45572.3ms PASS
+Duration repository-v1/8x: 22795.2ms PASS
+Progress repository-v2/1x {"virtualUs":"217000","presentationMs":"28946.10000000596"}
+Progress repository-v2/1x {"virtualUs":"437000","presentationMs":"58894.90000000596"}
+Progress repository-v2/1x {"virtualUs":"717000","presentationMs":"88943.70000000596"}
+Progress repository-v2/1x {"virtualUs":"937000","presentationMs":"118875.80000000595"}
+Progress repository-v2/1x {"virtualUs":"1763000","presentationMs":"148941.30000000595"}
+Duration repository-v2/1x: 169192.5ms PASS
+Progress repository-v2/2x {"virtualUs":"432000","presentationMs":"57829.2"}
+Progress repository-v2/2x {"virtualUs":"932000","presentationMs":"117893.4"}
+Duration repository-v2/2x: 84597.0ms PASS
+Progress repository-v2/4x {"virtualUs":"922000","presentationMs":"115554.80000002384"}
+Duration repository-v2/4x: 42307.0ms PASS
+Duration repository-v2/8x: 21165.5ms PASS
+Progress late-spike/1x {"virtualUs":"1953000","presentationMs":"28566.59999997616"}
+Progress late-spike/1x {"virtualUs":"5938000","presentationMs":"58482.099999976155"}
+Progress late-spike/1x {"virtualUs":"9925000","presentationMs":"88480.89999997616"}
+Progress late-spike/1x {"virtualUs":"13912500","presentationMs":"118546.39999997616"}
+Progress late-spike/1x {"virtualUs":"16574399","presentationMs":"148561.89999997616"}
+Progress late-spike/1x {"virtualUs":"19965500","presentationMs":"178577.29999997615"}
+Progress late-spike/1x {"virtualUs":"23952000","presentationMs":"208576.09999997617"}
+Progress late-spike/1x {"virtualUs":"27904500","presentationMs":"238508.29999997615"}
+Duration late-spike/1x: 255962.0ms PASS
+Progress late-spike/2x {"virtualUs":"5928000","presentationMs":"57067.399999952315"}
+Progress late-spike/2x {"virtualUs":"13900000","presentationMs":"117131.59999995232"}
+Progress late-spike/2x {"virtualUs":"19954500","presentationMs":"177062.5999999523"}
+Progress late-spike/2x {"virtualUs":"27903500","presentationMs":"236993.5999999523"}
+Duration late-spike/2x: 127982.4ms PASS
+Progress late-spike/4x {"virtualUs":"11967000","presentationMs":"114004.00000004769"}
+Progress late-spike/4x {"virtualUs":"27902000","presentationMs":"234132.4000000477"}
+Duration late-spike/4x: 64002.2ms PASS
+Progress late-spike/8x {"virtualUs":"25967000","presentationMs":"228531.99999995233"}
+Duration late-spike/8x: 32002.4ms PASS

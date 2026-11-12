@@ -1,0 +1,95 @@
+{
+  "recordedAtUtc": "2026-11-12T19:44:05.437Z",
+  "version": "158.0.8127.18",
+  "conditions": "Serial real wall playback, offline normal standalone HTML, one full run per model/speed; no debugger or forced GC. Observer timestamps after DOM mutations, not latency or GPU paint.",
+  "reports": [
+    {
+      "name": "prompt-v1",
+      "speed": 1,
+      "start": 745.8000000119209,
+      "logicalMs": 143185,
+      "end": 143942.90000000596,
+      "actualWallMs": 143197.09999999404,
+      "roots": "Roots offered 79; budget admitted 79, denied 0. HTTP: success 79, failure 0, unfinished 0. Root E2E: success 79, failure 0, unfinished 0.",
+      "copies": "Message copies: accepted 0 = queued 0 + in flight 0 + completed 0 + failed 0. Publish attempts 0; capacity rejections 0. Queued includes pre-ack reservations.",
+      "expectedWallMs": 143185,
+      "pass": true,
+      "resultSha256": "0854050d4cdf48eaeacb54b6ee1e1601f2ba49a6e55b10db3a2856f80e7653c6",
+      "show": {
+        "handlerMs": 1.5,
+        "afterTwoFramesMs": 27
+      },
+      "reduced": {
+        "handlerMs": 0.10000002384185791,
+        "state": "completed",
+        "particles": 0
+      }
+    },
+    {
+      "name": "prompt-v1",
+      "speed": 2,
+      "start": 708.5999999940395,
+      "logicalMs": 143185,
+      "end": 72318.5,
+      "actualWallMs": 71609.90000000596,
+      "roots": "Roots offered 79; budget admitted 79, denied 0. HTTP: success 79, failure 0, unfinished 0. Root E2E: success 79, failure 0, unfinished 0.",
+      "copies": "Message copies: accepted 0 = queued 0 + in flight 0 + completed 0 + failed 0. Publish attempts 0; capacity rejections 0. Queued includes pre-ack reservations.",
+      "expectedWallMs": 71592.5,
+      "pass": true,
+      "resultSha256": "0854050d4cdf48eaeacb54b6ee1e1601f2ba49a6e55b10db3a2856f80e7653c6",
+      "show": {
+        "handlerMs": 0.5999999940395355,
+        "afterTwoFramesMs": 25.799999982118607
+      },
+      "reduced": {
+        "handlerMs": 0.10000002384185791,
+        "state": "completed",
+        "particles": 0
+      }
+    },
+    {
+      "name": "prompt-v1",
+      "speed": 4,
+      "start": 696,
+      "logicalMs": 143185,
+      "end": 36501.59999999404,
+      "actualWallMs": 35805.59999999404,
+      "roots": "Roots offered 79; budget admitted 79, denied 0. HTTP: success 79, failure 0, unfinished 0. Root E2E: success 79, failure 0, unfinished 0.",
+      "copies": "Message copies: accepted 0 = queued 0 + in flight 0 + completed 0 + failed 0. Publish attempts 0; capacity rejections 0. Queued includes pre-ack reservations.",
+      "expectedWallMs": 35796.25,
+      "pass": true,
+      "resultSha256": "0854050d4cdf48eaeacb54b6ee1e1601f2ba49a6e55b10db3a2856f80e7653c6",
+      "show": {
+        "handlerMs": 0.30000001192092896,
+        "afterTwoFramesMs": 27
+      },
+      "reduced": {
+        "handlerMs": 0.20000001788139343,
+        "state": "completed",
+        "particles": 0
+      }
+    },
+    {
+      "name": "prompt-v1",
+      "speed": 8,
+      "start": 684.4000000059605,
+      "logicalMs": 143185,
+      "end": 18585.90000000596,
+      "actualWallMs": 17901.5,
+      "roots": "Roots offered 79; budget admitted 79, denied 0. HTTP: success 79, failure 0, unfinished 0. Root E2E: success 79, failure 0, unfinished 0.",
+      "copies": "Message copies: accepted 0 = queued 0 + in flight 0 + completed 0 + failed 0. Publish attempts 0; capacity rejections 0. Queued includes pre-ack reservations.",
+      "expectedWallMs": 17898.125,
+      "pass": true,
+      "resultSha256": "0854050d4cdf48eaeacb54b6ee1e1601f2ba49a6e55b10db3a2856f80e7653c6",
+      "show": {
+        "handlerMs": 0.30000001192092896,
+        "afterTwoFramesMs": 27
+      },
+      "reduced": {
+        "handlerMs": 0.19999998807907104,
+        "state": "completed",
+        "particles": 0
+      }
+    }
+  ]
+}

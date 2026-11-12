@@ -1,0 +1,48 @@
+{
+  "browser": "chromium",
+  "version": "158.0.8127.18",
+  "modelHash": "8539a10e817242346fb3e88e4ffc838288310c051e541d78878e6f30b0040aee",
+  "htmlSha256": "728f3158fe345414833b73827068290ad86deff7dc8c53d9bfb9e67ed729aca6",
+  "resultSha256": "0854050d4cdf48eaeacb54b6ee1e1601f2ba49a6e55b10db3a2856f80e7653c6",
+  "offline": true,
+  "probe": {
+    "samples": {
+      "6": {
+        "edge": "step:http_flow:invoke_processor",
+        "root": "requests:1",
+        "direction": "1",
+        "positions": [
+          "translate(225.313,68.000)",
+          "translate(242.408,68.000)"
+        ]
+      },
+      "9": {
+        "edge": "step:processor_flow:access_database",
+        "root": "requests:1",
+        "direction": "1",
+        "positions": [
+          "translate(470.860,68.000)"
+        ]
+      },
+      "12": {
+        "edge": "step:processor_flow:access_database",
+        "root": "requests:1",
+        "direction": "-1",
+        "positions": [
+          "translate(480.220,68.000)",
+          "translate(463.932,68.000)"
+        ]
+      },
+      "13": {
+        "edge": "step:http_flow:invoke_processor",
+        "root": "requests:1",
+        "direction": "-1",
+        "positions": [
+          "translate(241.180,68.000)"
+        ]
+      }
+    },
+    "maxPooled": 1,
+    "maxActive": 1
+  }
+}

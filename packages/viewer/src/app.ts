@@ -142,13 +142,13 @@ export class Viewer {
     this.flowNote.id = 'flow-replay';
     const options = element('div', undefined, 'playback-options');
     const speedLabel = element('label', 'Playback speed'); speedLabel.htmlFor = 'playback-speed'; this.speedSelect.id = speedLabel.htmlFor;
-    for (const speed of PLAYBACK_SPEEDS) { const option = element('option', `${speed}×`); option.value = String(speed); this.speedSelect.append(option); } this.speedSelect.value = '1';
+    for (const speed of PLAYBACK_SPEEDS) { const option = element('option', `${speed}×`); option.value = String(speed); this.speedSelect.append(option); } this.speedSelect.value = '4';
     this.speedSelect.addEventListener('change', () => this.graph.particles.setSpeed(Number(this.speedSelect.value) as PlaybackSpeed), { signal: this.interactions.signal });
     const motionLabel = element('label', 'Motion'); motionLabel.htmlFor = 'playback-motion'; this.motionSelect.id = motionLabel.htmlFor;
     for (const [value, text] of [['system', 'Use system preference'], ['off', 'Off — static final state']]) { const option = element('option', text); option.value = value!; this.motionSelect.append(option); }
     this.motionSelect.addEventListener('change', () => this.graph.particles.setMotionOff(this.motionSelect.value === 'off'), { signal: this.interactions.signal });
     const speedField = element('div'); speedField.append(speedLabel, this.speedSelect); const motionField = element('div'); motionField.append(motionLabel, this.motionSelect); options.append(speedField, motionField);
-    const help = element('p', 'Run calculates. Play/Replay and Reset playback reuse the prepared data. Final Metrics are ready after calculation; Show results completes only the replay and shows final component state. Fast playback can pass cues between frames.', 'hint'); help.id = 'playback-help';
+    const help = element('p', 'Run calculates. Play/Replay and Reset playback reuse the prepared data. Final Metrics are ready after calculation; Show results completes only the replay and shows final component state. Fast playback can pass cues between frames. No sampled movement does not mean idle.', 'hint'); help.id = 'playback-help';
     for (const control of [this.play, this.resetPlayback, this.showResults, this.speedSelect]) control.setAttribute('aria-describedby', help.id);
     const motionHelp = element('p', 'OS reduced motion always takes priority. Off also disables movement. Turning motion back on requires explicit Replay.', 'hint'); motionHelp.id = 'motion-help'; this.motionSelect.setAttribute('aria-describedby', motionHelp.id);
     this.playbackState.id = 'playback-state'; this.playbackState.setAttribute('role', 'status');

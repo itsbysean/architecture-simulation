@@ -26,7 +26,10 @@ test('offline lifecycle replay separates HTTP, copy and E2E failure and exposes 
     }).observe(document, { subtree: true, attributes: true, attributeFilter: ['data-observed'] });
   });
   await context.setOffline(true); await page.goto(pathToFileURL(path).href);
-  await expect(page.locator('#run-state')).toHaveAttribute('data-state', 'ready'); await page.locator('#run').click();
+  await expect(page.locator('#run-state')).toHaveAttribute('data-state', 'ready');
+  // Observe every individual lifecycle cue at 1×; fast playback may pass cues
+  // between the bounded 100ms state notifications by design.
+  await page.locator('#playback-speed').selectOption('1'); await page.locator('#run').click();
   await page.waitForFunction(() => ['api:→ REST arrival', 'api:✓ HTTP success', 'api:× Root E2E failure'].every(text => (globalThis as typeof globalThis & { replayObserved: string[] }).replayObserved.includes(text)));
   await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'completed');
   await expect(page.locator('.replay-summary')).toHaveAttribute('data-basis', 'final');

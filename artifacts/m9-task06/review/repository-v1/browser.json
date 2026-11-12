@@ -1,0 +1,49 @@
+{
+  "browser": "chromium",
+  "version": "158.0.8127.18",
+  "modelHash": "ee86740b1f4887499e95d1279299b90ad86bbd18a88f45bdeaa9e5d78c5d09d6",
+  "htmlSha256": "0b5252d9525b66cb477fa3a9f3efc1836602835ace7761d922be8680fa7147fe",
+  "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+  "offline": true,
+  "probe": {
+    "samples": {
+      "6": {
+        "edge": "step:order_handler:publish_order",
+        "root": "incoming_orders:1",
+        "direction": "1",
+        "positions": [
+          "translate(228.793,68.000)",
+          "translate(245.220,68.000)"
+        ]
+      },
+      "8": {
+        "edge": "step:order_handler:publish_order",
+        "root": "incoming_orders:1",
+        "direction": "-1",
+        "positions": [
+          "translate(237.675,68.000)"
+        ]
+      },
+      "11": {
+        "edge": "subscription:order_subscription",
+        "root": "incoming_orders:1",
+        "direction": "1",
+        "positions": [
+          "translate(463.583,68.000)",
+          "translate(479.849,68.000)"
+        ]
+      },
+      "15": {
+        "edge": "step:notification_handler:send_mail",
+        "root": "incoming_orders:1",
+        "direction": "1",
+        "positions": [
+          "translate(689.909,68.000)",
+          "translate(709.623,68.000)"
+        ]
+      }
+    },
+    "maxPooled": 1,
+    "maxActive": 1
+  }
+}

@@ -1,0 +1,1 @@
+One Skill discovered. Official skills 1.8.1 copied/linked installations and isolated offline CLI checks passed.

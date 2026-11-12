@@ -1,0 +1,252 @@
+{
+  "method": "Dedicated Chromium CDP Runtime.getHeapUsage after two GC requests. Paused phase: two in-isolate exposed gc() calls immediately before debugger; running phase: HeapProfiler.collectGarbage twice. V8 isolate used/total, embedder heap, backing storage reported separately. Debugger/GC only in profiling runs. Not timing evidence.",
+  "phases": [
+    {
+      "name": "wire-pressure",
+      "mode": "off",
+      "thread": "Main",
+      "label": "loaded-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 4269692,
+      "totalSize": 4702208,
+      "embedderHeapUsedSize": 10183664,
+      "backingStorageSize": 1923564
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "off",
+      "thread": "Worker",
+      "label": "initialized-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 1772744,
+      "totalSize": 2097152,
+      "embedderHeapUsedSize": 18520,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "off",
+      "thread": "Worker",
+      "label": "des-completed-before-result-send",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 2820580,
+      "totalSize": 5652480,
+      "embedderHeapUsedSize": 19224,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "off",
+      "thread": "Main",
+      "label": "package-and-timeline-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 5953404,
+      "totalSize": 6569984,
+      "embedderHeapUsedSize": 11255112,
+      "backingStorageSize": 1925438
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "off",
+      "thread": "Worker",
+      "label": "handoff-cleared-before-release",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 2749000,
+      "totalSize": 3555328,
+      "embedderHeapUsedSize": 18592,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "off",
+      "thread": "Main",
+      "label": "simulation-reset",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 5770016,
+      "totalSize": 6307840,
+      "embedderHeapUsedSize": 11085176,
+      "backingStorageSize": 1925533
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "off",
+      "thread": "Main",
+      "label": "disposed-and-unmounted",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 3630780,
+      "totalSize": 4063232,
+      "embedderHeapUsedSize": 1628352,
+      "backingStorageSize": 1631108
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "off",
+      "thread": "Worker",
+      "label": "released",
+      "status": "target terminated, not a zero-byte heap measurement",
+      "sampledPhases": [
+        "des-completed-before-result-send"
+      ],
+      "failures": []
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "on",
+      "thread": "Main",
+      "label": "loaded-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 4269692,
+      "totalSize": 4964352,
+      "embedderHeapUsedSize": 10183664,
+      "backingStorageSize": 1923564
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "initialized-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 1917320,
+      "totalSize": 2359296,
+      "embedderHeapUsedSize": 18520,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "des-completed-before-result-send",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 3649076,
+      "totalSize": 8814592,
+      "embedderHeapUsedSize": 19224,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "package-encoded-before-start-send",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 3004288,
+      "totalSize": 14303232,
+      "embedderHeapUsedSize": 19336,
+      "backingStorageSize": 2267839
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "on",
+      "thread": "Main",
+      "label": "package-received-before-timeline",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 7593352,
+      "totalSize": 41975808,
+      "embedderHeapUsedSize": 11488896,
+      "backingStorageSize": 1964536
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "on",
+      "thread": "Main",
+      "label": "timeline-ready-before-play",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 7184736,
+      "totalSize": 41598976,
+      "embedderHeapUsedSize": 15046456,
+      "backingStorageSize": 1970021
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "on",
+      "thread": "Main",
+      "label": "package-and-timeline-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 7100760,
+      "totalSize": 7782400,
+      "embedderHeapUsedSize": 11532920,
+      "backingStorageSize": 1931005
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "handoff-cleared-before-release",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 2979092,
+      "totalSize": 3555328,
+      "embedderHeapUsedSize": 18592,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "on",
+      "thread": "Main",
+      "label": "playing",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 7100760,
+      "totalSize": 7782400,
+      "embedderHeapUsedSize": 11532920,
+      "backingStorageSize": 1931005
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "on",
+      "thread": "Main",
+      "label": "show-results",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 7257656,
+      "totalSize": 7782400,
+      "embedderHeapUsedSize": 11799056,
+      "backingStorageSize": 1931005
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "on",
+      "thread": "Main",
+      "label": "playback-reset",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 7314536,
+      "totalSize": 8044544,
+      "embedderHeapUsedSize": 12243360,
+      "backingStorageSize": 1931005
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "on",
+      "thread": "Main",
+      "label": "simulation-reset",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 6321720,
+      "totalSize": 6995968,
+      "embedderHeapUsedSize": 11107352,
+      "backingStorageSize": 1925748
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "on",
+      "thread": "Main",
+      "label": "disposed-and-unmounted",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 4008920,
+      "totalSize": 4489216,
+      "embedderHeapUsedSize": 1644856,
+      "backingStorageSize": 1631323
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "released",
+      "status": "target terminated, not a zero-byte heap measurement",
+      "sampledPhases": [
+        "des-completed-before-result-send",
+        "package-encoded-before-start-send"
+      ],
+      "failures": []
+    }
+  ],
+  "cycles": [],
+  "recordedAtUtc": "2026-11-12T20:24:43.930Z",
+  "chromium": "158.0.8127.18",
+  "crossBrowserHeap": "NOT RUN: Firefox/WebKit do not expose Chromium CDP isolate measurements; no inferred values."
+}

@@ -31,7 +31,7 @@ The remaining execution rules, JSON fields, numeric limits, and task divisions a
 
 **M9 scope correction:** the user confirmed that request-flow particle animation was part of the original MVP. Earlier §9.1 excluded continuous animation but did not carry the request-driven particle requirement into implementation or acceptance tests. The reason and approval for that omission were not found. The current instruction restores bounded, event-based particles as mandatory MVP work. It does not add advanced simulation semantics or move work into §15. See [research](docs/m9/RESEARCH.md) and the [M9 plan](docs/m9/PLAN.md).
 
-The user accepted M8 technical verification. Preserve its reports and approved v1/v2 artifacts as historical evidence. M8 technical completion and final product acceptance are separate: the latter remains on hold until M9 passes. Task01 restored the documents. Task02 implements lifecycle observations, bounded collection and transport. Task03 implements bounded existing-edge particles. Task04 adds lifecycle cues, exact saved counters and sampled Inspector records. Task05 integrates playback/accessibility; Task06–07 remain pending. See the [visualization contract](docs/contracts/visualization-v1.md).
+The user accepted M8 technical verification. Preserve its reports and approved v1/v2 artifacts as historical evidence. M8 technical completion and final product acceptance are separate: the latter remains on hold until M9 passes. Task01 restored the documents. Task02 implements lifecycle observations, bounded collection and transport. Task03 implements bounded existing-edge particles. Task04 adds lifecycle cues, exact saved counters and sampled Inspector records. Task05 integrates playback/accessibility. Task06 verifies measured performance, retained memory, offline packaging and native visibility; Task07 final acceptance remains pending. See [Task06 evidence](docs/verification/M9-TASK06.md). See the [visualization contract](docs/contracts/visualization-v1.md).
 
 ## 2. Product scope
 
@@ -803,7 +803,7 @@ M8's report is complete and its technical results are accepted. Its product HOLD
 
 ### M9 — Request Flow Visualization & MVP Completion
 
-The [detailed plan](docs/m9/PLAN.md) defines ownership boundaries, display semantics, budgets, test fixtures, and exit criteria. This table summarizes scope. Task01–05 are complete; Task06–07 performance and final acceptance remain pending.
+The [detailed plan](docs/m9/PLAN.md) defines ownership boundaries, display semantics, budgets, test fixtures, and exit criteria. This table summarizes scope. Task01–06 are complete. Task06 measured budgets pass on the recorded host; its platform/API limits are explicit in [verification](docs/verification/M9-TASK06.md). Task07 final acceptance remains pending.
 
 | Task | Dependencies | Implementation scope | Required tests | Acceptance criteria |
 | --- | --- | --- | --- | --- |

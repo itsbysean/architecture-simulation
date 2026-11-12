@@ -1,0 +1,5 @@
+{
+  "browser": "webkit",
+  "method": "synthetic visibilityState + visibilitychange; native headless tab switch stayed visible",
+  "nativeHidden": false
+}

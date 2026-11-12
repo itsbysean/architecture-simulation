@@ -1,0 +1,23 @@
+import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { performance } from 'node:perf_hooks';
+import { createHash } from 'node:crypto';
+const api = await import(pathToFileURL(process.argv[2]));
+const model = JSON.parse(readFileSync(process.argv[3], 'utf8'));
+const mode = process.argv[4];
+globalThis.gc();
+const before = process.memoryUsage(); let peakRss = before.rss;
+const start = performance.now();
+let collector; const trace = createHash('sha256');
+if (mode === 'on' || mode === 'trace-on') collector = new api.VisualizationCollector(api.modelHash(model), model.simulation.seed, model);
+const observation = mode.startsWith('trace') ? event => { trace.update(api.canonicalJson(event)); collector?.observe(event); } : collector?.observe ?? (mode === 'noop' ? () => {} : undefined);
+const simulation = new api.Simulation(model, { observation });
+while (!simulation.terminal) { simulation.batch(); peakRss = Math.max(peakRss, process.memoryUsage().rss); }
+const result = simulation.result(); const engineMs = performance.now() - start;
+const finish = performance.now(); const data = collector?.finish(result); const finishMs = performance.now() - finish;
+const encode = performance.now(); const encoded = data && api.encodeVisualization(data); const encodeMs = performance.now() - encode;
+peakRss = Math.max(peakRss, process.memoryUsage().rss, process.resourceUsage().maxRSS * 1024);
+globalThis.gc(); const after = process.memoryUsage();
+const geometry = data && api.geometry(model); const t = performance.now(); const timeline = data && new api.FlowTimeline(data, id => geometry.get(id), 128, true); const timelineMs = performance.now() - t;
+const events = data?.events ?? []; const rootTimes = events.filter(e => e.type === 'arrival').map(e => e.timeUs);
+console.log(JSON.stringify({ mode, node: process.version, engineMs, finishMs, encodeMs, timelineMs, elapsedMs: engineMs + finishMs + encodeMs, rssIncreaseBytes: peakRss - before.rss, retainedHeapDelta: after.heapUsed - before.heapUsed, resultSha256: api.fileHash(api.canonicalJson(result)), modelHash: api.modelHash(model), traceSha256: mode.startsWith('trace') ? trace.digest('hex') : null, processedEvents: simulation.processedEvents, retainedWork: simulation.retainedWork, observerFailed: simulation.observationFailed, http: result.http, e2e: result.e2e, messages: result.messages, simulatedUntilUs: result.simulatedUntilUs, data: data && { sha256: encoded.manifest.sha256, bytes: encoded.manifest.bytes, chunks: encoded.manifest.chunks, events: events.length, frames: data.frames.length, roots: data.coverage.selectedRoots, gappedRoots: data.coverage.roots.filter(r => r.omittedEvents).length, coverage: data.coverage, rootRangeUs: rootTimes.length ? [Math.min(...rootTimes), Math.max(...rootTimes)] : [], retainedLateRejections: events.filter(e => e.timeUs >= model.simulation.durationMs * 750 && (e.phase === 'rejected' || e.outcome === 'failure')).length, final: data.final, timelineDurationMs: timeline.durationMs, timelineSha256: api.fileHash(api.canonicalJson(timeline.waves.map(w => ({ startMs: w.startMs, timeUs: w.timeUs, ordinals: w.observations.map(e => e.ordinal) })))) } }));

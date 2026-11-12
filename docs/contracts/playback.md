@@ -34,7 +34,7 @@ Settings are view-only. Speed and the user's motion choice survive playback and 
 
 ## Clock and speed
 
-Supported speeds are **0.5×, 1×, 2×, 4× and 8×**. The one Renderer clock accumulates `max(0, now-lastWallTimestamp) * speed`. It uses RAF timestamps and the same performance time origin for control actions. At a speed change, first settle to the control timestamp with the old speed, then apply the new speed. Pause settles the last visible interval, cancels the callback and freezes the cursor. Resume establishes a new wall origin, excluding the paused interval.
+Supported speeds are **0.5×, 1×, 2×, 4× and 8×**. Task06 sets the Viewer default to **4×** after frame/control measurements; the standalone Renderer API retains its 1× initial value. The one Renderer clock accumulates `max(0, now-lastWallTimestamp) * speed`. It uses RAF timestamps and the same performance time origin for control actions. At a speed change, first settle to the control timestamp with the old speed, then apply the new speed. Pause settles the last visible interval, cancels the callback and freezes the cursor. Resume establishes a new wall origin, excluding the paused interval.
 
 FlowTimeline is unchanged. Its 120ms logical presentation wave takes 120/speed wall milliseconds; virtual time remains held throughout that wave. Real virtual gaps are sped up by the same factor. No authoritative event is deleted to shorten replay. Some sampled transitions can pass between display frames at high speed: look up the current frame directly, retain the package/order and exact aggregate projection, and do not queue a catch-up animation history.
 

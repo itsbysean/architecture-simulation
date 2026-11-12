@@ -1,0 +1,26 @@
+Scope: all 6 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1h ago)
+Lockfile is up to date, resolution step is skipped
+Packages are cloned from the content-addressable store to the virtual store.
+  Content-addressable store is at: /tmp/psim-task06-pnpm-store/v11
+  Virtual store is at:             node_modules/.pnpm
+Packages: +162
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 162, reused 162, downloaded 0, added 162, done
+
+devDependencies:
++ @axe-core/playwright 4.14.0
++ @eslint/js 10.0.1
++ @playwright/test 1.65.0
++ @psim/contract <- packages/contract
++ @types/node 24.19.2
++ esbuild 0.28.2
++ eslint 10.14.0
++ json-schema-to-typescript 16.0.0
++ skills 1.8.1
++ typescript 6.0.3
++ typescript-eslint 8.72.2
++ vite 8.3.8
++ vitest 5.1.0
+
+Done in 284ms using pnpm v12.18.0

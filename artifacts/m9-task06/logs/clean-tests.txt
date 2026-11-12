@@ -1,0 +1,8 @@
+
+ RUN  v5.1.0 /private/tmp/psim-m9-task06-clean
+
+
+ Test Files  25 passed (25)
+      Tests  406 passed (406)
+   Start at  09:27:58
+   Duration  3.02s (tests 62%, transform 22%, import 15%, worker 1%)

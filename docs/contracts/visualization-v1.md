@@ -55,17 +55,21 @@ Frames use existing canonical snapshot boundaries and exact values at their `tim
 | Resource | Implemented default / hard maximum |
 | --- | --- |
 | Particle policy | 128 (renderer enforcement belongs to Task03) |
-| Selected roots | First 8 arrivals per fixed 100,000µs window; at most 128 per run |
+| Selected roots | First 8 arrivals in each selected 100,000µs window; at most 128 per run. Short runs keep every window; long runs spread selected windows across the arrival range (Task06). |
 | Lifecycle records | 64 per selected root; 8,192 total |
 | Aggregate frames | At most 256; deterministic stride doubling/coarsening by checkpoint index |
 | Detailed edge keys | At most 2,048 in first-observed order; other updates still enter exact global totals |
 | Encoded package | At most 2,097,152 bytes; lower test budgets supported down to 32,768 bytes |
 
-Sampling uses only virtual time/observation order; not batch size, wall time, progress messages, pause duration, visibility or renderer speed. This is a deterministic window/prefix sample, not a statistically representative sample.
+Sampling uses only model duration, virtual time and observation order; not batch size, wall time, progress messages, pause duration, visibility or renderer speed. This is a deterministic stratified/prefix sample, not a statistically representative sample.
+
+Task06 collector algorithm: `window-spread-v1`. Let W be ceil(arrival duration/windowUs), at least one, and B=ceil(maxRoots/rootsPerWindow). If W≤B, keep the previous selection and byte behavior exactly. Otherwise select windows floor(i×(W−1)/(B−1)), i=0…B−1; B=1 selects only window zero. These include the first and last arrival window when B>1. Within each, retain the first roots under the existing per-window/global caps. No traffic is fabricated in an empty window or beyond a DES cutoff. Gaps between selected windows are aggregate-only and do not mean idle.
+
+Long-run windows reserve equal floor(maxBytes/3/B) event bytes and floor(maxEvents/B) records. At pressure, evict whole selected lifecycles in reverse selection order within that window, remove their saved records, mark the retained/omitted counts and suppress their later individual records. Other windows retain their reservation. This prevents early records from consuming late coverage. The existing 64-record per-root cap can still declare a gapped trace. Omitted terminal outcomes are never inferred. Counters and frames remain exact independently. This algorithm changes long-run display/timeline digests, not the wire schema or calculation identity; the three accepted one-second models remain byte-identical. Before/after digests are recorded in Task06 evidence.
 
 During collection, event and frame serialized storage each use at most one third of the byte budget. Counters have fixed model/key bounds. Record count/byte limits omit records and update coverage. Frame count/byte pressure coarsens or omits frames. Finalization measures the complete package, including policy, final counters and coverage. If necessary, it removes retained frames, then final detailed tables, then sampled records in that fixed order. It measures again and rejects only the display package if even the minimal metadata cannot fit. The canonical calculation is never stopped by a display limit.
 
-The byte measure is **UTF-8 bytes of canonical JSON, including its trailing newline**. It is not JavaScript heap usage. Collector objects, strings, UTF-8 buffers, parsing and structured clones consume additional bounded memory; Task06 must profile actual Worker/Main heap and repeated-run retention. No heap claim follows from a 2MiB payload check.
+The byte measure is **UTF-8 bytes of canonical JSON, including its trailing newline**. It is not JavaScript heap usage. Collector objects, strings, UTF-8 buffers, parsing and structured clones consume additional bounded memory; Task06 profiles actual Worker/Main heap and repeated-run retention; see [measurement scope and results](../verification/M9-TASK06.md). No heap claim follows from a 2MiB payload check.
 
 ## Worker transport and lifecycle
 

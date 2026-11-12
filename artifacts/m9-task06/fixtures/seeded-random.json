@@ -1,0 +1,403 @@
+{
+  "schemaVersion": "1.0.0",
+  "modelId": "catalog",
+  "modelVersion": 1,
+  "title": "All twelve component kinds (assumed values)",
+  "engine": {
+    "version": "1.0.0",
+    "mathVersion": "1.0.0"
+  },
+  "sources": [
+    {
+      "id": "src_prompt",
+      "kind": "user-statement",
+      "statement": "HTTP responds after message acceptance; consumption is asynchronous."
+    }
+  ],
+  "claims": [],
+  "assumptions": [
+    {
+      "id": "assumed_values",
+      "text": "All performance values and resource sizes are illustrative assumptions.",
+      "impact": "Cannot be used to predict measured performance.",
+      "accepted": false
+    }
+  ],
+  "limitations": [
+    "Kafka replication and rebalancing are not calculated."
+  ],
+  "review": {
+    "status": "draft",
+    "approvedModelHash": null,
+    "approvedAt": null
+  },
+  "simulation": {
+    "seed": 42,
+    "durationMs": 1000,
+    "drainMs": 5000,
+    "sampleIntervalMs": 100,
+    "budgets": {
+      "maxEvents": 5000000,
+      "maxActiveRoots": 200000,
+      "maxMessages": 500000
+    }
+  },
+  "components": [
+    {
+      "id": "api",
+      "kind": "http-service",
+      "label": "HTTP Service",
+      "config": {
+        "replicas": 2,
+        "concurrency": 4,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "lognormal",
+          "meanMs": 3,
+          "stddevMs": 1,
+          "maxMs": 10
+        }
+      }
+    },
+    {
+      "id": "logic",
+      "kind": "processor",
+      "label": "Processor",
+      "config": {
+        "replicas": 1,
+        "concurrency": 8,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "lognormal",
+          "meanMs": 3,
+          "stddevMs": 1,
+          "maxMs": 10
+        }
+      }
+    },
+    {
+      "id": "db",
+      "kind": "db",
+      "label": "DB",
+      "config": {
+        "concurrency": 4,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "lognormal",
+          "meanMs": 3,
+          "stddevMs": 1,
+          "maxMs": 10
+        }
+      }
+    },
+    {
+      "id": "events",
+      "kind": "event-stream",
+      "label": "Event Stream",
+      "config": {
+        "preset": "kafka-simplified",
+        "partitions": 4,
+        "capacityPerPartition": 100,
+        "partitioning": "round-robin",
+        "publishLatency": {
+          "kind": "fixed",
+          "valueMs": 1
+        }
+      }
+    },
+    {
+      "id": "worker",
+      "kind": "message-consumer",
+      "label": "Message Consumer",
+      "config": {
+        "replicas": 2,
+        "concurrency": 2,
+        "queueCapacity": 0,
+        "processing": {
+          "kind": "lognormal",
+          "meanMs": 3,
+          "stddevMs": 1,
+          "maxMs": 10
+        }
+      }
+    },
+    {
+      "id": "documents",
+      "kind": "nosql",
+      "label": "NoSQL",
+      "config": {
+        "concurrency": 4,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "lognormal",
+          "meanMs": 3,
+          "stddevMs": 1,
+          "maxMs": 10
+        }
+      }
+    },
+    {
+      "id": "lookup",
+      "kind": "cache",
+      "label": "cache",
+      "config": {
+        "concurrency": 2,
+        "queueCapacity": 10,
+        "processing": {
+          "kind": "lognormal",
+          "meanMs": 3,
+          "stddevMs": 1,
+          "maxMs": 10
+        },
+        "hitRatio": 0.8
+      }
+    },
+    {
+      "id": "objects",
+      "kind": "object-storage",
+      "label": "object-storage",
+      "config": {
+        "concurrency": 2,
+        "queueCapacity": 10,
+        "processing": {
+          "kind": "lognormal",
+          "meanMs": 3,
+          "stddevMs": 1,
+          "maxMs": 10
+        }
+      }
+    },
+    {
+      "id": "partner",
+      "kind": "external-service",
+      "label": "external-service",
+      "config": {
+        "concurrency": 2,
+        "queueCapacity": 10,
+        "processing": {
+          "kind": "lognormal",
+          "meanMs": 3,
+          "stddevMs": 1,
+          "maxMs": 10
+        },
+        "failureProbability": 0.2
+      }
+    },
+    {
+      "id": "jobs",
+      "kind": "queue",
+      "label": "Queue",
+      "config": {
+        "capacity": 10,
+        "publishLatency": {
+          "kind": "fixed",
+          "valueMs": 1
+        }
+      }
+    },
+    {
+      "id": "broadcasts",
+      "kind": "pubsub",
+      "label": "Pub/Sub",
+      "config": {
+        "capacityPerSubscription": 10,
+        "publishLatency": {
+          "kind": "fixed",
+          "valueMs": 1
+        }
+      }
+    },
+    {
+      "id": "router",
+      "kind": "load-balancer",
+      "label": "Load Balancer",
+      "config": {
+        "targetFlowIds": [
+          "http_flow"
+        ],
+        "routingLatency": {
+          "kind": "fixed",
+          "valueMs": 0
+        }
+      }
+    },
+    {
+      "id": "job_worker",
+      "kind": "message-consumer",
+      "label": "job_worker",
+      "config": {
+        "replicas": 1,
+        "concurrency": 1,
+        "queueCapacity": 0,
+        "processing": {
+          "kind": "lognormal",
+          "meanMs": 3,
+          "stddevMs": 1,
+          "maxMs": 10
+        }
+      }
+    },
+    {
+      "id": "mail_worker",
+      "kind": "message-consumer",
+      "label": "mail_worker",
+      "config": {
+        "replicas": 1,
+        "concurrency": 1,
+        "queueCapacity": 0,
+        "processing": {
+          "kind": "lognormal",
+          "meanMs": 3,
+          "stddevMs": 1,
+          "maxMs": 10
+        }
+      }
+    },
+    {
+      "id": "audit_worker",
+      "kind": "message-consumer",
+      "label": "audit_worker",
+      "config": {
+        "replicas": 1,
+        "concurrency": 1,
+        "queueCapacity": 0,
+        "processing": {
+          "kind": "lognormal",
+          "meanMs": 3,
+          "stddevMs": 1,
+          "maxMs": 10
+        }
+      }
+    }
+  ],
+  "flows": [
+    {
+      "id": "http_flow",
+      "entryComponentId": "api",
+      "steps": [
+        {
+          "id": "step_logic",
+          "kind": "invoke",
+          "targetId": "logic"
+        },
+        {
+          "id": "step_publish",
+          "kind": "publish",
+          "targetId": "events"
+        },
+        {
+          "id": "step_cache",
+          "kind": "cache",
+          "targetId": "lookup",
+          "missSteps": [
+            {
+              "id": "miss_db",
+              "kind": "access",
+              "targetId": "db"
+            }
+          ]
+        },
+        {
+          "id": "step_objects",
+          "kind": "access",
+          "targetId": "objects"
+        },
+        {
+          "id": "step_partner",
+          "kind": "call",
+          "targetId": "partner"
+        },
+        {
+          "id": "step_jobs",
+          "kind": "publish",
+          "targetId": "jobs"
+        },
+        {
+          "id": "step_broadcasts",
+          "kind": "publish",
+          "targetId": "broadcasts"
+        }
+      ]
+    },
+    {
+      "id": "logic_flow",
+      "entryComponentId": "logic",
+      "steps": [
+        {
+          "id": "step_db",
+          "kind": "access",
+          "targetId": "db"
+        }
+      ]
+    },
+    {
+      "id": "consumer_flow",
+      "entryComponentId": "worker",
+      "steps": [
+        {
+          "id": "step_nosql",
+          "kind": "access",
+          "targetId": "documents"
+        }
+      ]
+    },
+    {
+      "id": "job_worker_flow",
+      "entryComponentId": "job_worker",
+      "steps": []
+    },
+    {
+      "id": "mail_worker_flow",
+      "entryComponentId": "mail_worker",
+      "steps": []
+    },
+    {
+      "id": "audit_worker_flow",
+      "entryComponentId": "audit_worker",
+      "steps": []
+    }
+  ],
+  "subscriptions": [
+    {
+      "id": "order_subscription",
+      "brokerId": "events",
+      "consumerId": "worker",
+      "flowId": "consumer_flow",
+      "groupId": "order_group"
+    },
+    {
+      "id": "job_worker_subscription",
+      "brokerId": "jobs",
+      "consumerId": "job_worker",
+      "flowId": "job_worker_flow",
+      "groupId": null
+    },
+    {
+      "id": "mail_worker_subscription",
+      "brokerId": "broadcasts",
+      "consumerId": "mail_worker",
+      "flowId": "mail_worker_flow",
+      "groupId": "mail"
+    },
+    {
+      "id": "audit_worker_subscription",
+      "brokerId": "broadcasts",
+      "consumerId": "audit_worker",
+      "flowId": "audit_worker_flow",
+      "groupId": "audit"
+    }
+  ],
+  "workloads": [
+    {
+      "id": "orders",
+      "entryId": "router",
+      "traffic": {
+        "kind": "constant",
+        "rps": 1000
+      }
+    }
+  ],
+  "view": {
+    "positions": []
+  }
+}

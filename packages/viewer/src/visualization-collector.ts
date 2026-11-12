@@ -1,4 +1,4 @@
-import { canonicalJson, encodeVisualization, VISUALIZATION_LIMITS, VISUALIZATION_VERSION, visualizationBytes } from '@psim/contract';
+import { canonicalJson, VISUALIZATION_LIMITS, VISUALIZATION_VERSION, visualizationBytes } from '@psim/contract';
 import type { Architecture, ComponentCounters, CopyCounters, EdgeCounters, RootCoverage, SimulationObservation, SimulationResult, VisualizationCounters, VisualizationData, VisualizationEvent, VisualizationFrame, VisualizationPolicy } from '@psim/contract';
 
 const copyCounters = (): CopyCounters => ({ publishAttempts: 0, acceptedCopies: 0, rejectedPublishes: 0, queuedCopies: 0, inFlightCopies: 0, completedCopies: 0, failedCopies: 0 });
@@ -30,12 +30,21 @@ export class VisualizationCollector {
   private lastTimeUs = 0;
   private lastOrdinal = 0;
   private finalized = false;
+  private readonly sampleWindows: Set<number> | undefined;
+  private readonly rootWindows = new Map<string, number>();
+  private readonly windowUsage = new Map<number, { bytes: number; events: number }>();
+  private readonly evicted = new Set<string>();
 
   constructor(private readonly modelHash: string, private readonly seed: number, model: Architecture, overrides: Partial<VisualizationPolicy> = {}) {
     const { maxBytes, maxRoots, rootsPerWindow, windowUs, eventsPerRoot, maxEvents, maxFrames, maxEdges, maxParticles } = VISUALIZATION_LIMITS;
     this.policy = { maxBytes, maxRoots, rootsPerWindow, windowUs, eventsPerRoot, maxEvents, maxFrames, maxEdges, maxParticles, ...overrides };
     for (const key of Object.keys(this.policy) as (keyof VisualizationPolicy)[]) if (!Number.isSafeInteger(this.policy[key]) || this.policy[key] < 1 || this.policy[key] > VISUALIZATION_LIMITS[key]) throw new RangeError(`Invalid visualization policy: ${key}`);
     if (this.policy.maxBytes < 32768) throw new RangeError('Visualization budget must be at least 32KiB.');
+    const windows = Math.max(1, Math.ceil(model.simulation.durationMs * 1000 / this.policy.windowUs));
+    const bands = Math.ceil(this.policy.maxRoots / this.policy.rootsPerWindow);
+    // Keep short-run selection byte-identical. Long runs reserve equal bounded budgets
+    // for evenly spaced windows, including the first and last arrival window.
+    if (windows > bands) this.sampleWindows = new Set(Array.from({ length: bands }, (_, index) => bands === 1 ? 0 : Math.floor(index * (windows - 1) / (bands - 1))));
     for (const component of model.components) {
       if (['queue', 'pubsub', 'event-stream'].includes(component.kind)) this.brokers.set(component.id, { componentId: component.id, ...copyCounters() });
       else this.components.set(component.id, { componentId: component.id, arrivals: 0, active: 0, queued: 0, processing: 0, succeeded: 0, failed: 0, rejected: 0 });
@@ -115,17 +124,42 @@ export class VisualizationCollector {
     if (event.type === 'arrival') {
       const window = Math.floor(event.timeUs / this.policy.windowUs);
       if (window !== this.currentWindow) { this.currentWindow = window; this.windowRoots = 0; }
-      if (++this.windowRoots <= this.policy.rootsPerWindow && this.selected.size < this.policy.maxRoots) this.selected.set(event.rootId, { rootId: event.rootId, retainedEvents: 0, omittedEvents: 0, terminalRetained: false });
+      if (++this.windowRoots <= this.policy.rootsPerWindow && this.selected.size < this.policy.maxRoots && (!this.sampleWindows || this.sampleWindows.has(window))) {
+        this.selected.set(event.rootId, { rootId: event.rootId, retainedEvents: 0, omittedEvents: 0, terminalRetained: false });
+        if (this.sampleWindows) { this.rootWindows.set(event.rootId, window); if (!this.windowUsage.has(window)) this.windowUsage.set(window, { bytes: 0, events: 0 }); }
+      }
       else this.omittedRoots++;
     }
     const selected = this.selected.get(event.rootId);
     if (!selected) return;
+    if (this.evicted.has(event.rootId)) { selected.omittedEvents++; return; }
     const bytes = visualizationBytes(JSON.stringify(event)) + 1;
+    const usage = this.windowUsage.get(this.rootWindows.get(event.rootId)!);
+    if (usage) {
+      const byteBudget = Math.floor(this.policy.maxBytes / 3 / this.sampleWindows!.size);
+      const countBudget = Math.floor(this.policy.maxEvents / this.sampleWindows!.size);
+      while (usage.bytes + bytes > byteBudget || usage.events + 1 > countBudget) {
+        if (usage.bytes + bytes > byteBudget) this.byteLimited = true;
+        // Drop a whole selected lifecycle, latest root first in this window. Never
+        // manufacture a path from a truncated chain. Coverage declares the gap.
+        const root = [...this.rootWindows].reverse().find(([id, window]) => window === this.rootWindows.get(event.rootId) && !this.evicted.has(id));
+        if (!root) break;
+        const id = root[0]; const coverage = this.selected.get(id)!; this.evicted.add(id);
+        coverage.omittedEvents += coverage.retainedEvents; coverage.retainedEvents = 0; coverage.terminalRetained = false;
+        this.events = this.events.filter(item => {
+          if (item.rootId !== id) return true;
+          const removed = visualizationBytes(JSON.stringify(item)) + 1;
+          this.eventBytes -= removed; usage.bytes -= removed; usage.events--; return false;
+        });
+        if (id === event.rootId) { selected.omittedEvents++; return; }
+      }
+    }
     if (selected.retainedEvents >= this.policy.eventsPerRoot || this.events.length >= this.policy.maxEvents || this.eventBytes + bytes > Math.floor(this.policy.maxBytes / 3)) {
       selected.omittedEvents++; if (this.eventBytes + bytes > Math.floor(this.policy.maxBytes / 3)) this.byteLimited = true;
       return;
     }
     this.events.push({ ...event }); this.eventBytes += bytes; selected.retainedEvents++;
+    if (usage) { usage.bytes += bytes; usage.events++; }
     if (event.type === 'e2e-completed') selected.terminalRetained = true;
   };
 
@@ -139,14 +173,21 @@ export class VisualizationCollector {
       coverage: { observedEvents: this.observedEvents, retainedEvents: this.events.length, omittedEvents: this.observedEvents - this.events.length, selectedRoots: this.selected.size, omittedRoots: this.omittedRoots, edgeUpdatesOmitted: this.edgeUpdatesOmitted, framesOmitted: this.frameIndex - this.frames.length, byteLimited: this.byteLimited, details: 'complete', roots: [...this.selected.values()].map(item => ({ ...item })) }
     };
     const fits = (): boolean => visualizationBytes(canonicalJson(data)) <= this.policy.maxBytes;
-    if (!fits()) { data.coverage.byteLimited = true; data.coverage.framesOmitted += data.frames.length; data.frames = []; }
-    if (!fits()) { data.final.counters.components = []; data.final.counters.brokers = []; data.final.counters.edges = []; data.coverage.details = 'global-only'; }
     if (!fits()) {
-      for (const root of data.coverage.roots) { root.omittedEvents += root.retainedEvents; root.retainedEvents = 0; root.terminalRetained = false; }
-      data.events = []; data.coverage.retainedEvents = 0; data.coverage.omittedEvents = this.observedEvents;
+      data.coverage.byteLimited = true; data.coverage.framesOmitted += data.frames.length; data.frames = [];
+      if (!fits()) {
+        data.final.counters.components = []; data.final.counters.brokers = []; data.final.counters.edges = []; data.coverage.details = 'global-only';
+        if (!fits()) {
+          for (const root of data.coverage.roots) { root.omittedEvents += root.retainedEvents; root.retainedEvents = 0; root.terminalRetained = false; }
+          data.events = []; data.coverage.retainedEvents = 0; data.coverage.omittedEvents = this.observedEvents;
+          if (!fits()) throw new RangeError('Visualization byte limit exceeded.');
+        }
+      }
     }
-    encodeVisualization(data); // Enforce the exact final UTF-8 budget, including metadata and summaries.
+    // The one successful full UTF-8 check includes metadata and summaries. The
+    // transport computes the canonical digest once; no unused hash is made here.
     this.events = []; this.frames = []; this.selected.clear(); this.components.clear(); this.brokers.clear(); this.edges.clear();
+    this.rootWindows.clear(); this.windowUsage.clear(); this.evicted.clear();
     return data;
   }
 }

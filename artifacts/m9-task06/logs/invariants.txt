@@ -1,0 +1,14 @@
+Invariants prompt-v1: PASS
+Invariants repository-v1: PASS
+Invariants repository-v2: PASS
+Invariants reference: PASS
+Invariants backlog: PASS
+Invariants dense: PASS
+Invariants budget-pressure: PASS
+Invariants late-spike: PASS
+Invariants kafka-p-less: PASS
+Invariants kafka-p-equal: PASS
+Invariants kafka-p-more: PASS
+Invariants kafka-hot: PASS
+Invariants wire-pressure: PASS
+Invariants seeded-random: PASS

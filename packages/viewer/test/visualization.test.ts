@@ -170,10 +170,10 @@ describe('display-only budgets, sampling and deterministic replay', () => {
     };
     expect(trace(true)).toBe(trace(false));
   });
-  it('uses fixed virtual windows and exact aggregates when every lifecycle is truncated', () => {
+  it('spreads fixed virtual windows and keeps exact aggregates when every lifecycle is truncated', () => {
     const model = fixture('http-fixed'); model.workloads[0].traffic = { kind: 'constant', rps: 1000 }; model.simulation.durationMs = 250;
     const { data, result } = visualize(model, { eventsPerRoot: 1, maxRoots: 16 });
-    expect(data.coverage.roots.map(root => root.rootId)).toEqual([...Array.from({ length: 8 }, (_, i) => `orders:${i + 1}`), ...Array.from({ length: 8 }, (_, i) => `orders:${i + 100}`)]);
+    expect(data.coverage.roots.map(root => root.rootId)).toEqual([...Array.from({ length: 8 }, (_, i) => `orders:${i + 1}`), ...Array.from({ length: 8 }, (_, i) => `orders:${i + 200}`)]);
     expect(data.coverage.roots.every(root => root.retainedEvents === 1 && root.omittedEvents > 0 && !root.terminalRetained)).toBe(true);
     expect(data.final.counters.roots).toMatchObject({ offered: result.http.offered, httpSucceeded: result.http.succeeded, httpFailed: result.http.failed });
     expect(data.coverage.omittedEvents).toBeGreaterThan(data.coverage.retainedEvents); expect(isVisualizationData(data)).toBe(true);

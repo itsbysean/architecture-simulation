@@ -1,0 +1,484 @@
+{
+  "files": [
+    {
+      "path": "artifacts/m9-task06/after/browser-chromium.json",
+      "bytes": 801288,
+      "sha256": "92299d79e1094cc56cff9ed5a54c081e947c681c46a31efd42fd7dd5c5d97d9e"
+    },
+    {
+      "path": "artifacts/m9-task06/after/browser-firefox.json",
+      "bytes": 222491,
+      "sha256": "7d6edf75bf5be7da3f12be4a0c2b8c0525f7de755e27333d619548e0740b054c"
+    },
+    {
+      "path": "artifacts/m9-task06/after/browser-webkit.json",
+      "bytes": 181457,
+      "sha256": "5937519de060e11c153ad2f973a0d91628701c97e78f0995648632846f774356"
+    },
+    {
+      "path": "artifacts/m9-task06/after/comparison-repository-v1-draft.html",
+      "bytes": 1130442,
+      "sha256": "5c2548700a06916d64521d906b1bfa3aa0edd3e358efc04542c137dceee1178c"
+    },
+    {
+      "path": "artifacts/m9-task06/after/durations.json",
+      "bytes": 16166,
+      "sha256": "88da8da4f680f217487511bf1bf36c756a638cf1c33cb2f56e9bf5e60ebe0157"
+    },
+    {
+      "path": "artifacts/m9-task06/after/engine.json",
+      "bytes": 7266941,
+      "sha256": "2c7b494a78ce6ba10e72f11c368b59c2840abeaf746ac53b789c18b21d071792"
+    },
+    {
+      "path": "artifacts/m9-task06/after/headed-final.png",
+      "bytes": 1104939,
+      "sha256": "48782cc0dd83a97ba119803e02e3d2798f5b704ec1788e040bbb4305690e57dc"
+    },
+    {
+      "path": "artifacts/m9-task06/after/headed.json",
+      "bytes": 24343,
+      "sha256": "1d801b66b23b8af407de5bc58ec88fbfa38c31b60e76c65834578cdac8a7415c"
+    },
+    {
+      "path": "artifacts/m9-task06/after/late-spike.html",
+      "bytes": 1125950,
+      "sha256": "10956ff4acaa1b2fd8372c14201b681bd63469f7572b7a3ed64fc42898143f05"
+    },
+    {
+      "path": "artifacts/m9-task06/after/lifecycle.json",
+      "bytes": 6603,
+      "sha256": "90ebdfa0e238d6dfab49b331a811cd5ad03458b026c41d1e99a6b7aa7ea2d61a"
+    },
+    {
+      "path": "artifacts/m9-task06/after/memory-wire.json",
+      "bytes": 7311,
+      "sha256": "28964f44cfbc85dd64ad6e5daafde6e8398dd69fcdd26357879b4430f48a1c73"
+    },
+    {
+      "path": "artifacts/m9-task06/after/memory.json",
+      "bytes": 74617,
+      "sha256": "438da2f57494736ab5cf36f8a8d8d150ae49252c4f093a44ee6b71f58504e92e"
+    },
+    {
+      "path": "artifacts/m9-task06/after/prompt-v1.html",
+      "bytes": 1132238,
+      "sha256": "728f3158fe345414833b73827068290ad86deff7dc8c53d9bfb9e67ed729aca6"
+    },
+    {
+      "path": "artifacts/m9-task06/after/renderer-stress.json",
+      "bytes": 108657,
+      "sha256": "3e88c25b67ac8363108d8a5e99f8e602e3152e78569300972510d633482428e0"
+    },
+    {
+      "path": "artifacts/m9-task06/after/repository-v1-chromium.png",
+      "bytes": 517736,
+      "sha256": "451499102c846c44a769c2569e1b22bf44573318e1ab3492e06082ca4262ea88"
+    },
+    {
+      "path": "artifacts/m9-task06/after/repository-v1.html",
+      "bytes": 1130546,
+      "sha256": "0b5252d9525b66cb477fa3a9f3efc1836602835ace7761d922be8680fa7147fe"
+    },
+    {
+      "path": "artifacts/m9-task06/after/repository-v2-chromium.png",
+      "bytes": 523776,
+      "sha256": "27afdb82434b0ae79004105f000ee94830d0ff044612b05a3665c44156e507bd"
+    },
+    {
+      "path": "artifacts/m9-task06/after/repository-v2.html",
+      "bytes": 1131290,
+      "sha256": "968d527dbcf63efa7fa038405b18c31f74f5bd537621dc52a4020cfa7e63de1e"
+    },
+    {
+      "path": "artifacts/m9-task06/after/wire-pressure.html",
+      "bytes": 1839746,
+      "sha256": "1a6ddfda6877db445aacc59f2de3355599357e236c3a12cbe3df16723aa7d84c"
+    },
+    {
+      "path": "artifacts/m9-task06/baseline.json",
+      "bytes": 42413,
+      "sha256": "c744e576ae0f512cfc027535b0fdda10f30a68ac9e6e477f16493c16666c2499"
+    },
+    {
+      "path": "artifacts/m9-task06/before/browser-chromium.json",
+      "bytes": 642002,
+      "sha256": "7016cd78e8c8222aed3e7ccc77d11fc50622fa20e9011bcd6f9948fab87179be"
+    },
+    {
+      "path": "artifacts/m9-task06/before/engine.json",
+      "bytes": 7273306,
+      "sha256": "506701acdc109fba16d2def5e5fdb02af0586ba84c75be8b387447840245b2db"
+    },
+    {
+      "path": "artifacts/m9-task06/e2e-coverage-final.json",
+      "bytes": 11985,
+      "sha256": "d761849f6c0266e7a6f89d37674000638da48e72f7b6a57a5e82029d913a7512"
+    },
+    {
+      "path": "artifacts/m9-task06/e2e-final.json",
+      "bytes": 87438,
+      "sha256": "d818fc4e2c6210ef1a1532fec25498cae6b465615c4db2d93de0d881f368a520"
+    },
+    {
+      "path": "artifacts/m9-task06/e2e-output/.last-run.json",
+      "bytes": 45,
+      "sha256": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903"
+    },
+    {
+      "path": "artifacts/m9-task06/e2e-output/offline-moves-HTML-alone-a-b00ab-ts-offline-under-strict-CSP-chromium/offline-startup.json",
+      "bytes": 101,
+      "sha256": "032de4c8f84cf3a76e567494c88a4b7f155cdd5bfe24e94afa91369cafea8d66"
+    },
+    {
+      "path": "artifacts/m9-task06/e2e-output/offline-moves-HTML-alone-a-b00ab-ts-offline-under-strict-CSP-firefox/offline-startup.json",
+      "bytes": 101,
+      "sha256": "4297469f2862fbc2c12a99431d83219c4064ada3222475896a96edea97821cf7"
+    },
+    {
+      "path": "artifacts/m9-task06/e2e-output/offline-moves-HTML-alone-a-b00ab-ts-offline-under-strict-CSP-webkit/offline-startup.json",
+      "bytes": 100,
+      "sha256": "ebb3d4e510339e68401258cbd47f26434ed9d5e17e3d5aaaa59df272d7d20211"
+    },
+    {
+      "path": "artifacts/m9-task06/e2e-output/playback-visibility-pauses-c6a11--explicit-headless-fallback-chromium/visibility.json",
+      "bytes": 155,
+      "sha256": "ba44b15bb71152609c805d5bb69554f2e0653074a38c1e877d203e09652d4e8b"
+    },
+    {
+      "path": "artifacts/m9-task06/e2e-output/playback-visibility-pauses-c6a11--explicit-headless-fallback-firefox/visibility.json",
+      "bytes": 154,
+      "sha256": "94760c3abb7f1b3197553980219fb4efe15117e3fcccaedc7c8aaf8a710ece68"
+    },
+    {
+      "path": "artifacts/m9-task06/e2e-output/playback-visibility-pauses-c6a11--explicit-headless-fallback-webkit/visibility.json",
+      "bytes": 153,
+      "sha256": "faa57337c5c904c18fc1eecaeefa7c18f17a47900cf40c372ee5512472178339"
+    },
+    {
+      "path": "artifacts/m9-task06/e2e-output/viewer-handles-pause-reset-a5b9d-ces-without-stale-snapshots-chromium/pause-response.json",
+      "bytes": 117,
+      "sha256": "ae62d4ebdbe0cb43053d35becffa1567af0b4030641ae484cfab407975174323"
+    },
+    {
+      "path": "artifacts/m9-task06/e2e-output/viewer-handles-pause-reset-a5b9d-ces-without-stale-snapshots-firefox/pause-response.json",
+      "bytes": 99,
+      "sha256": "b9ffa7567f1fa0c4928c40810356d44f3453ef35abb83e03762ea38c534bc51c"
+    },
+    {
+      "path": "artifacts/m9-task06/e2e-output/viewer-handles-pause-reset-a5b9d-ces-without-stale-snapshots-webkit/pause-response.json",
+      "bytes": 98,
+      "sha256": "0f521e0d0e5943cd5dacadcd74ad850524468c99622e4726be38a81b5b4bb1b1"
+    },
+    {
+      "path": "artifacts/m9-task06/e2e-output/viewer-passes-accessibilit-da9ae--within-the-response-budget-chromium/stop-response.json",
+      "bytes": 134,
+      "sha256": "a32068c151bb3191d3322fd19543135eeddfd4dfec0f4fdab8543c049f1391a5"
+    },
+    {
+      "path": "artifacts/m9-task06/e2e-output/viewer-passes-accessibilit-da9ae--within-the-response-budget-firefox/stop-response.json",
+      "bytes": 116,
+      "sha256": "a073dbdee4bfcb768a22e60faafe1b2b5921ce83e405849fcbeb32e365d2caca"
+    },
+    {
+      "path": "artifacts/m9-task06/e2e-output/viewer-passes-accessibilit-da9ae--within-the-response-budget-webkit/stop-response.json",
+      "bytes": 116,
+      "sha256": "58dd999965d5fd8676b91c375c72857ee6daad274af43d2b2b1c62b17b1f1d4f"
+    },
+    {
+      "path": "artifacts/m9-task06/e2e-output/viewer-places-the-inspecto-ce196-stays-operable-at-200-nodes-chromium/graph-response.json",
+      "bytes": 63,
+      "sha256": "a6fc82a697a59ad1e668eeb027bcf355a1627ede627101d17f37db8c7eff38d4"
+    },
+    {
+      "path": "artifacts/m9-task06/e2e-output/viewer-places-the-inspecto-ce196-stays-operable-at-200-nodes-firefox/graph-response.json",
+      "bytes": 60,
+      "sha256": "97830a605b624f1438f27ba248249c86a8781e9a39b888e44dd4f26b0c0ce6ff"
+    },
+    {
+      "path": "artifacts/m9-task06/e2e-output/viewer-places-the-inspecto-ce196-stays-operable-at-200-nodes-webkit/graph-response.json",
+      "bytes": 59,
+      "sha256": "7a535e99d12a0bbf59a69512ebc44642fa625c1044d611854b36fe4295716a82"
+    },
+    {
+      "path": "artifacts/m9-task06/e2e.json",
+      "bytes": 108348,
+      "sha256": "9d0fcf48511c252a52515b0dd573baf5439f98374ef4db8969bc4c1b86bfcdaf"
+    },
+    {
+      "path": "artifacts/m9-task06/environment.json",
+      "bytes": 808,
+      "sha256": "1ad32e807245c73e53a8c154e18413f93bc7e8424ca440ca6de2cbd2580d9486"
+    },
+    {
+      "path": "artifacts/m9-task06/fixtures/backlog.json",
+      "bytes": 2832,
+      "sha256": "1f8239a97bce018c40da8636e266181039c94443e913f39833715c4fb20381cc"
+    },
+    {
+      "path": "artifacts/m9-task06/fixtures/budget-pressure.json",
+      "bytes": 249175,
+      "sha256": "4d8067baf89bf72ce6847e59f3d892b21629ef0150ab1e07135ec2e37eee0ea6"
+    },
+    {
+      "path": "artifacts/m9-task06/fixtures/dense.json",
+      "bytes": 120730,
+      "sha256": "2ee9a49ba3e5a86e68c52631f50345d75db56cfbbf5aaf57df10037f0f655df4"
+    },
+    {
+      "path": "artifacts/m9-task06/fixtures/kafka-hot.json",
+      "bytes": 3057,
+      "sha256": "a6788a60c8f2b53b71e1b8a203fbb3110be6eff1310fbe73c3e71caff201c5d6"
+    },
+    {
+      "path": "artifacts/m9-task06/fixtures/kafka-p-equal.json",
+      "bytes": 3060,
+      "sha256": "7740dcc6364dab7d7e277321d0cd2f73573a9865eee8aaabfdd066c684c3066a"
+    },
+    {
+      "path": "artifacts/m9-task06/fixtures/kafka-p-less.json",
+      "bytes": 3060,
+      "sha256": "7a6fe63aeb828bf6893932e4aebbd2a0d1f353828041fa3d05f617559debe002"
+    },
+    {
+      "path": "artifacts/m9-task06/fixtures/kafka-p-more.json",
+      "bytes": 3060,
+      "sha256": "32c303c97d4bff2efa29a98ac9a0646925e5299cb38c92437732267fee231a06"
+    },
+    {
+      "path": "artifacts/m9-task06/fixtures/late-spike.json",
+      "bytes": 3004,
+      "sha256": "59b692055d471cf76be85eb0a8f8fc9a08741ed9f636bca767d4ec233f00ee69"
+    },
+    {
+      "path": "artifacts/m9-task06/fixtures/prompt-v1.json",
+      "bytes": 7720,
+      "sha256": "d2677d6597b66639a7501711f742db93ec3fff2ca9018e0a1df7402511192db1"
+    },
+    {
+      "path": "artifacts/m9-task06/fixtures/reference.json",
+      "bytes": 9774,
+      "sha256": "b53131532832f1bc95ebf346b4d8a1804736d12ef711311d1403acb1e344de45"
+    },
+    {
+      "path": "artifacts/m9-task06/fixtures/repository-v1.json",
+      "bytes": 6453,
+      "sha256": "d67e4939c4129d38bae6b46d49cb51fee77f07d9ad1903d33670073643ae152b"
+    },
+    {
+      "path": "artifacts/m9-task06/fixtures/repository-v2.json",
+      "bytes": 7011,
+      "sha256": "934b771172124888e19641f0a94cd46c16d15c12a6c14ce2c0a5586b0f540336"
+    },
+    {
+      "path": "artifacts/m9-task06/fixtures/seeded-random.json",
+      "bytes": 8475,
+      "sha256": "2dcf10233920eea977b39f7fa5515aa3656177b869836c7c3ac4af47a0ac33bd"
+    },
+    {
+      "path": "artifacts/m9-task06/fixtures/wire-pressure.json",
+      "bytes": 538353,
+      "sha256": "c111b840b85d96137c01a416115faaf42921da5fef393a3602630eb3fec40aa3"
+    },
+    {
+      "path": "artifacts/m9-task06/installation.json",
+      "bytes": 2153,
+      "sha256": "32bc553fa6b842fffc6dd3159e6d039e14e95c07a40c5946e59fc8ec19b2262e"
+    },
+    {
+      "path": "artifacts/m9-task06/intermediate/durations-before-finalization-fix.json",
+      "bytes": 3825,
+      "sha256": "07ee18bab2e864b1cc4d54c1c9446ee8559c14f63cdb16aa03cc10a0342c7a44"
+    },
+    {
+      "path": "artifacts/m9-task06/intermediate/engine-window-spread-before-finalization-fix.json",
+      "bytes": 3180901,
+      "sha256": "0e06d9d1c991542c2eea087ca5058fb5f266f14f43e5d2b902ca098751b97c08"
+    },
+    {
+      "path": "artifacts/m9-task06/intermediate/headed-playwright-focus-override.json",
+      "bytes": 22686,
+      "sha256": "133418bfc653c5361d8660bad1c4d04328e56bca40c4e175eb249ad28ab47776"
+    },
+    {
+      "path": "artifacts/m9-task06/intermediate/headed-second-session-focus-disable.json",
+      "bytes": 22550,
+      "sha256": "fc0138c6c9d0c48c5dad870f3d51af3f1664ccde8ca0a80d7b26ca15cd512027"
+    },
+    {
+      "path": "artifacts/m9-task06/intermediate/webkit-screenshot-helper-warnings.json",
+      "bytes": 176314,
+      "sha256": "b12cf8f1fcf737e1c9fa9700a9290d67a419004d2baa93651f0413c76e3735b6"
+    },
+    {
+      "path": "artifacts/m9-task06/invariants.json",
+      "bytes": 1485215,
+      "sha256": "4e54a5b8f634a5c10e3f728b29417e974d6ce148582888a47c06ac19a35f0370"
+    },
+    {
+      "path": "artifacts/m9-task06/logs/audit.txt",
+      "bytes": 251,
+      "sha256": "cd11d98df44118ad6ec070e7965f94f979913e981601fe5e4826a1b0b25ec67b"
+    },
+    {
+      "path": "artifacts/m9-task06/logs/browser-after.txt",
+      "bytes": 6995,
+      "sha256": "41c424df85e167b9d8a2850561b974b280faa9f01533ec4f9dd3ddcc38b42861"
+    },
+    {
+      "path": "artifacts/m9-task06/logs/browser-firefox.txt",
+      "bytes": 2139,
+      "sha256": "13cd61df240eb4c4597c459026a191c309804d14b85bcacced393b46e47da8c2"
+    },
+    {
+      "path": "artifacts/m9-task06/logs/browser-webkit.txt",
+      "bytes": 1719,
+      "sha256": "099a9db4c919c547cd27863f4fb05493e17a5d2c018836e9c5e1745a4333b327"
+    },
+    {
+      "path": "artifacts/m9-task06/logs/build.txt",
+      "bytes": 831,
+      "sha256": "3e38f5184d864750f2c890b088ff3935f438f91598472a679e782b3f5614226b"
+    },
+    {
+      "path": "artifacts/m9-task06/logs/clean-build.txt",
+      "bytes": 831,
+      "sha256": "332f2638d309d6604a9e9135353b368fd9062baca46cf79880f217cc118be092"
+    },
+    {
+      "path": "artifacts/m9-task06/logs/clean-install-final.txt",
+      "bytes": 850,
+      "sha256": "e262eb456a2fdd97d1faeb6e14a4cb8a123d2dd82320ad2c6f2a5f9b0dcc920b"
+    },
+    {
+      "path": "artifacts/m9-task06/logs/clean-tests.txt",
+      "bytes": 199,
+      "sha256": "1b12ae12dc2a8fb3416b0f22a00d8c780619a8b5f797c28e84b599fc2f9c0cc9"
+    },
+    {
+      "path": "artifacts/m9-task06/logs/clean-typecheck.txt",
+      "bytes": 97,
+      "sha256": "e9908ac2e20faf3a6f1258b89087f9477c3f74b33a108a945da1001336e3d1d8"
+    },
+    {
+      "path": "artifacts/m9-task06/logs/durations.txt",
+      "bytes": 3936,
+      "sha256": "b1f09f64f4f719a61b562ee81f254f1cb7e88c95bb39c31f798aac85772323ff"
+    },
+    {
+      "path": "artifacts/m9-task06/logs/engine-after-optimized.txt",
+      "bytes": 427,
+      "sha256": "96efa9bedef3f61f2916efd43fc82d729e1243f7224742b54a6f0775d099d950"
+    },
+    {
+      "path": "artifacts/m9-task06/logs/engine-before-final.txt",
+      "bytes": 439,
+      "sha256": "b89f44dca8471582e7aef5386b70b3b2dbbeb9119adeabb767ec7d62bfb9a04c"
+    },
+    {
+      "path": "artifacts/m9-task06/logs/headed-native.txt",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "artifacts/m9-task06/logs/install.txt",
+      "bytes": 112,
+      "sha256": "ccb1b89008723fcfd1776280eab15faa6bb78bdd21a6866e300cffe2d87aa94b"
+    },
+    {
+      "path": "artifacts/m9-task06/logs/invariants.txt",
+      "bytes": 405,
+      "sha256": "0c6de975f05aff824a72879845897131400112d9ffb577260748490dc6cc2173"
+    },
+    {
+      "path": "artifacts/m9-task06/logs/lifecycle.txt",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "artifacts/m9-task06/logs/lint-final.txt",
+      "bytes": 146,
+      "sha256": "05d8c502d4831bdb2dba5a6bed1402adaa9eb28288044bb3d8e9dca0cdb969fb"
+    },
+    {
+      "path": "artifacts/m9-task06/logs/memory.txt",
+      "bytes": 1150,
+      "sha256": "78d7015bb7222640aa35d324ba6caa1d655dc674ea37f4a9773d1ad0a0fdc34d"
+    },
+    {
+      "path": "artifacts/m9-task06/logs/package.txt",
+      "bytes": 69,
+      "sha256": "71b72b2064f81ac763dc300dc0ed74df76c2fc6bd22ff074be014a7c32c66f71"
+    },
+    {
+      "path": "artifacts/m9-task06/logs/reproducibility.txt",
+      "bytes": 64,
+      "sha256": "26d44a503d6b87561d9c59e42140b2d4abee610592ed673f2cd2d0b74cdb14ee"
+    },
+    {
+      "path": "artifacts/m9-task06/logs/stress.txt",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "artifacts/m9-task06/logs/tests-node24.txt",
+      "bytes": 220,
+      "sha256": "5c97153620593bd5ceef15cec3fc227801d26dd8d1ec15c260e04ac2a0f30240"
+    },
+    {
+      "path": "artifacts/m9-task06/logs/tests-node26.txt",
+      "bytes": 220,
+      "sha256": "e03f0c8dea0b6de969989c96e39a633eb5b1e3867d9a17c07c742d2981f51cab"
+    },
+    {
+      "path": "artifacts/m9-task06/logs/typecheck-final.txt",
+      "bytes": 97,
+      "sha256": "e9908ac2e20faf3a6f1258b89087f9477c3f74b33a108a945da1001336e3d1d8"
+    },
+    {
+      "path": "artifacts/m9-task06/logs/wire-after.txt",
+      "bytes": 38,
+      "sha256": "92386571f546e2db9abaace79d2ac40e50f9c413531bf88bb361b815e0fed133"
+    },
+    {
+      "path": "artifacts/m9-task06/logs/wire-before.txt",
+      "bytes": 39,
+      "sha256": "890ee197bb5733cc40d25cedb46edcadd79f8b446e59936f90832211e4529947"
+    },
+    {
+      "path": "artifacts/m9-task06/logs/wire-chromium.txt",
+      "bytes": 82,
+      "sha256": "c474c3e3b1c02beaa6701d0fab2a9740467de8b5ef270e89d4e3c74d792d2ad2"
+    },
+    {
+      "path": "artifacts/m9-task06/logs/wire-firefox.txt",
+      "bytes": 81,
+      "sha256": "d250243e67e1e63df53ca7775f2f9b55db36d3f73385c23433b94ea166a7866f"
+    },
+    {
+      "path": "artifacts/m9-task06/logs/wire-memory.txt",
+      "bytes": 195,
+      "sha256": "7b4421b19c51ae3d41b9e214e61a855908b8c7b82c80ce77c43fad0e2341ba54"
+    },
+    {
+      "path": "artifacts/m9-task06/logs/wire-webkit.txt",
+      "bytes": 80,
+      "sha256": "ff436d116561414f7e7f1c164093a067154b5c2c8747202755d63d7f817cf322"
+    },
+    {
+      "path": "artifacts/m9-task06/review/prompt-v1/browser.json",
+      "bytes": 1300,
+      "sha256": "ebeba25718afb9208cc22a1bcf7e71c91abb7f53b2112dea132143137d50c077"
+    },
+    {
+      "path": "artifacts/m9-task06/review/repository-v1/browser.json",
+      "bytes": 1364,
+      "sha256": "51f34750dfc570a23019e8ff9197d27cc7ca465fbda311b0afaa99f8610a78db"
+    },
+    {
+      "path": "artifacts/m9-task06/review/repository-v2/browser.json",
+      "bytes": 2856,
+      "sha256": "336a46da8b8713b617909f4111d32e390ae70389b5923ea920fbb3bc54806ebe"
+    }
+  ]
+}

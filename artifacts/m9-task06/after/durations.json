@@ -1,0 +1,375 @@
+{
+  "recordedAtUtc": "2026-11-12T20:23:30.743Z",
+  "version": "158.0.8127.18",
+  "conditions": "Serial real wall playback, offline normal standalone HTML, one full run per model/speed; 30s primitive progress heartbeat, no debugger or forced GC. Observer timestamps after DOM mutations, not latency or GPU paint.",
+  "reports": [
+    {
+      "name": "prompt-v1",
+      "speed": 1,
+      "htmlSha256": "728f3158fe345414833b73827068290ad86deff7dc8c53d9bfb9e67ed729aca6",
+      "start": 734.0999999940395,
+      "logicalMs": 143185,
+      "end": 143924.29999998212,
+      "actualWallMs": 143190.19999998808,
+      "roots": "Roots offered 79; budget admitted 79, denied 0. HTTP: success 79, failure 0, unfinished 0. Root E2E: success 79, failure 0, unfinished 0.",
+      "copies": "Message copies: accepted 0 = queued 0 + in flight 0 + completed 0 + failed 0. Publish attempts 0; capacity rejections 0. Queued includes pre-ack reservations.",
+      "expectedWallMs": 143185,
+      "pass": true,
+      "resultSha256": "0854050d4cdf48eaeacb54b6ee1e1601f2ba49a6e55b10db3a2856f80e7653c6",
+      "show": {
+        "handlerMs": 1.5,
+        "afterTwoFramesMs": 25.5
+      },
+      "reduced": {
+        "handlerMs": 0.19999998807907104,
+        "state": "completed",
+        "particles": 0
+      }
+    },
+    {
+      "name": "prompt-v1",
+      "speed": 2,
+      "htmlSha256": "728f3158fe345414833b73827068290ad86deff7dc8c53d9bfb9e67ed729aca6",
+      "start": 680.9000000059605,
+      "logicalMs": 143185,
+      "end": 72285.29999998212,
+      "actualWallMs": 71604.39999997616,
+      "roots": "Roots offered 79; budget admitted 79, denied 0. HTTP: success 79, failure 0, unfinished 0. Root E2E: success 79, failure 0, unfinished 0.",
+      "copies": "Message copies: accepted 0 = queued 0 + in flight 0 + completed 0 + failed 0. Publish attempts 0; capacity rejections 0. Queued includes pre-ack reservations.",
+      "expectedWallMs": 71592.5,
+      "pass": true,
+      "resultSha256": "0854050d4cdf48eaeacb54b6ee1e1601f2ba49a6e55b10db3a2856f80e7653c6",
+      "show": {
+        "handlerMs": 0.4000000059604645,
+        "afterTwoFramesMs": 27.30000001192093
+      },
+      "reduced": {
+        "handlerMs": 0.29999998211860657,
+        "state": "completed",
+        "particles": 0
+      }
+    },
+    {
+      "name": "prompt-v1",
+      "speed": 4,
+      "htmlSha256": "728f3158fe345414833b73827068290ad86deff7dc8c53d9bfb9e67ed729aca6",
+      "start": 682.3000000119209,
+      "logicalMs": 143185,
+      "end": 36486.90000000596,
+      "actualWallMs": 35804.59999999404,
+      "roots": "Roots offered 79; budget admitted 79, denied 0. HTTP: success 79, failure 0, unfinished 0. Root E2E: success 79, failure 0, unfinished 0.",
+      "copies": "Message copies: accepted 0 = queued 0 + in flight 0 + completed 0 + failed 0. Publish attempts 0; capacity rejections 0. Queued includes pre-ack reservations.",
+      "expectedWallMs": 35796.25,
+      "pass": true,
+      "resultSha256": "0854050d4cdf48eaeacb54b6ee1e1601f2ba49a6e55b10db3a2856f80e7653c6",
+      "show": {
+        "handlerMs": 0.30000001192092896,
+        "afterTwoFramesMs": 28.30000001192093
+      },
+      "reduced": {
+        "handlerMs": 0.29999998211860657,
+        "state": "completed",
+        "particles": 0
+      }
+    },
+    {
+      "name": "prompt-v1",
+      "speed": 8,
+      "htmlSha256": "728f3158fe345414833b73827068290ad86deff7dc8c53d9bfb9e67ed729aca6",
+      "start": 678.2999999821186,
+      "logicalMs": 143185,
+      "end": 18587.5,
+      "actualWallMs": 17909.20000001788,
+      "roots": "Roots offered 79; budget admitted 79, denied 0. HTTP: success 79, failure 0, unfinished 0. Root E2E: success 79, failure 0, unfinished 0.",
+      "copies": "Message copies: accepted 0 = queued 0 + in flight 0 + completed 0 + failed 0. Publish attempts 0; capacity rejections 0. Queued includes pre-ack reservations.",
+      "expectedWallMs": 17898.125,
+      "pass": true,
+      "resultSha256": "0854050d4cdf48eaeacb54b6ee1e1601f2ba49a6e55b10db3a2856f80e7653c6",
+      "show": {
+        "handlerMs": 0.3999999761581421,
+        "afterTwoFramesMs": 26.099999994039536
+      },
+      "reduced": {
+        "handlerMs": 0.20000001788139343,
+        "state": "completed",
+        "particles": 0
+      }
+    },
+    {
+      "name": "repository-v1",
+      "speed": 1,
+      "htmlSha256": "0b5252d9525b66cb477fa3a9f3efc1836602835ace7761d922be8680fa7147fe",
+      "start": 1130.199999988079,
+      "logicalMs": 182238,
+      "end": 183381.59999999404,
+      "actualWallMs": 182251.40000000596,
+      "roots": "Roots offered 99; budget admitted 99, denied 0. HTTP: success 99, failure 0, unfinished 0. Root E2E: success 99, failure 0, unfinished 0.",
+      "copies": "Message copies: accepted 99 = queued 0 + in flight 0 + completed 99 + failed 0. Publish attempts 99; capacity rejections 0. Queued includes pre-ack reservations.",
+      "expectedWallMs": 182238,
+      "pass": true,
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "show": {
+        "handlerMs": 0.5,
+        "afterTwoFramesMs": 25.599999994039536
+      },
+      "reduced": {
+        "handlerMs": 0.20000001788139343,
+        "state": "completed",
+        "particles": 0
+      }
+    },
+    {
+      "name": "repository-v1",
+      "speed": 2,
+      "htmlSha256": "0b5252d9525b66cb477fa3a9f3efc1836602835ace7761d922be8680fa7147fe",
+      "start": 1112.5,
+      "logicalMs": 182238,
+      "end": 92234.69999998808,
+      "actualWallMs": 91122.19999998808,
+      "roots": "Roots offered 99; budget admitted 99, denied 0. HTTP: success 99, failure 0, unfinished 0. Root E2E: success 99, failure 0, unfinished 0.",
+      "copies": "Message copies: accepted 99 = queued 0 + in flight 0 + completed 99 + failed 0. Publish attempts 99; capacity rejections 0. Queued includes pre-ack reservations.",
+      "expectedWallMs": 91119,
+      "pass": true,
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "show": {
+        "handlerMs": 0.6000000238418579,
+        "afterTwoFramesMs": 26.400000005960464
+      },
+      "reduced": {
+        "handlerMs": 0.4000000059604645,
+        "state": "completed",
+        "particles": 0
+      }
+    },
+    {
+      "name": "repository-v1",
+      "speed": 4,
+      "htmlSha256": "0b5252d9525b66cb477fa3a9f3efc1836602835ace7761d922be8680fa7147fe",
+      "start": 1114.2999999821186,
+      "logicalMs": 182238,
+      "end": 46686.59999999404,
+      "actualWallMs": 45572.30000001192,
+      "roots": "Roots offered 99; budget admitted 99, denied 0. HTTP: success 99, failure 0, unfinished 0. Root E2E: success 99, failure 0, unfinished 0.",
+      "copies": "Message copies: accepted 99 = queued 0 + in flight 0 + completed 99 + failed 0. Publish attempts 99; capacity rejections 0. Queued includes pre-ack reservations.",
+      "expectedWallMs": 45559.5,
+      "pass": true,
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "show": {
+        "handlerMs": 0.5,
+        "afterTwoFramesMs": 28.19999998807907
+      },
+      "reduced": {
+        "handlerMs": 0.19999998807907104,
+        "state": "completed",
+        "particles": 0
+      }
+    },
+    {
+      "name": "repository-v1",
+      "speed": 8,
+      "htmlSha256": "0b5252d9525b66cb477fa3a9f3efc1836602835ace7761d922be8680fa7147fe",
+      "start": 1125.4000000059605,
+      "logicalMs": 182238,
+      "end": 23920.59999999404,
+      "actualWallMs": 22795.19999998808,
+      "roots": "Roots offered 99; budget admitted 99, denied 0. HTTP: success 99, failure 0, unfinished 0. Root E2E: success 99, failure 0, unfinished 0.",
+      "copies": "Message copies: accepted 99 = queued 0 + in flight 0 + completed 99 + failed 0. Publish attempts 99; capacity rejections 0. Queued includes pre-ack reservations.",
+      "expectedWallMs": 22779.75,
+      "pass": true,
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "show": {
+        "handlerMs": 0.5999999940395355,
+        "afterTwoFramesMs": 27.599999994039536
+      },
+      "reduced": {
+        "handlerMs": 0.29999998211860657,
+        "state": "completed",
+        "particles": 0
+      }
+    },
+    {
+      "name": "repository-v2",
+      "speed": 1,
+      "htmlSha256": "968d527dbcf63efa7fa038405b18c31f74f5bd537621dc52a4020cfa7e63de1e",
+      "start": 1121.699999988079,
+      "logicalMs": 169178,
+      "end": 170314.19999998808,
+      "actualWallMs": 169192.5,
+      "roots": "Roots offered 199; budget admitted 199, denied 0. HTTP: success 180, failure 19, unfinished 0. Root E2E: success 180, failure 19, unfinished 0.",
+      "copies": "Message copies: accepted 180 = queued 0 + in flight 0 + completed 180 + failed 0. Publish attempts 199; capacity rejections 19. Queued includes pre-ack reservations.",
+      "expectedWallMs": 169178,
+      "pass": true,
+      "resultSha256": "4b5e42ab628366d81bdc10d4383763382f76601f6d520af1718efa40a2743ba3",
+      "show": {
+        "handlerMs": 0.4000000059604645,
+        "afterTwoFramesMs": 29.400000005960464
+      },
+      "reduced": {
+        "handlerMs": 0,
+        "state": "completed",
+        "particles": 0
+      }
+    },
+    {
+      "name": "repository-v2",
+      "speed": 2,
+      "htmlSha256": "968d527dbcf63efa7fa038405b18c31f74f5bd537621dc52a4020cfa7e63de1e",
+      "start": 1119.5999999940395,
+      "logicalMs": 169178,
+      "end": 85716.59999999404,
+      "actualWallMs": 84597,
+      "roots": "Roots offered 199; budget admitted 199, denied 0. HTTP: success 180, failure 19, unfinished 0. Root E2E: success 180, failure 19, unfinished 0.",
+      "copies": "Message copies: accepted 180 = queued 0 + in flight 0 + completed 180 + failed 0. Publish attempts 199; capacity rejections 19. Queued includes pre-ack reservations.",
+      "expectedWallMs": 84589,
+      "pass": true,
+      "resultSha256": "4b5e42ab628366d81bdc10d4383763382f76601f6d520af1718efa40a2743ba3",
+      "show": {
+        "handlerMs": 0.5,
+        "afterTwoFramesMs": 28.099999994039536
+      },
+      "reduced": {
+        "handlerMs": 0.19999998807907104,
+        "state": "completed",
+        "particles": 0
+      }
+    },
+    {
+      "name": "repository-v2",
+      "speed": 4,
+      "htmlSha256": "968d527dbcf63efa7fa038405b18c31f74f5bd537621dc52a4020cfa7e63de1e",
+      "start": 1128.7999999821186,
+      "logicalMs": 169178,
+      "end": 43435.79999998212,
+      "actualWallMs": 42307,
+      "roots": "Roots offered 199; budget admitted 199, denied 0. HTTP: success 180, failure 19, unfinished 0. Root E2E: success 180, failure 19, unfinished 0.",
+      "copies": "Message copies: accepted 180 = queued 0 + in flight 0 + completed 180 + failed 0. Publish attempts 199; capacity rejections 19. Queued includes pre-ack reservations.",
+      "expectedWallMs": 42294.5,
+      "pass": true,
+      "resultSha256": "4b5e42ab628366d81bdc10d4383763382f76601f6d520af1718efa40a2743ba3",
+      "show": {
+        "handlerMs": 0.5999999940395355,
+        "afterTwoFramesMs": 26.80000001192093
+      },
+      "reduced": {
+        "handlerMs": 0.30000001192092896,
+        "state": "completed",
+        "particles": 0
+      }
+    },
+    {
+      "name": "repository-v2",
+      "speed": 8,
+      "htmlSha256": "968d527dbcf63efa7fa038405b18c31f74f5bd537621dc52a4020cfa7e63de1e",
+      "start": 1137.5,
+      "logicalMs": 169178,
+      "end": 22303,
+      "actualWallMs": 21165.5,
+      "roots": "Roots offered 199; budget admitted 199, denied 0. HTTP: success 180, failure 19, unfinished 0. Root E2E: success 180, failure 19, unfinished 0.",
+      "copies": "Message copies: accepted 180 = queued 0 + in flight 0 + completed 180 + failed 0. Publish attempts 199; capacity rejections 19. Queued includes pre-ack reservations.",
+      "expectedWallMs": 21147.25,
+      "pass": true,
+      "resultSha256": "4b5e42ab628366d81bdc10d4383763382f76601f6d520af1718efa40a2743ba3",
+      "show": {
+        "handlerMs": 0.5,
+        "afterTwoFramesMs": 26.599999994039536
+      },
+      "reduced": {
+        "handlerMs": 0.19999998807907104,
+        "state": "completed",
+        "particles": 0
+      }
+    },
+    {
+      "name": "late-spike",
+      "speed": 1,
+      "htmlSha256": "10956ff4acaa1b2fd8372c14201b681bd63469f7572b7a3ed64fc42898143f05",
+      "start": 1518.2000000178814,
+      "logicalMs": 255952,
+      "end": 257480.20000001788,
+      "actualWallMs": 255962,
+      "roots": "Roots offered 7967; budget admitted 7967, denied 0. HTTP: success 3005, failure 4962, unfinished 0. Root E2E: success 3005, failure 4962, unfinished 0.",
+      "copies": "Message copies: accepted 3005 = queued 0 + in flight 0 + completed 3005 + failed 0. Publish attempts 7967; capacity rejections 4962. Queued includes pre-ack reservations.",
+      "expectedWallMs": 255952,
+      "pass": true,
+      "resultSha256": "4eec38698228f4c8ffe0d4d581ce8cab448d6639be5f9939e58007c492ddc241",
+      "show": {
+        "handlerMs": 0.4000000059604645,
+        "afterTwoFramesMs": 26.100000023841858
+      },
+      "reduced": {
+        "handlerMs": 0.09999999403953552,
+        "state": "completed",
+        "particles": 0
+      }
+    },
+    {
+      "name": "late-spike",
+      "speed": 2,
+      "htmlSha256": "10956ff4acaa1b2fd8372c14201b681bd63469f7572b7a3ed64fc42898143f05",
+      "start": 1517.300000011921,
+      "logicalMs": 255952,
+      "end": 129499.70000001788,
+      "actualWallMs": 127982.40000000596,
+      "roots": "Roots offered 7967; budget admitted 7967, denied 0. HTTP: success 3005, failure 4962, unfinished 0. Root E2E: success 3005, failure 4962, unfinished 0.",
+      "copies": "Message copies: accepted 3005 = queued 0 + in flight 0 + completed 3005 + failed 0. Publish attempts 7967; capacity rejections 4962. Queued includes pre-ack reservations.",
+      "expectedWallMs": 127976,
+      "pass": true,
+      "resultSha256": "4eec38698228f4c8ffe0d4d581ce8cab448d6639be5f9939e58007c492ddc241",
+      "show": {
+        "handlerMs": 0.3999999761581421,
+        "afterTwoFramesMs": 25.399999976158142
+      },
+      "reduced": {
+        "handlerMs": 0.19999998807907104,
+        "state": "completed",
+        "particles": 0
+      }
+    },
+    {
+      "name": "late-spike",
+      "speed": 4,
+      "htmlSha256": "10956ff4acaa1b2fd8372c14201b681bd63469f7572b7a3ed64fc42898143f05",
+      "start": 1533.4000000059605,
+      "logicalMs": 255952,
+      "end": 65535.59999999404,
+      "actualWallMs": 64002.19999998808,
+      "roots": "Roots offered 7967; budget admitted 7967, denied 0. HTTP: success 3005, failure 4962, unfinished 0. Root E2E: success 3005, failure 4962, unfinished 0.",
+      "copies": "Message copies: accepted 3005 = queued 0 + in flight 0 + completed 3005 + failed 0. Publish attempts 7967; capacity rejections 4962. Queued includes pre-ack reservations.",
+      "expectedWallMs": 63988,
+      "pass": true,
+      "resultSha256": "4eec38698228f4c8ffe0d4d581ce8cab448d6639be5f9939e58007c492ddc241",
+      "show": {
+        "handlerMs": 0.4000000059604645,
+        "afterTwoFramesMs": 26
+      },
+      "reduced": {
+        "handlerMs": 0.29999998211860657,
+        "state": "completed",
+        "particles": 0
+      }
+    },
+    {
+      "name": "late-spike",
+      "speed": 8,
+      "htmlSha256": "10956ff4acaa1b2fd8372c14201b681bd63469f7572b7a3ed64fc42898143f05",
+      "start": 1517.5999999940395,
+      "logicalMs": 255952,
+      "end": 33520,
+      "actualWallMs": 32002.40000000596,
+      "roots": "Roots offered 7967; budget admitted 7967, denied 0. HTTP: success 3005, failure 4962, unfinished 0. Root E2E: success 3005, failure 4962, unfinished 0.",
+      "copies": "Message copies: accepted 3005 = queued 0 + in flight 0 + completed 3005 + failed 0. Publish attempts 7967; capacity rejections 4962. Queued includes pre-ack reservations.",
+      "expectedWallMs": 31994,
+      "pass": true,
+      "resultSha256": "4eec38698228f4c8ffe0d4d581ce8cab448d6639be5f9939e58007c492ddc241",
+      "show": {
+        "handlerMs": 0.4000000059604645,
+        "afterTwoFramesMs": 28.5
+      },
+      "reduced": {
+        "handlerMs": 0.09999999403953552,
+        "state": "completed",
+        "particles": 0
+      }
+    }
+  ]
+}
