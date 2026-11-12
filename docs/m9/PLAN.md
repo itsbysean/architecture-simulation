@@ -1,10 +1,10 @@
 # M9 — Request Flow Visualization & MVP Completion
 
-Date: 2026-11-12. Status: Task01–03 complete; Task04–07 pending. [Task01 research](RESEARCH.md) records the original source findings; [Task02 research/plan](TASK02.md), [implemented contract](../contracts/visualization-v1.md) and [verification](../verification/M9-TASK02.md) record the next stage. [Task01 evidence](../verification/M9-TASK01.md) remains unchanged.
+Date: 2026-11-12. Status: Task01–04 complete; Task05–07 pending. [Task01 research](RESEARCH.md) records the original source findings; [Task02 research/plan](TASK02.md), [implemented contract](../contracts/visualization-v1.md) and [verification](../verification/M9-TASK02.md) record the next stage. [Task01 evidence](../verification/M9-TASK01.md) remains unchanged.
 
 ## Scope and invariants
 
-Restore the original MVP request-flow particles in the Minimal Light Viewer. M8 technical results are accepted. Final product acceptance and Release readiness remain on hold until Task07. Task01 restored requirements; Task02 implements observations, bounded collection and transport; Task03 implements [bounded edge particles](../contracts/particle-renderer.md). The remaining Task04–07 design below is a recommended, reversible plan, not a claim that particles or their performance targets already pass.
+Restore the original MVP request-flow particles in the Minimal Light Viewer. M8 technical results are accepted. Final product acceptance and Release readiness remain on hold until Task07. Task01 restored requirements; Task02 implements observations, bounded collection and transport; Task03 implements [bounded edge particles](../contracts/particle-renderer.md). Task04 adds exact saved counters and static lifecycle cues ([verification](../verification/M9-TASK04.md)). The remaining Task05–07 design below is a recommended, reversible plan, not a claim that particles or their performance targets already pass.
 
 Keep TypeScript, SVG, CSS, the pure DES core, the classic Blob Worker, standalone offline HTML, strict CSP, and single-mjs Skill packaging. Do not add an animation framework, new simulated latency, real network traffic, retries, Kafka features, or unlimited continuous workloads. Preserve all approved M8 JSON/HTML pairs and historical verification records.
 
@@ -153,4 +153,4 @@ Use a single timestamp-driven requestAnimationFrame loop; cache SVG geometry and
 
 ## Delivery boundary
 
-Use a feature branch for each reviewable implementation stage and preserve local-main delivery practice. Task01 ended after documents and verification; Task02 ends after contract/collector/transport verification and local-main merge. Task03 ends after bounded SVG replay verification and local-main merge. Task04–07 require a later execution. No new component, broker behavior, DES scheduling, approval semantics or approved artifact is changed by these tasks.
+Use a feature branch for each reviewable implementation stage and preserve local-main delivery practice. Task01 ended after documents and verification; Task02 ends after contract/collector/transport verification and local-main merge. Task03 ended after bounded SVG replay verification and local-main merge. The resumed full MVP goal continues with Task04–07 as separate feature-branch stages and local-main merges. No new component, broker behavior, DES scheduling, approval semantics or approved artifact is changed by these tasks.

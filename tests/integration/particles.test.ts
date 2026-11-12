@@ -19,7 +19,7 @@ describe('approved model → visualization package → SVG renderer', () => {
     expect([...actual].sort()).toEqual(name === 'prompt-v1' ? ['step:http_flow:invoke_processor', 'step:processor_flow:access_database'] : ['step:notification_handler:send_mail', 'step:order_handler:publish_order', 'subscription:order_subscription']);
     const represented = new Set(timeline.waves.flatMap(w => w.transitions.map(t => t.event.rootId)));
     for (const root of represented) expect(data.coverage.roots.find(r => r.rootId === root)?.omittedEvents).toBe(0);
-    renderer.load(data); clock.tick(0); clock.tick(60); expect(renderer.status.active).toBeGreaterThan(0);
+    renderer.load(data); clock.tick(0); clock.tick(renderer.status.timeline!.waves.find(w => w.transitions.length)!.startMs + 60); expect(renderer.status.active).toBeGreaterThan(0);
     renderer.reset(); expect(clock.pending.size).toBe(0); expect(layer.children).toEqual([]);
     renderer.load(data); clock.tick(100); renderer.dispose(); expect(clock.pending.size).toBe(0); expect(layer.children).toEqual([]);
     expect(canonicalJson(data)).toBe(source); expect(canonicalJson(result)).toBe(expected); expect(fileHash(expected)).toBe(history.cases.find(c => c.name === name)!.resultSha256);

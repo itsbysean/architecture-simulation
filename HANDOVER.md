@@ -1,6 +1,6 @@
 # Architecture Simulation — HANDOVER
 
-Date: 2026-11-12 · Document version: 1.1.0 · Status: M1–M8 technical verification accepted; M9-Task01–03 complete; full state/playback and final product acceptance pending
+Date: 2026-11-12 · Document version: 1.1.0 · Status: M1–M8 technical verification accepted; M9-Task01–04 complete; full playback and final product acceptance pending
 
 ## 1. Purpose and decision precedence
 
@@ -31,7 +31,7 @@ The remaining execution rules, JSON fields, numeric limits, and task divisions a
 
 **M9 scope correction:** the user confirmed that request-flow particle animation was part of the original MVP. Earlier §9.1 excluded continuous animation but did not carry the request-driven particle requirement into implementation or acceptance tests. The reason and approval for that omission were not found. The current instruction restores bounded, event-based particles as mandatory MVP work. It does not add advanced simulation semantics or move work into §15. See [research](docs/m9/RESEARCH.md) and the [M9 plan](docs/m9/PLAN.md).
 
-The user accepted M8 technical verification. Preserve its reports and approved v1/v2 artifacts as historical evidence. M8 technical completion and final product acceptance are separate: the latter remains on hold until M9 passes. Task01 restored the documents. Task02 implements lifecycle observations, bounded collection and transport. Task03 implements bounded existing-edge particles; Task04–07 remain pending. See the [visualization contract](docs/contracts/visualization-v1.md).
+The user accepted M8 technical verification. Preserve its reports and approved v1/v2 artifacts as historical evidence. M8 technical completion and final product acceptance are separate: the latter remains on hold until M9 passes. Task01 restored the documents. Task02 implements lifecycle observations, bounded collection and transport. Task03 implements bounded existing-edge particles. Task04 adds lifecycle cues, exact saved counters and sampled Inspector records; Task05–07 remain pending. See the [visualization contract](docs/contracts/visualization-v1.md).
 
 ## 2. Product scope
 
@@ -522,7 +522,7 @@ Animate only observed request/message activity: REST arrival, actual selected ed
 
 The renderer consumes bounded display records derived from authoritative events. Sampling affects display only, never DES scheduling, PRNG streams, workload, canonical metrics, or calculation hashes. Show exact aggregate counters with explicit sample/coverage labels. Missing or capped data uses a declared aggregate fallback; do not invent per-request continuity.
 
-Show virtual simulation time separately from display playback time. Any stretched edge movement is a visual cue, not measured or simulated latency. Metrics use engine timestamps only. Preserve event causality when staging simultaneous or zero-time transfers. The [M9 plan](docs/m9/PLAN.md) defines initial limits, display semantics, and the required tests; Task02 implements the [display data contract](docs/contracts/visualization-v1.md), and Task03 implements the [bounded edge renderer](docs/contracts/particle-renderer.md). Full state and playback UI remain pending.
+Show virtual simulation time separately from display playback time. Any stretched edge movement is a visual cue, not measured or simulated latency. Metrics use engine timestamps only. Preserve event causality when staging simultaneous or zero-time transfers. The [M9 plan](docs/m9/PLAN.md) defines initial limits, display semantics, and the required tests; Task02 implements the [display data contract](docs/contracts/visualization-v1.md), and Task03 implements the [bounded edge renderer](docs/contracts/particle-renderer.md). Task04 adds lifecycle states and exact saved counters. Full playback UI remains pending.
 
 | Area | Content |
 | --- | --- |

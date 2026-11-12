@@ -44,7 +44,7 @@ export class SvgParticleRenderer {
     if (this.currentState === 'disposed') return;
     this.reset(); if (this.status.state === 'disposed') return;
     const generation = this.generation;
-    this.timeline = new FlowTimeline(data, this.resolve, this.maximum); this.currentFrame = this.timeline.frameAt(0); this.currentState = this.currentFrame.completed ? 'completed' : 'ready'; this.notify();
+    this.timeline = new FlowTimeline(data, this.resolve, this.maximum, true); this.currentFrame = this.timeline.frameAt(0); this.currentState = this.currentFrame.completed ? 'completed' : 'ready'; this.notify();
     if (generation === this.generation && autoplay && this.currentState === 'ready') this.play();
   }
   play(): void {

@@ -98,3 +98,11 @@ h2, h3, p, li { overflow-wrap: anywhere; }
 input[type=file] { min-inline-size: 0; max-inline-size: 100%; }
 @media (forced-colors: active) { .graph-node:focus-visible rect { stroke: Highlight; } .graph-node[aria-pressed=true] rect { stroke: Highlight; } }
 .node-metrics { pointer-events: none; }
+.node-observation { font-size: 10px; fill: #344b69; pointer-events: none; }
+.node-failure rect { stroke: #9e3617; stroke-width: 2; }
+.edge-observed { stroke-width: 3; }
+.edge-failed { stroke: #9e3617; }
+.replay-summary { border-block-start: 1px solid #d7dee7; margin-block-start: 1rem; font-size: 0.82rem; }
+.replay-summary h3 { margin-block-start: 0.75rem; }
+.replay-asof, .replay-root-coverage { font-weight: 600; }
+.replay-inspector { font-size: 0.82rem; }

@@ -1,0 +1,256 @@
+{
+  "recordedAtUtc": "2026-11-12T06:39:19.952523+00:00",
+  "node": "v24.22.1",
+  "baselineCommit": "aecdf000cf119fb8c703540255a141a933af9510",
+  "models": [
+    {
+      "name": "prompt-v1",
+      "modelHash": "8539a10e817242346fb3e88e4ffc838288310c051e541d78878e6f30b0040aee",
+      "resultSha256": "0854050d4cdf48eaeacb54b6ee1e1601f2ba49a6e55b10db3a2856f80e7653c6",
+      "visualizationSha256": "dd94c5ad0249c642725d6c4f84c5dccf44f2a04edbc3ee2edef85dfefe6b9318",
+      "unchangedResultAndVisualization": true,
+      "timelineSha256": "7c8617f798a5406e07957e8c2b44acca673dbc8dec898b29472c39a4e6a80898",
+      "timelineDurationMs": 143185,
+      "waves": 1185,
+      "maxWaveParticles": 1,
+      "coverage": {
+        "sourceOmittedEvents": 0,
+        "gappedRoots": 0,
+        "gappedCues": 0,
+        "invalidRoots": 0,
+        "invalidCues": 0,
+        "missingEdges": 0,
+        "cappedRoots": 0,
+        "capOmissions": 0,
+        "retainedCues": 316
+      },
+      "review": {
+        "html": "artifacts/m9-task04/review/prompt-v1/simulation.html",
+        "bytes": 1119985,
+        "sha256": "bfbfa06088a636d64fa9cd2bdd4d9c22d73c5a3397726e2f94835e220463bebb",
+        "screenshot": "artifacts/m9-task04/review/prompt-v1/chromium.png",
+        "screenshotSha256": "fd4ec901ca42be8355ac599041812d94e2a3a025ed359327866d273aaecb1620",
+        "browser": "158.0.8127.18",
+        "observedMaxPooled": 1,
+        "observedMaxActive": 1
+      }
+    },
+    {
+      "name": "repository-v1",
+      "modelHash": "ee86740b1f4887499e95d1279299b90ad86bbd18a88f45bdeaa9e5d78c5d09d6",
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "visualizationSha256": "7cebea7aa90dd056b4a9b3f65b00ef1eaceaba4e6debdd147a0b8242bd1093e3",
+      "unchangedResultAndVisualization": true,
+      "timelineSha256": "abbda6b5587431d92cc507542161cfeba5331dd03ff2c4520f215165f5ee779a",
+      "timelineDurationMs": 182238,
+      "waves": 1498,
+      "maxWaveParticles": 1,
+      "coverage": {
+        "sourceOmittedEvents": 380,
+        "gappedRoots": 0,
+        "gappedCues": 0,
+        "invalidRoots": 0,
+        "invalidCues": 0,
+        "missingEdges": 0,
+        "cappedRoots": 0,
+        "capOmissions": 0,
+        "retainedCues": 400
+      },
+      "review": {
+        "html": "artifacts/m9-task04/review/repository-v1/simulation.html",
+        "bytes": 1118293,
+        "sha256": "1d658b7c7431ea2fa97f381993437e99207deb5af72a176157dbdc6b9b38dd4d",
+        "screenshot": "artifacts/m9-task04/review/repository-v1/chromium.png",
+        "screenshotSha256": "704337597a21a6afa808191ad33b789862a6b609102eb58e2dba618c39dc8912",
+        "browser": "158.0.8127.18",
+        "observedMaxPooled": 1,
+        "observedMaxActive": 1
+      }
+    },
+    {
+      "name": "repository-v2",
+      "modelHash": "12bc56404b8506757ed58692dc8355a21135b41b98c8eef316ec76040e46c5e1",
+      "resultSha256": "4b5e42ab628366d81bdc10d4383763382f76601f6d520af1718efa40a2743ba3",
+      "visualizationSha256": "94891b545915ec95130ef6ffbfb739cc9b39c4604289e4cd62f1d55cb20ceb0b",
+      "unchangedResultAndVisualization": true,
+      "timelineSha256": "66108489d358cfbf70b501e2bd3190f11aead524fe0a9a52b34e33eac3869b2a",
+      "timelineDurationMs": 169178,
+      "waves": 1391,
+      "maxWaveParticles": 1,
+      "coverage": {
+        "sourceOmittedEvents": 2226,
+        "gappedRoots": 0,
+        "gappedCues": 0,
+        "invalidRoots": 0,
+        "invalidCues": 0,
+        "missingEdges": 0,
+        "cappedRoots": 0,
+        "capOmissions": 0,
+        "retainedCues": 385
+      },
+      "review": {
+        "html": "artifacts/m9-task04/review/repository-v2/simulation.html",
+        "bytes": 1119037,
+        "sha256": "51d567a89323422444cf516afc308c84d66d6bff7355f75fa031df37fc70e713",
+        "screenshot": "artifacts/m9-task04/review/repository-v2/chromium.png",
+        "screenshotSha256": "d58b111d00d4db24f57160e5a972af8d64e10810c483c6452f1b01d93f8f5c40",
+        "browser": "158.0.8127.18",
+        "observedMaxPooled": 1,
+        "observedMaxActive": 1
+      }
+    }
+  ],
+  "preserved": {
+    "files": 92,
+    "artifacts": [
+      {
+        "path": "artifacts/host-acceptance/published/prompt/v0001/architecture.json",
+        "bytes": 7720,
+        "sha256": "d2677d6597b66639a7501711f742db93ec3fff2ca9018e0a1df7402511192db1",
+        "unchanged": true
+      },
+      {
+        "path": "artifacts/host-acceptance/published/prompt/v0001/simulation.html",
+        "bytes": 1073649,
+        "sha256": "0c768741fe31f2a93f5e0db6a04a7cd56f4303dddf6139865bf44fd45527645d",
+        "unchanged": true
+      },
+      {
+        "path": "artifacts/host-acceptance/published/repository/v0001/architecture.json",
+        "bytes": 6453,
+        "sha256": "d67e4939c4129d38bae6b46d49cb51fee77f07d9ad1903d33670073643ae152b",
+        "unchanged": true
+      },
+      {
+        "path": "artifacts/host-acceptance/published/repository/v0001/simulation.html",
+        "bytes": 1071957,
+        "sha256": "b1ee5a33ce9acf07124fa9283fb2d39fa880152327aa0dbebb7566f82977e3b1",
+        "unchanged": true
+      },
+      {
+        "path": "artifacts/host-acceptance/published/repository/v0002/architecture.json",
+        "bytes": 7011,
+        "sha256": "934b771172124888e19641f0a94cd46c16d15c12a6c14ce2c0a5586b0f540336",
+        "unchanged": true
+      },
+      {
+        "path": "artifacts/host-acceptance/published/repository/v0002/simulation.html",
+        "bytes": 1072701,
+        "sha256": "c7625dd89b4c7f5bf2c0065db6b8fb5280be82d836d276906db73d3d93705121",
+        "unchanged": true
+      }
+    ],
+    "task03ReviewHtmlAndImagesUnchanged": true,
+    "unchanged": true
+  },
+  "sizes": {
+    "html": {
+      "fixture": "docs/verification/host-candidates/repository-v1.draft.json",
+      "beforeBytes": 1106167,
+      "beforeSha256": "e701fee03b631bb125eabab456043f4b6472c962b7728ed0d30c28b0e22d2a4b",
+      "afterBytes": 1118189,
+      "afterSha256": "23288d2cfd91b463131b97824771f1baab133386a5cb9f1a545b1db15a9f3f86",
+      "deltaBytes": 12022
+    },
+    "mjs": {
+      "beforeBytes": 1658024,
+      "beforeSha256": "6fbba8509e94846e732b9f7a278aee12dad2ae0b279432dd664166143fc96be0",
+      "afterBytes": 1670232,
+      "afterSha256": "36cb4ab38beed0af98a6362d3d3af92dea961a0d674b1898a40bb9a2e199dcdd",
+      "deltaBytes": 12208
+    },
+    "limitBytes": 5242880
+  },
+  "scope": "M9-Task04; resumed full MVP goal; no future phases",
+  "runtimes": [
+    "v24.22.1",
+    "v26.13.0"
+  ],
+  "canonicalDataAndTimelineEqualAcrossNodeVersions": true,
+  "unchangedCoreContractTransportAndApprovalPaths": [
+    "packages/engine",
+    "packages/contract",
+    "packages/viewer/src/worker.ts",
+    "packages/viewer/src/protocol.ts",
+    "packages/viewer/src/controller.ts",
+    "packages/viewer/src/visualization-collector.ts",
+    "packages/viewer/src/visualization-transport.ts",
+    "packages/builder/src/index.ts",
+    "packages/cli",
+    "skill-src",
+    "package.json",
+    "pnpm-lock.yaml"
+  ],
+  "tests": {
+    "unitEachRuntime": 322,
+    "integrationEachRuntime": 61,
+    "totalEachRuntime": 383,
+    "node24And26Pass": true,
+    "stateUnitCases": 13,
+    "typecheck": true,
+    "lintGeneratedFreshness": true,
+    "build": true,
+    "reproducibleSkillBuild": true,
+    "officialSkillsCopyLinkOfflineInstall": true,
+    "playwright": {
+      "startTime": "2026-11-12T06:37:04.641Z",
+      "duration": 30018.069,
+      "expected": 69,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "newStateBrowserCases": 6,
+    "documentation": {
+      "resolvedLocalLinks": 69,
+      "unchangedM1ToM8TaskRows": 39
+    }
+  },
+  "limits": {
+    "maximumActiveParticles": 128,
+    "maximumPooledParticles": 128,
+    "maximumSourceEvents": 8192,
+    "maximumInspectorRowsPerRoot": 64,
+    "exactCountersDerivedFromSample": false
+  },
+  "remaining": [
+    "Task05 playback/accessibility/visibility",
+    "Task06 performance and actual heap profiling",
+    "Task07 final acceptance"
+  ],
+  "noRemotePushDeploymentOrPublicRelease": true,
+  "stateReview": {
+    "artifacts/m9-task04/review/async-failure/simulation.html": {
+      "bytes": 1112269,
+      "sha256": "284a44255feb420d21406e1fe8520a0c01fd053c8be4979c48441319dfef8254"
+    },
+    "artifacts/m9-task04/review/async-failure/chromium.png": {
+      "bytes": 107367,
+      "sha256": "fabf3e35a88d228c4dc04ab1141a503920f46f4d43e2f8bd1c4a0f0afa14996e"
+    }
+  },
+  "changedPaths": [
+    "HANDOVER.md",
+    "README.md",
+    "docs/PROGRESS.md",
+    "docs/contracts/particle-renderer.md",
+    "docs/m9/PLAN.md",
+    "docs/m9/TASK04.md",
+    "docs/verification/M9-TASK04.md",
+    "docs/verification/m9-task04-checks.json",
+    "packages/builder/src/generated/assets.ts",
+    "packages/viewer/src/app.ts",
+    "packages/viewer/src/flow-timeline.ts",
+    "packages/viewer/src/graph.ts",
+    "packages/viewer/src/particle-renderer.ts",
+    "packages/viewer/src/replay-state.ts",
+    "packages/viewer/src/replay-view.ts",
+    "packages/viewer/src/style.css",
+    "packages/viewer/test/particles.test.ts",
+    "packages/viewer/test/replay-state.test.ts",
+    "skills/architecture-simulation/scripts/psim.mjs",
+    "tests/e2e/particles.spec.ts",
+    "tests/e2e/replay-states.spec.ts",
+    "tests/integration/particles.test.ts"
+  ]
+}

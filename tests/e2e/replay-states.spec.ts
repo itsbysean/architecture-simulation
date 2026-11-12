@@ -1,0 +1,68 @@
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { expect, test } from '@playwright/test';
+import { canonicalJson } from '@psim/contract';
+import { buildHtml } from '../../packages/builder/src/index';
+import { runSimulation } from '../../packages/engine/src/index';
+import { single } from '../helpers/visualization';
+
+test.use({ reducedMotion: 'no-preference', viewport: { width: 1920, height: 1200 } });
+test('offline lifecycle replay separates HTTP, copy and E2E failure and exposes static Inspector records', async ({ page, context }, info) => {
+  const model = single('async-fixed');
+  Object.assign(model.components.find(c => c.id === 'documents')!, { kind: 'external-service' });
+  Object.assign(model.components.find(c => c.id === 'documents')!.config, { failureProbability: 1 }); model.flows[1]!.steps[0]!.kind = 'call';
+  const html = buildHtml(canonicalJson(model)); const path = info.outputPath('state-review.html'); writeFileSync(path, html);
+  const errors: string[] = []; const requests: string[] = [];
+  page.on('pageerror', error => errors.push(error.message)); page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+  page.on('request', request => { if (/^https?:/.test(request.url())) requests.push(request.url()); });
+  await page.addInitScript(() => {
+    const seen: string[] = []; (globalThis as typeof globalThis & { replayObserved: string[] }).replayObserved = seen;
+    new MutationObserver(records => {
+      for (const record of records) if (record.target instanceof Element) {
+        const text = `${record.target.getAttribute('data-component-id')}:${record.target.getAttribute('data-observed')}`;
+        if (seen.length < 200 && !seen.includes(text)) seen.push(text);
+      }
+    }).observe(document, { subtree: true, attributes: true, attributeFilter: ['data-observed'] });
+  });
+  await context.setOffline(true); await page.goto(pathToFileURL(path).href);
+  await expect(page.locator('#run-state')).toHaveAttribute('data-state', 'ready'); await page.locator('#run').click();
+  await page.waitForFunction(() => ['api:→ REST arrival', 'api:✓ HTTP success', 'api:× Root E2E failure'].every(text => (globalThis as typeof globalThis & { replayObserved: string[] }).replayObserved.includes(text)));
+  await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'completed');
+  await expect(page.locator('.replay-summary')).toHaveAttribute('data-basis', 'final');
+  await expect(page.locator('.replay-roots')).toContainText('HTTP: success 1, failure 0, unfinished 0. Root E2E: success 0, failure 1, unfinished 0.');
+  await expect(page.locator('.replay-copies')).toContainText('accepted 1 = queued 0 + in flight 0 + completed 0 + failed 1');
+  await page.locator('#component-select').selectOption('events');
+  await expect(page.locator('.replay-component')).toContainText('Broker copies: queued/reserved 0, in flight 0, completed 0, failed 1');
+  await page.locator('#replay-edge').selectOption('subscription:order_subscription');
+  await expect(page.locator('.replay-edge-counts')).toContainText('entered 1, success 0, failure 1 (including 0 rejections)');
+  await page.getByText('Sampled request/message events', { exact: true }).click();
+  await expect(page.locator('.replay-inspector table')).toContainText('✓ HTTP success'); await expect(page.locator('.replay-inspector table')).toContainText('× message copy failed'); await expect(page.locator('.replay-inspector table')).toContainText('× Root E2E failure');
+  expect(await page.locator('.replay-inspector tbody tr').count()).toBeLessThanOrEqual(64);
+  const download = page.waitForEvent('download'); await page.getByRole('button', { name: 'Export results JSON', exact: true }).click();
+  expect(readFileSync((await (await download).path())!, 'utf8')).toBe(canonicalJson(runSimulation(model)));
+  if (info.project.name === 'chromium') {
+    const directory = join('artifacts', process.env['PSIM_REVIEW_STAGE'] ?? 'm9-current', 'review', 'async-failure'); mkdirSync(directory, { recursive: true }); writeFileSync(join(directory, 'simulation.html'), html);
+    await page.locator('.diagram-panel').screenshot({ path: join(directory, 'chromium.png') });
+  }
+  expect(requests).toEqual([]); expect(errors).toEqual([]);
+});
+
+test('reduced motion preserves overflow and actual unfinished counters without invented completion', async ({ page }) => {
+  const model = single('async-fixed'); model.simulation.durationMs = 4; model.simulation.drainMs = 5;
+  Object.assign(model.components.find(c => c.id === 'api')!.config, { processing: { kind: 'fixed', valueMs: 1 } });
+  Object.assign(model.components.find(c => c.id === 'events')!.config, { capacity: 1, publishLatency: { kind: 'fixed', valueMs: 200 } });
+  await page.goto('/'); await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.locator('#import-model').setInputFiles({ name: 'model.json', mimeType: 'application/json', buffer: Buffer.from(canonicalJson(model)) });
+  await expect(page.locator('#run-state')).toHaveAttribute('data-state', 'ready'); await page.locator('#run').click();
+  await expect(page.locator('.replay-summary')).toHaveAttribute('data-basis', 'final');
+  await expect(page.locator('.replay-roots')).toContainText('HTTP: success 0, failure 2, unfinished 1. Root E2E: success 0, failure 2, unfinished 1.');
+  await expect(page.locator('.replay-copies')).toContainText('accepted 1 = queued 1 + in flight 0 + completed 0 + failed 0');
+  await expect(page.locator('.replay-copies')).toContainText('capacity rejections 2');
+  await page.getByText('Sampled request/message events', { exact: true }).click(); await page.locator('#replay-root').selectOption('orders:2');
+  await expect(page.locator('.replay-inspector table')).toContainText('× publish rejected: capacity');
+  await page.locator('#replay-root').selectOption('orders:1');
+  await expect(page.locator('.replay-root-coverage')).toContainText('No retained Root E2E terminal');
+  await expect(page.locator('.replay-inspector table')).not.toContainText('Root E2E success');
+  expect(await page.locator('.flow-particle:not([display="none"])').count()).toBe(0);
+});

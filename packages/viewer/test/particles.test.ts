@@ -73,19 +73,19 @@ describe('authoritative edge timeline', () => {
 describe('single-loop bounded SVG lifecycle', () => {
   it('paints start/middle, hides completion, and reuses the same sprite for the next transition', () => {
     const { data, clock, layer, renderer } = setup(); renderer.load(data); expect(clock.pending.size).toBe(1);
-    clock.tick(0); const first = layer.children[0]!; expect(first.getAttribute('transform')).toBe('translate(214.000,68.000)');
-    clock.tick(60); expect(first.getAttribute('transform')).toBe('translate(236.500,68.000)');
-    clock.tick(120); expect(first.getAttribute('display')).toBe('none'); expect(renderer.status.active).toBe(0);
-    clock.tick(123); expect(layer.children[0]).toBe(first); expect(clock.created).toBe(1); expect(renderer.status.active).toBe(1);
-    clock.tick(488); expect(renderer.status.state).toBe('completed'); expect(renderer.status.active).toBe(0); expect(clock.pending.size).toBe(0);
+    clock.tick(0); const waves = renderer.status.timeline!.waves.filter(w => w.transitions.length); const start = waves[0]!.startMs; clock.tick(start); const first = layer.children[0]!; expect(first.getAttribute('transform')).toBe('translate(214.000,68.000)');
+    clock.tick(start + 60); expect(first.getAttribute('transform')).toBe('translate(236.500,68.000)');
+    clock.tick(waves[0]!.endMs); expect(first.getAttribute('display')).toBe('none'); expect(renderer.status.active).toBe(0);
+    clock.tick(waves[1]!.startMs); expect(layer.children[0]).toBe(first); expect(clock.created).toBe(1); expect(renderer.status.active).toBe(1);
+    clock.tick(renderer.status.timeline!.durationMs); expect(renderer.status.state).toBe('completed'); expect(renderer.status.active).toBe(0); expect(clock.pending.size).toBe(0);
     renderer.dispose(); expect(layer.children).toEqual([]); expect(layer.isConnected).toBe(false);
   });
   it('keeps pause positions fixed and resumes without including the paused wall interval', () => {
-    const { data, clock, layer, renderer } = setup(); renderer.load(data); clock.tick(0); clock.tick(60); renderer.pause();
+    const { data, clock, layer, renderer } = setup(); renderer.load(data); clock.tick(0); const start = renderer.status.timeline!.waves.find(w => w.transitions.length)!.startMs; clock.tick(start + 60); renderer.pause();
     const position = layer.children[0]!.getAttribute('transform'); expect(clock.pending.size).toBe(0);
     clock.tick(10000); expect(layer.children[0]!.getAttribute('transform')).toBe(position);
     renderer.play(); clock.tick(10000); expect(layer.children[0]!.getAttribute('transform')).toBe(position);
-    clock.tick(10030); expect(renderer.status.frame?.presentationMs).toBe(90); renderer.dispose();
+    clock.tick(10030); expect(renderer.status.frame?.presentationMs).toBe(start + 90); renderer.dispose();
   });
   it('never allocates over 128 sprites even with many moves from every sampled request', () => {
     const { data, clock, renderer } = setup(1000); renderer.load(burstPackage(data, 128, 32));

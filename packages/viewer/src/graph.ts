@@ -3,6 +3,8 @@ import { svg } from './dom';
 import { SvgParticleRenderer } from './particle-renderer';
 import type { ParticleStatus } from './particle-renderer';
 import type { FlowEdge, FlowPoint } from './flow-timeline';
+import { eventLabel } from './replay-state';
+import type { ReplayState } from './replay-state';
 
 export const kindLabels = {
   'http-service': 'HTTP Service', 'message-consumer': 'Message Consumer', processor: 'Processor', db: 'DB', nosql: 'NoSQL', cache: 'Cache', queue: 'Queue',
@@ -56,6 +58,7 @@ export class GraphView {
   readonly particles: SvgParticleRenderer;
   private readonly groups = new Map<string, SVGGElement>();
   private readonly captions = new Map<string, SVGTextElement>();
+  private readonly observations = new Map<string, SVGTextElement>();
   private readonly edges: { edge: Connection; path: SVGPathElement }[] = [];
   private readonly geometry = new Map<string, FlowEdge>();
   private selected = '';
@@ -87,6 +90,7 @@ export class GraphView {
       group.append(svg('text', { id: `${uid}-name`, x: 12, y: 42, class: 'node-label', 'clip-path': `url(#${clipId})` }, label));
       defs.append(svg('desc', { id: `${uid}-title` }, component.label));
       const caption = svg('text', { id: `${uid}-metrics`, x: point.x + 12, y: point.y + 62, class: 'node-metrics' }, 'active 0 · waiting 0'); this.captions.set(component.id, caption);
+      const observation = svg('text', { x: point.x + 5, y: point.y + 94, class: 'node-observation', 'aria-hidden': 'true' }); this.observations.set(component.id, observation);
       const activate = (): void => { this.select(component.id); select(component.id); };
       group.addEventListener('click', activate);
       group.addEventListener('keydown', event => {
@@ -99,7 +103,7 @@ export class GraphView {
         }
       });
       group.addEventListener('keyup', event => { if (event.key === ' ') { event.preventDefault(); activate(); } });
-      this.node.append(group, caption); this.groups.set(component.id, group);
+      this.node.append(group, caption, observation); this.groups.set(component.id, group);
     });
     const layer = svg('g', { class: 'flow-particles', 'aria-hidden': 'true', 'pointer-events': 'none' }); this.node.append(layer);
     this.particles = new SvgParticleRenderer(layer, id => this.geometry.get(id), flowChanged);
@@ -110,7 +114,44 @@ export class GraphView {
   }
   displayFlow(id: string): void { for (const item of this.edges) item.path.classList.toggle('edge-selected', item.edge.flowId === id); }
   snapshot(snapshot: SimulationSnapshot): void { for (const component of snapshot.components) { const text = this.captions.get(component.componentId); if (text) text.textContent = `active ${component.active} · waiting ${component.queued}`; } }
+  replay(state: ReplayState): void {
+    const counters = state.aggregate?.counters;
+    const components = new Map(counters?.components.map(item => [item.componentId, item]));
+    const brokers = new Map(counters?.brokers.map(item => [item.componentId, item]));
+    for (const [id, caption] of this.captions) {
+      const component = components.get(id); const broker = brokers.get(id);
+      const text = broker ? `queued ${broker.queuedCopies} · in flight ${broker.inFlightCopies}` : component ? `active ${component.active} · waiting ${component.queued}` : 'saved details unavailable';
+      if (caption.textContent !== text) caption.textContent = text;
+      const event = state.observed.get(id); const label = event ? eventLabel(event) : '';
+      const observed = this.observations.get(id)!; const clipped = [...label].slice(0, 29).join('');
+      if (observed.textContent !== clipped) observed.textContent = clipped;
+      const group = this.groups.get(id)!; group.setAttribute('data-observed', label);
+      group.classList.toggle('node-failure', Boolean(event && label.startsWith('×')));
+      group.setAttribute('data-processing', component ? String(component.processing) : 'unavailable');
+      group.setAttribute('data-blocked', component ? String(component.active - component.processing) : 'unavailable');
+      group.setAttribute('data-waiting', component ? String(component.queued) : 'unavailable');
+    }
+    const counts = new Map(counters?.edges.map(item => [item.edgeId, item]));
+    const observations = new Map<string, string>();
+    for (const event of state.cursor?.observations ?? []) {
+      const id = 'edgeId' in event ? event.edgeId : event.type === 'message' ? `subscription:${event.subscriptionId}` : undefined;
+      if (id) observations.set(id, eventLabel(event));
+    }
+    for (const item of this.edges) {
+      const count = counts.get(item.edge.visualizationId); const label = observations.get(item.edge.visualizationId);
+      item.path.classList.toggle('edge-observed', Boolean(label)); item.path.classList.toggle('edge-failed', Boolean(count?.failed));
+      item.path.setAttribute('data-observed', label ?? '');
+      item.path.querySelector('title')!.textContent = `${item.edge.from} → ${item.edge.to}: ${item.edge.label}. ${count ? `Saved counts${state.edgeCountersComplete ? '' : ' (partial updates)'}: entered ${count.entered}, success ${count.completed}, failure ${count.failed} (including ${count.rejected} rejections).` : 'No saved per-edge counts.'}${label ? ` Observed cue: ${label}.` : ''}`;
+    }
+  }
+  clearReplay(): void {
+    for (const caption of this.captions.values()) caption.textContent = 'no replay frame';
+    for (const text of this.observations.values()) text.textContent = '';
+    for (const group of this.groups.values()) { group.classList.remove('node-failure'); for (const name of ['data-observed', 'data-processing', 'data-blocked', 'data-waiting']) group.removeAttribute(name); }
+    for (const item of this.edges) { item.path.classList.remove('edge-observed', 'edge-failed'); item.path.removeAttribute('data-observed'); item.path.querySelector('title')!.textContent = `${item.edge.from} → ${item.edge.to}: ${item.edge.label}`; }
+  }
   zoom(factor: number): void { this.scale = Math.max(0.25, Math.min(2, this.scale * factor)); this.node.setAttribute('width', String(this.width * this.scale)); this.node.setAttribute('height', String(this.height * this.scale)); }
   get selectedId(): string { return this.selected; }
+  connectedEdges(id: string): string[] { return this.edges.filter(item => item.edge.from === id || item.edge.to === id).map(item => item.edge.visualizationId); }
   dispose(): void { this.particles.dispose(); this.geometry.clear(); }
 }

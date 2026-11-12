@@ -10,6 +10,7 @@ import { ResultsView } from './results-view';
 import type { ViewerState, WorkerResponse } from './protocol';
 import type { VisualizationReceipt } from './visualization-transport';
 import type { ParticleStatus } from './particle-renderer';
+import { ReplayView } from './replay-view';
 
 export interface Integrity { text: string; fileHash: string; modelHash: string }
 const stateLabels: Record<ViewerState, string> = { loading: 'Starting Worker…', ready: 'Ready', running: 'Running', pausing: 'Pausing…', paused: 'Paused', stopping: 'Stopping…', completed: 'Completed', cancelled: 'Cancelled — partial results', 'limit-exceeded': 'Limit reached — partial results', error: 'Worker error — simulation unavailable' };
@@ -19,6 +20,7 @@ export class Viewer {
   private readonly controller: WorkerController;
   private graph!: GraphView;
   private readonly results = new ResultsView();
+  private readonly replay = new ReplayView();
   private result: SimulationResult | undefined;
   private selected: string;
   private workload = 0;
@@ -114,11 +116,11 @@ export class Viewer {
     zoom.append(button('Zoom out', () => this.graph.zoom(0.8)), button('Zoom in', () => this.graph.zoom(1.25)), button('Pan left', () => this.diagram.scrollBy({ left: -200 })), button('Pan right', () => this.diagram.scrollBy({ left: 200 })), button('Pan up', () => this.diagram.scrollBy({ top: -150 })), button('Pan down', () => this.diagram.scrollBy({ top: 150 })));
     this.diagram.setAttribute('aria-labelledby', diagramTitle.id); this.diagram.tabIndex = 0; this.diagram.setAttribute('role', 'group');
     this.flowNote.id = 'flow-replay';
-    central.append(diagramTitle, zoom, element('p', 'Solid: synchronous call or publish acknowledgement. Dashed: asynchronous delivery. Select a node with click, Enter, or Space.', 'diagram-legend'), element('p', 'Filled dots: request/publish. Hollow dots: response/ack. Diamonds: async delivery. X: failed return. Movement is stretched for display, not latency. Metrics and node occupancy show final calculation values during replay. Stop ends the preview.', 'diagram-legend'), this.flowNote, this.diagram);
+    central.append(diagramTitle, zoom, element('p', 'Solid: synchronous call or publish acknowledgement. Dashed: asynchronous delivery. Select a node with click, Enter, or Space.', 'diagram-legend'), element('p', 'Filled dots: request/publish. Hollow dots: response/ack. Diamonds: async delivery. X: failed return. Movement is stretched for display, not latency. Node counts use the saved aggregate time below. Node symbols are last sampled/staged observations. Metrics remain final calculation values. Stop ends the preview.', 'diagram-legend'), this.flowNote, this.diagram, this.replay.summary);
     this.inspector.append(element('h2', 'Inspector'));
     const componentLabel = element('label', 'Component'); this.componentSelect.id = 'component-select'; componentLabel.htmlFor = this.componentSelect.id;
     this.componentSelect.addEventListener('change', () => this.select(this.componentSelect.value));
-    this.inspector.append(componentLabel, this.componentSelect, this.inspectorHeading, this.inspectorFormHost, this.inspectorNotes);
+    this.inspector.append(componentLabel, this.componentSelect, this.inspectorHeading, this.replay.inspector, this.inspectorFormHost, this.inspectorNotes);
     workbench.append(this.parameters, central, this.inspector); main.append(intro, workbench, this.results.node);
     const footer = element('footer', 'pSim uses deterministic model assumptions. No target-system traffic is generated.');
     this.root.append(header, main, footer);
@@ -174,7 +176,7 @@ export class Viewer {
   }
   private select(id: string): void {
     if (this.componentForm?.dirty) { this.componentSelect.value = this.selected; this.graph.select(this.selected); this.announce('Apply or discard component changes before selecting another node.'); return; }
-    this.selected = id; this.graph.select(id); this.renderInspector();
+    this.selected = id; this.graph.select(id); this.renderInspector(); this.replay.update(this.graph.particles.status.reducedMotion ? undefined : this.graph.particles.status.frame, id, this.graph.connectedEdges(id));
   }
   private renderInspector(): void {
     const model = this.draft.model; const index = model.components.findIndex(component => component.id === this.selected); const component = model.components[index]!;
@@ -260,6 +262,11 @@ export class Viewer {
   }
   private flowUpdate(status: ParticleStatus): void {
     if (this.disposed) return;
+    if (status.timeline) {
+      this.replay.setData(status.timeline.data);
+      const state = this.replay.update(status.reducedMotion ? undefined : status.frame, this.selected, this.graph.connectedEdges(this.selected));
+      if (state) this.graph.replay(state);
+    } else { this.replay.clear(); this.graph?.clearReplay(); }
     const coverage = status.timeline?.coverage;
     const omitted = coverage ? coverage.gappedCues + coverage.capOmissions + coverage.invalidCues : 0;
     const partial = Boolean(coverage && (coverage.sourceOmittedEvents || omitted || coverage.invalidRoots || status.geometryFaults));
