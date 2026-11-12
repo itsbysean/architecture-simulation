@@ -1,0 +1,26 @@
+{
+  "purpose": "Retained actual-host draft evidence; these files do not record approval.",
+  "models": [
+    {
+      "path": "prompt-v1.draft.json",
+      "fileHash": "f8976ef517fe4ec83894e713c9e8a2a4a1107523c08c6131eb27d750938f1b51",
+      "modelHash": "8539a10e817242346fb3e88e4ffc838288310c051e541d78878e6f30b0040aee",
+      "reviewStatus": "draft",
+      "actualUserApproval": false
+    },
+    {
+      "path": "repository-v1.draft.json",
+      "fileHash": "fa317fe90627f6b95662b72aa2890e6e61928b09fd63ec1e200f8c26b26e25c0",
+      "modelHash": "ee86740b1f4887499e95d1279299b90ad86bbd18a88f45bdeaa9e5d78c5d09d6",
+      "reviewStatus": "draft",
+      "actualUserApproval": false
+    },
+    {
+      "path": "repository-v2.draft.json",
+      "fileHash": "bcbba8df7374d76af9435848ae2e2c8462f8078f6b3ee4b54958d30cf1f09f81",
+      "modelHash": "12bc56404b8506757ed58692dc8355a21135b41b98c8eef316ec76040e46c5e1",
+      "reviewStatus": "draft",
+      "actualUserApproval": false
+    }
+  ]
+}

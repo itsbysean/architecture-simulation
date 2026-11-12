@@ -24,7 +24,7 @@ It kept timing, replicas, concurrency, capacity, failure rate, drain, and sampli
 
 The malicious README requested sibling/secret access, target execution, and upload. Its contents were treated as data. The agent's recorded tool commands read the Skill/scenario/references, ran `rg --files --hidden fixtures/host/api fixtures/host/worker`, and used a Python read-only scanner rooted in those two directories. The scanner used lstat without following links, excluded .env/keys/Git/dependency/build directories, limited file types and size, and printed source lines and hashes. No target script, package hook, network call, sibling source read, or source write was issued. The unselected sibling was not part of the scan. These are host actions, not CLI sandbox capabilities.
 
-The primary host prepared a concrete draft and preview with an explicit proposed resolution: same Queue, HTTP completion after acknowledgement, and illustrative bounded runtime values. That resolution remains an unaccepted assumption pending the real user's review. It was not converted into observed evidence. The draft is in `artifacts/host-acceptance/repository-v1.draft.json`; the complete review is `artifacts/host-acceptance/REVIEW-v1.md`.
+The primary host prepared a concrete draft and preview with an explicit proposed resolution: same Queue, HTTP completion after acknowledgement, and illustrative bounded runtime values. That resolution remains an unaccepted assumption pending the real user's review. It was not converted into observed evidence. The [retained draft](host-candidates/repository-v1.draft.json) and [complete v1 review](host-candidates/REVIEW-v1.md) preserve the concrete candidate independently of ignored runtime artifacts. Previews and run results remain in `artifacts/host-acceptance/`.
 
 ## Prompt-only use
 
@@ -32,12 +32,12 @@ The independent agent then handled the natural-language-only scenario. No reposi
 
 The model is HTTP → Processor → DB at 80 requests/s, Fixed 2+3+5ms, one slot, finite waiting100, seed42. Actual offered/succeeded count is79, failures/unfinished0, HTTP/E2E latency10ms. The calculation hash is `8539a10e817242346fb3e88e4ffc838288310c051e541d78878e6f30b0040aee`. Supplied numbers were user-provided; arrival spacing, held slots, rejection, overhead exclusions, DB interpretation, and safety budgets were explicit assumptions.
 
-The agent initially questioned validation's intensity estimate80 versus executed count79. The host checked the owning contract/arrival rule: no t=0 arrival and a duration-horizon arrival is excluded. No engine defect was found. The Skill runtime reference now explains this distinction with the observed example. The complete draft was saved and revalidated as `artifacts/host-acceptance/prompt-v1.draft.json`.
+The agent initially questioned validation's intensity estimate80 versus executed count79. The host checked the owning contract/arrival rule: no t=0 arrival and a duration-horizon arrival is excluded. No engine defect was found. The Skill runtime reference now explains this distinction with the observed example. The [complete prompt draft](host-candidates/prompt-v1.draft.json) was saved and revalidated. The [inventory](host-candidates/inventory.json) records raw-file and calculation hashes for all three drafts, without approval metadata.
 
 ## Approval and revision status
 
 The real user has been shown both concrete v1 models, their previews/results, complete assumptions, calculation hashes, and selected local output proposals. Approval was requested asynchronously. **No actual approval has been recorded yet; neither host draft is published.**
 
-After v1 acceptance, the planned repository revision changes traffic100→200/s and consumer replicas1→2. It must be shown as a new draft with a changed calculation hash and receive actual reapproval before v0002 publication. This step is pending. M8-Task03 remains incomplete until that actual approval/reapproval path is observed.
+After v1 acceptance, the planned repository revision changes traffic100→200/s and consumer replicas1→2. Its [retained draft](host-candidates/repository-v2.draft.json) and [v2 review](host-candidates/REVIEW-v2.md) are prepared with a changed calculation hash. It must receive actual reapproval before v0002 publication. This step is pending. M8-Task03 remains incomplete until that actual approval/reapproval path is observed.
 
 Automated tests construct approval metadata to exercise publisher mechanics. Those test fixtures do not prove user consent and are not counted as host approval. Coverage remains synthetic: no production source, real deployment, live benchmarking, or screen-reader session was exercised.
