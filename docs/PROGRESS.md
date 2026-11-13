@@ -4,18 +4,18 @@ Date: 2026-11-13. Scope: MVP milestones M1–M10; §15 Future phases are exclude
 
 ## Current stage — M10
 
-M10-Task01 design specification is complete: [DESIGN](m10/DESIGN.md), [PLAN](m10/PLAN.md), [official reference](m10/reference/README.md), [static preview](m10/prototype/studio.html) and [verification](verification/M10-TASK01.md). This is documentation/design work, not production redesign. All existing Viewer functionality has a Studio placement. Runtime, six approved outputs and historical M8/M9 evidence are preserved.
+M10-Task01 design specification is complete: [DESIGN](m10/DESIGN.md), [PLAN](m10/PLAN.md), [official reference](m10/reference/README.md), [static preview](m10/prototype/studio.html) and [verification](verification/M10-TASK01.md). Task01 was documentation/design work. All existing Viewer functionality has a Studio placement. Task02 now implements the Workspace shell described below; the graph, Engine/Worker and playback contracts remain intact. Six approved outputs and historical M8/M9/M10 records are preserved.
 
 | Task | Status | Next gate |
 | --- | --- | --- |
 | M10-Task01 | Complete — design only | Independent review, verification and local-main delivery recorded in its report |
-| M10-Task02 | Not started | Studio Workspace Layout; separate approval |
+| M10-Task02 | Complete | [Research/plan](m10/TASK02.md), [verification](verification/M10-TASK02.md); viewport shell, native panel resize/collapse/drawers, existing-feature regression and standalone review HTML |
 | M10-Task03 | Not started | Node/Edge presentation and camera; depends on Task02 |
 | M10-Task04 | Not started | Inspector, contextual controls and Results; depends on Task03 |
 | M10-Task05 | Not started | Integrated UX/visual/performance/offline regression; depends on Task04 |
 | M9-Task07 | Deferred | Final product acceptance; user decides after M10 |
 
-Stop after Task01 delivery and pause. No later task, remote push, deployment or public Release is authorized by Task01.
+Task02 was separately authorized and is complete. Stop after its local-main delivery and pause. Task03+, M9-Task07, remote push, deployment and public Release are not authorized. Task01 design/verification and all M8/M9 historical records remain unchanged.
 
 ## Planned milestone — M11
 

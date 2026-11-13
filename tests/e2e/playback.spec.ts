@@ -1,3 +1,4 @@
+import { toolbarMenu, clickMore, setMotion } from '../helpers/studio';
 import { buildSync } from 'esbuild';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
@@ -37,27 +38,27 @@ test('prepared playback pauses, changes speed, shows final results and replays w
   await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'completed'); await expect(page.locator('.flow-particle')).toHaveCount(0);
   await expect(page.locator('.replay-summary')).toHaveAttribute('data-basis', 'final'); await expect(page.locator('.replay-roots')).toContainText('Root E2E: success 1, failure 0, unfinished 0');
   const finalPose = await pose(page);
-  await page.locator('#reset-playback').click(); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'ready');
+  await clickMore(page, '#reset-playback'); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'ready');
   await expect(page.locator('#flow-replay')).toHaveAttribute('data-presentation-ms', '0'); await expect(page.locator('.flow-particle')).toHaveCount(0);
   expect(await page.locator('.graph-node[data-observed]:not([data-observed=""])').count()).toBe(0);
   await page.getByRole('button', { name: 'Play', exact: true }).click(); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing');
   await page.locator('#show-results').click(); expect(await pose(page)).toEqual(finalPose);
   await page.getByRole('button', { name: 'Replay', exact: true }).click(); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing'); await page.locator('#show-results').click();
   const sent = await page.evaluate(() => (globalThis as typeof globalThis & { playbackCommands: string[] }).playbackCommands); expect(sent.filter(type => type === 'RUN')).toHaveLength(1);
-  const download = page.waitForEvent('download'); await page.getByRole('button', { name: 'Export results JSON', exact: true }).click();
+  const download = page.waitForEvent('download'); await toolbarMenu(page, 'Export'); await page.getByRole('button', { name: 'Export results JSON', exact: true }).click();
   expect(readFileSync((await (await download).path())!, 'utf8')).toBe(canonicalJson(runSimulation(model)));
-  await page.locator('#reset').click(); await expect(page.locator('#run-state')).toHaveAttribute('data-state', 'ready'); await expect(page.locator('#play')).toBeDisabled();
-  await expect(page.getByRole('button', { name: 'Export results JSON', exact: true })).toBeDisabled();
+  await clickMore(page, '#reset'); await expect(page.locator('#run-state')).toHaveAttribute('data-state', 'ready'); await expect(page.locator('#play')).toBeDisabled();
+  await expect(page.locator('#export-results')).toBeDisabled();
 });
 
 test('OS reduced motion wins over system mode and motion-off changes keep final state without auto-restart', async ({ page }) => {
   await load(page); await page.emulateMedia({ reducedMotion: 'reduce' }); await page.locator('#run').click();
   await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'completed'); await expect(page.locator('.flow-particle')).toHaveCount(0); const final = await pose(page);
-  await page.locator('#reset-playback').click(); await page.locator('#play').focus(); await page.keyboard.press('Enter'); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'completed'); expect(await pose(page)).toEqual(final);
+  await clickMore(page, '#reset-playback'); await page.locator('#play').focus(); await page.keyboard.press('Enter'); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'completed'); expect(await pose(page)).toEqual(final);
   await page.emulateMedia({ reducedMotion: 'no-preference' }); await page.waitForTimeout(100); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'completed');
   await page.locator('#play').click(); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing');
-  await page.getByLabel('Motion', { exact: true }).selectOption('off'); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'completed'); await expect(page.locator('.flow-particle')).toHaveCount(0); expect(await pose(page)).toEqual(final);
-  await page.getByLabel('Motion', { exact: true }).selectOption('system'); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'completed');
+  await setMotion(page, 'off'); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'completed'); await expect(page.locator('.flow-particle')).toHaveCount(0); expect(await pose(page)).toEqual(final);
+  await setMotion(page, 'system'); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'completed');
   await page.locator('#play').click(); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing');
   await page.emulateMedia({ reducedMotion: 'reduce' }); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'completed'); await expect(page.locator('.flow-particle')).toHaveCount(0);
 });
@@ -97,10 +98,10 @@ test('keyboard controls retain names/focus and prepared paused replay passes acc
   await load(page); await page.locator('#run').focus(); await page.keyboard.press('Enter'); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing');
   await page.locator('#pause').focus(); await page.keyboard.press('Space'); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'paused');
   await page.locator('#resume').focus(); expect(await page.locator('#resume').evaluate(node => getComputedStyle(node).outlineStyle)).not.toBe('none');
-  await expect(page.getByRole('combobox', { name: 'Playback speed', exact: true })).toBeEnabled(); await expect(page.getByRole('combobox', { name: 'Motion', exact: true })).toBeEnabled();
+  await expect(page.getByRole('combobox', { name: 'Playback speed', exact: true })).toBeEnabled(); await toolbarMenu(page, 'More'); await expect(page.getByRole('combobox', { name: 'Motion', exact: true })).toBeEnabled(); await page.locator('.toolbar-menu[open] > summary').click();
   const audit = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
   expect(audit.violations.map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) }))).toEqual([]);
-  await page.keyboard.press('Enter'); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing');
+  await page.locator('#resume').focus(); await page.keyboard.press('Enter'); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing');
   await page.locator('#show-results').focus(); await page.keyboard.press('Enter'); await expect(page.locator('#play')).toHaveAccessibleName('Replay');
 });
 
@@ -110,6 +111,11 @@ test('replacement and disposal release Viewer policy listeners, Worker URLs and 
   await page.goto('/'); await page.addScriptTag({ content: harness });
   const result = await page.evaluate(async ({ model, source }) => {
     const api = (globalThis as typeof globalThis & { PlaybackHarness: { startViewer: typeof startViewer } }).PlaybackHarness;
+    const OriginalObserver = ResizeObserver; const observers = new Set<ResizeObserver>();
+    globalThis.ResizeObserver = class extends OriginalObserver {
+      constructor(callback: ResizeObserverCallback) { super(callback); observers.add(this); }
+      override disconnect(): void { observers.delete(this); super.disconnect(); }
+    };
     const add = EventTarget.prototype.addEventListener; const remove = EventTarget.prototype.removeEventListener;
     const live = new Map<EventTarget, Set<EventListenerOrEventListenerObject | null>>();
     const relevant = (target: EventTarget, type: string): boolean => target === document && type === 'visibilitychange' || typeof MediaQueryList !== 'undefined' && target instanceof MediaQueryList && type === 'change';
@@ -133,8 +139,8 @@ test('replacement and disposal release Viewer policy listeners, Worker URLs and 
       if (root.innerHTML !== before || root.querySelector('.graph-node[tabindex="0"]')) throw new Error('Disposed DOM handlers remained active.');
       root.remove();
     }
-    function expectUnused(): void { if (live.size || urls.size || document.querySelectorAll('#disposable .flow-particle').length) throw new Error('Owned listener/URL leaked.'); }
-    EventTarget.prototype.addEventListener = add; EventTarget.prototype.removeEventListener = remove; URL.createObjectURL = created; URL.revokeObjectURL = revoked;
+    function expectUnused(): void { if (live.size || urls.size || observers.size || document.querySelectorAll('#disposable .flow-particle').length) throw new Error('Owned listener/URL/ResizeObserver leaked.'); }
+    EventTarget.prototype.addEventListener = add; EventTarget.prototype.removeEventListener = remove; URL.createObjectURL = created; URL.revokeObjectURL = revoked; globalThis.ResizeObserver = OriginalObserver;
     return { listeners: live.size, urls: urls.size, maximumListeners };
   }, { model: single('async-fixed'), source: workerSource });
   expect(result).toEqual({ listeners: 0, urls: 0, maximumListeners: 2 });

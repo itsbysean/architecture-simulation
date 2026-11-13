@@ -1,3 +1,4 @@
+import { toolbarMenu } from '../helpers/studio';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { expect, test } from '@playwright/test';
@@ -18,7 +19,7 @@ test('long late-spike package keeps late rejection cues and exact final state of
   await expect(page.locator('.replay-summary')).toHaveAttribute('data-basis', 'final'); await expect(page.locator('.replay-copies')).toContainText(`capacity rejections ${expected.result.messages.rejectedPublishes}`);
   await page.getByText('Sampled request/message events', { exact: true }).click(); await page.locator('#replay-root').selectOption(late.rootId);
   await expect(page.locator('.replay-inspector tbody')).toContainText(String(late.timeUs / 1000));
-  const download = page.waitForEvent('download'); await page.getByRole('button', { name: 'Export results JSON', exact: true }).click(); expect(readFileSync((await (await download).path())!, 'utf8')).toBe(canonicalJson(runSimulation(model)));
+  const download = page.waitForEvent('download'); await toolbarMenu(page, 'Export'); await page.getByRole('button', { name: 'Export results JSON', exact: true }).click(); expect(readFileSync((await (await download).path())!, 'utf8')).toBe(canonicalJson(runSimulation(model)));
   expect(errors).toEqual([]); expect(requests).toEqual([]);
 });
 
@@ -33,5 +34,5 @@ test('configured byte/event pressure uses aggregate-only fallback without invent
   const file = info.outputPath('fallback.html'); writeFileSync(file, buildHtml(canonicalJson(model))); await context.setOffline(true); await page.goto(pathToFileURL(file).href); await expect(page.locator('#run-state')).toHaveAttribute('data-state', 'ready'); await page.locator('#run').click();
   await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'completed'); await expect(page.locator('.flow-particle')).toHaveCount(0); await expect(page.locator('.replay-summary')).toHaveAttribute('data-basis', 'final');
   await expect(page.locator('#playback-help')).toContainText('No sampled movement does not mean idle.');
-  const download = page.waitForEvent('download'); await page.getByRole('button', { name: 'Export results JSON', exact: true }).click(); expect(readFileSync((await (await download).path())!, 'utf8')).toBe(canonicalJson(expected.result));
+  const download = page.waitForEvent('download'); await toolbarMenu(page, 'Export'); await page.getByRole('button', { name: 'Export results JSON', exact: true }).click(); expect(readFileSync((await (await download).path())!, 'utf8')).toBe(canonicalJson(expected.result));
 });

@@ -6,7 +6,9 @@ The model/result contracts, deterministic twelve-kind engine, CLI, Worker viewer
 
 ## Studio Viewer design (M10)
 
-M10-Task01 defines the [Studio design system and complete feature mapping](docs/m10/DESIGN.md), [Task02–05 implementation plan](docs/m10/PLAN.md), [official reference](docs/m10/reference/psim-studio-viewer.jpg), [static offline design preview](docs/m10/prototype/studio.html) and [verification](docs/verification/M10-TASK01.md). This stage changes design assets/documents only; production Studio implementation requires later approval. Existing Engine, Worker, visualization/playback runtime, approved outputs and historical reports remain intact. M9-Task07 final acceptance is deferred; no remote push, deployment or Release.
+M10-Task01 defines the [Studio design system and complete feature mapping](docs/m10/DESIGN.md), [Task02–05 implementation plan](docs/m10/PLAN.md), [official reference](docs/m10/reference/psim-studio-viewer.jpg), [static offline design preview](docs/m10/prototype/studio.html) and [verification](docs/verification/M10-TASK01.md). Task01 changed design assets/documents only; the Task02 implementation is recorded below. Existing Engine, Worker, visualization/playback runtime, approved outputs and historical reports remain intact. M9-Task07 final acceptance is deferred; no remote push, deployment or Release.
+
+M10-Task02 implements the viewport Studio Workspace, dynamic Component Explorer, resizable/collapsible panels and responsive access while retaining the existing graph, Inspector, Metrics and playback semantics. See [Task02 research/plan](docs/m10/TASK02.md), [verification and review HTML](docs/verification/M10-TASK02.md). Node/Edge final design and camera remain Task03; Inspector/Results refinement remains Task04; integrated final regression remains Task05. These stages and M9-Task07 are not executed here.
 
 ## Development
 

@@ -1,3 +1,4 @@
+import { toolbarMenu } from '../helpers/studio';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -42,7 +43,7 @@ test('offline lifecycle replay separates HTTP, copy and E2E failure and exposes 
   await page.getByText('Sampled request/message events', { exact: true }).click();
   await expect(page.locator('.replay-inspector table')).toContainText('✓ HTTP success'); await expect(page.locator('.replay-inspector table')).toContainText('× message copy failed'); await expect(page.locator('.replay-inspector table')).toContainText('× Root E2E failure');
   expect(await page.locator('.replay-inspector tbody tr').count()).toBeLessThanOrEqual(64);
-  const download = page.waitForEvent('download'); await page.getByRole('button', { name: 'Export results JSON', exact: true }).click();
+  const download = page.waitForEvent('download'); await toolbarMenu(page, 'Export'); await page.getByRole('button', { name: 'Export results JSON', exact: true }).click();
   expect(readFileSync((await (await download).path())!, 'utf8')).toBe(canonicalJson(runSimulation(model)));
   if (info.project.name === 'chromium') {
     const directory = join('artifacts', process.env['PSIM_REVIEW_STAGE'] ?? 'm9-current', 'review', 'async-failure'); mkdirSync(directory, { recursive: true }); writeFileSync(join(directory, 'simulation.html'), html);

@@ -1,3 +1,4 @@
+import { toolbarMenu, clickMore } from '../helpers/studio';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -29,7 +30,7 @@ if (process.env['PSIM_MEASURE_PLAYBACK'] === '1') {
     await context.setOffline(true); await page.goto(pathToFileURL(file).href); await expect(page.locator('#run-state')).toHaveAttribute('data-state', 'ready');
     await page.getByLabel('Playback speed', { exact: true }).selectOption(String(speed)); await page.locator('#run').click();
     await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing');
-    await expect(page.getByRole('button', { name: 'Export results JSON', exact: true })).toBeEnabled();
+    await expect(page.locator('#export-results')).toBeEnabled();
     await page.waitForFunction(() => document.getElementById('flow-replay')?.dataset['state'] === 'completed', undefined, { timeout: 220000 });
     const measured = await page.evaluate(() => (globalThis as typeof globalThis & { durationProbe: { start: number; end: number; duration: number } }).durationProbe);
     const actualWallMs = measured.end - measured.start; const expectedWallMs = measured.duration / speed;
@@ -42,9 +43,9 @@ if (process.env['PSIM_MEASURE_PLAYBACK'] === '1') {
       return { handlerMs, afterTwoFramesMs: performance.now() - start, state: document.getElementById('flow-replay')!.dataset['state'], particles: document.querySelectorAll('.flow-particle').length };
     });
     expect(showResults.state).toBe('completed'); expect(showResults.particles).toBe(0); expect(await page.locator('.replay-roots').textContent()).toBe(finalText);
-    await page.emulateMedia({ reducedMotion: 'reduce' }); await page.locator('#reset-playback').click(); await page.locator('#play').click();
+    await page.emulateMedia({ reducedMotion: 'reduce' }); await clickMore(page, '#reset-playback'); await page.locator('#play').click();
     await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'completed'); await expect(page.locator('.flow-particle')).toHaveCount(0); expect(await page.locator('.replay-roots').textContent()).toBe(finalText);
-    const download = page.waitForEvent('download'); await page.getByRole('button', { name: 'Export results JSON', exact: true }).click();
+    const download = page.waitForEvent('download'); await toolbarMenu(page, 'Export'); await page.getByRole('button', { name: 'Export results JSON', exact: true }).click();
     const result = readFileSync((await (await download).path())!, 'utf8'); expect(result).toBe(canonicalJson(expected));
     const directory = join('artifacts', 'm9-task05', 'durations'); mkdirSync(directory, { recursive: true });
     writeFileSync(join(directory, `${name}-${speed}x.json`), JSON.stringify({ recordedAtUtc: new Date().toISOString(), browser: info.project.name, version: context.browser()!.version(), modelHash: model.review.approvedModelHash, resultSha256: fileHash(result), htmlSha256: fileHash(html), configuredArrivalMs: model.simulation.durationMs, drainAllowanceMs: model.simulation.drainMs, simulatedUntilUs: expected.simulatedUntilUs, presentationDurationMs: measured.duration, speed, expectedWallMs, actualWallMs, showResults, reducedMotion: { state: 'completed', spatialParticles: 0, sameFinalCounters: true }, finalText, copies, offline: true, consoleErrors: errors, externalRequests: external }, null, 2) + '\n');

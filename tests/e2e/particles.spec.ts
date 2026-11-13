@@ -1,3 +1,4 @@
+import { toolbarMenu, clickMore, playbackDetails } from '../helpers/studio';
 import { buildSync } from 'esbuild';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -41,7 +42,7 @@ for (const name of ['prompt-v1', 'repository-v1', 'repository-v2']) test(`standa
   page.on('request', request => { if (/^(https?|wss?):/.test(request.url())) external.push(request.url()); }); page.on('websocket', socket => external.push(socket.url()));
   await observeParticles(page); await context.setOffline(true); await page.goto(pathToFileURL(path).href);
   await expect(page.locator('#run-state')).toHaveAttribute('data-state', 'ready'); await page.locator('#run').click();
-  await expect(page.getByRole('button', { name: 'Export results JSON', exact: true })).toBeEnabled();
+  await expect(page.locator('#export-results')).toBeEnabled();
   await page.waitForFunction(edges => {
     const probe = (globalThis as typeof globalThis & { particleProbe: Probe }).particleProbe;
     const samples = Object.values(probe.samples);
@@ -49,8 +50,8 @@ for (const name of ['prompt-v1', 'repository-v1', 'repository-v2']) test(`standa
   }, neededEdges(name), { timeout: 15000 });
   const probe = await page.evaluate(() => (globalThis as typeof globalThis & { particleProbe: Probe }).particleProbe);
   expect(probe.maxPooled).toBeLessThanOrEqual(128); expect(probe.maxActive).toBeLessThanOrEqual(128); expect(probe.maxActive).toBeGreaterThan(0);
-  await expect(page.getByText('Movement is stretched for display, not latency.', { exact: false })).toBeVisible();
-  const download = page.waitForEvent('download'); await page.getByRole('button', { name: 'Export results JSON', exact: true }).click();
+  await playbackDetails(page); await expect(page.getByText('Movement is stretched for display, not latency.', { exact: false })).toBeVisible();
+  const download = page.waitForEvent('download'); await toolbarMenu(page, 'Export'); await page.getByRole('button', { name: 'Export results JSON', exact: true }).click();
   const result = readFileSync((await (await download).path())!, 'utf8'); expect(result).toBe(canonicalJson(runSimulation(model)));
   const selected = model.components.at(-1)!; await page.locator('#component-select').selectOption(selected.id); await expect(page.locator('.inspector-panel h3').first()).toContainText(selected.label);
   if (testInfo.project.name === 'chromium') {
@@ -58,9 +59,9 @@ for (const name of ['prompt-v1', 'repository-v1', 'repository-v2']) test(`standa
     await page.locator('.diagram-panel').screenshot({ path: join(directory, 'chromium.png'), animations: 'allow' });
     writeFileSync(join(directory, 'browser.json'), JSON.stringify({ browser: testInfo.project.name, version: context.browser()!.version(), modelHash: model.review.approvedModelHash, htmlSha256: fileHash(html), resultSha256: fileHash(result), offline: true, probe }, null, 2) + '\n');
   }
-  await page.locator('#stop').click(); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'stopped');
+  await clickMore(page, '#stop'); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'stopped');
   expect(await page.locator('.flow-particle:not([display="none"])').count()).toBe(0);
-  await page.locator('#reset').click(); await expect(page.locator('.flow-particle')).toHaveCount(0);
+  await clickMore(page, '#reset'); await expect(page.locator('.flow-particle')).toHaveCount(0);
   expect(external).toEqual([]); expect(errors).toEqual([]);
 });
 
@@ -75,13 +76,13 @@ test('new run and model replacement clear old particles; reduced motion keeps fi
       const old = [...document.querySelectorAll('.flow-particle')]; (document.getElementById('run') as HTMLButtonElement).click();
       return old.every(node => !node.isConnected) && document.querySelectorAll('.flow-particle').length === 0;
     }); expect(oldRemoved).toBe(true);
-    await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing'); await page.locator('#reset').click(); await expect(page.locator('.flow-particle')).toHaveCount(0);
+    await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing'); await clickMore(page, '#reset'); await expect(page.locator('.flow-particle')).toHaveCount(0);
   }
   await page.locator('#run').click(); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing');
-  await page.getByRole('button', { name: 'Restore Original Model', exact: true }).click(); await expect(page.locator('.flow-particle')).toHaveCount(0);
+  await toolbarMenu(page, 'More'); await page.getByRole('button', { name: 'Restore Original Model', exact: true }).click(); await expect(page.locator('.flow-particle')).toHaveCount(0);
   await load(); await page.emulateMedia({ reducedMotion: 'reduce' }); await page.locator('#run').click();
-  await expect(page.getByText('Motion reduced. Final Metrics remain available.', { exact: true })).toBeVisible(); await expect(page.locator('.flow-particle')).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Export results JSON', exact: true })).toBeEnabled();
+  await playbackDetails(page); await expect(page.getByText('Motion reduced. Final Metrics remain available.', { exact: true })).toBeVisible(); await expect(page.locator('.flow-particle')).toHaveCount(0);
+  await expect(page.locator('#export-results')).toBeEnabled();
 });
 
 const workerSource = buildSync({ entryPoints: ['packages/viewer/src/worker.ts'], bundle: true, write: false, format: 'iife', platform: 'browser', target: 'es2023' }).outputFiles[0]!.text;

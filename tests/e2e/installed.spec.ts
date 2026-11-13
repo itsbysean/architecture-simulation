@@ -1,3 +1,4 @@
+import { toolbarMenu, clickMore } from '../helpers/studio';
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { copyFileSync, cpSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
@@ -45,8 +46,8 @@ test('installs the Skill, publishes verified pairs, deletes installation, and re
     await context.setOffline(true);
     for (const entry of cases) {
       await page.goto(pathToFileURL(entry.html).href); await expect(page.locator('#run-state')).toHaveAttribute('data-state', 'ready'); await page.locator('#run').click();
-      await expect(page.getByRole('button', { name: 'Export results JSON', exact: true })).toBeEnabled();
-      const download = page.waitForEvent('download'); await page.getByRole('button', { name: 'Export results JSON', exact: true }).click();
+      await expect(page.locator('#export-results')).toBeEnabled();
+      const download = page.waitForEvent('download'); await toolbarMenu(page, 'Export'); await page.getByRole('button', { name: 'Export results JSON', exact: true }).click();
       expect(readFileSync((await (await download).path())!, 'utf8')).toBe(entry.expected);
       if (entry.model.simulation.seed === 0) {
         await page.getByText('Consumer replica occupancy', { exact: true }).click();
@@ -73,9 +74,9 @@ test('resets before partition-owner edits and rebuilds unreviewed JSON through t
     cli(executable, ['build', '--input', input, '--output', html], directory); await context.setOffline(true);
     await page.goto(pathToFileURL(html).href); await expect(page.locator('#run')).toBeEnabled(); await page.locator('#component-select').selectOption('worker');
     const replicas = page.getByRole('form', { name: 'Component parameters' }).getByLabel('Replicas', { exact: true });
-    await page.locator('#run').click(); await expect(page.getByRole('button', { name: 'Export results JSON', exact: true })).toBeEnabled(); await expect(replicas).toBeDisabled();
-    await page.locator('#reset').click(); await expect(replicas).toBeEnabled(); await replicas.fill('1'); await page.getByRole('form', { name: 'Component parameters' }).getByRole('button', { name: 'Apply changes', exact: true }).click();
-    const exported = page.waitForEvent('download'); await page.getByRole('button', { name: 'Export architecture JSON', exact: true }).click();
+    await page.locator('#run').click(); await expect(page.locator('#export-results')).toBeEnabled(); await expect(replicas).toBeDisabled();
+    await clickMore(page, '#reset'); await expect(replicas).toBeEnabled(); await replicas.fill('1'); await page.getByRole('form', { name: 'Component parameters' }).getByRole('button', { name: 'Apply changes', exact: true }).click();
+    const exported = page.waitForEvent('download'); await toolbarMenu(page, 'Export'); await page.getByRole('button', { name: 'Export architecture JSON', exact: true }).click();
     const text = readFileSync((await (await exported).path())!, 'utf8'); const draft = JSON.parse(text) as Architecture;
     expect(draft.review).toEqual({ status: 'draft', approvedAt: null, approvedModelHash: null }); expect(modelHash(draft)).not.toBe(modelHash(model));
     const edited = join(directory, 'edited.json'); writeFileSync(edited, text);
@@ -83,7 +84,7 @@ test('resets before partition-owner edits and rebuilds unreviewed JSON through t
     const rebuilt = join(directory, 'rebuilt.html'); cli(executable, ['build', '--input', edited, '--output', rebuilt], directory);
     const expected = cli(executable, ['run', '--input', edited], directory);
     await page.goto(pathToFileURL(rebuilt).href); await expect(page.locator('#run')).toBeEnabled(); await page.locator('#run').click();
-    await expect(page.getByRole('button', { name: 'Export results JSON', exact: true })).toBeEnabled(); const results = page.waitForEvent('download'); await page.getByRole('button', { name: 'Export results JSON', exact: true }).click();
+    await expect(page.locator('#export-results')).toBeEnabled(); const results = page.waitForEvent('download'); await toolbarMenu(page, 'Export'); await page.getByRole('button', { name: 'Export results JSON', exact: true }).click();
     expect(readFileSync((await (await results).path())!, 'utf8')).toBe(expected);
   } finally { rmSync(directory, { recursive: true, force: true }); }
 });
