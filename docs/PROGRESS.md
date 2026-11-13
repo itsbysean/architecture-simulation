@@ -1,8 +1,23 @@
 # Implementation progress
 
-Date: 2026-11-13. Scope: MVP milestones M1–M9; §15 Future phases are excluded. M1–M8 technical verification is accepted. M9-Task01–06 are complete; final product acceptance remains pending under Task07. Product acceptance/Release remains on hold. Completed work is merged into local `main` before starting the next feature branch.
+Date: 2026-11-13. Scope: MVP milestones M1–M10; §15 Future phases are excluded. M1–M8 technical verification is accepted. M9-Task01–06 are complete; M9-Task07 final product acceptance is deferred for M10 Viewer design refinement. Product acceptance/Release remains on hold. Completed work is merged into local `main` before starting the next feature branch.
 
-## Current stage — M9
+## Current stage — M10
+
+M10-Task01 design specification is complete: [DESIGN](m10/DESIGN.md), [PLAN](m10/PLAN.md), [official reference](m10/reference/README.md), [static preview](m10/prototype/studio.html) and [verification](verification/M10-TASK01.md). This is documentation/design work, not production redesign. All existing Viewer functionality has a Studio placement. Runtime, six approved outputs and historical M8/M9 evidence are preserved.
+
+| Task | Status | Next gate |
+| --- | --- | --- |
+| M10-Task01 | Complete — design only | Independent review, verification and local-main delivery recorded in its report |
+| M10-Task02 | Not started | Studio Workspace Layout; separate approval |
+| M10-Task03 | Not started | Node/Edge presentation and camera; depends on Task02 |
+| M10-Task04 | Not started | Inspector, contextual controls and Results; depends on Task03 |
+| M10-Task05 | Not started | Integrated UX/visual/performance/offline regression; depends on Task04 |
+| M9-Task07 | Deferred | Final product acceptance; user decides after M10 |
+
+Stop after Task01 delivery and pause. No later task, remote push, deployment or public Release is authorized by Task01.
+
+## Completed technical stage — M9
 
 The current user instruction resolves the scope recorded in the historical M8 entries below. Bounded request-driven particles are required for the MVP. Unlimited continuous simulation/rendering remains excluded. M8 technical completion does not mean final product acceptance.
 
@@ -14,7 +29,7 @@ The current user instruction resolves the scope recorded in the historical M8 en
 | M9-Task04 | Complete | [Research/plan](m9/TASK04.md), [verification](verification/M9-TASK04.md); lifecycle cues, exact saved frame/counters and bounded sampled Inspector |
 | M9-Task05 | Complete | [Research/plan](m9/TASK05.md), [playback contract](contracts/playback.md), [verification](verification/M9-TASK05.md); one clock/lifecycle, speed, Show results, reduced motion and manual visibility resume |
 | M9-Task06 | Complete | [Plan](m9/TASK06.md), [reproduction](m9/TASK06-REPRODUCE.md), [verification](verification/M9-TASK06.md); measured Engine/collector/transport/frame/heap budgets, spread sampling, native visibility, offline three-browser E2E and reproducible packaging |
-| M9-Task07 | Not started | Final MVP acceptance and Release-readiness report |
+| M9-Task07 | Deferred | Final MVP acceptance and Release-readiness report after the design gate |
 
 Task01 changed documents only. Task02 adds the display contract/collector/transport and refreshes local embedded assets/Skill packaging. Task03 adds bounded existing-edge particles, shared geometry, Stop/reduced-motion safety guards and cleanup. Task04 adds lifecycle cues, exact saved counters and sampled Inspector records. Task05 integrates playback/accessibility with the same Renderer clock. Task06 measures performance/memory and fixes temporal sampling bias and duplicate finalization work; all declared measured budgets pass. Task07 requires separate approval and was not executed. Approved models/published HTML and historical M8 records remain intact. The entries below retain their original stage context. See the current [HANDOVER](../HANDOVER.md) for requirements.
 

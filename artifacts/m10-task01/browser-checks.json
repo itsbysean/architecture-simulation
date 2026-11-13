@@ -1,0 +1,629 @@
+{
+  "scope": "Static design preview only; no production runtime or simulation E2E",
+  "results": [
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "label": "reference",
+      "width": 1280,
+      "height": 720,
+      "errors": [],
+      "external": [],
+      "violations": [],
+      "skipFocused": true,
+      "detailsOpens": true,
+      "layout": {
+        "documentWidth": 1280,
+        "viewportWidth": 1280,
+        "documentHeight": 720,
+        "viewportHeight": 720,
+        "canvas": {
+          "x": 220,
+          "y": 72,
+          "width": 756,
+          "height": 448
+        },
+        "left": {
+          "x": 0,
+          "y": 72,
+          "width": 208,
+          "height": 636
+        },
+        "inspector": {
+          "x": 988,
+          "y": 72,
+          "width": 280,
+          "height": 636
+        },
+        "results": {
+          "x": 220,
+          "y": 532,
+          "width": 756,
+          "height": 176
+        },
+        "toolbar": {
+          "x": 0,
+          "y": 0,
+          "width": 1268,
+          "height": 60
+        },
+        "scriptCount": 0,
+        "inlineStyleAttrs": 0,
+        "liveParticleCount": 0,
+        "svgUseCount": 9
+      }
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "label": "desktop",
+      "width": 1440,
+      "height": 900,
+      "errors": [],
+      "external": [],
+      "violations": [],
+      "skipFocused": true,
+      "detailsOpens": true,
+      "layout": {
+        "documentWidth": 1440,
+        "viewportWidth": 1440,
+        "documentHeight": 900,
+        "viewportHeight": 900,
+        "canvas": {
+          "x": 220,
+          "y": 72,
+          "width": 916,
+          "height": 628
+        },
+        "left": {
+          "x": 0,
+          "y": 72,
+          "width": 208,
+          "height": 816
+        },
+        "inspector": {
+          "x": 1148,
+          "y": 72,
+          "width": 280,
+          "height": 816
+        },
+        "results": {
+          "x": 220,
+          "y": 712,
+          "width": 916,
+          "height": 176
+        },
+        "toolbar": {
+          "x": 0,
+          "y": 0,
+          "width": 1428,
+          "height": 60
+        },
+        "scriptCount": 0,
+        "inlineStyleAttrs": 0,
+        "liveParticleCount": 0,
+        "svgUseCount": 9
+      }
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "label": "mobile",
+      "width": 390,
+      "height": 844,
+      "errors": [],
+      "external": [],
+      "violations": [],
+      "skipFocused": true,
+      "detailsOpens": true,
+      "layout": {
+        "documentWidth": 390,
+        "viewportWidth": 390,
+        "documentHeight": 2475,
+        "viewportHeight": 844,
+        "canvas": {
+          "x": 12,
+          "y": 849.140625,
+          "width": 366,
+          "height": 522.875
+        },
+        "left": {
+          "x": 12,
+          "y": 208.078125,
+          "width": 366,
+          "height": 629.0625
+        },
+        "inspector": {
+          "x": 12,
+          "y": 1774.9375,
+          "width": 366,
+          "height": 687.953125
+        },
+        "results": {
+          "x": 12,
+          "y": 1384.015625,
+          "width": 366,
+          "height": 378.921875
+        },
+        "toolbar": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 196.078125
+        },
+        "scriptCount": 0,
+        "inlineStyleAttrs": 0,
+        "liveParticleCount": 0,
+        "svgUseCount": 9
+      }
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "label": "narrow",
+      "width": 320,
+      "height": 720,
+      "errors": [],
+      "external": [],
+      "violations": [],
+      "skipFocused": true,
+      "detailsOpens": true,
+      "layout": {
+        "documentWidth": 320,
+        "viewportWidth": 320,
+        "documentHeight": 2512,
+        "viewportHeight": 720,
+        "canvas": {
+          "x": 12,
+          "y": 849.140625,
+          "width": 296,
+          "height": 560.265625
+        },
+        "left": {
+          "x": 12,
+          "y": 208.078125,
+          "width": 296,
+          "height": 629.0625
+        },
+        "inspector": {
+          "x": 12,
+          "y": 1812.328125,
+          "width": 296,
+          "height": 687.953125
+        },
+        "results": {
+          "x": 12,
+          "y": 1421.40625,
+          "width": 296,
+          "height": 378.921875
+        },
+        "toolbar": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 196.078125
+        },
+        "scriptCount": 0,
+        "inlineStyleAttrs": 0,
+        "liveParticleCount": 0,
+        "svgUseCount": 9
+      }
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "label": "reference",
+      "width": 1280,
+      "height": 720,
+      "errors": [],
+      "external": [],
+      "violations": [],
+      "skipFocused": true,
+      "detailsOpens": true,
+      "layout": {
+        "documentWidth": 1280,
+        "viewportWidth": 1280,
+        "documentHeight": 720,
+        "viewportHeight": 720,
+        "canvas": {
+          "x": 220,
+          "y": 72,
+          "width": 756,
+          "height": 448
+        },
+        "left": {
+          "x": 0,
+          "y": 72,
+          "width": 208,
+          "height": 636
+        },
+        "inspector": {
+          "x": 988,
+          "y": 72,
+          "width": 280,
+          "height": 636
+        },
+        "results": {
+          "x": 220,
+          "y": 532,
+          "width": 756,
+          "height": 176
+        },
+        "toolbar": {
+          "x": 0,
+          "y": 0,
+          "width": 1268,
+          "height": 60
+        },
+        "scriptCount": 0,
+        "inlineStyleAttrs": 0,
+        "liveParticleCount": 0,
+        "svgUseCount": 9
+      }
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "label": "desktop",
+      "width": 1440,
+      "height": 900,
+      "errors": [],
+      "external": [],
+      "violations": [],
+      "skipFocused": true,
+      "detailsOpens": true,
+      "layout": {
+        "documentWidth": 1440,
+        "viewportWidth": 1440,
+        "documentHeight": 900,
+        "viewportHeight": 900,
+        "canvas": {
+          "x": 220,
+          "y": 72,
+          "width": 916,
+          "height": 628
+        },
+        "left": {
+          "x": 0,
+          "y": 72,
+          "width": 208,
+          "height": 816
+        },
+        "inspector": {
+          "x": 1148,
+          "y": 72,
+          "width": 280,
+          "height": 816
+        },
+        "results": {
+          "x": 220,
+          "y": 712,
+          "width": 916,
+          "height": 176
+        },
+        "toolbar": {
+          "x": 0,
+          "y": 0,
+          "width": 1428,
+          "height": 60
+        },
+        "scriptCount": 0,
+        "inlineStyleAttrs": 0,
+        "liveParticleCount": 0,
+        "svgUseCount": 9
+      }
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "label": "mobile",
+      "width": 390,
+      "height": 844,
+      "errors": [],
+      "external": [],
+      "violations": [],
+      "skipFocused": true,
+      "detailsOpens": true,
+      "layout": {
+        "documentWidth": 390,
+        "viewportWidth": 390,
+        "documentHeight": 2475,
+        "viewportHeight": 844,
+        "canvas": {
+          "x": 12,
+          "y": 849.2000122070312,
+          "width": 366,
+          "height": 522.9000244140625
+        },
+        "left": {
+          "x": 12,
+          "y": 208.10000610351562,
+          "width": 366,
+          "height": 629.0999755859375
+        },
+        "inspector": {
+          "x": 12,
+          "y": 1775.0999755859375,
+          "width": 366,
+          "height": 688.0499877929688
+        },
+        "results": {
+          "x": 12,
+          "y": 1384.0999755859375,
+          "width": 366,
+          "height": 379
+        },
+        "toolbar": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 196.10000610351562
+        },
+        "scriptCount": 0,
+        "inlineStyleAttrs": 0,
+        "liveParticleCount": 0,
+        "svgUseCount": 9
+      }
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "label": "narrow",
+      "width": 320,
+      "height": 720,
+      "errors": [],
+      "external": [],
+      "violations": [],
+      "skipFocused": true,
+      "detailsOpens": true,
+      "layout": {
+        "documentWidth": 320,
+        "viewportWidth": 320,
+        "documentHeight": 2513,
+        "viewportHeight": 720,
+        "canvas": {
+          "x": 12,
+          "y": 849.2000122070312,
+          "width": 296,
+          "height": 560.2999877929688
+        },
+        "left": {
+          "x": 12,
+          "y": 208.10000610351562,
+          "width": 296,
+          "height": 629.0999755859375
+        },
+        "inspector": {
+          "x": 12,
+          "y": 1812.5,
+          "width": 296,
+          "height": 688.0499877929688
+        },
+        "results": {
+          "x": 12,
+          "y": 1421.5,
+          "width": 296,
+          "height": 379
+        },
+        "toolbar": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 196.10000610351562
+        },
+        "scriptCount": 0,
+        "inlineStyleAttrs": 0,
+        "liveParticleCount": 0,
+        "svgUseCount": 9
+      }
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "label": "reference",
+      "width": 1280,
+      "height": 720,
+      "errors": [],
+      "external": [],
+      "violations": [],
+      "skipFocused": true,
+      "detailsOpens": true,
+      "layout": {
+        "documentWidth": 1280,
+        "viewportWidth": 1280,
+        "documentHeight": 720,
+        "viewportHeight": 720,
+        "canvas": {
+          "x": 220,
+          "y": 72,
+          "width": 756,
+          "height": 448
+        },
+        "left": {
+          "x": 0,
+          "y": 72,
+          "width": 208,
+          "height": 636
+        },
+        "inspector": {
+          "x": 988,
+          "y": 72,
+          "width": 280,
+          "height": 636
+        },
+        "results": {
+          "x": 220,
+          "y": 532,
+          "width": 756,
+          "height": 176
+        },
+        "toolbar": {
+          "x": 0,
+          "y": 0,
+          "width": 1268,
+          "height": 60
+        },
+        "scriptCount": 0,
+        "inlineStyleAttrs": 0,
+        "liveParticleCount": 0,
+        "svgUseCount": 9
+      }
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "label": "desktop",
+      "width": 1440,
+      "height": 900,
+      "errors": [],
+      "external": [],
+      "violations": [],
+      "skipFocused": true,
+      "detailsOpens": true,
+      "layout": {
+        "documentWidth": 1440,
+        "viewportWidth": 1440,
+        "documentHeight": 900,
+        "viewportHeight": 900,
+        "canvas": {
+          "x": 220,
+          "y": 72,
+          "width": 916,
+          "height": 628
+        },
+        "left": {
+          "x": 0,
+          "y": 72,
+          "width": 208,
+          "height": 816
+        },
+        "inspector": {
+          "x": 1148,
+          "y": 72,
+          "width": 280,
+          "height": 816
+        },
+        "results": {
+          "x": 220,
+          "y": 712,
+          "width": 916,
+          "height": 176
+        },
+        "toolbar": {
+          "x": 0,
+          "y": 0,
+          "width": 1428,
+          "height": 60
+        },
+        "scriptCount": 0,
+        "inlineStyleAttrs": 0,
+        "liveParticleCount": 0,
+        "svgUseCount": 9
+      }
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "label": "mobile",
+      "width": 390,
+      "height": 844,
+      "errors": [],
+      "external": [],
+      "violations": [],
+      "skipFocused": true,
+      "detailsOpens": true,
+      "layout": {
+        "documentWidth": 390,
+        "viewportWidth": 390,
+        "documentHeight": 2475,
+        "viewportHeight": 844,
+        "canvas": {
+          "x": 12,
+          "y": 849.140625,
+          "width": 366,
+          "height": 522.875
+        },
+        "left": {
+          "x": 12,
+          "y": 208.078125,
+          "width": 366,
+          "height": 629.0625
+        },
+        "inspector": {
+          "x": 12,
+          "y": 1774.9375,
+          "width": 366,
+          "height": 687.953125
+        },
+        "results": {
+          "x": 12,
+          "y": 1384.015625,
+          "width": 366,
+          "height": 378.921875
+        },
+        "toolbar": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 196.078125
+        },
+        "scriptCount": 0,
+        "inlineStyleAttrs": 0,
+        "liveParticleCount": 0,
+        "svgUseCount": 9
+      }
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "label": "narrow",
+      "width": 320,
+      "height": 720,
+      "errors": [],
+      "external": [],
+      "violations": [],
+      "skipFocused": true,
+      "detailsOpens": true,
+      "layout": {
+        "documentWidth": 320,
+        "viewportWidth": 320,
+        "documentHeight": 2512,
+        "viewportHeight": 720,
+        "canvas": {
+          "x": 12,
+          "y": 849.140625,
+          "width": 296,
+          "height": 560.265625
+        },
+        "left": {
+          "x": 12,
+          "y": 208.078125,
+          "width": 296,
+          "height": 629.0625
+        },
+        "inspector": {
+          "x": 12,
+          "y": 1812.328125,
+          "width": 296,
+          "height": 687.953125
+        },
+        "results": {
+          "x": 12,
+          "y": 1421.40625,
+          "width": 296,
+          "height": 378.921875
+        },
+        "toolbar": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 196.078125
+        },
+        "scriptCount": 0,
+        "inlineStyleAttrs": 0,
+        "liveParticleCount": 0,
+        "svgUseCount": 9
+      }
+    }
+  ]
+}
