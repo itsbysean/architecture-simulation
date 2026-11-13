@@ -26,8 +26,10 @@ export class ReplayView {
   private readonly eventRows = element('tbody');
   private data: VisualizationData | undefined;
   private edgeOwner = '';
+  private selectedEdge = '';
+  inspectEdge(id: string): void { this.selectedEdge = id; if ([...this.edgeSelect.options].some(option => option.value === id)) this.edgeSelect.value = id; this.renderEdge(); }
   private currentState: ReplayState | undefined;
-  constructor() {
+  constructor(private readonly selected?: (id: string) => boolean) {
     this.summary.append(element('h3', 'Exact aggregate counters'), this.asOf, this.roots, this.copies, this.edges, this.coverage);
     const label = element('label', 'Sampled root to inspect'); label.htmlFor = 'replay-root'; this.rootSelect.id = label.htmlFor;
     const table = element('table'); table.append(element('caption', 'Retained observations — whole run, including events after the replay cursor'));
@@ -37,14 +39,14 @@ export class ReplayView {
     const details = element('details'); details.append(element('summary', 'Sampled request/message events'), label, this.rootSelect, this.rootCoverage, scroll);
     const edgeLabel = element('label', 'Connected edge counters'); edgeLabel.htmlFor = 'replay-edge'; this.edgeSelect.id = edgeLabel.htmlFor;
     this.inspector.append(element('h3', 'Replay details'), this.component, this.edgeDetail, edgeLabel, this.edgeSelect, this.edgeCounts, details);
-    this.edgeSelect.addEventListener('change', () => this.renderEdge(), { signal: this.interactions.signal });
+    this.edgeSelect.addEventListener('change', () => { const id = this.edgeSelect.value; if (this.selected && !this.selected(id)) this.edgeSelect.value = this.selectedEdge; else this.selectedEdge = id; this.renderEdge(); }, { signal: this.interactions.signal });
     this.rootSelect.addEventListener('change', () => this.renderEvents(), { signal: this.interactions.signal }); this.clear();
   }
   dispose(): void { this.interactions.abort(); this.clear(); }
   clear(): void {
     this.data = undefined; this.summary.hidden = true; this.inspector.hidden = true;
     this.rootSelect.replaceChildren(); this.eventRows.replaceChildren();
-    this.edgeSelect.replaceChildren(); this.edgeOwner = ''; this.currentState = undefined;
+    this.edgeSelect.replaceChildren(); this.edgeOwner = ''; this.selectedEdge = ''; this.currentState = undefined;
     for (const key of ['basis', 'asOfUs', 'ordinal']) delete this.summary.dataset[key];
     for (const node of [this.asOf, this.roots, this.copies, this.edges, this.coverage, this.component, this.edgeDetail, this.edgeCounts, this.rootCoverage]) set(node, '');
   }
@@ -65,6 +67,8 @@ export class ReplayView {
       this.edgeOwner = selected; this.edgeSelect.replaceChildren();
       for (const edge of connectedEdges) { const option = element('option', edge); option.value = edge; this.edgeSelect.append(option); }
       this.edgeSelect.disabled = connectedEdges.length === 0;
+      if (connectedEdges.includes(this.selectedEdge)) this.edgeSelect.value = this.selectedEdge;
+      else this.selectedEdge = this.edgeSelect.value;
     }
     this.renderEdge();
     this.summary.dataset['basis'] = state.basis;

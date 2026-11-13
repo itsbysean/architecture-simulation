@@ -2,164 +2,410 @@ import type { Architecture, SimulationSnapshot, Step } from '@psim/contract';
 import { svg } from './dom';
 import { SvgParticleRenderer } from './particle-renderer';
 import type { ParticleStatus } from './particle-renderer';
-import type { FlowEdge, FlowPoint } from './flow-timeline';
+import type { FlowPoint } from './flow-timeline';
 import { eventLabel } from './replay-state';
+import { componentIcon } from './icons';
+import { nodePresentation, componentCapacity, occupancyRatio, nodeNameLines } from './node-presentation';
+import { boundsOf, connectionGeometry, fitScale, NODE_WIDTH, NODE_HEIGHT } from './graph-geometry';
+import type { Bounds, EdgeGeometry } from './graph-geometry';
 import type { ReplayState } from './replay-state';
-
 export const kindLabels = {
-  'http-service': 'HTTP Service', 'message-consumer': 'Message Consumer', processor: 'Processor', db: 'DB', nosql: 'NoSQL', cache: 'Cache', queue: 'Queue',
-  'event-stream': 'Event Stream', pubsub: 'Pub/Sub', 'object-storage': 'Object Storage', 'external-service': 'External Service', 'load-balancer': 'Load Balancer'
+    'http-service': 'HTTP Service', 'message-consumer': 'Message Consumer', processor: 'Processor', db: 'DB', nosql: 'NoSQL', cache: 'Cache', queue: 'Queue',
+    'event-stream': 'Event Stream', pubsub: 'Pub/Sub', 'object-storage': 'Object Storage', 'external-service': 'External Service', 'load-balancer': 'Load Balancer'
 } as const;
-export interface Connection { id: string; visualizationId: string; from: string; to: string; async: boolean; label: string; flowId: string | null }
+export interface Connection {
+    id: string;
+    visualizationId: string;
+    from: string;
+    to: string;
+    async: boolean;
+    label: string;
+    flowId: string | null;
+}
 export function connections(model: Architecture): Connection[] {
-  const edges: Connection[] = [];
-  const steps = (items: Step[], from: string, flowId: string, miss = false): void => {
-    for (const step of items) {
-      edges.push({ id: step.id, visualizationId: `step:${flowId}:${step.id}`, from, to: step.targetId, async: false, label: `${miss ? 'miss: ' : ''}${step.kind === 'publish' ? 'publish ack' : step.kind}`, flowId });
-      if (step.kind === 'cache') steps(step.missSteps, from, flowId, true);
-    }
-  };
-  for (const flow of model.flows) steps(flow.steps, flow.entryComponentId, flow.id);
-  for (const subscription of model.subscriptions) edges.push({ id: subscription.id, visualizationId: `subscription:${subscription.id}`, from: subscription.brokerId, to: subscription.consumerId, async: true, label: 'delivery', flowId: null });
-  for (const component of model.components) if (component.kind === 'load-balancer') component.config.targetFlowIds.forEach((target, index) => edges.push({ id: `${component.id}_${index}`, visualizationId: `route:${component.id}:${target}`, from: component.id, to: model.flows.find(flow => flow.id === target)!.entryComponentId, async: false, label: 'route', flowId: null }));
-  return edges.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
-}
-
-/** One cubic defines both the visible SVG edge and its particle positions. */
-export function connectionGeometry(edge: Connection, from: FlowPoint, to: FlowPoint): FlowEdge & { d: string } {
-  const x1 = from.x + 190; const y1 = from.y + 38; const x2 = to.x; const y2 = to.y + 38;
-  return { id: edge.visualizationId, from: edge.from, to: edge.to, async: edge.async, d: `M${x1},${y1} C${x1 + 30},${y1} ${x2 - 30},${y2} ${x2},${y2}`,
-    pointAt: progress => {
-      const t = Math.max(0, Math.min(1, progress)); const u = 1 - t;
-      return { x: u * u * u * x1 + 3 * u * u * t * (x1 + 30) + 3 * u * t * t * (x2 - 30) + t * t * t * x2, y: u * u * u * y1 + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * y2 };
-    } };
-}
-
-export function layout(model: Architecture): Map<string, { x: number; y: number }> {
-  const ids = model.components.map(component => component.id).sort(); const edges = connections(model);
-  const levels = new Map(ids.map(id => [id, 0])); const incoming = new Map(ids.map(id => [id, 0]));
-  for (const edge of edges) incoming.set(edge.to, incoming.get(edge.to)! + 1);
-  const ready = ids.filter(id => incoming.get(id) === 0);
-  while (ready.length) {
-    ready.sort(); const id = ready.shift()!;
-    for (const edge of edges.filter(edge => edge.from === id)) {
-      levels.set(edge.to, Math.max(levels.get(edge.to)!, levels.get(id)! + 1)); incoming.set(edge.to, incoming.get(edge.to)! - 1);
-      if (incoming.get(edge.to) === 0) ready.push(edge.to);
-    }
-  }
-  const rows = new Map<number, number>(); const positions = new Map<string, { x: number; y: number }>();
-  for (const id of ids) { const level = levels.get(id)!; const row = rows.get(level) ?? 0; positions.set(id, { x: 24 + level * 235, y: 30 + row * 112 }); rows.set(level, row + 1); }
-  for (const position of model.view?.positions ?? []) positions.set(position.componentId, { x: Math.max(-10000, Math.min(10000, position.x)), y: Math.max(-10000, Math.min(10000, position.y)) });
-  return positions;
-}
-
-export class GraphView {
-  private readonly interactions = new AbortController();
-  private disposed = false;
-  readonly node: SVGSVGElement;
-  readonly particles: SvgParticleRenderer;
-  private readonly groups = new Map<string, SVGGElement>();
-  private readonly captions = new Map<string, SVGTextElement>();
-  private readonly observations = new Map<string, SVGTextElement>();
-  private readonly edges: { edge: Connection; path: SVGPathElement }[] = [];
-  private readonly geometry = new Map<string, FlowEdge>();
-  private selected = '';
-  private scale = 1;
-  private readonly width: number;
-  private readonly height: number;
-  constructor(model: Architecture, select: (id: string) => void, flowChanged?: (status: ParticleStatus) => void) {
-    const positions = layout(model); const all = [...positions.values()];
-    const minX = Math.min(0, ...all.map(point => point.x)); const minY = Math.min(0, ...all.map(point => point.y));
-    this.width = Math.max(600, ...all.map(point => point.x - minX + 220)); this.height = Math.max(300, ...all.map(point => point.y - minY + 112));
-    this.node = svg('svg', { class: 'architecture-graph', role: 'group', 'aria-label': 'Architecture components; Tab selects a node, Enter or Space inspects it', viewBox: `${minX} ${minY} ${this.width} ${this.height}`, width: this.width, height: this.height });
-    this.node.append(svg('title', {}, 'Architecture diagram'));
-    const defs = svg('defs'); const marker = svg('marker', { id: 'psim-arrow', markerWidth: 8, markerHeight: 8, refX: 7, refY: 4, orient: 'auto' }); marker.append(svg('path', { d: 'M0 0 L8 4 L0 8 Z', fill: 'currentColor' })); defs.append(marker); this.node.append(defs);
-    for (const edge of connections(model)) {
-      const from = positions.get(edge.from)!; const to = positions.get(edge.to)!;
-      const geometry = connectionGeometry(edge, from, to); this.geometry.set(edge.visualizationId, geometry);
-      const path = svg('path', { d: geometry.d, class: edge.async ? 'edge edge-async' : 'edge', 'marker-end': 'url(#psim-arrow)', 'data-visualization-id': edge.visualizationId });
-      path.append(svg('title', {}, `${edge.from} → ${edge.to}: ${edge.label}`)); this.node.append(path); this.edges.push({ edge, path });
-    }
-    const components = [...model.components].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
-    components.forEach((component, index) => {
-      const point = positions.get(component.id)!;
-      const uid = `psim-node-${component.id}`;
-      const group = svg('g', { transform: `translate(${point.x},${point.y})`, class: 'graph-node', role: 'button', tabindex: index === 0 ? 0 : -1, 'aria-labelledby': `${uid}-kind ${uid}-name`, 'aria-describedby': `${uid}-title ${uid}-metrics`, 'data-component-id': component.id, 'aria-pressed': 'false' });
-      group.append(svg('rect', { width: 190, height: 78, rx: 7 }));
-      group.append(svg('text', { id: `${uid}-kind`, x: 12, y: 21, class: 'node-kind' }, `${kindLabels[component.kind]} `));
-      const label = [...component.label].length > 23 ? [...component.label].slice(0, 22).join('') + '…' : component.label;
-      const clipId = `psim-label-${component.id}`; const clip = svg('clipPath', { id: clipId }); clip.append(svg('rect', { x: 12, y: 26, width: 166, height: 23 })); defs.append(clip);
-      group.append(svg('text', { id: `${uid}-name`, x: 12, y: 42, class: 'node-label', 'clip-path': `url(#${clipId})` }, label));
-      defs.append(svg('desc', { id: `${uid}-title` }, component.label));
-      const caption = svg('text', { id: `${uid}-metrics`, x: point.x + 12, y: point.y + 62, class: 'node-metrics' }, 'active 0 · waiting 0'); this.captions.set(component.id, caption);
-      const observation = svg('text', { x: point.x + 5, y: point.y + 94, class: 'node-observation', 'aria-hidden': 'true' }); this.observations.set(component.id, observation);
-      const activate = (): void => { this.select(component.id); select(component.id); };
-      group.addEventListener('click', activate, { signal: this.interactions.signal });
-      group.addEventListener('keydown', event => {
-        if (event.key === 'Enter') activate();
-        if (event.key === ' ') event.preventDefault();
-        if (['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown'].includes(event.key)) {
-          event.preventDefault(); const direction = event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 1;
-          const target = components[(index + direction + components.length) % components.length]!;
-          this.select(target.id); this.groups.get(target.id)?.focus(); select(target.id);
+    const edges: Connection[] = [];
+    const steps = (items: Step[], from: string, flowId: string, miss = false): void => {
+        for (const step of items) {
+            edges.push({ id: step.id, visualizationId: `step:${flowId}:${step.id}`, from, to: step.targetId, async: false, label: `${miss ? 'miss: ' : ''}${step.kind === 'publish' ? 'publish ack' : step.kind}`, flowId });
+            if (step.kind === 'cache')
+                steps(step.missSteps, from, flowId, true);
         }
-      }, { signal: this.interactions.signal });
-      group.addEventListener('keyup', event => { if (event.key === ' ') { event.preventDefault(); activate(); } }, { signal: this.interactions.signal });
-      this.node.append(group, caption, observation); this.groups.set(component.id, group);
-    });
-    const layer = svg('g', { class: 'flow-particles', 'aria-hidden': 'true', 'pointer-events': 'none' }); this.node.append(layer);
-    this.particles = new SvgParticleRenderer(layer, id => this.geometry.get(id), flowChanged);
-  }
-  select(id: string): void {
-    if (this.disposed) return;
-    this.selected = id;
-    for (const [key, group] of this.groups) { group.setAttribute('aria-pressed', String(key === id)); group.setAttribute('tabindex', key === id ? '0' : '-1'); }
-  }
-  displayFlow(id: string): void { if (!this.disposed) for (const item of this.edges) item.path.classList.toggle('edge-selected', item.edge.flowId === id); }
-  snapshot(snapshot: SimulationSnapshot): void { if (!this.disposed) for (const component of snapshot.components) { const text = this.captions.get(component.componentId); if (text) text.textContent = `active ${component.active} · waiting ${component.queued}`; } }
-  replay(state: ReplayState): void {
-    if (this.disposed) return;
-    const counters = state.aggregate?.counters;
-    const components = new Map(counters?.components.map(item => [item.componentId, item]));
-    const brokers = new Map(counters?.brokers.map(item => [item.componentId, item]));
-    for (const [id, caption] of this.captions) {
-      const component = components.get(id); const broker = brokers.get(id);
-      const text = broker ? `queued ${broker.queuedCopies} · in flight ${broker.inFlightCopies}` : component ? `active ${component.active} · waiting ${component.queued}` : 'saved details unavailable';
-      if (caption.textContent !== text) caption.textContent = text;
-      const event = state.observed.get(id); const label = event ? eventLabel(event) : '';
-      const observed = this.observations.get(id)!; const clipped = [...label].slice(0, 29).join('');
-      if (observed.textContent !== clipped) observed.textContent = clipped;
-      const group = this.groups.get(id)!; group.setAttribute('data-observed', label);
-      group.classList.toggle('node-failure', Boolean(event && label.startsWith('×')));
-      group.setAttribute('data-processing', component ? String(component.processing) : 'unavailable');
-      group.setAttribute('data-blocked', component ? String(component.active - component.processing) : 'unavailable');
-      group.setAttribute('data-waiting', component ? String(component.queued) : 'unavailable');
+    };
+    for (const flow of model.flows)
+        steps(flow.steps, flow.entryComponentId, flow.id);
+    for (const subscription of model.subscriptions)
+        edges.push({ id: subscription.id, visualizationId: `subscription:${subscription.id}`, from: subscription.brokerId, to: subscription.consumerId, async: true, label: 'delivery', flowId: null });
+    for (const component of model.components)
+        if (component.kind === 'load-balancer')
+            component.config.targetFlowIds.forEach((target, index) => edges.push({ id: `${component.id}_${index}`, visualizationId: `route:${component.id}:${target}`, from: component.id, to: model.flows.find(flow => flow.id === target)!.entryComponentId, async: false, label: 'route', flowId: null }));
+    return edges.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+}
+export { connectionGeometry } from './graph-geometry';
+export function layout(model: Architecture): Map<string, {
+    x: number;
+    y: number;
+}> {
+    const ids = model.components.map(component => component.id).sort();
+    const edges = connections(model);
+    const levels = new Map(ids.map(id => [id, 0]));
+    const incoming = new Map(ids.map(id => [id, 0]));
+    for (const edge of edges)
+        incoming.set(edge.to, incoming.get(edge.to)! + 1);
+    const ready = ids.filter(id => incoming.get(id) === 0);
+    while (ready.length) {
+        ready.sort();
+        const id = ready.shift()!;
+        for (const edge of edges.filter(edge => edge.from === id)) {
+            levels.set(edge.to, Math.max(levels.get(edge.to)!, levels.get(id)! + 1));
+            incoming.set(edge.to, incoming.get(edge.to)! - 1);
+            if (incoming.get(edge.to) === 0)
+                ready.push(edge.to);
+        }
     }
-    const counts = new Map(counters?.edges.map(item => [item.edgeId, item]));
-    const observations = new Map<string, string>();
-    for (const event of state.cursor?.observations ?? []) {
-      const id = 'edgeId' in event ? event.edgeId : event.type === 'message' ? `subscription:${event.subscriptionId}` : undefined;
-      if (id) observations.set(id, eventLabel(event));
+    const rows = new Map<number, number>();
+    const positions = new Map<string, {
+        x: number;
+        y: number;
+    }>();
+    for (const id of ids) {
+        const level = levels.get(id)!;
+        const row = rows.get(level) ?? 0;
+        positions.set(id, { x: 32 + level * 304, y: 32 + row * 184 });
+        rows.set(level, row + 1);
     }
-    for (const item of this.edges) {
-      const count = counts.get(item.edge.visualizationId); const label = observations.get(item.edge.visualizationId);
-      item.path.classList.toggle('edge-observed', Boolean(label)); item.path.classList.toggle('edge-failed', Boolean(count?.failed));
-      item.path.setAttribute('data-observed', label ?? '');
-      item.path.querySelector('title')!.textContent = `${item.edge.from} → ${item.edge.to}: ${item.edge.label}. ${count ? `Saved counts${state.edgeCountersComplete ? '' : ' (partial updates)'}: entered ${count.entered}, success ${count.completed}, failure ${count.failed} (including ${count.rejected} rejections).` : 'No saved per-edge counts.'}${label ? ` Observed cue: ${label}.` : ''}`;
+    for (const position of model.view?.positions ?? [])
+        positions.set(position.componentId, { x: Math.max(-10000, Math.min(10000, position.x)), y: Math.max(-10000, Math.min(10000, position.y)) });
+    return positions;
+}
+interface Card {
+    group: SVGGElement;
+    label: SVGTextElement;
+    value: SVGTextElement;
+    bar: SVGRectElement;
+    state: SVGTextElement;
+    secondary: SVGTextElement;
+    description: SVGDescElement;
+}
+const text = (node: Element, value: string): void => { if (node.textContent !== value)
+    node.textContent = value; };
+const attribute = (node: Element, key: string, value: string): void => { if (node.getAttribute(key) !== value)
+    node.setAttribute(key, value); };
+const clipped = (value: string, count: number): string => [...value].length > count ? [...value].slice(0, count - 1).join('') + '…' : value;
+let graphId = 0;
+export class GraphView {
+    private readonly interactions = new AbortController();
+    private disposed = false;
+    readonly node: SVGSVGElement;
+    readonly particles: SvgParticleRenderer;
+    private readonly cards = new Map<string, Card>();
+    private readonly edges: {
+        edge: Connection;
+        path: SVGPathElement;
+        hit: SVGPathElement;
+        outcome: SVGTextElement;
+    }[] = [];
+    private readonly geometry = new Map<string, EdgeGeometry>();
+    private readonly positions: Map<string, FlowPoint>;
+    private selected = '';
+    private selectedEdge = '';
+    private scale = 1;
+    private readonly bounds: Bounds;
+    private viewport: HTMLElement | undefined;
+    private cameraChanged: ((scale: number) => void) | undefined;
+    private drag: {
+        pointer: number;
+        x: number;
+        y: number;
+        left: number;
+        top: number;
+    } | undefined;
+    readonly overlaps: boolean;
+    constructor(private readonly model: Architecture, select: (id: string) => void, flowChanged?: (status: ParticleStatus) => void, private readonly edgeSelected?: (id: string, from: string) => void) {
+        const positions = this.positions = layout(model);
+        const all = [...positions.values()];
+        const items = connections(model);
+        for (const edge of items) {
+            const parallel = items.filter(other => other.from === edge.from && other.to === edge.to).sort((a, b) => a.visualizationId < b.visualizationId ? -1 : 1);
+            this.geometry.set(edge.visualizationId, connectionGeometry(edge, positions.get(edge.from)!, positions.get(edge.to)!, { positions, index: parallel.indexOf(edge), count: parallel.length }));
+        }
+        this.bounds = boundsOf([...all.flatMap(p => [p, { x: p.x + NODE_WIDTH, y: p.y + NODE_HEIGHT }]), ...[...this.geometry.values()].flatMap(g => [{ x: g.bounds.x, y: g.bounds.y }, { x: g.bounds.x + g.bounds.width, y: g.bounds.y + g.bounds.height }])], 24);
+        this.overlaps = all.some((p, i) => all.some((q, j) => j > i && Math.abs(p.x - q.x) < NODE_WIDTH && Math.abs(p.y - q.y) < NODE_HEIGHT));
+        const uid = `psim-graph-${++graphId}`;
+        this.node = svg('svg', { class: 'architecture-graph', role: 'group', 'aria-label': 'Architecture components; Tab selects a node, Enter or Space inspects it', viewBox: `${this.bounds.x} ${this.bounds.y} ${this.bounds.width} ${this.bounds.height}`, width: this.bounds.width, height: this.bounds.height });
+        this.node.append(svg('title', {}, 'Architecture diagram'), svg('desc', {}, this.overlaps ? 'Supplied positions overlap larger cards. Use Explorer and Inspector for full details; positions are preserved.' : 'Use Canvas tools to pan, zoom or fit. Alt+wheel zooms; ordinary wheel scrolls.'));
+        this.node.dataset['overlaps'] = String(this.overlaps);
+        const defs = svg('defs');
+        const marker = svg('marker', { id: `${uid}-arrow`, markerWidth: 8, markerHeight: 8, refX: 12, refY: 4, orient: 'auto', markerUnits: 'userSpaceOnUse' });
+        marker.append(svg('path', { d: 'M0 0 L8 4 L0 8 Z', fill: 'context-stroke' }));
+        defs.append(marker);
+        this.node.append(defs);
+        const ports = svg('g', { class: 'connection-ports', 'aria-hidden': 'true', 'pointer-events': 'none' });
+        for (const [edgeIndex, edge] of items.entries()) {
+            const geometry = this.geometry.get(edge.visualizationId)!;
+            const path = svg('path', { d: geometry.d, class: edge.async ? 'edge edge-async' : 'edge', 'marker-end': `url(#${uid}-arrow)`, 'data-visualization-id': edge.visualizationId });
+            const label = `${edge.from} → ${edge.to}: ${edge.label}`;
+            path.append(svg('title', {}, label));
+            const hit = svg('path', { d: geometry.d, class: 'edge-hit', role: 'button', tabindex: edgeIndex === 0 ? 0 : -1, 'aria-label': label, 'aria-pressed': 'false', 'data-edge-id': edge.visualizationId });
+            const activate = (): void => { if (!this.disposed)
+                edgeSelected?.(edge.visualizationId, edge.from); };
+            hit.addEventListener('click', activate, { signal: this.interactions.signal });
+            hit.addEventListener('focus', () => path.classList.add('edge-focused'), { signal: this.interactions.signal });
+            hit.addEventListener('blur', () => path.classList.remove('edge-focused'), { signal: this.interactions.signal });
+            hit.addEventListener('keydown', e => {
+                if (e.key === 'Enter')
+                    activate();
+                if (e.key === ' ')
+                    e.preventDefault();
+                if (['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown', 'Home', 'End'].includes(e.key)) {
+                    e.preventDefault();
+                    const direction = e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 1;
+                    const index = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : (edgeIndex + direction + items.length) % items.length;
+                    const next = this.edges[index]!;
+                    edgeSelected?.(next.edge.visualizationId, next.edge.from);
+                    next.hit.focus();
+                }
+            }, { signal: this.interactions.signal });
+            hit.addEventListener('keyup', e => { if (e.key === ' ') {
+                e.preventDefault();
+                activate();
+            } }, { signal: this.interactions.signal });
+            const middle = geometry.pointAt(.5);
+            const outcome = svg('text', { x: middle.x, y: middle.y - 10, class: 'edge-outcome', 'text-anchor': 'middle', 'pointer-events': 'none' });
+            this.node.append(path, hit, outcome);
+            this.edges.push({ edge, path, hit, outcome });
+            for (const p of [geometry.start, geometry.end])
+                ports.append(svg('circle', { cx: p.x, cy: p.y, r: 4, class: 'connection-port' }));
+        }
+        const components = [...model.components].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+        components.forEach((component, index) => {
+            const p = positions.get(component.id)!;
+            const projection = nodePresentation(component, model);
+            const id = `${uid}-${component.id}`;
+            const shell = svg('g', { transform: `translate(${p.x},${p.y})`, class: `graph-card kind-${component.kind}`, 'data-card-id': component.id });
+            const group = svg('g', { class: 'graph-node', role: 'button', tabindex: index === 0 ? 0 : -1, 'aria-label': `${projection.kind}: ${component.label} (${kindLabels[component.kind]})`, 'aria-describedby': `${id}-description`, 'aria-pressed': 'false', 'data-component-id': component.id });
+            group.append(svg('rect', { class: 'node-surface', width: NODE_WIDTH, height: NODE_HEIGHT, rx: 12 }), svg('rect', { class: 'node-icon-tile', x: 16, y: 16, width: 32, height: 32, rx: 8 }));
+            const icon = componentIcon(component.kind);
+            icon.setAttribute('x', '20');
+            icon.setAttribute('y', '20');
+            icon.setAttribute('width', '24');
+            icon.setAttribute('height', '24');
+            group.append(icon);
+            const kind = svg('text', { x: 60, y: 27, class: 'node-kind' }, projection.kind + ' ');
+            const name = svg('text', { x: 60, y: 47, class: 'node-label', 'aria-hidden': 'true' });
+            nodeNameLines(component.label).forEach((line, index) => name.append(svg('tspan', { x: 60, y: 47 + index * 17 }, line)));
+            const clip = svg('clipPath', { id: `${id}-clip` });
+            clip.append(svg('rect', { x: 60, y: 12, width: 140, height: 58 }));
+            defs.append(clip);
+            name.setAttribute('clip-path', `url(#${id}-clip)`);
+            kind.setAttribute('clip-path', `url(#${id}-clip)`);
+            const label = svg('text', { x: 16, y: 83, class: 'node-metric-label' }, projection.label);
+            const value = svg('text', { x: 200, y: 83, 'text-anchor': 'end', class: 'node-metric-value' }, projection.value);
+            const bar = svg('rect', { x: 16, y: 93, width: 0, height: 6, rx: 3, class: 'node-fill' });
+            const state = svg('text', { x: 16, y: 115, class: 'node-state' });
+            const secondary = svg('text', { x: 16, y: 131, class: 'node-secondary' });
+            const bodyClip = svg('clipPath', { id: `${id}-body` });
+            bodyClip.append(svg('rect', { x: 15, y: 70, width: 186, height: 64 }));
+            defs.append(bodyClip);
+            const body = svg('g', { class: 'node-body', 'pointer-events': 'none', 'clip-path': `url(#${id}-body)` });
+            body.append(label, value, svg('rect', { x: 16, y: 93, width: 184, height: 6, rx: 3, class: 'node-track' }), bar, state, secondary);
+            const description = svg('desc', { id: `${id}-description` });
+            group.append(kind, name, svg('path', { d: 'M194 11l3 3 5-6', class: 'node-selection', 'aria-hidden': 'true' }));
+            defs.append(description);
+            shell.append(svg('title', {}, component.label));
+            this.cards.set(component.id, { group, label, value, bar, state, secondary, description });
+            const activate = (): void => { if (!this.disposed)
+                select(component.id); };
+            group.addEventListener('click', activate, { signal: this.interactions.signal });
+            group.addEventListener('keydown', event => {
+                if (event.key === 'Enter')
+                    activate();
+                if (event.key === ' ')
+                    event.preventDefault();
+                if (['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown'].includes(event.key)) {
+                    event.preventDefault();
+                    const direction = event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 1;
+                    const target = components[(index + direction + components.length) % components.length]!;
+                    select(target.id);
+                    this.reveal(this.selected);
+                    this.cards.get(this.selected)?.group.focus({ preventScroll: true });
+                }
+            }, { signal: this.interactions.signal });
+            group.addEventListener('keyup', event => { if (event.key === ' ') {
+                event.preventDefault();
+                activate();
+            } }, { signal: this.interactions.signal });
+            shell.append(group, body);
+            this.node.append(shell);
+        });
+        this.node.append(ports);
+        const layer = svg('g', { class: 'flow-particles', 'aria-hidden': 'true', 'pointer-events': 'none' });
+        this.node.append(layer);
+        this.particles = new SvgParticleRenderer(layer, id => this.geometry.get(id), flowChanged);
+        this.paintCards();
     }
-  }
-  clearReplay(): void {
-    for (const caption of this.captions.values()) caption.textContent = 'no replay frame';
-    for (const text of this.observations.values()) text.textContent = '';
-    for (const group of this.groups.values()) { group.classList.remove('node-failure'); for (const name of ['data-observed', 'data-processing', 'data-blocked', 'data-waiting']) group.removeAttribute(name); }
-    for (const item of this.edges) { item.path.classList.remove('edge-observed', 'edge-failed'); item.path.removeAttribute('data-observed'); item.path.querySelector('title')!.textContent = `${item.edge.from} → ${item.edge.to}: ${item.edge.label}`; }
-  }
-  zoom(factor: number): void { if (!this.disposed) { this.scale = Math.max(0.25, Math.min(2, this.scale * factor)); this.node.setAttribute('width', String(this.width * this.scale)); this.node.setAttribute('height', String(this.height * this.scale)); } }
-  get selectedId(): string { return this.selected; }
-  connectedEdges(id: string): string[] { return this.disposed ? [] : this.edges.filter(item => item.edge.from === id || item.edge.to === id).map(item => item.edge.visualizationId); }
-  dispose(): void {
-    if (this.disposed) return;
-    this.disposed = true; this.interactions.abort(); this.particles.dispose(); this.clearReplay(); this.geometry.clear();
-    for (const group of this.groups.values()) { group.setAttribute('tabindex', '-1'); group.setAttribute('aria-disabled', 'true'); }
-  }
+    private paintCards(state?: ReplayState): void {
+        for (const component of this.model.components) {
+            const card = this.cards.get(component.id)!;
+            const p = nodePresentation(component, this.model, state);
+            text(card.label, p.label);
+            text(card.value, p.value);
+            text(card.state, p.state);
+            text(card.secondary, clipped(p.secondary, 30));
+            text(card.description, p.description);
+            attribute(card.bar, 'width', String(p.ratio === undefined ? 0 : 184 * p.ratio));
+            attribute(card.group, 'data-state', p.tone);
+            attribute(card.group, 'data-as-of-us', state?.aggregate ? String(state.aggregate.timeUs) : 'unavailable');
+            const counters = state?.aggregate?.counters.components.find(c => c.componentId === component.id);
+            for (const [name, value] of Object.entries({ processing: counters?.processing, blocked: counters ? counters.active - counters.processing : undefined, waiting: counters?.queued }))
+                attribute(card.group, `data-${name}`, value === undefined ? 'unavailable' : String(value));
+            const observed = state?.observed.get(component.id);
+            attribute(card.group, 'data-observed', observed ? eventLabel(observed) : '');
+            card.group.classList.toggle('capacity-unavailable', p.ratio === undefined);
+        }
+    }
+    select(id: string): void {
+        if (this.disposed)
+            return;
+        this.selected = id;
+        for (const [key, card] of this.cards) {
+            attribute(card.group, 'aria-pressed', String(key === id));
+            attribute(card.group, 'tabindex', key === id ? '0' : '-1');
+        }
+        this.selectEdge('');
+    }
+    selectEdge(id: string): void { if (this.disposed)
+        return; this.selectedEdge = id; for (const item of this.edges) {
+        item.path.classList.toggle('edge-selected', item.edge.visualizationId === id);
+        attribute(item.hit, 'aria-pressed', String(item.edge.visualizationId === id));
+        attribute(item.hit, 'tabindex', item.edge.visualizationId === id || !id && item === this.edges[0] ? '0' : '-1');
+    } }
+    displayFlow(id: string): void { if (!this.disposed)
+        for (const item of this.edges)
+            item.path.classList.toggle('edge-flow', item.edge.flowId === id); }
+    snapshot(snapshot: SimulationSnapshot): void {
+        if (this.disposed || this.particles.status.timeline)
+            return;
+        // Live snapshots have exact held slots/waiting, but no local-processing or
+        // per-broker copy table. Do not manufacture those missing fields.
+        for (const c of snapshot.components) {
+            const card = this.cards.get(c.componentId)!;
+            const component = this.model.components.find(item => item.id === c.componentId)!;
+            if (['queue', 'event-stream', 'pubsub'].includes(component.kind))
+                continue;
+            const capacity = componentCapacity(component, this.model), ratio = occupancyRatio(c.active, capacity);
+            text(card.value, `${c.active}${capacity && capacity > 0 ? ' / ' + capacity : ''}`);
+            text(card.state, c.active ? '◉ Occupied' : '○ Idle');
+            text(card.secondary, `Waiting ${c.queued} · local/blocked —`);
+            attribute(card.bar, 'width', String(ratio === undefined ? 0 : 184 * ratio));
+            card.group.classList.toggle('capacity-unavailable', ratio === undefined);
+            attribute(card.group, 'data-state', 'neutral');
+            attribute(card.group, 'data-as-of-us', String(snapshot.atUs));
+            text(card.description, `Live snapshot ${(snapshot.atUs / 1000).toFixed(3)} ms. Held slots ${c.active}; waiting ${c.queued}. Local processing and child-blocked split unavailable. Not CPU utilization.`);
+        }
+    }
+    replay(state: ReplayState): void {
+        if (this.disposed)
+            return;
+        this.paintCards(state);
+        const counts = new Map(state.aggregate?.counters.edges.map(c => [c.edgeId, c]));
+        for (const item of this.edges) {
+            const c = counts.get(item.edge.visualizationId);
+            text(item.path.querySelector('title')!, `${item.edge.from} → ${item.edge.to}: ${item.edge.label}. ${c ? `Saved counts${state.edgeCountersComplete ? '' : ' (partial updates)'}: entered ${c.entered}, success ${c.completed}, failure ${c.failed} (including ${c.rejected} rejections).` : 'No saved per-edge counts.'}`);
+            attribute(item.path, 'data-cumulative-failed', c ? String(c.failed) : 'unavailable');
+            text(item.outcome, c?.failed ? `× ${c.failed} total` : '');
+        }
+    }
+    clearReplay(): void { this.paintCards(); for (const card of this.cards.values())
+        for (const name of ['data-observed', 'data-processing', 'data-blocked', 'data-waiting'])
+            card.group.removeAttribute(name); for (const item of this.edges) {
+        item.path.removeAttribute('data-cumulative-failed');
+        text(item.outcome, '');
+    } }
+    mount(viewport: HTMLElement, cameraChanged?: (scale: number) => void): void {
+        if (this.disposed || this.viewport)
+            return;
+        this.viewport = viewport;
+        this.cameraChanged = cameraChanged;
+        viewport.addEventListener('pointerdown', event => {
+            if (this.disposed || this.drag || event.button !== 0 || !event.isPrimary || event.target instanceof Element && event.target.closest('.graph-node,.edge-hit'))
+                return;
+            this.drag = { pointer: event.pointerId, x: event.clientX, y: event.clientY, left: viewport.scrollLeft, top: viewport.scrollTop };
+            try {
+                viewport.setPointerCapture(event.pointerId);
+                viewport.dataset['panning'] = 'true';
+                event.preventDefault();
+            }
+            catch {
+                this.endPan();
+            }
+        }, { signal: this.interactions.signal });
+        viewport.addEventListener('pointermove', event => { if (this.drag?.pointer === event.pointerId) {
+            viewport.scrollLeft = this.drag.left + this.drag.x - event.clientX;
+            viewport.scrollTop = this.drag.top + this.drag.y - event.clientY;
+        } }, { signal: this.interactions.signal });
+        for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
+            viewport.addEventListener(type, event => { if (event instanceof PointerEvent && this.drag?.pointer === event.pointerId)
+                this.endPan(); }, { signal: this.interactions.signal });
+        viewport.addEventListener('wheel', event => { if (!event.altKey || event.ctrlKey || event.metaKey)
+            return; event.preventDefault(); this.zoom(Math.exp(-Math.max(-100, Math.min(100, event.deltaY)) * .005), { x: event.clientX, y: event.clientY }); }, { passive: false, signal: this.interactions.signal });
+        viewport.addEventListener('keydown', event => { if (event.key === 'Escape') {
+            this.endPan();
+            this.edgeSelected?.('', '');
+        } }, { signal: this.interactions.signal });
+        this.actualSize();
+    }
+    private endPan(): void { const drag = this.drag; this.drag = undefined; if (this.viewport) {
+        delete this.viewport.dataset['panning'];
+        if (drag && this.viewport.hasPointerCapture(drag.pointer))
+            this.viewport.releasePointerCapture(drag.pointer);
+    } }
+    private setScale(scale: number, anchor?: FlowPoint): void {
+        if (this.disposed)
+            return;
+        const viewport = this.viewport;
+        const old = this.node.getBoundingClientRect();
+        const previous = this.scale;
+        const center = anchor ?? (viewport ? { x: viewport.getBoundingClientRect().left + viewport.clientWidth / 2, y: viewport.getBoundingClientRect().top + viewport.clientHeight / 2 } : { x: old.left, y: old.top });
+        this.scale = scale;
+        this.node.setAttribute('width', String(this.bounds.width * scale));
+        this.node.setAttribute('height', String(this.bounds.height * scale));
+        if (viewport) {
+            const next = this.node.getBoundingClientRect();
+            viewport.scrollLeft += (center.x - old.left) * scale / previous - (center.x - next.left);
+            viewport.scrollTop += (center.y - old.top) * scale / previous - (center.y - next.top);
+        }
+        this.cameraChanged?.(scale);
+    }
+    zoom(factor: number, anchor?: FlowPoint): void { this.setScale(Math.max(.25, Math.min(2, this.scale * factor)), anchor); }
+    actualSize(): void { this.setScale(1); }
+    fit(): void { if (this.disposed)
+        return; this.setScale(this.viewport ? fitScale(this.bounds, this.viewport.clientWidth, this.viewport.clientHeight) : 1); this.viewport?.scrollTo(0, 0); }
+    pan(x: number, y: number): void { if (!this.disposed)
+        this.viewport?.scrollBy({ left: x, top: y, behavior: 'instant' }); }
+    reveal(id: string): void {
+        const viewport = this.viewport;
+        const group = this.cards.get(id)?.group;
+        if (!viewport || !group || this.disposed)
+            return;
+        const rect = group.getBoundingClientRect(), area = viewport.getBoundingClientRect();
+        if (this.scale >= .5 && rect.left >= area.left && rect.right <= area.right && rect.top >= area.top && rect.bottom <= area.bottom)
+            return;
+        if (this.scale < .5)
+            this.actualSize();
+        const next = group.getBoundingClientRect();
+        viewport.scrollLeft += next.left - area.left - (viewport.clientWidth - next.width) / 2;
+        viewport.scrollTop += next.top - area.top - (viewport.clientHeight - next.height) / 2;
+    }
+    get selectedId(): string { return this.selected; }
+    get selectedEdgeId(): string { return this.selectedEdge; }
+    get zoomScale(): number { return this.scale; }
+    connectedEdges(id: string): string[] { return this.disposed ? [] : this.edges.filter(item => item.edge.from === id || item.edge.to === id).map(item => item.edge.visualizationId); }
+    dispose(): void { if (this.disposed)
+        return; this.endPan(); this.disposed = true; this.interactions.abort(); this.particles.dispose(); this.clearReplay(); this.geometry.clear(); this.cameraChanged = undefined; for (const card of this.cards.values()) {
+        card.group.setAttribute('tabindex', '-1');
+        card.group.setAttribute('aria-disabled', 'true');
+    } for (const edge of this.edges) {
+        edge.hit.setAttribute('tabindex', '-1');
+        edge.hit.setAttribute('aria-disabled', 'true');
+    } }
 }

@@ -4,7 +4,7 @@ import { WorkerController } from './controller';
 import { button, download, element } from './dom';
 import { ParameterForm } from './forms';
 import type { Change } from './forms';
-import { GraphView, kindLabels } from './graph';
+import { GraphView, kindLabels, connections } from './graph';
 import { DraftModel, valueAt } from './model';
 import { ResultsView } from './results-view';
 import type { ViewerState, WorkerResponse } from './protocol';
@@ -25,6 +25,7 @@ export class Viewer {
   private readonly explorer = element('ul', undefined, 'component-explorer');
   private readonly approval = element('span', '', 'approval-badge');
   private readonly version = element('span', '', 'toolbar-version');
+  private readonly savedClock = element('span', 'Saved state unavailable', 'saved-clock');
   private readonly virtualClock = element('span', '', 'virtual-clock');
   private readonly playbackBadge = element('span', 'Replay not prepared', 'playback-badge');
   private readonly assumptionsNotes = element('ul');
@@ -36,7 +37,9 @@ export class Viewer {
   private readonly controller: WorkerController;
   private graph!: GraphView;
   private readonly results = new ResultsView();
-  private readonly replay = new ReplayView();
+  private readonly replay = new ReplayView(id => this.selectEdge(id));
+  private readonly zoomLevel = element('span', '100%', 'zoom-level');
+  private readonly edgeSelection = element('p', '', 'edge-selection');
   private result: SimulationResult | undefined;
   private selected: string;
   private workload = 0;
@@ -130,7 +133,7 @@ export class Viewer {
     this.root.replaceChildren();
     if (this.root.tagName !== 'MAIN') this.root.setAttribute('role', 'main');
     const skip = element('a', 'Skip to Architecture', 'skip-link'); skip.href = '#diagram-title';
-    const header = this.workspace.toolbar;
+    const header = this.workspace.toolbar; header.setAttribute('role', 'group'); header.setAttribute('aria-label', 'Simulation toolbar');
     const brand = element('h1', '◇ pSim', 'product-brand');
     this.title.id = 'model-title'; this.title.tabIndex = -1;
     const modelHeading = element('div', undefined, 'model-heading'); modelHeading.append(this.title, this.version);
@@ -187,7 +190,7 @@ export class Viewer {
     this.explorer.addEventListener('click', event => {
       const target = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('button[data-explorer-id]') : null;
       if (!target || !this.explorer.contains(target) || this.disposed) return;
-      this.select(target.dataset['explorerId']!); this.workspace.reveal('inspector');
+      this.select(target.dataset['explorerId']!); this.graph.reveal(this.selected); this.workspace.reveal('inspector');
     }, { signal: this.interactions.signal });
     left.append(navigation, this.parameters, assumptions, components, overview);
 
@@ -198,10 +201,10 @@ export class Viewer {
     const canvasBar = element('div', undefined, 'canvas-bar');
     const tools = element('details', undefined, 'canvas-disclosure'); tools.append(element('summary', 'Canvas tools'));
     const toolBody = element('div', undefined, 'menu-body'); const zoom = element('div', undefined, 'diagram-controls');
-    zoom.append(this.control('Zoom out', () => this.graph.zoom(0.8)), this.control('Zoom in', () => this.graph.zoom(1.25)), this.control('Pan left', () => this.diagram.scrollBy({ left: -200 })), this.control('Pan right', () => this.diagram.scrollBy({ left: 200 })), this.control('Pan up', () => this.diagram.scrollBy({ top: -150 })), this.control('Pan down', () => this.diagram.scrollBy({ top: 150 })));
+    zoom.append(this.control('Zoom out', () => this.graph.zoom(0.8)), this.control('Zoom in', () => this.graph.zoom(1.25)), this.control('Pan left', () => this.graph.pan(-200, 0)), this.control('Pan right', () => this.graph.pan(200, 0)), this.control('Pan up', () => this.graph.pan(0, -150)), this.control('Pan down', () => this.graph.pan(0, 150)));
     const flowLabel = element('label', 'Displayed flow'); this.flowSelect.id = 'flow-select'; flowLabel.htmlFor = this.flowSelect.id;
     this.flowSelect.addEventListener('change', () => this.graph.displayFlow(this.flowSelect.value), { signal: this.interactions.signal });
-    toolBody.append(zoom, flowLabel, this.flowSelect, element('p', 'Solid: synchronous call or publish acknowledgement. Dashed: asynchronous delivery. Select a node with click, Enter, or Space.', 'diagram-legend')); tools.append(toolBody);
+    toolBody.append(zoom, flowLabel, this.flowSelect, element('p', 'Solid: synchronous call or publish acknowledgement. Dashed: asynchronous delivery. Edge × N total: saved cumulative failures. Select a node with click, Enter, or Space.', 'diagram-legend')); tools.append(toolBody);
     const details = element('details', undefined, 'canvas-disclosure'); details.append(element('summary', 'Playback details'));
     const detailBody = element('div', undefined, 'menu-body');
     const help = element('p', 'Run calculates. Play/Replay and Reset playback reuse the prepared data. Final Metrics are ready after calculation; Show results completes only the replay and shows final component state. Fast playback can pass cues between frames. No sampled movement does not mean idle.', 'hint'); help.id = 'playback-help';
@@ -209,14 +212,21 @@ export class Viewer {
     this.playbackState.id = 'playback-state'; this.playbackBadge.setAttribute('role', 'status');
     this.playbackTime.id = 'playback-time'; this.playbackProgress.id = 'playback-progress'; this.playbackProgress.max = 1; this.playbackProgress.value = 0; this.playbackProgress.setAttribute('aria-label', 'Playback progress');
     this.flowNote.id = 'flow-replay';
-    detailBody.append(this.playbackState, this.playbackProgress, this.playbackTime, help, element('p', 'Filled dots: request/publish. Hollow dots: response/ack. Diamonds: async delivery. X: failed return. Movement is stretched for display, not latency. Node counts use the saved aggregate time below. Node symbols are last sampled/staged observations. Metrics remain final calculation values. Stop ends the preview.', 'diagram-legend'), this.flowNote, this.replay.summary); details.append(detailBody);
-    canvasBar.append(this.playbackBadge, this.virtualClock, tools, details);
+    detailBody.append(this.playbackState, this.playbackProgress, this.playbackTime, help, element('p', 'Filled dots: request/publish. Hollow dots: response/ack. Diamonds: async delivery. X: failed return. Movement is stretched for display, not latency. Node counts use the saved aggregate time below. Node cards show exact saved state; cumulative outcomes are labelled separately. Metrics remain final calculation values. Stop ends the preview.', 'diagram-legend'), this.flowNote, this.replay.summary); details.append(detailBody);
+    const camera = element('div', undefined, 'canvas-camera');
+    this.zoomLevel.setAttribute('aria-label', 'Canvas zoom');
+    camera.append(this.control('Fit', () => this.graph.fit()), this.control('−', () => this.graph.zoom(.8)), this.zoomLevel, this.control('+', () => this.graph.zoom(1.25)), this.control('100%', () => this.graph.actualSize()));
+    camera.querySelectorAll('button')[1]!.setAttribute('aria-label', 'Zoom out'); camera.querySelectorAll('button')[2]!.setAttribute('aria-label', 'Zoom in');
+    camera.querySelectorAll('button')[0]!.setAttribute('aria-label', 'Fit to view'); camera.querySelectorAll('button')[3]!.setAttribute('aria-label', 'Actual size 100%');
+    toolBody.append(element('p', 'Drag blank space to pan. Alt+wheel zooms; ordinary wheel scrolls. Ctrl/Meta wheel remains browser zoom.', 'camera-help'));
+    canvasHeading.append(camera);
+    canvasBar.append(this.playbackBadge, this.virtualClock, this.savedClock, tools, details);
     this.diagram.setAttribute('aria-labelledby', diagramTitle.id); this.diagram.tabIndex = 0; this.diagram.setAttribute('role', 'group');
     central.append(canvasHeading, canvasBar, this.diagram);
 
     const componentLabel = element('label', 'Component'); this.componentSelect.id = 'component-select'; componentLabel.htmlFor = this.componentSelect.id;
     this.componentSelect.addEventListener('change', () => this.select(this.componentSelect.value), { signal: this.interactions.signal });
-    this.inspector.append(componentLabel, this.componentSelect, this.inspectorHeading, this.replay.inspector, this.inspectorFormHost, this.inspectorNotes);
+    this.inspector.append(componentLabel, this.componentSelect, this.inspectorHeading, this.edgeSelection, this.replay.inspector, this.inspectorFormHost, this.inspectorNotes);
     this.workspace.body('inspector').append(this.inspector);
     this.workspace.body('results').append(this.results.node);
     this.root.append(skip, this.workspace.node); this.navigate('Overview');
@@ -250,8 +260,9 @@ export class Viewer {
     this.componentSelect.replaceChildren(); for (const component of [...model.components].sort((a, b) => a.id < b.id ? -1 : 1)) { const option = element('option', `${component.label} (${kindLabels[component.kind]})`); option.value = component.id; this.componentSelect.append(option); }
     this.flowSelect.replaceChildren(); const all = element('option', 'All flows'); all.value = ''; this.flowSelect.append(all);
     for (const flow of model.flows) { const option = element('option', flow.id); option.value = flow.id; this.flowSelect.append(option); }
-    this.graph?.dispose(); this.replayIntent = 'ready';
-    this.graph = new GraphView(model, id => this.select(id), status => this.flowUpdate(status)); this.diagram.replaceChildren(this.graph.node); this.graph.select(this.selected);
+    this.graph?.dispose(); this.edgeSelection.textContent = ''; this.replayIntent = 'ready';
+    this.graph = new GraphView(model, id => this.select(id), status => this.flowUpdate(status), (id, from) => { this.selectEdge(id, from); }); this.diagram.replaceChildren(this.graph.node); this.graph.mount(this.diagram, scale => { this.zoomLevel.textContent = `${Math.round(scale * 1000) / 10}%`; }); this.graph.select(this.selected);
+    if (this.graph.overlaps) this.announce('Supplied positions overlap larger cards. Use Explorer and Inspector; positions are preserved.');
     this.graph.particles.setSpeed(Number(this.speedSelect.value) as PlaybackSpeed); this.graph.particles.setMotionOff(this.motionSelect.value === 'off');
     this.sourceNotes.replaceChildren();
     const sources = element('ul');
@@ -303,13 +314,24 @@ export class Viewer {
   }
   private select(id: string): void {
     if (this.disposed) return;
-    if (this.componentForm?.dirty) { this.componentSelect.value = this.selected; this.graph.select(this.selected); this.announce('Apply or discard component changes before selecting another node.'); return; }
-    this.selected = id; this.graph.select(id); this.renderInspector(); this.replay.update(this.graph.particles.status.frame, id, this.graph.connectedEdges(id));
+    if (this.componentForm?.dirty) { this.componentSelect.value = this.selected; this.announce('Apply or discard component changes before selecting another node.'); return; }
+    this.edgeSelection.textContent = ''; this.selected = id; this.graph.select(id); this.renderInspector(); this.replay.update(this.graph.particles.status.frame, id, this.graph.connectedEdges(id));
+  }
+  private selectEdge(id: string, from?: string): boolean {
+    if (this.disposed) return false;
+    if (!id) { this.graph.selectEdge(''); this.edgeSelection.textContent = ''; return true; }
+    if (this.componentForm?.dirty) { this.announce('Apply or discard component changes before selecting an edge.'); return false; }
+    if (from && from !== this.selected) this.select(from);
+    const edge = connections(this.draft.model).find(edge => edge.visualizationId === id);
+    if (!edge) return false;
+    this.graph.selectEdge(id); this.replay.inspectEdge(id);
+    this.edgeSelection.textContent = `${edge.from} → ${edge.to} · ${edge.async ? 'Asynchronous delivery' : 'Synchronous ' + edge.label} · ${edge.visualizationId}. ${edge.async ? 'Message-copy completion is separate from HTTP completion.' : 'Response/ack returns on the same path.'}`;
+    return true;
   }
   private renderInspector(): void {
     if (this.disposed) return;
     const model = this.draft.model; const index = model.components.findIndex(component => component.id === this.selected); const component = model.components[index]!;
-    this.updateExplorer(); this.componentSelect.value = component.id; this.inspectorHeading.textContent = `${component.label} — ${kindLabels[component.kind]}`;
+    this.updateExplorer(); this.componentSelect.value = component.id; this.inspectorHeading.replaceChildren(componentIcon(component.kind), element('span', `${component.label} — ${kindLabels[component.kind]}`)); this.inspectorHeading.className = `inspector-component kind-${component.kind}`;
     const form = new ParameterForm('Component parameters', changes => this.apply(changes), () => { this.renderInspector(); this.dirtyChanged(); }, () => this.dirtyChanged(), path => valueAt(this.draft.original, path));
     for (const [key, value] of Object.entries(component.config)) {
       const path = `/components/${index}/config/${key}`;
@@ -406,9 +428,10 @@ export class Viewer {
     if (this.disposed) return;
     if (status.timeline) {
       this.replay.setData(status.timeline.data);
+      if (this.graph.selectedEdgeId) this.replay.inspectEdge(this.graph.selectedEdgeId);
       const state = this.replay.update(status.frame, this.selected, this.graph.connectedEdges(this.selected));
-      if (state) this.graph.replay(state);
-    } else { this.replay.clear(); this.graph?.clearReplay(); }
+      if (state) { this.graph.replay(state); this.savedClock.textContent = state.aggregate ? `${state.basis === 'final' ? 'Final state' : 'Saved state'} ${(state.aggregate.timeUs / 1000).toFixed(3)} ms` : 'Saved state unavailable'; }
+    } else { this.replay.clear(); this.graph?.clearReplay(); this.savedClock.textContent = 'Saved state unavailable'; }
     const coverage = status.timeline?.coverage;
     const omitted = coverage ? coverage.gappedCues + coverage.capOmissions + coverage.invalidCues : 0;
     const partial = Boolean(coverage && (coverage.sourceOmittedEvents || omitted || coverage.invalidRoots || status.geometryFaults));

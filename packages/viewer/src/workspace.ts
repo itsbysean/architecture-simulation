@@ -49,12 +49,19 @@ export class StudioWorkspace {
   private readonly panes: Record<PanelId, Pane>;
   private readonly drawer = element('dialog', undefined, 'studio-drawer');
   private observer?: ResizeObserver;
+  private measurement: ReturnType<typeof setTimeout> | undefined;
   private disposed = false;
   private compactSidebar = false;
   private layout = workspaceLayout(1280, 720, 60, this.preferences);
   private modalPanel: PanelId | undefined;
   private drag: { id: PanelId; pointerId: number; start: number; size: number } | undefined;
   private readonly resized = (): void => this.measure();
+  // Do not resize observed ancestors during ResizeObserver delivery. One bounded
+  // task coalesces notifications; it is not a second animation clock.
+  private readonly observed = (): void => {
+    if (this.disposed || this.measurement !== undefined) return;
+    this.measurement = setTimeout(() => { this.measurement = undefined; this.measure(); }, 0);
+  };
   readonly sidebarLauncher: HTMLButtonElement;
   readonly inspectorLauncher: HTMLButtonElement;
 
@@ -77,7 +84,7 @@ export class StudioWorkspace {
   mount(): void {
     if (this.disposed || this.observer) return;
     if (typeof ResizeObserver === 'function') {
-      this.observer = new ResizeObserver(this.resized); this.observer.observe(this.node); this.observer.observe(this.toolbar);
+      this.observer = new ResizeObserver(this.observed); this.observer.observe(this.node); this.observer.observe(this.toolbar);
       for (const child of this.canvas.children) if (!child.classList.contains('diagram-scroll')) this.observer.observe(child);
     } else window.addEventListener('resize', this.resized, { signal: this.events.signal });
     this.measure();
@@ -184,11 +191,12 @@ export class StudioWorkspace {
   }
   private paint(): void {
     this.node.dataset['mode'] = this.layout.mode; this.node.dataset['flow'] = String(this.layout.flow);
-    this.node.style.setProperty('--canvas-minimum', `${this.layout.canvasMinimum}px`);
+    const property = (key: string, value: number): void => { const text = `${value}px`; if (this.node.style.getPropertyValue(key) !== text) this.node.style.setProperty(key, text); };
+    property('--canvas-minimum', this.layout.canvasMinimum);
     for (const id of ['sidebar', 'inspector', 'results'] as const) {
       const pane = this.panes[id]; const collapsed = this.layout.collapsed[id]; const modal = this.modalPanel === id;
       const size = this.layout.sizes[id];
-      this.node.style.setProperty(`--${id}-size`, `${size}px`);
+      property(`--${id}-size`, size);
       pane.slot.dataset['collapsed'] = String(collapsed); pane.node.hidden = collapsed && !modal;
       pane.rail.hidden = !collapsed; pane.rail.setAttribute('aria-label', `Expand ${pane.name}`); pane.rail.setAttribute('aria-expanded', String(modal || !collapsed));
       pane.toggle.setAttribute('aria-expanded', String(modal || !collapsed));
@@ -203,7 +211,7 @@ export class StudioWorkspace {
   }
   dispose(): void {
     if (this.disposed) return;
-    this.endDrag(); this.closeDrawer(); this.disposed = true; this.observer?.disconnect(); this.events.abort(); this.drawer.remove();
+    this.endDrag(); this.closeDrawer(); this.disposed = true; this.observer?.disconnect(); clearTimeout(this.measurement); this.measurement = undefined; this.events.abort(); this.drawer.remove();
     this.node.dataset['disposed'] = 'true';
   }
 }

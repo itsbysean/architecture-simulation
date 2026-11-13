@@ -57,8 +57,8 @@ describe('authoritative edge timeline', () => {
   });
   it('uses one cubic definition for SVG d and start/middle/end positions', () => {
     const edge = connections(single())[0]!; const shape = connectionGeometry(edge, { x: 0, y: 0 }, { x: 300, y: 100 });
-    expect(shape.d).toBe('M190,38 C220,38 270,138 300,138');
-    expect(shape.pointAt(0)).toEqual({ x: 190, y: 38 }); expect(shape.pointAt(0.5)).toEqual({ x: 245, y: 88 }); expect(shape.pointAt(1)).toEqual({ x: 300, y: 138 });
+    expect(shape.d).toBe('M216,68 C258,68 258,168 300,168');
+    expect(shape.pointAt(0)).toEqual({ x: 216, y: 68 }); expect(shape.pointAt(0.5)).toEqual({ x: 258, y: 118 }); expect(shape.pointAt(1)).toEqual({ x: 300, y: 168 });
   });
   it('uses the contract flow-qualified key and does not alias another flow', () => {
     const model = single();
@@ -73,8 +73,8 @@ describe('authoritative edge timeline', () => {
 describe('single-loop bounded SVG lifecycle', () => {
   it('paints start/middle, hides completion, and reuses the same sprite for the next transition', () => {
     const { data, clock, layer, renderer } = setup(); renderer.load(data); expect(clock.pending.size).toBe(1);
-    clock.tick(0); const waves = renderer.status.timeline!.waves.filter(w => w.transitions.length); const start = waves[0]!.startMs; clock.tick(start); const first = layer.children[0]!; expect(first.getAttribute('transform')).toBe('translate(214.000,68.000)');
-    clock.tick(start + 60); expect(first.getAttribute('transform')).toBe('translate(236.500,68.000)');
+    clock.tick(0); const waves = renderer.status.timeline!.waves.filter(w => w.transitions.length); const start = waves[0]!.startMs; clock.tick(start); const first = layer.children[0]!; expect(first.getAttribute('transform')).toBe('translate(248.000,100.000)');
+    clock.tick(start + 60); expect(first.getAttribute('transform')).toBe('translate(292.000,100.000)');
     clock.tick(waves[0]!.endMs); expect(first.getAttribute('display')).toBe('none'); expect(renderer.status.active).toBe(0);
     clock.tick(waves[1]!.startMs); expect(layer.children[0]).toBe(first); expect(clock.created).toBe(1); expect(renderer.status.active).toBe(1);
     clock.tick(renderer.status.timeline!.durationMs); expect(renderer.status.state).toBe('completed'); expect(renderer.status.active).toBe(0); expect(clock.pending.size).toBe(0);

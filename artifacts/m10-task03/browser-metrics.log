@@ -1,0 +1,242 @@
+[
+  {
+    "browser": "chromium",
+    "name": "prompt-v1",
+    "pass": true,
+    "readyMs": 105,
+    "cpuP95": 0.5,
+    "intervalP95": 16.700000000000273,
+    "maxInput": 34.099999994039536,
+    "nodes": [
+      841,
+      841
+    ],
+    "cleanup": {
+      "pending": 0,
+      "observers": 0,
+      "particles": 0,
+      "drawer": 0
+    },
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "name": "repository-v1",
+    "pass": true,
+    "readyMs": 73,
+    "cpuP95": 0.5999999940395355,
+    "intervalP95": 16.799999999999955,
+    "maxInput": 33.400000005960464,
+    "nodes": [
+      1006,
+      1006
+    ],
+    "cleanup": {
+      "pending": 0,
+      "observers": 0,
+      "particles": 0,
+      "drawer": 0
+    },
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "name": "repository-v2",
+    "pass": true,
+    "readyMs": 77,
+    "cpuP95": 0.5999999940395355,
+    "intervalP95": 16.700000000000273,
+    "maxInput": 33.80000001192093,
+    "nodes": [
+      1000,
+      1000
+    ],
+    "cleanup": {
+      "pending": 0,
+      "observers": 0,
+      "particles": 0,
+      "drawer": 0
+    },
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "name": "dense",
+    "pass": true,
+    "readyMs": 213,
+    "cpuP95": 3,
+    "intervalP95": 16.700000000000273,
+    "maxInput": 34.29999998211861,
+    "nodes": [
+      12730,
+      12730
+    ],
+    "cleanup": {
+      "pending": 0,
+      "observers": 0,
+      "particles": 0,
+      "drawer": 0
+    },
+    "errors": []
+  },
+  {
+    "browser": "firefox",
+    "name": "prompt-v1",
+    "pass": true,
+    "readyMs": 155,
+    "cpuP95": 1,
+    "intervalP95": 18.659999999999854,
+    "maxInput": 34,
+    "nodes": [
+      841,
+      841
+    ],
+    "cleanup": {
+      "pending": 0,
+      "observers": 0,
+      "particles": 0,
+      "drawer": 0
+    },
+    "errors": []
+  },
+  {
+    "browser": "firefox",
+    "name": "repository-v1",
+    "pass": true,
+    "readyMs": 139,
+    "cpuP95": 1,
+    "intervalP95": 18.659999999999854,
+    "maxInput": 34,
+    "nodes": [
+      1006,
+      1006
+    ],
+    "cleanup": {
+      "pending": 0,
+      "observers": 0,
+      "particles": 0,
+      "drawer": 0
+    },
+    "errors": []
+  },
+  {
+    "browser": "firefox",
+    "name": "repository-v2",
+    "pass": true,
+    "readyMs": 136,
+    "cpuP95": 1,
+    "intervalP95": 18.639999999999873,
+    "maxInput": 34,
+    "nodes": [
+      1000,
+      1000
+    ],
+    "cleanup": {
+      "pending": 0,
+      "observers": 0,
+      "particles": 0,
+      "drawer": 0
+    },
+    "errors": []
+  },
+  {
+    "browser": "firefox",
+    "name": "dense",
+    "pass": true,
+    "readyMs": 307,
+    "cpuP95": 5,
+    "intervalP95": 18.6400000000001,
+    "maxInput": 38,
+    "nodes": [
+      12730,
+      12730
+    ],
+    "cleanup": {
+      "pending": 0,
+      "observers": 0,
+      "particles": 0,
+      "drawer": 0
+    },
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "name": "prompt-v1",
+    "pass": true,
+    "readyMs": 147,
+    "cpuP95": 1,
+    "intervalP95": 19,
+    "maxInput": 35,
+    "nodes": [
+      841,
+      841
+    ],
+    "cleanup": {
+      "pending": 0,
+      "observers": 0,
+      "particles": 0,
+      "drawer": 0
+    },
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "name": "repository-v1",
+    "pass": true,
+    "readyMs": 138,
+    "cpuP95": 1,
+    "intervalP95": 19,
+    "maxInput": 34,
+    "nodes": [
+      1006,
+      1006
+    ],
+    "cleanup": {
+      "pending": 0,
+      "observers": 0,
+      "particles": 0,
+      "drawer": 0
+    },
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "name": "repository-v2",
+    "pass": true,
+    "readyMs": 148,
+    "cpuP95": 1,
+    "intervalP95": 19,
+    "maxInput": 34,
+    "nodes": [
+      1000,
+      1000
+    ],
+    "cleanup": {
+      "pending": 0,
+      "observers": 0,
+      "particles": 0,
+      "drawer": 0
+    },
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "name": "dense",
+    "pass": true,
+    "readyMs": 264,
+    "cpuP95": 4,
+    "intervalP95": 19,
+    "maxInput": 49,
+    "nodes": [
+      12730,
+      12730
+    ],
+    "cleanup": {
+      "pending": 0,
+      "observers": 0,
+      "particles": 0,
+      "drawer": 0
+    },
+    "errors": []
+  }
+]

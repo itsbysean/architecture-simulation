@@ -1,0 +1,1051 @@
+{
+  "stage": "before",
+  "reports": [
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "errors": [],
+      "probe": {
+        "calls": 40,
+        "changes": [
+          {
+            "targets": [
+              {
+                "name": "studio-workspace",
+                "width": 1000,
+                "height": 756
+              },
+              {
+                "name": "app-header",
+                "width": 992,
+                "height": 80
+              },
+              {
+                "name": "canvas-heading",
+                "width": 462,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 462,
+                "height": 64
+              }
+            ],
+            "before": "--canvas-minimum: 436px; --sidebar-size: 208px; --inspector-size: 280px; --results-size: 176px;",
+            "after": "--canvas-minimum: 472px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 163px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "canvas-heading",
+                "width": 854,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 854,
+                "height": 28
+              }
+            ],
+            "before": "--canvas-minimum: 472px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 163px;",
+            "after": "--canvas-minimum: 436px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 176px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "studio-workspace",
+                "width": 366,
+                "height": 832
+              },
+              {
+                "name": "app-header",
+                "width": 366,
+                "height": 196.984375
+              },
+              {
+                "name": "canvas-heading",
+                "width": 220,
+                "height": 40.390625
+              },
+              {
+                "name": "canvas-bar",
+                "width": 220,
+                "height": 114.78125
+              }
+            ],
+            "before": "--canvas-minimum: 436px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 176px;",
+            "after": "--canvas-minimum: 537.171875px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 176px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "canvas-heading",
+                "width": 340,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 340,
+                "height": 53.390625
+              }
+            ],
+            "before": "--canvas-minimum: 537.171875px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 176px;",
+            "after": "--canvas-minimum: 461.390625px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 176px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "studio-workspace",
+                "width": 1256,
+                "height": 758.390625
+              },
+              {
+                "name": "app-header",
+                "width": 1248,
+                "height": 80
+              },
+              {
+                "name": "canvas-heading",
+                "width": 1230,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 1230,
+                "height": 28
+              }
+            ],
+            "before": "--canvas-minimum: 461.390625px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 176px;",
+            "after": "--canvas-minimum: 436px; --sidebar-size: 208px; --inspector-size: 280px; --results-size: 151px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "app-header",
+                "width": 1248,
+                "height": 43
+              },
+              {
+                "name": "canvas-heading",
+                "width": 718,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 718,
+                "height": 28
+              }
+            ],
+            "before": "--canvas-minimum: 436px; --sidebar-size: 208px; --inspector-size: 280px; --results-size: 151px;",
+            "after": "--canvas-minimum: 436px; --sidebar-size: 208px; --inspector-size: 280px; --results-size: 176px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "studio-workspace",
+                "width": 1000,
+                "height": 756
+              },
+              {
+                "name": "app-header",
+                "width": 992,
+                "height": 80
+              },
+              {
+                "name": "canvas-heading",
+                "width": 494,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 494,
+                "height": 28
+              }
+            ],
+            "before": "--canvas-minimum: 436px; --sidebar-size: 192px; --inspector-size: 264px; --results-size: 144px;",
+            "after": "--canvas-minimum: 436px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "studio-workspace",
+                "width": 366,
+                "height": 832
+              },
+              {
+                "name": "app-header",
+                "width": 366,
+                "height": 196.984375
+              },
+              {
+                "name": "canvas-heading",
+                "width": 220,
+                "height": 40.390625
+              },
+              {
+                "name": "canvas-bar",
+                "width": 220,
+                "height": 114.78125
+              }
+            ],
+            "before": "--canvas-minimum: 436px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;",
+            "after": "--canvas-minimum: 537.171875px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "canvas-heading",
+                "width": 340,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 340,
+                "height": 53.390625
+              }
+            ],
+            "before": "--canvas-minimum: 537.171875px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;",
+            "after": "--canvas-minimum: 461.390625px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "studio-workspace",
+                "width": 1256,
+                "height": 729
+              },
+              {
+                "name": "app-header",
+                "width": 1248,
+                "height": 80
+              },
+              {
+                "name": "canvas-heading",
+                "width": 1230,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 1230,
+                "height": 28
+              }
+            ],
+            "before": "--canvas-minimum: 461.390625px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;",
+            "after": "--canvas-minimum: 436px; --sidebar-size: 192px; --inspector-size: 264px; --results-size: 144px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "studio-workspace",
+                "width": 1000,
+                "height": 756
+              },
+              {
+                "name": "app-header",
+                "width": 992,
+                "height": 80
+              },
+              {
+                "name": "canvas-heading",
+                "width": 494,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 494,
+                "height": 28
+              }
+            ],
+            "before": "--canvas-minimum: 436px; --sidebar-size: 192px; --inspector-size: 264px; --results-size: 144px;",
+            "after": "--canvas-minimum: 436px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "studio-workspace",
+                "width": 366,
+                "height": 832
+              },
+              {
+                "name": "app-header",
+                "width": 366,
+                "height": 196.984375
+              },
+              {
+                "name": "canvas-heading",
+                "width": 220,
+                "height": 40.390625
+              },
+              {
+                "name": "canvas-bar",
+                "width": 220,
+                "height": 114.78125
+              }
+            ],
+            "before": "--canvas-minimum: 436px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;",
+            "after": "--canvas-minimum: 537.171875px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "canvas-heading",
+                "width": 340,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 340,
+                "height": 53.390625
+              }
+            ],
+            "before": "--canvas-minimum: 537.171875px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;",
+            "after": "--canvas-minimum: 461.390625px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "studio-workspace",
+                "width": 1256,
+                "height": 729
+              },
+              {
+                "name": "app-header",
+                "width": 1248,
+                "height": 80
+              },
+              {
+                "name": "canvas-heading",
+                "width": 1230,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 1230,
+                "height": 28
+              }
+            ],
+            "before": "--canvas-minimum: 461.390625px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;",
+            "after": "--canvas-minimum: 436px; --sidebar-size: 192px; --inspector-size: 264px; --results-size: 144px;"
+          }
+        ],
+        "errors": [
+          "ResizeObserver loop completed with undelivered notifications.",
+          "ResizeObserver loop completed with undelivered notifications.",
+          "ResizeObserver loop completed with undelivered notifications.",
+          "ResizeObserver loop completed with undelivered notifications.",
+          "ResizeObserver loop completed with undelivered notifications.",
+          "ResizeObserver loop completed with undelivered notifications."
+        ]
+      }
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "errors": [],
+      "probe": {
+        "calls": 42,
+        "changes": [
+          {
+            "targets": [
+              {
+                "name": "studio-workspace",
+                "width": 1000,
+                "height": 756
+              },
+              {
+                "name": "app-header",
+                "width": 992,
+                "height": 80
+              },
+              {
+                "name": "canvas-heading",
+                "width": 462,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 462,
+                "height": 64
+              }
+            ],
+            "before": "--canvas-minimum: 436px; --sidebar-size: 208px; --inspector-size: 280px; --results-size: 176px;",
+            "after": "--canvas-minimum: 472px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 163px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "canvas-heading",
+                "width": 854,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 854,
+                "height": 28
+              }
+            ],
+            "before": "--canvas-minimum: 472px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 163px;",
+            "after": "--canvas-minimum: 436px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 176px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "studio-workspace",
+                "width": 366,
+                "height": 832
+              },
+              {
+                "name": "app-header",
+                "width": 366,
+                "height": 197
+              },
+              {
+                "name": "canvas-heading",
+                "width": 220,
+                "height": 40.399993896484375
+              },
+              {
+                "name": "canvas-bar",
+                "width": 220,
+                "height": 114.80000305175781
+              }
+            ],
+            "before": "--canvas-minimum: 436px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 176px;",
+            "after": "--canvas-minimum: 537.1999969482422px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 176px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "canvas-heading",
+                "width": 340,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 340,
+                "height": 53.399993896484375
+              }
+            ],
+            "before": "--canvas-minimum: 537.1999969482422px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 176px;",
+            "after": "--canvas-minimum: 461.4000244140625px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 176px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "studio-workspace",
+                "width": 366,
+                "height": 875.4000244140625
+              }
+            ],
+            "before": "--canvas-minimum: 461.4000244140625px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 176px;",
+            "after": "--canvas-minimum: 461.3999938964844px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 176px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "studio-workspace",
+                "width": 1256,
+                "height": 758.4000244140625
+              },
+              {
+                "name": "app-header",
+                "width": 1248,
+                "height": 80
+              },
+              {
+                "name": "canvas-heading",
+                "width": 1230,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 1230,
+                "height": 28
+              }
+            ],
+            "before": "--canvas-minimum: 461.3999938964844px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 176px;",
+            "after": "--canvas-minimum: 436px; --sidebar-size: 208px; --inspector-size: 280px; --results-size: 151px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "app-header",
+                "width": 1248,
+                "height": 43
+              },
+              {
+                "name": "canvas-heading",
+                "width": 718,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 718,
+                "height": 28
+              }
+            ],
+            "before": "--canvas-minimum: 436px; --sidebar-size: 208px; --inspector-size: 280px; --results-size: 151px;",
+            "after": "--canvas-minimum: 436px; --sidebar-size: 208px; --inspector-size: 280px; --results-size: 176px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "studio-workspace",
+                "width": 1000,
+                "height": 756
+              },
+              {
+                "name": "app-header",
+                "width": 992,
+                "height": 80
+              },
+              {
+                "name": "canvas-heading",
+                "width": 494,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 494,
+                "height": 28
+              }
+            ],
+            "before": "--canvas-minimum: 436px; --sidebar-size: 192px; --inspector-size: 264px; --results-size: 144px;",
+            "after": "--canvas-minimum: 436px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "studio-workspace",
+                "width": 366,
+                "height": 832
+              },
+              {
+                "name": "app-header",
+                "width": 366,
+                "height": 197
+              },
+              {
+                "name": "canvas-heading",
+                "width": 220,
+                "height": 40.399993896484375
+              },
+              {
+                "name": "canvas-bar",
+                "width": 220,
+                "height": 114.80000305175781
+              }
+            ],
+            "before": "--canvas-minimum: 436px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;",
+            "after": "--canvas-minimum: 537.2000122070312px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "canvas-heading",
+                "width": 340,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 340,
+                "height": 53.399993896484375
+              }
+            ],
+            "before": "--canvas-minimum: 537.2000122070312px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;",
+            "after": "--canvas-minimum: 461.4000244140625px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "studio-workspace",
+                "width": 366,
+                "height": 846
+              }
+            ],
+            "before": "--canvas-minimum: 461.4000244140625px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;",
+            "after": "--canvas-minimum: 461.3999938964844px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "studio-workspace",
+                "width": 1256,
+                "height": 729
+              },
+              {
+                "name": "app-header",
+                "width": 1248,
+                "height": 80
+              },
+              {
+                "name": "canvas-heading",
+                "width": 1230,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 1230,
+                "height": 28
+              }
+            ],
+            "before": "--canvas-minimum: 461.3999938964844px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;",
+            "after": "--canvas-minimum: 436px; --sidebar-size: 192px; --inspector-size: 264px; --results-size: 144px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "studio-workspace",
+                "width": 1000,
+                "height": 756
+              },
+              {
+                "name": "app-header",
+                "width": 992,
+                "height": 80
+              },
+              {
+                "name": "canvas-heading",
+                "width": 494,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 494,
+                "height": 28
+              }
+            ],
+            "before": "--canvas-minimum: 436px; --sidebar-size: 192px; --inspector-size: 264px; --results-size: 144px;",
+            "after": "--canvas-minimum: 436px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "studio-workspace",
+                "width": 366,
+                "height": 832
+              },
+              {
+                "name": "app-header",
+                "width": 366,
+                "height": 197
+              },
+              {
+                "name": "canvas-heading",
+                "width": 220,
+                "height": 40.399993896484375
+              },
+              {
+                "name": "canvas-bar",
+                "width": 220,
+                "height": 114.80000305175781
+              }
+            ],
+            "before": "--canvas-minimum: 436px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;",
+            "after": "--canvas-minimum: 537.2000122070312px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "canvas-heading",
+                "width": 340,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 340,
+                "height": 53.399993896484375
+              }
+            ],
+            "before": "--canvas-minimum: 537.2000122070312px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;",
+            "after": "--canvas-minimum: 461.4000244140625px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "studio-workspace",
+                "width": 366,
+                "height": 846
+              }
+            ],
+            "before": "--canvas-minimum: 461.4000244140625px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;",
+            "after": "--canvas-minimum: 461.3999938964844px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "studio-workspace",
+                "width": 1256,
+                "height": 729
+              },
+              {
+                "name": "app-header",
+                "width": 1248,
+                "height": 80
+              },
+              {
+                "name": "canvas-heading",
+                "width": 1230,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 1230,
+                "height": 28
+              }
+            ],
+            "before": "--canvas-minimum: 461.3999938964844px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;",
+            "after": "--canvas-minimum: 436px; --sidebar-size: 192px; --inspector-size: 264px; --results-size: 144px;"
+          }
+        ],
+        "errors": [
+          "ResizeObserver loop completed with undelivered notifications.",
+          "ResizeObserver loop completed with undelivered notifications.",
+          "ResizeObserver loop completed with undelivered notifications.",
+          "ResizeObserver loop completed with undelivered notifications.",
+          "ResizeObserver loop completed with undelivered notifications.",
+          "ResizeObserver loop completed with undelivered notifications."
+        ]
+      }
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "errors": [
+        "ResizeObserver loop completed with undelivered notifications."
+      ],
+      "probe": {
+        "calls": 41,
+        "changes": [
+          {
+            "targets": [
+              {
+                "name": "studio-workspace",
+                "width": 1000,
+                "height": 756
+              },
+              {
+                "name": "app-header",
+                "width": 992,
+                "height": 80
+              },
+              {
+                "name": "canvas-heading",
+                "width": 462,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 462,
+                "height": 64
+              }
+            ],
+            "before": "--canvas-minimum: 436px; --sidebar-size: 208px; --inspector-size: 280px; --results-size: 176px;",
+            "after": "--canvas-minimum: 472px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 163px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "canvas-heading",
+                "width": 854,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 854,
+                "height": 28
+              }
+            ],
+            "before": "--canvas-minimum: 472px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 163px;",
+            "after": "--canvas-minimum: 436px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 176px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "studio-workspace",
+                "width": 366,
+                "height": 832
+              },
+              {
+                "name": "app-header",
+                "width": 366,
+                "height": 196.984375
+              },
+              {
+                "name": "canvas-heading",
+                "width": 220,
+                "height": 40.375
+              },
+              {
+                "name": "canvas-bar",
+                "width": 220,
+                "height": 114.78125
+              }
+            ],
+            "before": "--canvas-minimum: 436px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 176px;",
+            "after": "--canvas-minimum: 537.15625px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 176px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "canvas-heading",
+                "width": 340,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 340,
+                "height": 53.390625
+              }
+            ],
+            "before": "--canvas-minimum: 537.15625px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 176px;",
+            "after": "--canvas-minimum: 461.390625px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 176px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "studio-workspace",
+                "width": 1256,
+                "height": 758.390625
+              },
+              {
+                "name": "app-header",
+                "width": 1248,
+                "height": 80
+              },
+              {
+                "name": "canvas-heading",
+                "width": 1230,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 1230,
+                "height": 28
+              }
+            ],
+            "before": "--canvas-minimum: 461.390625px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 176px;",
+            "after": "--canvas-minimum: 436px; --sidebar-size: 208px; --inspector-size: 280px; --results-size: 151px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "app-header",
+                "width": 1248,
+                "height": 43
+              },
+              {
+                "name": "canvas-heading",
+                "width": 718,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 718,
+                "height": 28
+              }
+            ],
+            "before": "--canvas-minimum: 436px; --sidebar-size: 208px; --inspector-size: 280px; --results-size: 151px;",
+            "after": "--canvas-minimum: 436px; --sidebar-size: 208px; --inspector-size: 280px; --results-size: 176px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "studio-workspace",
+                "width": 1000,
+                "height": 756
+              },
+              {
+                "name": "app-header",
+                "width": 992,
+                "height": 80
+              },
+              {
+                "name": "canvas-heading",
+                "width": 494,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 494,
+                "height": 28
+              }
+            ],
+            "before": "--canvas-minimum: 436px; --sidebar-size: 192px; --inspector-size: 264px; --results-size: 144px;",
+            "after": "--canvas-minimum: 436px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "studio-workspace",
+                "width": 366,
+                "height": 832
+              },
+              {
+                "name": "app-header",
+                "width": 366,
+                "height": 196.984375
+              },
+              {
+                "name": "canvas-heading",
+                "width": 220,
+                "height": 40.375
+              },
+              {
+                "name": "canvas-bar",
+                "width": 220,
+                "height": 114.78125
+              }
+            ],
+            "before": "--canvas-minimum: 436px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;",
+            "after": "--canvas-minimum: 537.15625px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "canvas-heading",
+                "width": 340,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 340,
+                "height": 53.390625
+              }
+            ],
+            "before": "--canvas-minimum: 537.15625px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;",
+            "after": "--canvas-minimum: 461.390625px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "studio-workspace",
+                "width": 1256,
+                "height": 729
+              },
+              {
+                "name": "app-header",
+                "width": 1248,
+                "height": 80
+              },
+              {
+                "name": "canvas-heading",
+                "width": 1230,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 1230,
+                "height": 28
+              }
+            ],
+            "before": "--canvas-minimum: 461.390625px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;",
+            "after": "--canvas-minimum: 436px; --sidebar-size: 192px; --inspector-size: 264px; --results-size: 144px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "studio-workspace",
+                "width": 1000,
+                "height": 756
+              },
+              {
+                "name": "app-header",
+                "width": 992,
+                "height": 80
+              },
+              {
+                "name": "canvas-heading",
+                "width": 494,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 494,
+                "height": 28
+              }
+            ],
+            "before": "--canvas-minimum: 436px; --sidebar-size: 192px; --inspector-size: 264px; --results-size: 144px;",
+            "after": "--canvas-minimum: 436px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "studio-workspace",
+                "width": 366,
+                "height": 832
+              },
+              {
+                "name": "app-header",
+                "width": 366,
+                "height": 196.984375
+              },
+              {
+                "name": "canvas-heading",
+                "width": 220,
+                "height": 40.375
+              },
+              {
+                "name": "canvas-bar",
+                "width": 220,
+                "height": 114.78125
+              }
+            ],
+            "before": "--canvas-minimum: 436px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;",
+            "after": "--canvas-minimum: 537.15625px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "canvas-heading",
+                "width": 340,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 340,
+                "height": 53.390625
+              }
+            ],
+            "before": "--canvas-minimum: 537.15625px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;",
+            "after": "--canvas-minimum: 461.390625px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;"
+          },
+          {
+            "targets": [
+              {
+                "name": "studio-workspace",
+                "width": 1256,
+                "height": 729
+              },
+              {
+                "name": "app-header",
+                "width": 1248,
+                "height": 80
+              },
+              {
+                "name": "canvas-heading",
+                "width": 1230,
+                "height": 26
+              },
+              {
+                "name": "canvas-bar",
+                "width": 1230,
+                "height": 28
+              }
+            ],
+            "before": "--canvas-minimum: 461.390625px; --sidebar-size: 48px; --inspector-size: 48px; --results-size: 144px;",
+            "after": "--canvas-minimum: 436px; --sidebar-size: 192px; --inspector-size: 264px; --results-size: 144px;"
+          }
+        ],
+        "errors": [
+          "ResizeObserver loop completed with undelivered notifications.",
+          "ResizeObserver loop completed with undelivered notifications.",
+          "ResizeObserver loop completed with undelivered notifications.",
+          "ResizeObserver loop completed with undelivered notifications.",
+          "ResizeObserver loop completed with undelivered notifications.",
+          "ResizeObserver loop completed with undelivered notifications."
+        ]
+      }
+    }
+  ]
+}

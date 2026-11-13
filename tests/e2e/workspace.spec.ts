@@ -16,6 +16,9 @@ test('keeps a viewport Studio at desktop sizes and all panels reachable through 
     await expect(page.locator('.studio-workspace')).toHaveAttribute('data-mode', expectedMode);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     if (expectedMode === 'desktop') {
+      // Observer writes are batched outside delivery. Wait for actual geometry,
+      // including desktop-to-desktop changes where the mode string is unchanged.
+      await expect.poll(async () => { const canvas = (await page.locator('.diagram-panel').boundingBox())!; const results = (await page.locator('#studio-results').boundingBox())!; return results.y > canvas.y + canvas.height && (await page.locator('.diagram-scroll').boundingBox())!.height >= 359; }).toBe(true);
       const canvas = (await page.locator('.diagram-panel').boundingBox())!;
       const left = (await page.locator('#studio-sidebar').boundingBox())!;
       const right = (await page.locator('#studio-inspector').boundingBox())!;

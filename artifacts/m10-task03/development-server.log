@@ -1,0 +1,102 @@
+4:02:38 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../../../../@vite/client:370:50
+
+4:02:38 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../../../../@vite/client:370:50
+
+4:02:39 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../../../../@vite/client:370:50
+
+4:02:39 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../../../../@vite/client:370:50
+
+4:02:39 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../../../../@vite/client:370:50
+
+4:02:39 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../../../../@vite/client:370:50
+
+4:02:41 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > setupForwardConsoleHandler/< ../../../../../../../@vite/client:370:50
+ > EventListener.handleEvent*setupForwardConsoleHandler ../../../../../../../@vite/client:369:10
+ > ../../../../../../../@vite/client:1027:27
+
+4:02:41 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > setupForwardConsoleHandler/< ../../../../../../../@vite/client:370:50
+ > EventListener.handleEvent*setupForwardConsoleHandler ../../../../../../../@vite/client:369:10
+ > ../../../../../../../@vite/client:1027:27
+
+4:02:42 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > setupForwardConsoleHandler/< ../../../../../../../@vite/client:370:50
+ > EventListener.handleEvent*setupForwardConsoleHandler ../../../../../../../@vite/client:369:10
+ > ../../../../../../../@vite/client:1027:27
+
+4:02:42 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > setupForwardConsoleHandler/< ../../../../../../../@vite/client:370:50
+ > EventListener.handleEvent*setupForwardConsoleHandler ../../../../../../../@vite/client:369:10
+ > ../../../../../../../@vite/client:1027:27
+
+4:02:43 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > setupForwardConsoleHandler/< ../../../../../../../@vite/client:370:50
+ > EventListener.handleEvent*setupForwardConsoleHandler ../../../../../../../@vite/client:369:10
+ > ../../../../../../../@vite/client:1027:27
+
+4:02:43 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > setupForwardConsoleHandler/< ../../../../../../../@vite/client:370:50
+ > EventListener.handleEvent*setupForwardConsoleHandler ../../../../../../../@vite/client:369:10
+ > ../../../../../../../@vite/client:1027:27
+
+4:02:45 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../../../../@vite/client:370:59
+
+4:02:45 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../../../../@vite/client:370:59
+
+4:02:46 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../../../../@vite/client:370:59
+
+4:02:46 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../../../../@vite/client:370:59
+
+4:02:47 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../../../../@vite/client:370:59
+
+4:02:47 PM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+ > ../../../../../../../@vite/client:370:59
+
+4:03:29 PM [vite] (client) page reload src/workspace.ts
+4:05:52 PM [vite] (client) page reload src/graph.ts
+4:07:39 PM [vite] (client) page reload src/graph.ts
+4:08:35 PM [vite] (client) page reload src/app.ts
+4:08:35 PM [vite] (client) page reload src/replay-view.ts
+4:09:14 PM [vite] (client) page reload src/graph.ts
+4:09:14 PM [vite] (client) hmr update /src/style.css
+4:10:20 PM [vite] (client) hmr update /src/style.css
+4:10:20 PM [vite] (client) page reload src/graph.ts
+4:11:41 PM [vite] (client) page reload src/graph.ts
+4:11:41 PM [vite] (client) hmr update /src/style.css
+6:49:09 PM [vite] (client) page reload src/app.ts
+6:49:09 PM [vite] (client) page reload src/graph.ts
+6:49:29 PM [vite] (client) page reload src/graph-geometry.ts
+6:50:48 PM [vite] (client) page reload src/app.ts
+6:50:48 PM [vite] (client) page reload src/graph.ts
+6:50:48 PM [vite] (client) hmr update /src/style.css
+6:51:37 PM [vite] (client) page reload src/graph.ts
+6:51:37 PM [vite] (client) page reload src/replay-view.ts
+6:55:03 PM [vite] (client) page reload src/graph.ts
+6:55:03 PM [vite] (client) hmr update /src/style.css
+6:57:18 PM [vite] (client) page reload src/app.ts
+6:57:18 PM [vite] (client) page reload src/graph.ts
+6:57:18 PM [vite] (client) hmr update /src/style.css
+6:58:25 PM [vite] (client) page reload src/node-presentation.ts
+6:58:25 PM [vite] (client) page reload src/app.ts
+6:58:25 PM [vite] (client) hmr update /src/style.css
+7:00:17 PM [vite] (client) page reload src/graph.ts
+7:00:17 PM [vite] (client) page reload src/graph-geometry.ts
+7:00:17 PM [vite] (client) page reload src/node-presentation.ts
+7:09:07 PM [vite] (client) page reload src/graph.ts
+7:09:07 PM [vite] (client) page reload src/app.ts
+7:09:07 PM [vite] (client) hmr update /src/style.css
+7:18:33 PM [vite] (client) page reload src/node-presentation.ts
+7:18:33 PM [vite] (client) page reload src/graph.ts
+7:18:33 PM [vite] (client) page reload src/app.ts

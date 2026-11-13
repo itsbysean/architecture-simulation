@@ -1,0 +1,8 @@
+
+ RUN  v5.1.0 /Users/sean/Documents/projects/architecture-simulation
+
+
+ Test Files  27 passed (27)
+      Tests  424 passed (424)
+   Start at  19:27:24
+   Duration  1.62s (tests 68%, import 17%, transform 14%, worker 1%)

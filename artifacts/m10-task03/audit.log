@@ -1,0 +1,59 @@
+{
+  "pass": true,
+  "protectedFiles": 251,
+  "historicalFiles": 210,
+  "approved": 6,
+  "sizes": {
+    "before": {
+      "htmlBytes": 1154595,
+      "mjsBytes": 1706744,
+      "viewerIncludingWorkerBytes": 1114648,
+      "embeddedWorkerDecodedBytes": 523805,
+      "workerSha256": "940eadc6738714f3e9457e5311d68c87e2a371a2ff2ef905189e5c627151a94a",
+      "cssBytes": 16295
+    },
+    "after": {
+      "htmlBytes": 1171646,
+      "mjsBytes": 1723886,
+      "mjsSha256": "2552763e5a1beb2b241f78a9dee6efbd4104209fd17bf1387d892a56e8fbc46b",
+      "viewerIncludingWorkerBytes": 1129044,
+      "embeddedWorkerDecodedBytes": 523805,
+      "workerSha256": "940eadc6738714f3e9457e5311d68c87e2a371a2ff2ef905189e5c627151a94a",
+      "cssBytes": 18950
+    },
+    "htmlDeltaBytes": 17051,
+    "mjsDeltaBytes": 17142,
+    "workerIdentical": true,
+    "pass": true
+  },
+  "canonical": true,
+  "metrics": true,
+  "links": 130,
+  "missing": [],
+  "logs": {
+    "unit24": {
+      "file": "artifacts/m10-task03/unit-node24.log",
+      "pass": true
+    },
+    "unit26": {
+      "file": "artifacts/m10-task03/unit-node26.log",
+      "pass": true
+    },
+    "browser": {
+      "file": "artifacts/m10-task03/browser-e2e.log",
+      "pass": true
+    },
+    "lint": {
+      "file": "artifacts/m10-task03/lint.log",
+      "pass": true
+    },
+    "typecheck": {
+      "file": "artifacts/m10-task03/typecheck.log",
+      "pass": true
+    },
+    "skill": {
+      "file": "artifacts/m10-task03/skill.log",
+      "pass": true
+    }
+  }
+}
