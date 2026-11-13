@@ -46,7 +46,7 @@ export class Viewer {
   private readonly inspectorEvidence = element('details');
   private readonly contextual = this.control('Play', () => { const action = this.contextual.dataset['action']; (action === 'pause' ? this.pause : action === 'resume' ? this.resume : this.play).click(); });
   private readonly replay = new ReplayView(id => this.selectEdge(id));
-  private readonly zoomLevel = element('span', '100%', 'zoom-level');
+  private readonly zoomLevel = element('output', '100%', 'zoom-level');
   private readonly edgeSelection = element('p', '', 'edge-selection');
   private result: SimulationResult | undefined;
   private selected: string;

@@ -1,0 +1,126 @@
+
+Running 4 tests using 1 worker
+
+(node:49473) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/4] [firefox] › ../../../../../private/tmp/psim-m10-task05-axe/runner/default-delay.spec.ts:16:1 › default-delay all twelve card kinds reuse icons and exact saved data; keyboard nodes and edge Inspector stay synchronized
+  1) [firefox] › ../../../../../private/tmp/psim-m10-task05-axe/runner/default-delay.spec.ts:16:1 › default-delay all twelve card kinds reuse icons and exact saved data; keyboard nodes and edge Inspector stay synchronized 
+
+    Error: frame.evaluate: Page crashed
+
+      54 |     // Task05 rechecked the historical Firefox159 crash in dev and standalone.
+      55 |     // The default full audit now completes; keep it enabled in every engine.
+    > 56 |     await page.waitForTimeout(100); expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+         |                                             ^
+      57 |     const contrast = await page.locator('.graph-card').evaluateAll(cards => {
+      58 |         const rgb = (s: string): number[] => s.match(/[\d.]+/g)!.slice(0, 3).map(Number).map(c => c / 255);
+      59 |         const luminance = (s: string): number => rgb(s).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((sum, v, i) => sum + v * [ .2126, .7152, .0722 ][i]!, 0);
+        at AxeBuilder.runPartialRecursive (/Users/sean/Documents/projects/architecture-simulation/node_modules/.pnpm/@axe-core+playwright@4.14.0_playwright-core@1.65.0/node_modules/@axe-core/playwright/dist/index.js:320:34)
+        at AxeBuilder.analyze (/Users/sean/Documents/projects/architecture-simulation/node_modules/.pnpm/@axe-core+playwright@4.14.0_playwright-core@1.65.0/node_modules/@axe-core/playwright/dist/index.js:246:28)
+        at /private/tmp/psim-m10-task05-axe/runner/default-delay.spec.ts:56:45
+
+    Error Context: ../../../../../tmp/psim-m10-task05-axe/runner/variants-output/default-delay-default-dela-6e6db-Inspector-stay-synchronized-firefox/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../tmp/psim-m10-task05-axe/runner/variants-output/default-delay-default-dela-6e6db-Inspector-stay-synchronized-firefox/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../../../tmp/psim-m10-task05-axe/runner/variants-output/default-delay-default-dela-6e6db-Inspector-stay-synchronized-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:49484) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[2/4] [firefox] › ../../../../../private/tmp/psim-m10-task05-axe/runner/default-layout.spec.ts:16:1 › default-layout all twelve card kinds reuse icons and exact saved data; keyboard nodes and edge Inspector stay synchronized
+  2) [firefox] › ../../../../../private/tmp/psim-m10-task05-axe/runner/default-layout.spec.ts:16:1 › default-layout all twelve card kinds reuse icons and exact saved data; keyboard nodes and edge Inspector stay synchronized 
+
+    Error: frame.evaluate: Page crashed
+
+      54 |     // Task05 rechecked the historical Firefox159 crash in dev and standalone.
+      55 |     // The default full audit now completes; keep it enabled in every engine.
+    > 56 |     await page.locator('.architecture-graph').boundingBox(); expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+         |                                                                      ^
+      57 |     const contrast = await page.locator('.graph-card').evaluateAll(cards => {
+      58 |         const rgb = (s: string): number[] => s.match(/[\d.]+/g)!.slice(0, 3).map(Number).map(c => c / 255);
+      59 |         const luminance = (s: string): number => rgb(s).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((sum, v, i) => sum + v * [ .2126, .7152, .0722 ][i]!, 0);
+        at AxeBuilder.runPartialRecursive (/Users/sean/Documents/projects/architecture-simulation/node_modules/.pnpm/@axe-core+playwright@4.14.0_playwright-core@1.65.0/node_modules/@axe-core/playwright/dist/index.js:320:34)
+        at AxeBuilder.analyze (/Users/sean/Documents/projects/architecture-simulation/node_modules/.pnpm/@axe-core+playwright@4.14.0_playwright-core@1.65.0/node_modules/@axe-core/playwright/dist/index.js:246:28)
+        at /private/tmp/psim-m10-task05-axe/runner/default-layout.spec.ts:56:70
+
+    Error Context: ../../../../../tmp/psim-m10-task05-axe/runner/variants-output/default-layout-default-lay-33f48-Inspector-stay-synchronized-firefox/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../tmp/psim-m10-task05-axe/runner/variants-output/default-layout-default-lay-33f48-Inspector-stay-synchronized-firefox/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../../../tmp/psim-m10-task05-axe/runner/variants-output/default-layout-default-lay-33f48-Inspector-stay-synchronized-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:49493) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[3/4] [firefox] › ../../../../../private/tmp/psim-m10-task05-axe/runner/default-raf.spec.ts:16:1 › default-raf all twelve card kinds reuse icons and exact saved data; keyboard nodes and edge Inspector stay synchronized
+  3) [firefox] › ../../../../../private/tmp/psim-m10-task05-axe/runner/default-raf.spec.ts:16:1 › default-raf all twelve card kinds reuse icons and exact saved data; keyboard nodes and edge Inspector stay synchronized 
+
+    Error: frame.evaluate: Page crashed
+
+      54 |     // Task05 rechecked the historical Firefox159 crash in dev and standalone.
+      55 |     // The default full audit now completes; keep it enabled in every engine.
+    > 56 |     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => resolve(null)))); expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+         |                                                                                                            ^
+      57 |     const contrast = await page.locator('.graph-card').evaluateAll(cards => {
+      58 |         const rgb = (s: string): number[] => s.match(/[\d.]+/g)!.slice(0, 3).map(Number).map(c => c / 255);
+      59 |         const luminance = (s: string): number => rgb(s).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((sum, v, i) => sum + v * [ .2126, .7152, .0722 ][i]!, 0);
+        at AxeBuilder.runPartialRecursive (/Users/sean/Documents/projects/architecture-simulation/node_modules/.pnpm/@axe-core+playwright@4.14.0_playwright-core@1.65.0/node_modules/@axe-core/playwright/dist/index.js:320:34)
+        at AxeBuilder.analyze (/Users/sean/Documents/projects/architecture-simulation/node_modules/.pnpm/@axe-core+playwright@4.14.0_playwright-core@1.65.0/node_modules/@axe-core/playwright/dist/index.js:246:28)
+        at /private/tmp/psim-m10-task05-axe/runner/default-raf.spec.ts:56:108
+
+    Error Context: ../../../../../tmp/psim-m10-task05-axe/runner/variants-output/default-raf-default-raf-al-dacb6-Inspector-stay-synchronized-firefox/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../tmp/psim-m10-task05-axe/runner/variants-output/default-raf-default-raf-al-dacb6-Inspector-stay-synchronized-firefox/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../../../tmp/psim-m10-task05-axe/runner/variants-output/default-raf-default-raf-al-dacb6-Inspector-stay-synchronized-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:49503) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[4/4] [firefox] › ../../../../../private/tmp/psim-m10-task05-axe/runner/direct.spec.ts:16:1 › direct all twelve card kinds reuse icons and exact saved data; keyboard nodes and edge Inspector stay synchronized
+  4) [firefox] › ../../../../../private/tmp/psim-m10-task05-axe/runner/direct.spec.ts:16:1 › direct all twelve card kinds reuse icons and exact saved data; keyboard nodes and edge Inspector stay synchronized 
+
+    Error: page.evaluate: Page crashed
+
+      54 |     // Task05 rechecked the historical Firefox159 crash in dev and standalone.
+      55 |     // The default full audit now completes; keep it enabled in every engine.
+    > 56 |     const builder = new AxeBuilder({page}); await page.evaluate(builder.script()); const scan=await page.evaluate(() => (window as any).axe.run(document,{})); console.log('DIRECT_AUDIT', JSON.stringify({violations:scan.violations,incomplete:scan.incomplete.map((r:any)=>({id:r.id,count:r.nodes.length}))})); expect(scan.violations).toEqual([]);
+         |                                                                                                          ^
+      57 |     const contrast = await page.locator('.graph-card').evaluateAll(cards => {
+      58 |         const rgb = (s: string): number[] => s.match(/[\d.]+/g)!.slice(0, 3).map(Number).map(c => c / 255);
+      59 |         const luminance = (s: string): number => rgb(s).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((sum, v, i) => sum + v * [ .2126, .7152, .0722 ][i]!, 0);
+        at /private/tmp/psim-m10-task05-axe/runner/direct.spec.ts:56:106
+
+    Error Context: ../../../../../tmp/psim-m10-task05-axe/runner/variants-output/direct-direct-all-twelve-c-04374-Inspector-stay-synchronized-firefox/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../tmp/psim-m10-task05-axe/runner/variants-output/direct-direct-all-twelve-c-04374-Inspector-stay-synchronized-firefox/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../../../../../tmp/psim-m10-task05-axe/runner/variants-output/direct-direct-all-twelve-c-04374-Inspector-stay-synchronized-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  4 failed
+    [firefox] › ../../../../../private/tmp/psim-m10-task05-axe/runner/default-delay.spec.ts:16:1 › default-delay all twelve card kinds reuse icons and exact saved data; keyboard nodes and edge Inspector stay synchronized 
+    [firefox] › ../../../../../private/tmp/psim-m10-task05-axe/runner/default-layout.spec.ts:16:1 › default-layout all twelve card kinds reuse icons and exact saved data; keyboard nodes and edge Inspector stay synchronized 
+    [firefox] › ../../../../../private/tmp/psim-m10-task05-axe/runner/default-raf.spec.ts:16:1 › default-raf all twelve card kinds reuse icons and exact saved data; keyboard nodes and edge Inspector stay synchronized 
+    [firefox] › ../../../../../private/tmp/psim-m10-task05-axe/runner/direct.spec.ts:16:1 › direct all twelve card kinds reuse icons and exact saved data; keyboard nodes and edge Inspector stay synchronized 

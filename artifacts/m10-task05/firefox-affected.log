@@ -1,0 +1,20 @@
+
+Running 13 tests using 1 worker
+
+(node:64540) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [firefox] › tests/e2e/playback.spec.ts:23:1 › prepared playback pauses, changes speed, shows final results and replays without another DES run (9.5s)
+  ✓   2 [firefox] › tests/e2e/playback.spec.ts:57:1 › OS reduced motion wins over system mode and motion-off changes keep final state without auto-restart (2.9s)
+  ✓   3 [firefox] › tests/e2e/playback.spec.ts:69:1 › pause and resume during the bounded package handoff determine autoplay without recalculation (4.9s)
+  ✓   4 [firefox] › tests/e2e/playback.spec.ts:84:1 › visibility pauses the same clock and requires manual resume, with an explicit headless fallback (3.4s)
+  ✓   5 [firefox] › tests/e2e/playback.spec.ts:100:1 › keyboard controls retain names/focus and prepared paused replay passes accessibility smoke (5.2s)
+  ✓   6 [firefox] › tests/e2e/playback.spec.ts:113:1 › replacement and disposal release Viewer policy listeners, Worker URLs and particle callbacks (2.1s)
+  ✓   7 [firefox] › tests/e2e/viewer.spec.ts:24:1 › runs in the Worker and exports exact headless results with separate HTTP/E2E (3.7s)
+  ✓   8 [firefox] › tests/e2e/viewer.spec.ts:36:1 › keeps invalid values out, clears approval after edits, and restores the embedded original (3.0s)
+  ✓   9 [firefox] › tests/e2e/viewer.spec.ts:56:1 › supports distribution/traffic changes and keyboard inspection of all twelve kinds (7.9s)
+  ✓  10 [firefox] › tests/e2e/viewer.spec.ts:75:1 › handles pause/reset and stop/new-run races without stale snapshots (6.9s)
+  ✓  11 [firefox] › tests/e2e/viewer.spec.ts:95:1 › shows partial and unfinished work and rejects unsafe imports as plain data (961ms)
+  ✓  12 [firefox] › tests/e2e/viewer.spec.ts:107:1 › opens the inspector in a compact drawer at 900px and stays operable at 200 nodes (2.0s)
+  ✓  13 [firefox] › tests/e2e/viewer.spec.ts:122:1 › passes accessibility smoke checks and returns explicit cancelled results within the response budget (4.9s)
+
+  13 passed (1.0m)

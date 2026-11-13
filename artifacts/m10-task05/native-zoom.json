@@ -1,0 +1,43 @@
+{
+  "scope": "Supplemental native Chrome157.0.8103.79 browser-chrome zoom on existing HTTP development Viewer; not a file/offline native-zoom test and not a replacement for pinned three-engine E2E.",
+  "method": "CUA native Chrome app input (five Command+=, Command+0), observed native200%/100% indicators and read-only DOM metrics. Run, Show results, Inspector modal and Escape exercised.",
+  "url": "http://127.0.0.1:4173/",
+  "model": "Assumed order-flow model, draft v1 (existing development default)",
+  "before": {
+    "width": 1296,
+    "height": 1233,
+    "dpr": 2
+  },
+  "at200Percent": {
+    "width": 648,
+    "height": 588,
+    "dpr": 4,
+    "scrollWidth": 648,
+    "flow": true,
+    "runVisible": true,
+    "runCompleted": true,
+    "offered": 999,
+    "succeeded": 999,
+    "failed": 0,
+    "unfinished": 0,
+    "inspectorOpened": true,
+    "focusOnCloseInspector": true
+  },
+  "restored": {
+    "zoomPercent": 100,
+    "width": 1296,
+    "height": 1177,
+    "dpr": 2,
+    "scrollWidth": 1296,
+    "replay": "completed",
+    "offered": 999,
+    "drawerOpen": false
+  },
+  "result": "PASS in HTTP development scope",
+  "limits": {
+    "standaloneNativeZoom": "NOT RUN: CUA policy blocks file URL navigation; no alternate surface, re-serving of that HTML, or file-policy bypass used.",
+    "firefoxWebkitNativeZoom": "NOT RUN",
+    "screenshot": "Actual200% image displayed in CUA tool output;26 separate final-runtime saved screenshots remain in screenshots/."
+  },
+  "recordedAtUtc": "2026-11-13T23:51:46.007112+00:00"
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "screenshot": "chromium-queue-saturation-inspector.png",
+    "dimensions": [
+      1440,
+      900
+    ],
+    "changedPixels": 0,
+    "changedFraction": 0.0,
+    "reviewTrigger": false,
+    "method": "Identical frozen authoritative replay scene, same host/browser/viewport; raw RGB pixel difference with no masking. Manual inspection required, not an automatic design pass."
+  },
+  {
+    "screenshot": "firefox-queue-saturation-inspector.png",
+    "dimensions": [
+      1440,
+      900
+    ],
+    "changedPixels": 0,
+    "changedFraction": 0.0,
+    "reviewTrigger": false,
+    "method": "Identical frozen authoritative replay scene, same host/browser/viewport; raw RGB pixel difference with no masking. Manual inspection required, not an automatic design pass."
+  }
+]

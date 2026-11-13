@@ -1,0 +1,50 @@
+[
+  {
+    version: 'baseline',
+    repeat: 0,
+    budgetPass: true,
+    maxInput: 35.39999997615814,
+    maxHandler: 2.300000011920929,
+    load: [ 4.46240234375, 4.796875, 4.6005859375 ]
+  },
+  {
+    version: 'current',
+    repeat: 0,
+    budgetPass: true,
+    maxInput: 33.80000001192093,
+    maxHandler: 2.199999988079071,
+    load: [ 4.46240234375, 4.796875, 4.6005859375 ]
+  },
+  {
+    version: 'current',
+    repeat: 1,
+    budgetPass: true,
+    maxInput: 35.10000002384186,
+    maxHandler: 2.100000023841858,
+    load: [ 4.58544921875, 4.81640625, 4.6083984375 ]
+  },
+  {
+    version: 'baseline',
+    repeat: 1,
+    budgetPass: true,
+    maxInput: 35.30000001192093,
+    maxHandler: 1.9000000357627869,
+    load: [ 4.58544921875, 4.81640625, 4.6083984375 ]
+  },
+  {
+    version: 'baseline',
+    repeat: 2,
+    budgetPass: true,
+    maxInput: 35.39999997615814,
+    maxHandler: 2.399999976158142,
+    load: [ 4.4580078125, 4.7861328125, 4.5986328125 ]
+  },
+  {
+    version: 'current',
+    repeat: 2,
+    budgetPass: true,
+    maxInput: 34.30000001192093,
+    maxHandler: 2.399999976158142,
+    load: [ 4.4580078125, 4.7861328125, 4.5986328125 ]
+  }
+]

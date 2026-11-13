@@ -1,0 +1,1746 @@
+{
+  "recordedUtc": "2026-11-13T18:28:38.095Z",
+  "method": "Serial alternating unchanged Task04/current normal shipping HTML, same repository-v1, charts,1920x1200, five panel cycles, native handler+twoRAF. Fixed250ms target unchanged. Captures host load; no debugger/GC or other launched test browser.",
+  "reports": [
+    {
+      "version": "baseline",
+      "repeat": 0,
+      "file": "artifacts/m10-task04/review/repository-v1.html",
+      "htmlSha256": "fde7111d3cb066eb40b75c0253d4143e60e9396b88e3bae86e6d58f7ed4e6482",
+      "loadBefore": [
+        191.5341796875,
+        161.7392578125,
+        123.75830078125
+      ],
+      "loadAfter": [
+        191.8115234375,
+        162.291015625,
+        124.17529296875
+      ],
+      "rows": [
+        {
+          "cycle": 0,
+          "label": "Collapse Simulation",
+          "handlerMs": 1.100000023841858,
+          "afterTwoFramesMs": 33.69999998807907,
+          "before": "913.9999999523161",
+          "after": "1313.999999952316",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 0,
+          "label": "Expand Simulation",
+          "handlerMs": 1.9000000357627869,
+          "afterTwoFramesMs": 31,
+          "before": "1313.999999952316",
+          "after": "1313.999999952316",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 0,
+          "label": "Collapse Inspector",
+          "handlerMs": 0.30000001192092896,
+          "afterTwoFramesMs": 33.60000002384186,
+          "before": "1313.999999952316",
+          "after": "1313.999999952316",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 0,
+          "label": "Expand Inspector",
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 33,
+          "before": "1313.999999952316",
+          "after": "1780.7999999523163",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 0,
+          "label": "Collapse Results",
+          "handlerMs": 0.8999999761581421,
+          "afterTwoFramesMs": 34.19999998807907,
+          "before": "1780.7999999523163",
+          "after": "1780.7999999523163",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 0,
+          "label": "Expand Results",
+          "handlerMs": 2.399999976158142,
+          "afterTwoFramesMs": 32,
+          "before": "1780.7999999523163",
+          "after": "1780.7999999523163",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Collapse Simulation",
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 34.700000047683716,
+          "before": "1780.7999999523163",
+          "after": "1780.7999999523163",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Expand Simulation",
+          "handlerMs": 2.299999952316284,
+          "afterTwoFramesMs": 34.299999952316284,
+          "before": "1780.7999999523163",
+          "after": "2247.199999952316",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Collapse Inspector",
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 30.80000001192093,
+          "before": "2247.199999952316",
+          "after": "2247.199999952316",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Expand Inspector",
+          "handlerMs": 2.699999988079071,
+          "afterTwoFramesMs": 34.5,
+          "before": "2247.199999952316",
+          "after": "2247.199999952316",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Collapse Results",
+          "handlerMs": 0.800000011920929,
+          "afterTwoFramesMs": 31.80000001192093,
+          "before": "2247.199999952316",
+          "after": "2647.199999952316",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Expand Results",
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 34.5,
+          "before": "2647.199999952316",
+          "after": "2647.199999952316",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Collapse Simulation",
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 33.69999998807907,
+          "before": "2647.199999952316",
+          "after": "2647.199999952316",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Expand Simulation",
+          "handlerMs": 2,
+          "afterTwoFramesMs": 33.69999998807907,
+          "before": "2647.199999952316",
+          "after": "3113.5999999523156",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Collapse Inspector",
+          "handlerMs": 0.5,
+          "afterTwoFramesMs": 32.30000001192093,
+          "before": "3113.5999999523156",
+          "after": "3113.5999999523156",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Expand Inspector",
+          "handlerMs": 2.599999964237213,
+          "afterTwoFramesMs": 33.30000001192093,
+          "before": "3113.5999999523156",
+          "after": "3113.5999999523156",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Collapse Results",
+          "handlerMs": 0.8999999761581421,
+          "afterTwoFramesMs": 34.39999997615814,
+          "before": "3113.5999999523156",
+          "after": "3513.5999999523156",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Expand Results",
+          "handlerMs": 2.699999988079071,
+          "afterTwoFramesMs": 31.80000001192093,
+          "before": "3513.5999999523156",
+          "after": "3513.5999999523156",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Collapse Simulation",
+          "handlerMs": 0.5999999642372131,
+          "afterTwoFramesMs": 33.89999997615814,
+          "before": "3513.5999999523156",
+          "after": "3513.5999999523156",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Expand Simulation",
+          "handlerMs": 2.300000011920929,
+          "afterTwoFramesMs": 34.19999998807907,
+          "before": "3513.5999999523156",
+          "after": "3913.5999999523156",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Collapse Inspector",
+          "handlerMs": 0.800000011920929,
+          "afterTwoFramesMs": 32.40000003576279,
+          "before": "3913.5999999523156",
+          "after": "3913.5999999523156",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Expand Inspector",
+          "handlerMs": 2.300000011920929,
+          "afterTwoFramesMs": 33.80000001192093,
+          "before": "3913.5999999523156",
+          "after": "3913.5999999523156",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Collapse Results",
+          "handlerMs": 0.5999999642372131,
+          "afterTwoFramesMs": 33.799999952316284,
+          "before": "3913.5999999523156",
+          "after": "4313.599999952316",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Expand Results",
+          "handlerMs": 2.400000035762787,
+          "afterTwoFramesMs": 32.700000047683716,
+          "before": "4313.599999952316",
+          "after": "4313.599999952316",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Collapse Simulation",
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 33.799999952316284,
+          "before": "4313.599999952316",
+          "after": "4313.599999952316",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Expand Simulation",
+          "handlerMs": 1.9000000357627869,
+          "afterTwoFramesMs": 33.60000002384186,
+          "before": "4313.599999952316",
+          "after": "4713.999999952317",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Collapse Inspector",
+          "handlerMs": 0.800000011920929,
+          "afterTwoFramesMs": 31.399999976158142,
+          "before": "4713.999999952317",
+          "after": "4713.999999952317",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Expand Inspector",
+          "handlerMs": 2.699999988079071,
+          "afterTwoFramesMs": 35,
+          "before": "4713.999999952317",
+          "after": "4713.999999952317",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Collapse Results",
+          "handlerMs": 0.5,
+          "afterTwoFramesMs": 32.69999998807907,
+          "before": "4713.999999952317",
+          "after": "4713.999999952317",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Expand Results",
+          "handlerMs": 2,
+          "afterTwoFramesMs": 34.10000002384186,
+          "before": "4713.999999952317",
+          "after": "5180.399999952317",
+          "visibility": "visible"
+        }
+      ],
+      "errors": [],
+      "budgetPass": true
+    },
+    {
+      "version": "current",
+      "repeat": 0,
+      "file": "artifacts/m10-task05/review/repository-v1.html",
+      "htmlSha256": "b5834fa4ca3f8dee61d8161633a2e87f6a49969c8d8d8669ecd61767b5a29fba",
+      "loadBefore": [
+        191.8115234375,
+        162.291015625,
+        124.17529296875
+      ],
+      "loadAfter": [
+        191.8115234375,
+        162.291015625,
+        124.17529296875
+      ],
+      "rows": [
+        {
+          "cycle": 0,
+          "label": "Collapse Simulation",
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 35.40000003576279,
+          "before": "1153.6000000476834",
+          "after": "1153.6000000476834",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 0,
+          "label": "Expand Simulation",
+          "handlerMs": 2.300000011920929,
+          "afterTwoFramesMs": 27.69999998807907,
+          "before": "1153.6000000476834",
+          "after": "1153.6000000476834",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 0,
+          "label": "Collapse Inspector",
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 33.89999997615814,
+          "before": "1153.6000000476834",
+          "after": "1620.4000000476835",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 0,
+          "label": "Expand Inspector",
+          "handlerMs": 2.600000023841858,
+          "afterTwoFramesMs": 31.600000023841858,
+          "before": "1620.4000000476835",
+          "after": "1620.4000000476835",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 0,
+          "label": "Collapse Results",
+          "handlerMs": 0.800000011920929,
+          "afterTwoFramesMs": 34.30000001192093,
+          "before": "1620.4000000476835",
+          "after": "1620.4000000476835",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 0,
+          "label": "Expand Results",
+          "handlerMs": 2.600000023841858,
+          "afterTwoFramesMs": 33.200000047683716,
+          "before": "1620.4000000476835",
+          "after": "1620.4000000476835",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Collapse Simulation",
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 33.40000003576279,
+          "before": "1620.4000000476835",
+          "after": "2086.800000047684",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Expand Simulation",
+          "handlerMs": 2.199999988079071,
+          "afterTwoFramesMs": 33.299999952316284,
+          "before": "2086.800000047684",
+          "after": "2086.800000047684",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Collapse Inspector",
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 33.30000001192093,
+          "before": "2086.800000047684",
+          "after": "2086.800000047684",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Expand Inspector",
+          "handlerMs": 2.600000023841858,
+          "afterTwoFramesMs": 33.40000003576279,
+          "before": "2086.800000047684",
+          "after": "2486.800000047684",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Collapse Results",
+          "handlerMs": 0.5999999642372131,
+          "afterTwoFramesMs": 33.299999952316284,
+          "before": "2486.800000047684",
+          "after": "2486.800000047684",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Expand Results",
+          "handlerMs": 2.600000023841858,
+          "afterTwoFramesMs": 33.200000047683716,
+          "before": "2486.800000047684",
+          "after": "2486.800000047684",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Collapse Simulation",
+          "handlerMs": 0.800000011920929,
+          "afterTwoFramesMs": 33.30000001192093,
+          "before": "2486.800000047684",
+          "after": "2886.800000047684",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Expand Simulation",
+          "handlerMs": 2.299999952316284,
+          "afterTwoFramesMs": 33.39999997615814,
+          "before": "2886.800000047684",
+          "after": "2886.800000047684",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Collapse Inspector",
+          "handlerMs": 0.800000011920929,
+          "afterTwoFramesMs": 33.19999998807907,
+          "before": "2886.800000047684",
+          "after": "2886.800000047684",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Expand Inspector",
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 33.40000003576279,
+          "before": "2886.800000047684",
+          "after": "3286.800000047684",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Collapse Results",
+          "handlerMs": 0.7999999523162842,
+          "afterTwoFramesMs": 33.5,
+          "before": "3286.800000047684",
+          "after": "3286.800000047684",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Expand Results",
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 33.09999996423721,
+          "before": "3286.800000047684",
+          "after": "3286.800000047684",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Collapse Simulation",
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 32.80000001192093,
+          "before": "3286.800000047684",
+          "after": "3687.2000000476837",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Expand Simulation",
+          "handlerMs": 2.199999988079071,
+          "afterTwoFramesMs": 34,
+          "before": "3687.2000000476837",
+          "after": "3687.2000000476837",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Collapse Inspector",
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 33.30000001192093,
+          "before": "3687.2000000476837",
+          "after": "3687.2000000476837",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Expand Inspector",
+          "handlerMs": 2.699999988079071,
+          "afterTwoFramesMs": 33.69999998807907,
+          "before": "3687.2000000476837",
+          "after": "4153.600000047683",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Collapse Results",
+          "handlerMs": 0.800000011920929,
+          "afterTwoFramesMs": 33,
+          "before": "4153.600000047683",
+          "after": "4153.600000047683",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Expand Results",
+          "handlerMs": 2.600000023841858,
+          "afterTwoFramesMs": 33.19999998807907,
+          "before": "4153.600000047683",
+          "after": "4153.600000047683",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Collapse Simulation",
+          "handlerMs": 0.5,
+          "afterTwoFramesMs": 33.40000003576279,
+          "before": "4153.600000047683",
+          "after": "4153.600000047683",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Expand Simulation",
+          "handlerMs": 2.299999952316284,
+          "afterTwoFramesMs": 33.299999952316284,
+          "before": "4153.600000047683",
+          "after": "4620.400000047684",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Collapse Inspector",
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 32.40000003576279,
+          "before": "4620.400000047684",
+          "after": "4620.400000047684",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Expand Inspector",
+          "handlerMs": 2.199999988079071,
+          "afterTwoFramesMs": 34,
+          "before": "4620.400000047684",
+          "after": "4620.400000047684",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Collapse Results",
+          "handlerMs": 0.800000011920929,
+          "afterTwoFramesMs": 342.39999997615814,
+          "before": "4620.400000047684",
+          "after": "6286.800000047684",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Expand Results",
+          "handlerMs": 6.399999976158142,
+          "afterTwoFramesMs": 24.19999998807907,
+          "before": "6286.800000047684",
+          "after": "6286.800000047684",
+          "visibility": "visible"
+        }
+      ],
+      "errors": [],
+      "budgetPass": false
+    },
+    {
+      "version": "current",
+      "repeat": 1,
+      "file": "artifacts/m10-task05/review/repository-v1.html",
+      "htmlSha256": "b5834fa4ca3f8dee61d8161633a2e87f6a49969c8d8d8669ecd61767b5a29fba",
+      "loadBefore": [
+        191.8115234375,
+        162.291015625,
+        124.17529296875
+      ],
+      "loadAfter": [
+        191.5859375,
+        162.734375,
+        124.5546875
+      ],
+      "rows": [
+        {
+          "cycle": 0,
+          "label": "Collapse Simulation",
+          "handlerMs": 0.800000011920929,
+          "afterTwoFramesMs": 37,
+          "before": "857.9999998569492",
+          "after": "1257.9999998569492",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 0,
+          "label": "Expand Simulation",
+          "handlerMs": 1.9000000357627869,
+          "afterTwoFramesMs": 27.30000001192093,
+          "before": "1257.9999998569492",
+          "after": "1257.9999998569492",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 0,
+          "label": "Collapse Inspector",
+          "handlerMs": 0.30000001192092896,
+          "afterTwoFramesMs": 33.5,
+          "before": "1257.9999998569492",
+          "after": "1257.9999998569492",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 0,
+          "label": "Expand Inspector",
+          "handlerMs": 2.100000023841858,
+          "afterTwoFramesMs": 33.39999997615814,
+          "before": "1257.9999998569492",
+          "after": "1657.9999998569492",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 0,
+          "label": "Collapse Results",
+          "handlerMs": 0.7000000476837158,
+          "afterTwoFramesMs": 33.80000001192093,
+          "before": "1657.9999998569492",
+          "after": "1657.9999998569492",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 0,
+          "label": "Expand Results",
+          "handlerMs": 2.300000011920929,
+          "afterTwoFramesMs": 32.69999998807907,
+          "before": "1657.9999998569492",
+          "after": "1657.9999998569492",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Collapse Simulation",
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 34.200000047683716,
+          "before": "1657.9999998569492",
+          "after": "2057.999999856949",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Expand Simulation",
+          "handlerMs": 1.899999976158142,
+          "afterTwoFramesMs": 32.59999996423721,
+          "before": "2057.999999856949",
+          "after": "2057.999999856949",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Collapse Inspector",
+          "handlerMs": 0.5,
+          "afterTwoFramesMs": 33.10000002384186,
+          "before": "2057.999999856949",
+          "after": "2057.999999856949",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Expand Inspector",
+          "handlerMs": 2.399999976158142,
+          "afterTwoFramesMs": 34.69999998807907,
+          "before": "2057.999999856949",
+          "after": "2457.999999856949",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Collapse Results",
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 32.89999997615814,
+          "before": "2457.999999856949",
+          "after": "2457.999999856949",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Expand Results",
+          "handlerMs": 2.300000011920929,
+          "afterTwoFramesMs": 32.19999998807907,
+          "before": "2457.999999856949",
+          "after": "2457.999999856949",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Collapse Simulation",
+          "handlerMs": 0.5,
+          "afterTwoFramesMs": 34.19999998807907,
+          "before": "2457.999999856949",
+          "after": "2857.999999856949",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Expand Simulation",
+          "handlerMs": 2.100000023841858,
+          "afterTwoFramesMs": 33.40000003576279,
+          "before": "2857.999999856949",
+          "after": "2857.999999856949",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Collapse Inspector",
+          "handlerMs": 0.30000001192092896,
+          "afterTwoFramesMs": 32.69999998807907,
+          "before": "2857.999999856949",
+          "after": "2857.999999856949",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Expand Inspector",
+          "handlerMs": 2.399999976158142,
+          "afterTwoFramesMs": 33.60000002384186,
+          "before": "2857.999999856949",
+          "after": "3257.999999856949",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Collapse Results",
+          "handlerMs": 0.8999999761581421,
+          "afterTwoFramesMs": 32.799999952316284,
+          "before": "3257.999999856949",
+          "after": "3257.999999856949",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Expand Results",
+          "handlerMs": 2,
+          "afterTwoFramesMs": 32.700000047683716,
+          "before": "3257.999999856949",
+          "after": "3257.999999856949",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Collapse Simulation",
+          "handlerMs": 0.7999999523162842,
+          "afterTwoFramesMs": 34.69999998807907,
+          "before": "3257.999999856949",
+          "after": "3257.999999856949",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Expand Simulation",
+          "handlerMs": 2.199999988079071,
+          "afterTwoFramesMs": 33.59999996423721,
+          "before": "3257.999999856949",
+          "after": "3724.7999998569485",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Collapse Inspector",
+          "handlerMs": 0.5,
+          "afterTwoFramesMs": 31.30000001192093,
+          "before": "3724.7999998569485",
+          "after": "3724.7999998569485",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Expand Inspector",
+          "handlerMs": 2.300000011920929,
+          "afterTwoFramesMs": 34.60000002384186,
+          "before": "3724.7999998569485",
+          "after": "3724.7999998569485",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Collapse Results",
+          "handlerMs": 0.5999999642372131,
+          "afterTwoFramesMs": 34.19999998807907,
+          "before": "3724.7999998569485",
+          "after": "4190.7999998569485",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Expand Results",
+          "handlerMs": 2.300000011920929,
+          "afterTwoFramesMs": 32.69999998807907,
+          "before": "4190.7999998569485",
+          "after": "4190.7999998569485",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Collapse Simulation",
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 33.80000001192093,
+          "before": "4190.7999998569485",
+          "after": "4190.7999998569485",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Expand Simulation",
+          "handlerMs": 2,
+          "afterTwoFramesMs": 32.30000001192093,
+          "before": "4190.7999998569485",
+          "after": "4591.199999856948",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Collapse Inspector",
+          "handlerMs": 0.5999999642372131,
+          "afterTwoFramesMs": 33.69999998807907,
+          "before": "4591.199999856948",
+          "after": "4591.199999856948",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Expand Inspector",
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 33.39999997615814,
+          "before": "4591.199999856948",
+          "after": "4591.199999856948",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Collapse Results",
+          "handlerMs": 0.5,
+          "afterTwoFramesMs": 32.80000001192093,
+          "before": "4591.199999856948",
+          "after": "4991.199999856948",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Expand Results",
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 33.5,
+          "before": "4991.199999856948",
+          "after": "4991.199999856948",
+          "visibility": "visible"
+        }
+      ],
+      "errors": [],
+      "budgetPass": true
+    },
+    {
+      "version": "baseline",
+      "repeat": 1,
+      "file": "artifacts/m10-task04/review/repository-v1.html",
+      "htmlSha256": "fde7111d3cb066eb40b75c0253d4143e60e9396b88e3bae86e6d58f7ed4e6482",
+      "loadBefore": [
+        191.5859375,
+        162.734375,
+        124.5546875
+      ],
+      "loadAfter": [
+        191.5859375,
+        162.734375,
+        124.5546875
+      ],
+      "rows": [
+        {
+          "cycle": 0,
+          "label": "Collapse Simulation",
+          "handlerMs": 0.3999999761581421,
+          "afterTwoFramesMs": 33.09999996423721,
+          "before": "824.3999999523166",
+          "after": "1224.3999999523166",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 0,
+          "label": "Expand Simulation",
+          "handlerMs": 2.400000035762787,
+          "afterTwoFramesMs": 27.100000023841858,
+          "before": "1224.3999999523166",
+          "after": "1224.3999999523166",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 0,
+          "label": "Collapse Inspector",
+          "handlerMs": 0.5999999642372131,
+          "afterTwoFramesMs": 32.09999996423721,
+          "before": "1224.3999999523166",
+          "after": "1224.3999999523166",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 0,
+          "label": "Expand Inspector",
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 35.30000001192093,
+          "before": "1224.3999999523166",
+          "after": "1624.3999999523166",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 0,
+          "label": "Collapse Results",
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 31.30000001192093,
+          "before": "1624.3999999523166",
+          "after": "1624.3999999523166",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 0,
+          "label": "Expand Results",
+          "handlerMs": 2.400000035762787,
+          "afterTwoFramesMs": 39.10000002384186,
+          "before": "1624.3999999523166",
+          "after": "1624.3999999523166",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Collapse Simulation",
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 215.80000001192093,
+          "before": "1624.3999999523166",
+          "after": "2824.3999999523166",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Expand Simulation",
+          "handlerMs": 3.899999976158142,
+          "afterTwoFramesMs": 28.19999998807907,
+          "before": "2824.3999999523166",
+          "after": "2824.3999999523166",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Collapse Inspector",
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 33,
+          "before": "2824.3999999523166",
+          "after": "2824.3999999523166",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Expand Inspector",
+          "handlerMs": 2.399999976158142,
+          "afterTwoFramesMs": 33.69999998807907,
+          "before": "2824.3999999523166",
+          "after": "3224.3999999523166",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Collapse Results",
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 33.19999998807907,
+          "before": "3224.3999999523166",
+          "after": "3224.3999999523166",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Expand Results",
+          "handlerMs": 2.300000011920929,
+          "afterTwoFramesMs": 35,
+          "before": "3224.3999999523166",
+          "after": "3224.3999999523166",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Collapse Simulation",
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 32,
+          "before": "3224.3999999523166",
+          "after": "3624.3999999523166",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Expand Simulation",
+          "handlerMs": 2.600000023841858,
+          "afterTwoFramesMs": 33,
+          "before": "3624.3999999523166",
+          "after": "3624.3999999523166",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Collapse Inspector",
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 34.30000001192093,
+          "before": "3624.3999999523166",
+          "after": "3624.3999999523166",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Expand Inspector",
+          "handlerMs": 2.099999964237213,
+          "afterTwoFramesMs": 34.5,
+          "before": "3624.3999999523166",
+          "after": "4024.3999999523166",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Collapse Results",
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 31.099999964237213,
+          "before": "4024.3999999523166",
+          "after": "4024.3999999523166",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Expand Results",
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 33.39999997615814,
+          "before": "4024.3999999523166",
+          "after": "4024.3999999523166",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Collapse Simulation",
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 33.60000002384186,
+          "before": "4024.3999999523166",
+          "after": "4424.399999952317",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Expand Simulation",
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 32.89999997615814,
+          "before": "4424.399999952317",
+          "after": "4424.399999952317",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Collapse Inspector",
+          "handlerMs": 0.7000000476837158,
+          "afterTwoFramesMs": 41.80000001192093,
+          "before": "4424.399999952317",
+          "after": "4424.399999952317",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Expand Inspector",
+          "handlerMs": 4.5,
+          "afterTwoFramesMs": 25.900000035762787,
+          "before": "4424.399999952317",
+          "after": "4824.399999952317",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Collapse Results",
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 32.299999952316284,
+          "before": "4824.399999952317",
+          "after": "4824.399999952317",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Expand Results",
+          "handlerMs": 2.700000047683716,
+          "afterTwoFramesMs": 34.80000001192093,
+          "before": "4824.399999952317",
+          "after": "4824.399999952317",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Collapse Simulation",
+          "handlerMs": 0.30000001192092896,
+          "afterTwoFramesMs": 32.30000001192093,
+          "before": "4824.399999952317",
+          "after": "5224.399999952317",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Expand Simulation",
+          "handlerMs": 2.600000023841858,
+          "afterTwoFramesMs": 34.60000002384186,
+          "before": "5224.399999952317",
+          "after": "5224.399999952317",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Collapse Inspector",
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 32,
+          "before": "5224.399999952317",
+          "after": "5224.399999952317",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Expand Inspector",
+          "handlerMs": 2.699999988079071,
+          "afterTwoFramesMs": 33.299999952316284,
+          "before": "5224.399999952317",
+          "after": "5624.399999952317",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Collapse Results",
+          "handlerMs": 0.30000001192092896,
+          "afterTwoFramesMs": 33.90000003576279,
+          "before": "5624.399999952317",
+          "after": "5624.399999952317",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Expand Results",
+          "handlerMs": 2.300000011920929,
+          "afterTwoFramesMs": 32.69999998807907,
+          "before": "5624.399999952317",
+          "after": "5624.399999952317",
+          "visibility": "visible"
+        }
+      ],
+      "errors": [],
+      "budgetPass": true
+    },
+    {
+      "version": "baseline",
+      "repeat": 2,
+      "file": "artifacts/m10-task04/review/repository-v1.html",
+      "htmlSha256": "fde7111d3cb066eb40b75c0253d4143e60e9396b88e3bae86e6d58f7ed4e6482",
+      "loadBefore": [
+        191.5859375,
+        162.734375,
+        124.5546875
+      ],
+      "loadAfter": [
+        191.29833984375,
+        163.15380859375,
+        124.92626953125
+      ],
+      "rows": [
+        {
+          "cycle": 0,
+          "label": "Collapse Simulation",
+          "handlerMs": 0.7999999523162842,
+          "afterTwoFramesMs": 36.19999998807907,
+          "before": "1136.4000001430513",
+          "after": "1136.4000001430513",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 0,
+          "label": "Expand Simulation",
+          "handlerMs": 2.399999976158142,
+          "afterTwoFramesMs": 30.399999976158142,
+          "before": "1136.4000001430513",
+          "after": "1136.4000001430513",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 0,
+          "label": "Collapse Inspector",
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 33.19999998807907,
+          "before": "1136.4000001430513",
+          "after": "1536.4000001430513",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 0,
+          "label": "Expand Inspector",
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 32.80000001192093,
+          "before": "1536.4000001430513",
+          "after": "1536.4000001430513",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 0,
+          "label": "Collapse Results",
+          "handlerMs": 0.5,
+          "afterTwoFramesMs": 33.90000003576279,
+          "before": "1536.4000001430513",
+          "after": "1536.4000001430513",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 0,
+          "label": "Expand Results",
+          "handlerMs": 2.299999952316284,
+          "afterTwoFramesMs": 1048.7999999523163,
+          "before": "1536.4000001430513",
+          "after": "5936.000000143051",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Collapse Simulation",
+          "handlerMs": 0.30000001192092896,
+          "afterTwoFramesMs": 33.90000003576279,
+          "before": "5936.000000143051",
+          "after": "5936.000000143051",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Expand Simulation",
+          "handlerMs": 2.300000011920929,
+          "afterTwoFramesMs": 33.09999996423721,
+          "before": "5936.000000143051",
+          "after": "6336.000000143051",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Collapse Inspector",
+          "handlerMs": 0.800000011920929,
+          "afterTwoFramesMs": 33.69999998807907,
+          "before": "6336.000000143051",
+          "after": "6336.000000143051",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Expand Inspector",
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 33.69999998807907,
+          "before": "6336.000000143051",
+          "after": "6336.000000143051",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Collapse Results",
+          "handlerMs": 1,
+          "afterTwoFramesMs": 32.10000002384186,
+          "before": "6336.000000143051",
+          "after": "6736.000000143051",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Expand Results",
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 33.89999997615814,
+          "before": "6736.000000143051",
+          "after": "6736.000000143051",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Collapse Simulation",
+          "handlerMs": 0.7000000476837158,
+          "afterTwoFramesMs": 32.90000003576279,
+          "before": "6736.000000143051",
+          "after": "6736.000000143051",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Expand Simulation",
+          "handlerMs": 4.800000011920929,
+          "afterTwoFramesMs": 33.5,
+          "before": "6736.000000143051",
+          "after": "7136.000000143051",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Collapse Inspector",
+          "handlerMs": 0.7000000476837158,
+          "afterTwoFramesMs": 33.200000047683716,
+          "before": "7136.000000143051",
+          "after": "7136.000000143051",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Expand Inspector",
+          "handlerMs": 2.599999964237213,
+          "afterTwoFramesMs": 32.69999998807907,
+          "before": "7136.000000143051",
+          "after": "7136.000000143051",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Collapse Results",
+          "handlerMs": 0.8999999761581421,
+          "afterTwoFramesMs": 34.5,
+          "before": "7136.000000143051",
+          "after": "7536.000000143051",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Expand Results",
+          "handlerMs": 2.599999964237213,
+          "afterTwoFramesMs": 32.5,
+          "before": "7536.000000143051",
+          "after": "7536.000000143051",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Collapse Simulation",
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 33.80000001192093,
+          "before": "7536.000000143051",
+          "after": "7536.000000143051",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Expand Simulation",
+          "handlerMs": 2,
+          "afterTwoFramesMs": 34.39999997615814,
+          "before": "7536.000000143051",
+          "after": "7936.40000014305",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Collapse Inspector",
+          "handlerMs": 1,
+          "afterTwoFramesMs": 33.19999998807907,
+          "before": "7936.40000014305",
+          "after": "7936.40000014305",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Expand Inspector",
+          "handlerMs": 2.400000035762787,
+          "afterTwoFramesMs": 32.5,
+          "before": "7936.40000014305",
+          "after": "7936.40000014305",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Collapse Results",
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 34.40000003576279,
+          "before": "7936.40000014305",
+          "after": "8336.40000014305",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Expand Results",
+          "handlerMs": 2,
+          "afterTwoFramesMs": 32.299999952316284,
+          "before": "8336.40000014305",
+          "after": "8336.40000014305",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Collapse Simulation",
+          "handlerMs": 0.30000001192092896,
+          "afterTwoFramesMs": 33.60000002384186,
+          "before": "8336.40000014305",
+          "after": "8336.40000014305",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Expand Simulation",
+          "handlerMs": 2,
+          "afterTwoFramesMs": 33.19999998807907,
+          "before": "8336.40000014305",
+          "after": "8336.40000014305",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Collapse Inspector",
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 32.69999998807907,
+          "before": "8336.40000014305",
+          "after": "8802.800000143052",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Expand Inspector",
+          "handlerMs": 2.600000023841858,
+          "afterTwoFramesMs": 34,
+          "before": "8802.800000143052",
+          "after": "8802.800000143052",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Collapse Results",
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 33.700000047683716,
+          "before": "8802.800000143052",
+          "after": "8802.800000143052",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Expand Results",
+          "handlerMs": 2.099999964237213,
+          "afterTwoFramesMs": 31.799999952316284,
+          "before": "8802.800000143052",
+          "after": "9202.800000143052",
+          "visibility": "visible"
+        }
+      ],
+      "errors": [],
+      "budgetPass": false
+    },
+    {
+      "version": "current",
+      "repeat": 2,
+      "file": "artifacts/m10-task05/review/repository-v1.html",
+      "htmlSha256": "b5834fa4ca3f8dee61d8161633a2e87f6a49969c8d8d8669ecd61767b5a29fba",
+      "loadBefore": [
+        191.29833984375,
+        163.15380859375,
+        124.92626953125
+      ],
+      "loadAfter": [
+        186.6298828125,
+        162.65283203125,
+        124.97314453125
+      ],
+      "rows": [
+        {
+          "cycle": 0,
+          "label": "Collapse Simulation",
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 28.399999976158142,
+          "before": "793.1999999523159",
+          "after": "1259.999999952316",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 0,
+          "label": "Expand Simulation",
+          "handlerMs": 2.199999988079071,
+          "afterTwoFramesMs": 23.30000001192093,
+          "before": "1259.999999952316",
+          "after": "1259.999999952316",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 0,
+          "label": "Collapse Inspector",
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 33.5,
+          "before": "1259.999999952316",
+          "after": "1259.999999952316",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 0,
+          "label": "Expand Inspector",
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 33.10000002384186,
+          "before": "1259.999999952316",
+          "after": "1659.999999952316",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 0,
+          "label": "Collapse Results",
+          "handlerMs": 0.800000011920929,
+          "afterTwoFramesMs": 33.19999998807907,
+          "before": "1659.999999952316",
+          "after": "1659.999999952316",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 0,
+          "label": "Expand Results",
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 33.19999998807907,
+          "before": "1659.999999952316",
+          "after": "1659.999999952316",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Collapse Simulation",
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 33.5,
+          "before": "1659.999999952316",
+          "after": "2126.3999999523166",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Expand Simulation",
+          "handlerMs": 2.399999976158142,
+          "afterTwoFramesMs": 33.09999996423721,
+          "before": "2126.3999999523166",
+          "after": "2126.3999999523166",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Collapse Inspector",
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 32.10000002384186,
+          "before": "2126.3999999523166",
+          "after": "2126.3999999523166",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Expand Inspector",
+          "handlerMs": 2.599999964237213,
+          "afterTwoFramesMs": 33.69999998807907,
+          "before": "2126.3999999523166",
+          "after": "2126.3999999523166",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Collapse Results",
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 34.30000001192093,
+          "before": "2126.3999999523166",
+          "after": "2592.7999999523163",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 1,
+          "label": "Expand Results",
+          "handlerMs": 2.599999964237213,
+          "afterTwoFramesMs": 33.30000001192093,
+          "before": "2592.7999999523163",
+          "after": "2592.7999999523163",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Collapse Simulation",
+          "handlerMs": 0.5,
+          "afterTwoFramesMs": 33.19999998807907,
+          "before": "2592.7999999523163",
+          "after": "2592.7999999523163",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Expand Simulation",
+          "handlerMs": 2.300000011920929,
+          "afterTwoFramesMs": 33.40000003576279,
+          "before": "2592.7999999523163",
+          "after": "2993.199999952316",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Collapse Inspector",
+          "handlerMs": 0.5999999642372131,
+          "afterTwoFramesMs": 33.5,
+          "before": "2993.199999952316",
+          "after": "2993.199999952316",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Expand Inspector",
+          "handlerMs": 2.300000011920929,
+          "afterTwoFramesMs": 33.09999996423721,
+          "before": "2993.199999952316",
+          "after": "2993.199999952316",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Collapse Results",
+          "handlerMs": 0.7000000476837158,
+          "afterTwoFramesMs": 33.80000001192093,
+          "before": "2993.199999952316",
+          "after": "3459.5999999523165",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 2,
+          "label": "Expand Results",
+          "handlerMs": 2.199999988079071,
+          "afterTwoFramesMs": 33,
+          "before": "3459.5999999523165",
+          "after": "3459.5999999523165",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Collapse Simulation",
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 33.19999998807907,
+          "before": "3459.5999999523165",
+          "after": "3459.5999999523165",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Expand Simulation",
+          "handlerMs": 2.400000035762787,
+          "afterTwoFramesMs": 33.30000001192093,
+          "before": "3459.5999999523165",
+          "after": "3459.5999999523165",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Collapse Inspector",
+          "handlerMs": 0.9000000357627869,
+          "afterTwoFramesMs": 33.5,
+          "before": "3459.5999999523165",
+          "after": "3926.3999999523166",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Expand Inspector",
+          "handlerMs": 2.600000023841858,
+          "afterTwoFramesMs": 33.19999998807907,
+          "before": "3926.3999999523166",
+          "after": "3926.3999999523166",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Collapse Results",
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 33.30000001192093,
+          "before": "3926.3999999523166",
+          "after": "3926.3999999523166",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 3,
+          "label": "Expand Results",
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 33.5,
+          "before": "3926.3999999523166",
+          "after": "4326.399999952317",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Collapse Simulation",
+          "handlerMs": 0.5,
+          "afterTwoFramesMs": 33.19999998807907,
+          "before": "4326.399999952317",
+          "after": "4326.399999952317",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Expand Simulation",
+          "handlerMs": 4,
+          "afterTwoFramesMs": 32.5,
+          "before": "4326.399999952317",
+          "after": "4326.399999952317",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Collapse Inspector",
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 34.299999952316284,
+          "before": "4326.399999952317",
+          "after": "4792.799999952316",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Expand Inspector",
+          "handlerMs": 2.600000023841858,
+          "afterTwoFramesMs": 33.10000002384186,
+          "before": "4792.799999952316",
+          "after": "4792.799999952316",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Collapse Results",
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 33.19999998807907,
+          "before": "4792.799999952316",
+          "after": "4792.799999952316",
+          "visibility": "visible"
+        },
+        {
+          "cycle": 4,
+          "label": "Expand Results",
+          "handlerMs": 2.100000023841858,
+          "afterTwoFramesMs": 33.60000002384186,
+          "before": "4792.799999952316",
+          "after": "5192.799999952316",
+          "visibility": "visible"
+        }
+      ],
+      "errors": [],
+      "budgetPass": true
+    }
+  ]
+}

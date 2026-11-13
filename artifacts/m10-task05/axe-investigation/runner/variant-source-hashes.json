@@ -1,0 +1,9 @@
+{
+  "capturedUtc": "2026-11-13T08:39:09.538343+00:00",
+  "files": {
+    "packages/viewer/src/app.ts": "84f861cbb95afd3e30fb21648aae37c9b15097adbfb00adaf39ce0e406e34bf4",
+    "packages/viewer/src/graph.ts": "89b39bdd7fdbc77d501d6d610e591cde0bdb1ebe0922c4e389585decfbb75625",
+    "packages/builder/src/generated/assets.ts": "6afae76aa70c413a862044ad120538cc8a5e7fdb826a36c638646e13fd6100e3",
+    "tests/e2e/graph-design.spec.ts": "3ca831ef67acb0f4eb91f1fe4b0afe5be6cca5bb1d7ef94460ef22ac526fab9d"
+  }
+}

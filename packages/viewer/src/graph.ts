@@ -180,9 +180,14 @@ export class GraphView {
         components.forEach((component, index) => {
             const p = positions.get(component.id)!;
             const projection = nodePresentation(component, model);
+            const nameLines = nodeNameLines(component.label);
+            const shownName = nameLines.join(' ');
+            // Voice labels contain the literal visible name, including ellipsis.
+            // Preserve the full model name when the bounded card cannot show it.
+            const accessibleName = shownName === component.label ? shownName : `${shownName}; full name: ${component.label}`;
             const id = `${uid}-${component.id}`;
             const shell = svg('g', { transform: `translate(${p.x},${p.y})`, class: `graph-card kind-${component.kind}`, 'data-card-id': component.id });
-            const group = svg('g', { class: 'graph-node', role: 'button', tabindex: index === 0 ? 0 : -1, 'aria-label': `${projection.kind}: ${component.label} (${kindLabels[component.kind]})`, 'aria-describedby': `${id}-description`, 'aria-pressed': 'false', 'data-component-id': component.id });
+            const group = svg('g', { class: 'graph-node', role: 'button', tabindex: index === 0 ? 0 : -1, 'aria-label': `${projection.kind}: ${accessibleName} (${kindLabels[component.kind]})`, 'aria-describedby': `${id}-description`, 'aria-pressed': 'false', 'data-component-id': component.id });
             group.append(svg('rect', { class: 'node-surface', width: NODE_WIDTH, height: NODE_HEIGHT, rx: 12 }), svg('rect', { class: 'node-icon-tile', x: 16, y: 16, width: 32, height: 32, rx: 8 }));
             const icon = componentIcon(component.kind);
             icon.setAttribute('x', '20');
@@ -192,7 +197,7 @@ export class GraphView {
             group.append(icon);
             const kind = svg('text', { x: 60, y: 27, class: 'node-kind' }, projection.kind + ' ');
             const name = svg('text', { x: 60, y: 47, class: 'node-label', 'aria-hidden': 'true' });
-            nodeNameLines(component.label).forEach((line, index) => name.append(svg('tspan', { x: 60, y: 47 + index * 17 }, line)));
+            nameLines.forEach((line, index) => name.append(svg('tspan', { x: 60, y: 47 + index * 17 }, line + (index < nameLines.length - 1 ? ' ' : ''))));
             const clip = svg('clipPath', { id: `${id}-clip` });
             clip.append(svg('rect', { x: 60, y: 12, width: 140, height: 58 }));
             defs.append(clip);

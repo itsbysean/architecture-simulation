@@ -1,0 +1,2091 @@
+{
+  "method": "Separate diagnostic profiling, normal shipping HTML,20 panel cycles. CDP Performance cumulative CPU/layout metrics + bounded Long Task/Long Animation Frame entries during interactions. No forced GC/debugger pause. Not the unprofiled frame/input acceptance matrix.",
+  "recordedUtc": "2026-11-13T18:49:20.741Z",
+  "rows": [
+    {
+      "version": "baseline",
+      "file": "artifacts/m10-task04/review/repository-v1.html",
+      "loadBefore": [
+        78.46435546875,
+        98.46875,
+        121.50537109375
+      ],
+      "loadAfter": [
+        82.2705078125,
+        98.92578125,
+        121.53125
+      ],
+      "before": {
+        "metrics": [
+          {
+            "name": "Timestamp",
+            "value": 288661.477546
+          },
+          {
+            "name": "AudioHandlers",
+            "value": 0
+          },
+          {
+            "name": "AudioWorkletProcessors",
+            "value": 0
+          },
+          {
+            "name": "Documents",
+            "value": 4
+          },
+          {
+            "name": "Frames",
+            "value": 4
+          },
+          {
+            "name": "JSEventListeners",
+            "value": 176
+          },
+          {
+            "name": "LayoutObjects",
+            "value": 798
+          },
+          {
+            "name": "MediaKeySessions",
+            "value": 0
+          },
+          {
+            "name": "MediaKeys",
+            "value": 0
+          },
+          {
+            "name": "Nodes",
+            "value": 3547
+          },
+          {
+            "name": "Resources",
+            "value": 0
+          },
+          {
+            "name": "ContextLifecycleStateObservers",
+            "value": 56
+          },
+          {
+            "name": "V8PerContextDatas",
+            "value": 4
+          },
+          {
+            "name": "WorkerGlobalScopes",
+            "value": 0
+          },
+          {
+            "name": "UACSSResources",
+            "value": 0
+          },
+          {
+            "name": "RTCPeerConnections",
+            "value": 0
+          },
+          {
+            "name": "ResourceFetchers",
+            "value": 4
+          },
+          {
+            "name": "AdSubframes",
+            "value": 0
+          },
+          {
+            "name": "DetachedScriptStates",
+            "value": 2
+          },
+          {
+            "name": "ArrayBufferContents",
+            "value": 29
+          },
+          {
+            "name": "LayoutCount",
+            "value": 0
+          },
+          {
+            "name": "RecalcStyleCount",
+            "value": 0
+          },
+          {
+            "name": "LayoutDuration",
+            "value": 0
+          },
+          {
+            "name": "RecalcStyleDuration",
+            "value": 0
+          },
+          {
+            "name": "DevToolsCommandDuration",
+            "value": 0.000008
+          },
+          {
+            "name": "ScriptDuration",
+            "value": 0
+          },
+          {
+            "name": "V8CompileDuration",
+            "value": 0
+          },
+          {
+            "name": "TaskDuration",
+            "value": 0.000011
+          },
+          {
+            "name": "TaskOtherDuration",
+            "value": 0.000003
+          },
+          {
+            "name": "ThreadTime",
+            "value": 0.000063
+          },
+          {
+            "name": "ProcessTime",
+            "value": 0.551446
+          },
+          {
+            "name": "JSHeapUsedSize",
+            "value": 8588728
+          },
+          {
+            "name": "JSHeapTotalSize",
+            "value": 17219584
+          },
+          {
+            "name": "FirstMeaningfulPaint",
+            "value": 288660.045667
+          },
+          {
+            "name": "DomContentLoaded",
+            "value": 288660.013726
+          },
+          {
+            "name": "NavigationStart",
+            "value": 288659.832655
+          }
+        ]
+      },
+      "after": {
+        "metrics": [
+          {
+            "name": "Timestamp",
+            "value": 288665.577417
+          },
+          {
+            "name": "AudioHandlers",
+            "value": 0
+          },
+          {
+            "name": "AudioWorkletProcessors",
+            "value": 0
+          },
+          {
+            "name": "Documents",
+            "value": 4
+          },
+          {
+            "name": "Frames",
+            "value": 4
+          },
+          {
+            "name": "JSEventListeners",
+            "value": 176
+          },
+          {
+            "name": "LayoutObjects",
+            "value": 8107
+          },
+          {
+            "name": "MediaKeySessions",
+            "value": 0
+          },
+          {
+            "name": "MediaKeys",
+            "value": 0
+          },
+          {
+            "name": "Nodes",
+            "value": 4852
+          },
+          {
+            "name": "Resources",
+            "value": 0
+          },
+          {
+            "name": "ContextLifecycleStateObservers",
+            "value": 56
+          },
+          {
+            "name": "V8PerContextDatas",
+            "value": 4
+          },
+          {
+            "name": "WorkerGlobalScopes",
+            "value": 0
+          },
+          {
+            "name": "UACSSResources",
+            "value": 0
+          },
+          {
+            "name": "RTCPeerConnections",
+            "value": 0
+          },
+          {
+            "name": "ResourceFetchers",
+            "value": 4
+          },
+          {
+            "name": "AdSubframes",
+            "value": 0
+          },
+          {
+            "name": "DetachedScriptStates",
+            "value": 2
+          },
+          {
+            "name": "ArrayBufferContents",
+            "value": 29
+          },
+          {
+            "name": "LayoutCount",
+            "value": 412
+          },
+          {
+            "name": "RecalcStyleCount",
+            "value": 627
+          },
+          {
+            "name": "LayoutDuration",
+            "value": 0.138389
+          },
+          {
+            "name": "RecalcStyleDuration",
+            "value": 0.15788
+          },
+          {
+            "name": "DevToolsCommandDuration",
+            "value": 0.001111
+          },
+          {
+            "name": "ScriptDuration",
+            "value": 0.0706
+          },
+          {
+            "name": "V8CompileDuration",
+            "value": 0
+          },
+          {
+            "name": "TaskDuration",
+            "value": 0.602108
+          },
+          {
+            "name": "TaskOtherDuration",
+            "value": 0.234128
+          },
+          {
+            "name": "ThreadTime",
+            "value": 0.605857
+          },
+          {
+            "name": "ProcessTime",
+            "value": 2.364628
+          },
+          {
+            "name": "JSHeapUsedSize",
+            "value": 10240168
+          },
+          {
+            "name": "JSHeapTotalSize",
+            "value": 17219584
+          },
+          {
+            "name": "FirstMeaningfulPaint",
+            "value": 288660.045667
+          },
+          {
+            "name": "DomContentLoaded",
+            "value": 288660.013726
+          },
+          {
+            "name": "NavigationStart",
+            "value": 288659.832655
+          }
+        ]
+      },
+      "interactions": [
+        {
+          "label": "Collapse Simulation",
+          "cycle": 0,
+          "handlerMs": 1.699999988079071,
+          "afterTwoFramesMs": 23.600000023841858
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 0,
+          "handlerMs": 2.399999976158142,
+          "afterTwoFramesMs": 26.799999952316284
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 0,
+          "handlerMs": 0.7000000476837158,
+          "afterTwoFramesMs": 33.5
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 0,
+          "handlerMs": 2.800000011920929,
+          "afterTwoFramesMs": 33.200000047683716
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 0,
+          "handlerMs": 0.5999999642372131,
+          "afterTwoFramesMs": 33.09999996423721
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 0,
+          "handlerMs": 1.800000011920929,
+          "afterTwoFramesMs": 33.60000002384186
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 1,
+          "handlerMs": 0.5999999642372131,
+          "afterTwoFramesMs": 33.09999996423721
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 1,
+          "handlerMs": 1.9000000357627869,
+          "afterTwoFramesMs": 33.40000003576279
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 1,
+          "handlerMs": 0.5999999642372131,
+          "afterTwoFramesMs": 33.59999996423721
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 1,
+          "handlerMs": 2.700000047683716,
+          "afterTwoFramesMs": 33.10000002384186
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 1,
+          "handlerMs": 0.5,
+          "afterTwoFramesMs": 33.30000001192093
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 1,
+          "handlerMs": 2.600000023841858,
+          "afterTwoFramesMs": 33.5
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 2,
+          "handlerMs": 0.7000000476837158,
+          "afterTwoFramesMs": 32.80000001192093
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 2,
+          "handlerMs": 1.300000011920929,
+          "afterTwoFramesMs": 33.60000002384186
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 2,
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 33.39999997615814
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 2,
+          "handlerMs": 2.300000011920929,
+          "afterTwoFramesMs": 33.5
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 2,
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 33
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 2,
+          "handlerMs": 2.400000035762787,
+          "afterTwoFramesMs": 33.40000003576279
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 3,
+          "handlerMs": 0.5999999642372131,
+          "afterTwoFramesMs": 33.89999997615814
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 3,
+          "handlerMs": 2.600000023841858,
+          "afterTwoFramesMs": 32
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 3,
+          "handlerMs": 0.3999999761581421,
+          "afterTwoFramesMs": 34.30000001192093
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 3,
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 33.5
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 3,
+          "handlerMs": 0.8999999761581421,
+          "afterTwoFramesMs": 33.09999996423721
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 3,
+          "handlerMs": 2.400000035762787,
+          "afterTwoFramesMs": 33.30000001192093
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 4,
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 33.60000002384186
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 4,
+          "handlerMs": 2.300000011920929,
+          "afterTwoFramesMs": 33.19999998807907
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 4,
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 33.30000001192093
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 4,
+          "handlerMs": 2.599999964237213,
+          "afterTwoFramesMs": 33.59999996423721
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 4,
+          "handlerMs": 0.9000000357627869,
+          "afterTwoFramesMs": 33
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 4,
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 33.200000047683716
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 5,
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 34
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 5,
+          "handlerMs": 2.399999976158142,
+          "afterTwoFramesMs": 32.69999998807907
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 5,
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 33.39999997615814
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 5,
+          "handlerMs": 2.400000035762787,
+          "afterTwoFramesMs": 33.69999998807907
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 5,
+          "handlerMs": 0.9000000357627869,
+          "afterTwoFramesMs": 32.80000001192093
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 5,
+          "handlerMs": 2.400000035762787,
+          "afterTwoFramesMs": 33.5
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 6,
+          "handlerMs": 0.5,
+          "afterTwoFramesMs": 33.80000001192093
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 6,
+          "handlerMs": 3.399999976158142,
+          "afterTwoFramesMs": 32.80000001192093
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 6,
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 33.30000001192093
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 6,
+          "handlerMs": 2.300000011920929,
+          "afterTwoFramesMs": 33.60000002384186
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 6,
+          "handlerMs": 0.8999999761581421,
+          "afterTwoFramesMs": 33
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 6,
+          "handlerMs": 2.699999988079071,
+          "afterTwoFramesMs": 33.30000001192093
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 7,
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 33.799999952316284
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 7,
+          "handlerMs": 2.600000023841858,
+          "afterTwoFramesMs": 32.90000003576279
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 7,
+          "handlerMs": 0.5999999642372131,
+          "afterTwoFramesMs": 33.39999997615814
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 7,
+          "handlerMs": 2.300000011920929,
+          "afterTwoFramesMs": 33.80000001192093
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 7,
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 32.69999998807907
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 7,
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 33.40000003576279
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 8,
+          "handlerMs": 0.5999999642372131,
+          "afterTwoFramesMs": 33.19999998807907
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 8,
+          "handlerMs": 1.199999988079071,
+          "afterTwoFramesMs": 33.5
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 8,
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 33.5
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 8,
+          "handlerMs": 2.599999964237213,
+          "afterTwoFramesMs": 33.30000001192093
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 8,
+          "handlerMs": 0.5999999642372131,
+          "afterTwoFramesMs": 33.19999998807907
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 8,
+          "handlerMs": 2.300000011920929,
+          "afterTwoFramesMs": 33.39999997615814
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 9,
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 33.40000003576279
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 9,
+          "handlerMs": 2,
+          "afterTwoFramesMs": 33.299999952316284
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 9,
+          "handlerMs": 0.800000011920929,
+          "afterTwoFramesMs": 33.700000047683716
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 9,
+          "handlerMs": 2.599999964237213,
+          "afterTwoFramesMs": 33
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 9,
+          "handlerMs": 0.5,
+          "afterTwoFramesMs": 33.39999997615814
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 9,
+          "handlerMs": 2.399999976158142,
+          "afterTwoFramesMs": 33
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 10,
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 33.60000002384186
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 10,
+          "handlerMs": 2.299999952316284,
+          "afterTwoFramesMs": 33.19999998807907
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 10,
+          "handlerMs": 0.30000001192092896,
+          "afterTwoFramesMs": 33.39999997615814
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 10,
+          "handlerMs": 2.600000023841858,
+          "afterTwoFramesMs": 33.30000001192093
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 10,
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 33.60000002384186
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 10,
+          "handlerMs": 2.799999952316284,
+          "afterTwoFramesMs": 32.89999997615814
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 11,
+          "handlerMs": 0.19999998807907104,
+          "afterTwoFramesMs": 33.39999997615814
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 11,
+          "handlerMs": 2.400000035762787,
+          "afterTwoFramesMs": 33.90000003576279
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 11,
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 33
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 11,
+          "handlerMs": 2.399999976158142,
+          "afterTwoFramesMs": 33.19999998807907
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 11,
+          "handlerMs": 0.5,
+          "afterTwoFramesMs": 33.5
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 11,
+          "handlerMs": 2.399999976158142,
+          "afterTwoFramesMs": 33.19999998807907
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 12,
+          "handlerMs": 0.800000011920929,
+          "afterTwoFramesMs": 33.19999998807907
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 12,
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 33.39999997615814
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 12,
+          "handlerMs": 0.5,
+          "afterTwoFramesMs": 33.40000003576279
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 12,
+          "handlerMs": 2.699999988079071,
+          "afterTwoFramesMs": 33.19999998807907
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 12,
+          "handlerMs": 0.800000011920929,
+          "afterTwoFramesMs": 33.30000001192093
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 12,
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 33.39999997615814
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 13,
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 33.10000002384186
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 13,
+          "handlerMs": 1.300000011920929,
+          "afterTwoFramesMs": 33.5
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 13,
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 33.39999997615814
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 13,
+          "handlerMs": 2.300000011920929,
+          "afterTwoFramesMs": 33.5
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 13,
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 33
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 13,
+          "handlerMs": 2.300000011920929,
+          "afterTwoFramesMs": 33.69999998807907
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 14,
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 33.30000001192093
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 14,
+          "handlerMs": 2.600000023841858,
+          "afterTwoFramesMs": 33.19999998807907
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 14,
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 33.5
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 14,
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 33.10000002384186
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 14,
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 33.30000001192093
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 14,
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 33.89999997615814
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 15,
+          "handlerMs": 0.40000003576278687,
+          "afterTwoFramesMs": 32.90000003576279
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 15,
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 33.5
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 15,
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 33.09999996423721
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 15,
+          "handlerMs": 3.100000023841858,
+          "afterTwoFramesMs": 33.10000002384186
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 15,
+          "handlerMs": 0.7000000476837158,
+          "afterTwoFramesMs": 32.80000001192093
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 15,
+          "handlerMs": 2.600000023841858,
+          "afterTwoFramesMs": 33.90000003576279
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 16,
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 33.5
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 16,
+          "handlerMs": 2.299999952316284,
+          "afterTwoFramesMs": 33.39999997615814
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 16,
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 33.60000002384186
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 16,
+          "handlerMs": 2.799999952316284,
+          "afterTwoFramesMs": 33.59999996423721
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 16,
+          "handlerMs": 0.40000003576278687,
+          "afterTwoFramesMs": 32.5
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 16,
+          "handlerMs": 2.699999988079071,
+          "afterTwoFramesMs": 33.69999998807907
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 17,
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 33
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 17,
+          "handlerMs": 2.300000011920929,
+          "afterTwoFramesMs": 33.60000002384186
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 17,
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 33.30000001192093
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 17,
+          "handlerMs": 2.699999988079071,
+          "afterTwoFramesMs": 33.39999997615814
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 17,
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 33.30000001192093
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 17,
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 33.10000002384186
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 18,
+          "handlerMs": 0.7999999523162842,
+          "afterTwoFramesMs": 33.299999952316284
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 18,
+          "handlerMs": 2.600000023841858,
+          "afterTwoFramesMs": 33.30000001192093
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 18,
+          "handlerMs": 0.30000001192092896,
+          "afterTwoFramesMs": 33.40000003576279
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 18,
+          "handlerMs": 2.300000011920929,
+          "afterTwoFramesMs": 33.30000001192093
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 18,
+          "handlerMs": 0.30000001192092896,
+          "afterTwoFramesMs": 33.10000002384186
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 18,
+          "handlerMs": 2.399999976158142,
+          "afterTwoFramesMs": 33.5
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 19,
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 33.299999952316284
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 19,
+          "handlerMs": 2.300000011920929,
+          "afterTwoFramesMs": 33.5
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 19,
+          "handlerMs": 0.5,
+          "afterTwoFramesMs": 33.5
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 19,
+          "handlerMs": 2.800000011920929,
+          "afterTwoFramesMs": 33.5
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 19,
+          "handlerMs": 0.9000000357627869,
+          "afterTwoFramesMs": 32.80000001192093
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 19,
+          "handlerMs": 2.199999988079071,
+          "afterTwoFramesMs": 33.60000002384186
+        }
+      ],
+      "probe": {
+        "enabled": false,
+        "longTasks": [],
+        "longFrames": []
+      }
+    },
+    {
+      "version": "current",
+      "file": "artifacts/m10-task05/review/repository-v1.html",
+      "loadBefore": [
+        82.2705078125,
+        98.92578125,
+        121.53125
+      ],
+      "loadAfter": [
+        78.96533203125,
+        97.9638671875,
+        121.05908203125
+      ],
+      "before": {
+        "metrics": [
+          {
+            "name": "Timestamp",
+            "value": 288667.171544
+          },
+          {
+            "name": "AudioHandlers",
+            "value": 0
+          },
+          {
+            "name": "AudioWorkletProcessors",
+            "value": 0
+          },
+          {
+            "name": "Documents",
+            "value": 4
+          },
+          {
+            "name": "Frames",
+            "value": 4
+          },
+          {
+            "name": "JSEventListeners",
+            "value": 176
+          },
+          {
+            "name": "LayoutObjects",
+            "value": 795
+          },
+          {
+            "name": "MediaKeySessions",
+            "value": 0
+          },
+          {
+            "name": "MediaKeys",
+            "value": 0
+          },
+          {
+            "name": "Nodes",
+            "value": 3542
+          },
+          {
+            "name": "Resources",
+            "value": 0
+          },
+          {
+            "name": "ContextLifecycleStateObservers",
+            "value": 56
+          },
+          {
+            "name": "V8PerContextDatas",
+            "value": 4
+          },
+          {
+            "name": "WorkerGlobalScopes",
+            "value": 0
+          },
+          {
+            "name": "UACSSResources",
+            "value": 0
+          },
+          {
+            "name": "RTCPeerConnections",
+            "value": 0
+          },
+          {
+            "name": "ResourceFetchers",
+            "value": 4
+          },
+          {
+            "name": "AdSubframes",
+            "value": 0
+          },
+          {
+            "name": "DetachedScriptStates",
+            "value": 2
+          },
+          {
+            "name": "ArrayBufferContents",
+            "value": 29
+          },
+          {
+            "name": "LayoutCount",
+            "value": 0
+          },
+          {
+            "name": "RecalcStyleCount",
+            "value": 0
+          },
+          {
+            "name": "LayoutDuration",
+            "value": 0
+          },
+          {
+            "name": "RecalcStyleDuration",
+            "value": 0
+          },
+          {
+            "name": "DevToolsCommandDuration",
+            "value": 0.000013
+          },
+          {
+            "name": "ScriptDuration",
+            "value": 0
+          },
+          {
+            "name": "V8CompileDuration",
+            "value": 0
+          },
+          {
+            "name": "TaskDuration",
+            "value": 0.000023
+          },
+          {
+            "name": "TaskOtherDuration",
+            "value": 0.00001
+          },
+          {
+            "name": "ThreadTime",
+            "value": 0.000066
+          },
+          {
+            "name": "ProcessTime",
+            "value": 0.482678
+          },
+          {
+            "name": "JSHeapUsedSize",
+            "value": 8591204
+          },
+          {
+            "name": "JSHeapTotalSize",
+            "value": 17743872
+          },
+          {
+            "name": "FirstMeaningfulPaint",
+            "value": 288665.775159
+          },
+          {
+            "name": "DomContentLoaded",
+            "value": 288665.746464
+          },
+          {
+            "name": "NavigationStart",
+            "value": 288665.660282
+          }
+        ]
+      },
+      "after": {
+        "metrics": [
+          {
+            "name": "Timestamp",
+            "value": 288671.414573
+          },
+          {
+            "name": "AudioHandlers",
+            "value": 0
+          },
+          {
+            "name": "AudioWorkletProcessors",
+            "value": 0
+          },
+          {
+            "name": "Documents",
+            "value": 4
+          },
+          {
+            "name": "Frames",
+            "value": 4
+          },
+          {
+            "name": "JSEventListeners",
+            "value": 176
+          },
+          {
+            "name": "LayoutObjects",
+            "value": 8104
+          },
+          {
+            "name": "MediaKeySessions",
+            "value": 0
+          },
+          {
+            "name": "MediaKeys",
+            "value": 0
+          },
+          {
+            "name": "Nodes",
+            "value": 4862
+          },
+          {
+            "name": "Resources",
+            "value": 0
+          },
+          {
+            "name": "ContextLifecycleStateObservers",
+            "value": 56
+          },
+          {
+            "name": "V8PerContextDatas",
+            "value": 4
+          },
+          {
+            "name": "WorkerGlobalScopes",
+            "value": 0
+          },
+          {
+            "name": "UACSSResources",
+            "value": 0
+          },
+          {
+            "name": "RTCPeerConnections",
+            "value": 0
+          },
+          {
+            "name": "ResourceFetchers",
+            "value": 4
+          },
+          {
+            "name": "AdSubframes",
+            "value": 0
+          },
+          {
+            "name": "DetachedScriptStates",
+            "value": 2
+          },
+          {
+            "name": "ArrayBufferContents",
+            "value": 29
+          },
+          {
+            "name": "LayoutCount",
+            "value": 407
+          },
+          {
+            "name": "RecalcStyleCount",
+            "value": 627
+          },
+          {
+            "name": "LayoutDuration",
+            "value": 0.135786
+          },
+          {
+            "name": "RecalcStyleDuration",
+            "value": 0.165175
+          },
+          {
+            "name": "DevToolsCommandDuration",
+            "value": 0.001087
+          },
+          {
+            "name": "ScriptDuration",
+            "value": 0.071625
+          },
+          {
+            "name": "V8CompileDuration",
+            "value": 0
+          },
+          {
+            "name": "TaskDuration",
+            "value": 0.692478
+          },
+          {
+            "name": "TaskOtherDuration",
+            "value": 0.318805
+          },
+          {
+            "name": "ThreadTime",
+            "value": 0.621363
+          },
+          {
+            "name": "ProcessTime",
+            "value": 2.502802
+          },
+          {
+            "name": "JSHeapUsedSize",
+            "value": 10315008
+          },
+          {
+            "name": "JSHeapTotalSize",
+            "value": 18006016
+          },
+          {
+            "name": "FirstMeaningfulPaint",
+            "value": 288665.775159
+          },
+          {
+            "name": "DomContentLoaded",
+            "value": 288665.746464
+          },
+          {
+            "name": "NavigationStart",
+            "value": 288665.660282
+          }
+        ]
+      },
+      "interactions": [
+        {
+          "label": "Collapse Simulation",
+          "cycle": 0,
+          "handlerMs": 1.100000023841858,
+          "afterTwoFramesMs": 27.30000001192093
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 0,
+          "handlerMs": 2.300000011920929,
+          "afterTwoFramesMs": 38.30000001192093
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 0,
+          "handlerMs": 0.800000011920929,
+          "afterTwoFramesMs": 61.30000001192093
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 0,
+          "handlerMs": 2.699999988079071,
+          "afterTwoFramesMs": 42.39999997615814
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 0,
+          "handlerMs": 0.800000011920929,
+          "afterTwoFramesMs": 25.30000001192093
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 0,
+          "handlerMs": 2.299999952316284,
+          "afterTwoFramesMs": 31.799999952316284
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 1,
+          "handlerMs": 0.9000000357627869,
+          "afterTwoFramesMs": 33.5
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 1,
+          "handlerMs": 2.300000011920929,
+          "afterTwoFramesMs": 36.60000002384186
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 1,
+          "handlerMs": 0.5999999642372131,
+          "afterTwoFramesMs": 29.899999976158142
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 1,
+          "handlerMs": 2.199999988079071,
+          "afterTwoFramesMs": 34.39999997615814
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 1,
+          "handlerMs": 0.40000003576278687,
+          "afterTwoFramesMs": 33.200000047683716
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 1,
+          "handlerMs": 2,
+          "afterTwoFramesMs": 32.69999998807907
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 2,
+          "handlerMs": 0.800000011920929,
+          "afterTwoFramesMs": 32.69999998807907
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 2,
+          "handlerMs": 2.199999988079071,
+          "afterTwoFramesMs": 34.299999952316284
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 2,
+          "handlerMs": 0.800000011920929,
+          "afterTwoFramesMs": 34.5
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 2,
+          "handlerMs": 2.600000023841858,
+          "afterTwoFramesMs": 32.30000001192093
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 2,
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 32.10000002384186
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 2,
+          "handlerMs": 2.399999976158142,
+          "afterTwoFramesMs": 35.19999998807907
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 3,
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 32.10000002384186
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 3,
+          "handlerMs": 5,
+          "afterTwoFramesMs": 32.89999997615814
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 3,
+          "handlerMs": 0.5,
+          "afterTwoFramesMs": 33
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 3,
+          "handlerMs": 1.600000023841858,
+          "afterTwoFramesMs": 34
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 3,
+          "handlerMs": 0.19999998807907104,
+          "afterTwoFramesMs": 33.10000002384186
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 3,
+          "handlerMs": 2.599999964237213,
+          "afterTwoFramesMs": 33.19999998807907
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 4,
+          "handlerMs": 0.800000011920929,
+          "afterTwoFramesMs": 35.69999998807907
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 4,
+          "handlerMs": 2.399999976158142,
+          "afterTwoFramesMs": 30.80000001192093
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 4,
+          "handlerMs": 0.5999999642372131,
+          "afterTwoFramesMs": 34.59999996423721
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 4,
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 34.30000001192093
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 4,
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 31.400000035762787
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 4,
+          "handlerMs": 2.399999976158142,
+          "afterTwoFramesMs": 33
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 5,
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 34.09999996423721
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 5,
+          "handlerMs": 2.199999988079071,
+          "afterTwoFramesMs": 34.19999998807907
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 5,
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 33.40000003576279
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 5,
+          "handlerMs": 2.300000011920929,
+          "afterTwoFramesMs": 33.69999998807907
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 5,
+          "handlerMs": 0.800000011920929,
+          "afterTwoFramesMs": 31.899999976158142
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 5,
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 33.80000001192093
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 6,
+          "handlerMs": 0.5,
+          "afterTwoFramesMs": 33.5
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 6,
+          "handlerMs": 2,
+          "afterTwoFramesMs": 32.30000001192093
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 6,
+          "handlerMs": 0.5,
+          "afterTwoFramesMs": 33.39999997615814
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 6,
+          "handlerMs": 2.400000035762787,
+          "afterTwoFramesMs": 34.200000047683716
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 6,
+          "handlerMs": 0.8999999761581421,
+          "afterTwoFramesMs": 32.39999997615814
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 6,
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 33
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 7,
+          "handlerMs": 0.8999999761581421,
+          "afterTwoFramesMs": 34.80000001192093
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 7,
+          "handlerMs": 2.399999976158142,
+          "afterTwoFramesMs": 32.69999998807907
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 7,
+          "handlerMs": 0.800000011920929,
+          "afterTwoFramesMs": 33.30000001192093
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 7,
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 33.5
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 7,
+          "handlerMs": 0.8999999761581421,
+          "afterTwoFramesMs": 32.69999998807907
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 7,
+          "handlerMs": 2.300000011920929,
+          "afterTwoFramesMs": 34.5
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 8,
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 32.10000002384186
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 8,
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 34.19999998807907
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 8,
+          "handlerMs": 0.800000011920929,
+          "afterTwoFramesMs": 32.59999996423721
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 8,
+          "handlerMs": 2.800000011920929,
+          "afterTwoFramesMs": 33
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 8,
+          "handlerMs": 0.7000000476837158,
+          "afterTwoFramesMs": 34.90000003576279
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 8,
+          "handlerMs": 5.300000011920929,
+          "afterTwoFramesMs": 33.80000001192093
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 9,
+          "handlerMs": 0.5999999642372131,
+          "afterTwoFramesMs": 32.39999997615814
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 9,
+          "handlerMs": 2,
+          "afterTwoFramesMs": 32.19999998807907
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 9,
+          "handlerMs": 0.30000001192092896,
+          "afterTwoFramesMs": 34
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 9,
+          "handlerMs": 2,
+          "afterTwoFramesMs": 33.30000001192093
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 9,
+          "handlerMs": 0.800000011920929,
+          "afterTwoFramesMs": 33.30000001192093
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 9,
+          "handlerMs": 2.399999976158142,
+          "afterTwoFramesMs": 34.5
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 10,
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 31.5
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 10,
+          "handlerMs": 2.300000011920929,
+          "afterTwoFramesMs": 35.59999996423721
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 10,
+          "handlerMs": 0.800000011920929,
+          "afterTwoFramesMs": 33
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 10,
+          "handlerMs": 2.400000035762787,
+          "afterTwoFramesMs": 36.40000003576279
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 10,
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 29.599999964237213
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 10,
+          "handlerMs": 2.200000047683716,
+          "afterTwoFramesMs": 32.200000047683716
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 11,
+          "handlerMs": 0.5,
+          "afterTwoFramesMs": 101.60000002384186
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 11,
+          "handlerMs": 2.199999988079071,
+          "afterTwoFramesMs": 33.5
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 11,
+          "handlerMs": 0.30000001192092896,
+          "afterTwoFramesMs": 33.30000001192093
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 11,
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 32.09999996423721
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 11,
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 34.19999998807907
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 11,
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 32.30000001192093
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 12,
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 35
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 12,
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 30.900000035762787
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 12,
+          "handlerMs": 0.3999999761581421,
+          "afterTwoFramesMs": 34.19999998807907
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 12,
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 33.5
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 12,
+          "handlerMs": 0.800000011920929,
+          "afterTwoFramesMs": 33
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 12,
+          "handlerMs": 2.699999988079071,
+          "afterTwoFramesMs": 34.80000001192093
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 13,
+          "handlerMs": 0.7999999523162842,
+          "afterTwoFramesMs": 33.299999952316284
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 13,
+          "handlerMs": 2.200000047683716,
+          "afterTwoFramesMs": 33.40000003576279
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 13,
+          "handlerMs": 0.5999999642372131,
+          "afterTwoFramesMs": 31.899999976158142
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 13,
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 34.10000002384186
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 13,
+          "handlerMs": 0.800000011920929,
+          "afterTwoFramesMs": 32.5
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 13,
+          "handlerMs": 2.599999964237213,
+          "afterTwoFramesMs": 34
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 14,
+          "handlerMs": 0.5,
+          "afterTwoFramesMs": 32.80000001192093
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 14,
+          "handlerMs": 2.299999952316284,
+          "afterTwoFramesMs": 75.69999998807907
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 14,
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 24
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 14,
+          "handlerMs": 15.5,
+          "afterTwoFramesMs": 34.80000001192093
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 14,
+          "handlerMs": 0.5999999642372131,
+          "afterTwoFramesMs": 39.09999996423721
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 14,
+          "handlerMs": 4.699999988079071,
+          "afterTwoFramesMs": 26.80000001192093
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 15,
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 33.10000002384186
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 15,
+          "handlerMs": 2.399999976158142,
+          "afterTwoFramesMs": 34.299999952316284
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 15,
+          "handlerMs": 0.800000011920929,
+          "afterTwoFramesMs": 32.40000003576279
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 15,
+          "handlerMs": 2.699999988079071,
+          "afterTwoFramesMs": 33.09999996423721
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 15,
+          "handlerMs": 0.7000000476837158,
+          "afterTwoFramesMs": 34.80000001192093
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 15,
+          "handlerMs": 1.9000000357627869,
+          "afterTwoFramesMs": 33.69999998807907
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 16,
+          "handlerMs": 0.6000000238418579,
+          "afterTwoFramesMs": 32.80000001192093
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 16,
+          "handlerMs": 2.400000035762787,
+          "afterTwoFramesMs": 34.10000002384186
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 16,
+          "handlerMs": 0.5,
+          "afterTwoFramesMs": 31.899999976158142
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 16,
+          "handlerMs": 2.600000023841858,
+          "afterTwoFramesMs": 34
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 16,
+          "handlerMs": 0.9000000357627869,
+          "afterTwoFramesMs": 31.69999998807907
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 16,
+          "handlerMs": 2.200000047683716,
+          "afterTwoFramesMs": 34.60000002384186
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 17,
+          "handlerMs": 0.5,
+          "afterTwoFramesMs": 33.39999997615814
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 17,
+          "handlerMs": 2.100000023841858,
+          "afterTwoFramesMs": 32.60000002384186
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 17,
+          "handlerMs": 0.5999999642372131,
+          "afterTwoFramesMs": 32.69999998807907
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 17,
+          "handlerMs": 2,
+          "afterTwoFramesMs": 34
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 17,
+          "handlerMs": 0.3999999761581421,
+          "afterTwoFramesMs": 33.39999997615814
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 17,
+          "handlerMs": 2.300000011920929,
+          "afterTwoFramesMs": 33
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 18,
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 32.60000002384186
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 18,
+          "handlerMs": 2.199999988079071,
+          "afterTwoFramesMs": 33.19999998807907
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 18,
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 34.60000002384186
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 18,
+          "handlerMs": 2.5,
+          "afterTwoFramesMs": 34
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 18,
+          "handlerMs": 0.3999999761581421,
+          "afterTwoFramesMs": 32.09999996423721
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 18,
+          "handlerMs": 2.600000023841858,
+          "afterTwoFramesMs": 33.60000002384186
+        },
+        {
+          "label": "Collapse Simulation",
+          "cycle": 19,
+          "handlerMs": 0.5,
+          "afterTwoFramesMs": 34.39999997615814
+        },
+        {
+          "label": "Expand Simulation",
+          "cycle": 19,
+          "handlerMs": 2.300000011920929,
+          "afterTwoFramesMs": 31.400000035762787
+        },
+        {
+          "label": "Collapse Inspector",
+          "cycle": 19,
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 33.299999952316284
+        },
+        {
+          "label": "Expand Inspector",
+          "cycle": 19,
+          "handlerMs": 2.600000023841858,
+          "afterTwoFramesMs": 34.90000003576279
+        },
+        {
+          "label": "Collapse Results",
+          "cycle": 19,
+          "handlerMs": 0.3999999761581421,
+          "afterTwoFramesMs": 33.69999998807907
+        },
+        {
+          "label": "Expand Results",
+          "cycle": 19,
+          "handlerMs": 2.199999988079071,
+          "afterTwoFramesMs": 31.899999976158142
+        }
+      ],
+      "probe": {
+        "enabled": false,
+        "longTasks": [
+          {
+            "startTime": 4460.399999976158,
+            "duration": 55
+          }
+        ],
+        "longFrames": [
+          {
+            "startTime": 3742.599999964237,
+            "duration": 86.20000004768372,
+            "scripts": []
+          }
+        ]
+      }
+    }
+  ]
+}

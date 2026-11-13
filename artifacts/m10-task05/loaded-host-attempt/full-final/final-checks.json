@@ -1,0 +1,56 @@
+{
+  "method": "Independent verification stages run serially even when another stage fails; no failure becomes a pass and fixed budgets remain unchanged.",
+  "rows": [
+    {
+      "name": "frames-webkit-final",
+      "startedUtc": "2026-11-13T19:28:50.733Z",
+      "finishedUtc": "2026-11-13T19:37:46.745Z",
+      "loadBefore": [
+        81.900390625,
+        89.68701171875,
+        89.58203125
+      ],
+      "loadAfter": [
+        88.50341796875,
+        95.990234375,
+        94.46923828125
+      ],
+      "exitCode": 1,
+      "result": "FAIL; negative evidence retained"
+    },
+    {
+      "name": "resize-development",
+      "startedUtc": "2026-11-13T19:37:46.748Z",
+      "finishedUtc": "2026-11-13T19:38:10.916Z",
+      "loadBefore": [
+        88.50341796875,
+        95.990234375,
+        94.46923828125
+      ],
+      "loadAfter": [
+        86.8134765625,
+        94.89013671875,
+        94.10986328125
+      ],
+      "exitCode": 0,
+      "result": "command completed; inspect row gates"
+    },
+    {
+      "name": "browser-e2e",
+      "startedUtc": "2026-11-13T19:38:10.918Z",
+      "finishedUtc": "2026-11-13T19:43:44.468Z",
+      "loadBefore": [
+        86.8134765625,
+        94.89013671875,
+        94.10986328125
+      ],
+      "loadAfter": [
+        217.927734375,
+        146.58837890625,
+        115.7724609375
+      ],
+      "exitCode": 0,
+      "result": "command completed; inspect row gates"
+    }
+  ]
+}

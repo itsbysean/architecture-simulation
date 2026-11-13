@@ -22,6 +22,8 @@ async function pose(page: Page) {
 
 test('prepared playback pauses, changes speed, shows final results and replays without another DES run', async ({ page }) => {
   const model = await load(page);
+  // Observe a short finite replay at0.5x; default4x remains covered separately.
+  await page.getByLabel('Playback speed', { exact: true }).selectOption('0.5');
   await page.evaluate(() => {
     const original = Worker.prototype.postMessage; const sent: string[] = []; (globalThis as typeof globalThis & { playbackCommands: string[] }).playbackCommands = sent;
     Worker.prototype.postMessage = function(message: unknown, options?: Transferable[] | StructuredSerializeOptions) { if (sent.length < 100) sent.push((message as { type: string }).type); Reflect.apply(original, this, [message, options ?? []]); };
@@ -32,6 +34,7 @@ test('prepared playback pauses, changes speed, shows final results and replays w
   await page.locator('#playback-action[data-action=pause]').click(); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'paused');
   const frozen = await pose(page); await page.waitForTimeout(180); expect(await pose(page)).toEqual(frozen);
   await page.getByLabel('Playback speed', { exact: true }).selectOption('4'); expect(await pose(page)).toEqual(frozen);
+  await page.getByLabel('Playback speed', { exact: true }).selectOption('0.5'); expect(await pose(page)).toEqual(frozen);
   await page.locator('#playback-action[data-action=resume]').click(); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing');
   await page.waitForFunction(p => Number(document.getElementById('flow-replay')!.dataset['presentationMs']) > Number(p), frozen.p);
   await page.getByLabel('Playback speed', { exact: true }).selectOption('2'); await page.locator('#show-results').click();

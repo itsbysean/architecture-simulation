@@ -1,0 +1,8 @@
+PAGE_CRASH
+frame.evaluate: Page crashed
+    at AxeBuilder.runPartialRecursive (/Users/sean/Documents/projects/architecture-simulation/node_modules/.pnpm/@axe-core+playwright@4.14.0_playwright-core@1.65.0/node_modules/@axe-core/playwright/dist/index.js:320:34)
+    at async AxeBuilder.analyze (/Users/sean/Documents/projects/architecture-simulation/node_modules/.pnpm/@axe-core+playwright@4.14.0_playwright-core@1.65.0/node_modules/@axe-core/playwright/dist/index.js:246:28)
+    at async /private/tmp/psim-m10-task05-axe/runner/exact-library.cjs:64:13
+    at async /private/tmp/psim-m10-task05-axe/runner/exact-library.cjs:80:527 {
+  log: []
+}

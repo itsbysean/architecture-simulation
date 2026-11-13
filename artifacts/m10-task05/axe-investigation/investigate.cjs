@@ -1,0 +1,91 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const { createRequire } = require('node:module');
+const { pathToFileURL } = require('node:url');
+const root='/Users/sean/Documents/projects/architecture-simulation';
+process.env.PLAYWRIGHT_BROWSERS_PATH='/tmp/psim-browsers';
+const req=createRequire(path.join(root,'package.json'));
+const {chromium,firefox,webkit}=req('@playwright/test');
+const builderPath=req.resolve('@axe-core/playwright');
+const AxeBuilder=req('@axe-core/playwright').default;
+const axe=createRequire(builderPath)('axe-core');
+const artifact=path.join(root,'artifacts/m10-task04/review/all-kinds.html');
+const model=JSON.parse(fs.readFileSync(path.join(root,'fixtures/valid/all-kinds.json'),'utf8'));
+const outDir='/tmp/psim-m10-task05-axe';
+const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
+const plan=process.argv.slice(2).length?process.argv.slice(2):['firefox:default:1','firefox:legacy:1','firefox:direct:1','firefox:default:2','firefox:legacy:2','firefox:direct:2','chromium:default:1','chromium:legacy:1','chromium:direct:1','webkit:default:1','webkit:legacy:1','webkit:direct:1'];
+const summary={startedUtc:new Date().toISOString(),node:process.version,playwright:req('@playwright/test/package.json').version,axeBuilder:JSON.parse(fs.readFileSync(path.join(path.dirname(builderPath),'../package.json'),'utf8')).version,axe:axe.version,artifact,artifactSha256:sha(fs.readFileSync(artifact)),fixtureSha256:sha(fs.readFileSync(path.join(root,'fixtures/valid/all-kinds.json'))),configuration:'Full document, default axe rules. No excludes, rule changes, DOM changes, CSP changes, or browser preferences.',runs:[]};
+fs.writeFileSync(path.join(outDir,'summary.json'),JSON.stringify(summary,null,2));
+async function run(key){
+ const [name,method,repetition]=key.split(':');
+ const row={key,name,method,repetition,startedUtc:new Date().toISOString(),checkpoints:[],consoleErrors:[],pageErrors:[],requests:[],crashed:false};
+ let browser,timeout;
+ console.log('START',key);
+ try{
+  browser=await ({chromium,firefox,webkit}[name]).launch({headless:true});
+  row.browserVersion=browser.version();
+  const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
+  const page=await context.newPage();page.setDefaultTimeout(10000);
+  page.on('pageerror',e=>row.pageErrors.push(e.message));page.on('crash',()=>{row.crashed=true;});page.on('console',m=>{if(m.type()==='error')row.consoleErrors.push(m.text());});page.on('request',r=>row.requests.push(r.url()));
+  await page.goto(pathToFileURL(artifact).href);
+  await page.waitForFunction(()=>document.querySelector('#run-state')?.dataset.state==='ready');
+  row.checkpoints.push('file artifact ready');
+  // Mirror load() and the exact post-interaction graph-design test sequence.
+  const more=page.locator('.toolbar-menu').filter({has:page.locator('summary').getByText('More',{exact:true})});
+  if(!await more.evaluate(n=>n.open))await more.locator(':scope > summary').click();
+  await page.locator('#import-model').setInputFiles({name:'graph.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(model))});
+  await page.waitForFunction(()=>document.querySelector('#run-state')?.dataset.state==='ready');
+  await page.locator('.toolbar-menu[open] > summary').click();
+  row.checkpoints.push('all-kinds JSON imported; More closed');
+  row.nodeCount=await page.locator('.graph-node').count();
+  if(row.nodeCount!==model.components.length)throw Error('Wrong component count');
+  await page.locator('#run').click();
+  await page.waitForFunction(()=>!document.querySelector('#export-results').disabled&&!document.querySelector('#show-results').disabled);
+  await page.locator('#show-results').click();
+  row.checkpoints.push('Run and Show results completed');
+  const component=model.components.find(c=>c.kind==='event-stream');
+  await page.locator(`button[data-explorer-id="${component.id}"]`).click();
+  await page.locator(`.graph-node[data-component-id="${component.id}"]`).focus();
+  await page.keyboard.press('ArrowRight');
+  const selectedId=await page.locator('.graph-node[aria-pressed=true]').getAttribute('data-component-id');
+  if(await page.locator('#component-select').inputValue()!==selectedId)throw Error('Keyboard/Inspector selection mismatch');
+  row.checkpoints.push('Event Stream Explorer selection and ArrowRight keyboard selection');
+  const edge=page.locator('.edge-hit').first();
+  await edge.evaluate(n=>n.dispatchEvent(new MouseEvent('click',{bubbles:true})));
+  const edgeId=await edge.getAttribute('data-edge-id');
+  if(await page.locator('#replay-edge').inputValue()!==edgeId)throw Error('Edge/Inspector selection mismatch');
+  const options=await page.locator('#replay-edge option').evaluateAll(nodes=>nodes.map(n=>n.value));
+  if(options.length>1){
+   const details=page.locator('.inspector-technical').first();if(!await details.evaluate(n=>n.open))await details.locator(':scope > summary').click();
+   await page.locator('#replay-edge').selectOption(options[1]);
+   if(await page.locator(`.edge-hit[data-edge-id="${options[1]}"]`).getAttribute('aria-pressed')!=='true')throw Error('Inspector/Edge selection mismatch');
+  }
+  row.checkpoints.push('Edge dispatched click and second connected edge Inspector selection');
+  await page.getByRole('button',{name:'Fit to view',exact:true}).click();
+  row.checkpoints.push('Fit to view');
+  row.before=await page.evaluate(()=>({frameCount:window.frames.length,svgNodes:document.querySelectorAll('.graph-node').length,edges:document.querySelectorAll('.edge').length,domCount:document.querySelectorAll('*').length,selectedComponent:document.querySelector('#component-select').value,selectedEdge:document.querySelector('#replay-edge').value,playback:document.querySelector('#flow-replay').dataset.state,details:[...document.querySelectorAll('details[open]')].map(n=>n.className),graphWidth:document.querySelector('.architecture-graph').getBoundingClientRect().width,graphHeight:document.querySelector('.architecture-graph').getBoundingClientRect().height,bodyScroll:[document.body.scrollWidth,document.body.scrollHeight]}));
+  const markup=await page.locator('body').evaluate(n=>n.outerHTML);row.beforeBodySha256=sha(markup);
+  const start=performance.now();
+  let audit;
+  if(method==='default')audit=new AxeBuilder({page}).analyze();
+  else if(method==='legacy')audit=new AxeBuilder({page}).setLegacyMode(true).analyze();
+  else if(method==='direct')audit=(async()=>{await page.evaluate(axe.source);return await page.evaluate(()=>window.axe.run(document,{}));})();
+  else throw Error('Unknown method');
+  const results=await Promise.race([audit,new Promise((_,reject)=>{timeout=setTimeout(()=>reject(Error('Diagnostic audit timeout after 45000 ms')),45000);})]);
+  clearTimeout(timeout);
+  row.auditMs=performance.now()-start;
+  row.result='completed';row.testEngine=results.testEngine;row.testRunner=results.testRunner;row.testEnvironment=results.testEnvironment;
+  for(const group of ['violations','incomplete','passes','inapplicable'])row[group]=results[group].map(r=>({id:r.id,impact:r.impact,nodeCount:r.nodes.length,nodes:r.nodes.map(n=>({target:n.target,failureSummary:n.failureSummary,any:n.any.map(x=>({id:x.id,message:x.message})),all:n.all.map(x=>({id:x.id,message:x.message})),none:n.none.map(x=>({id:x.id,message:x.message}))}))}));
+  row.ruleIds=[...new Set(['violations','incomplete','passes','inapplicable'].flatMap(g=>results[g].map(r=>r.id)))].sort();
+  row.afterBodySha256=sha(await page.locator('body').evaluate(n=>n.outerHTML));
+  row.bodyMarkupUnchanged=row.beforeBodySha256===row.afterBodySha256;
+  row.afterAlive=await page.evaluate(()=>document.querySelector('#flow-replay').dataset.state);
+  fs.writeFileSync(path.join(outDir,key.replaceAll(':','-')+'.axe.json'),JSON.stringify(results,null,2));
+ }catch(e){row.result='error';row.error=e.stack||String(e);}
+ finally{clearTimeout(timeout);if(browser)await browser.close().catch(e=>{row.closeError=String(e)});row.closedUtc=new Date().toISOString();}
+ fs.writeFileSync(path.join(outDir,key.replaceAll(':','-')+'.json'),JSON.stringify(row,null,2));
+ summary.runs.push(row);fs.writeFileSync(path.join(outDir,'summary.json'),JSON.stringify(summary,null,2));
+ console.log('END',key,JSON.stringify({result:row.result,crashed:row.crashed,violations:row.violations?.map(x=>x.id),incomplete:row.incomplete?.map(x=>x.id),ruleCount:row.ruleIds?.length,auditMs:row.auditMs,error:row.error?.split('\n').slice(0,3),domUnchanged:row.bodyMarkupUnchanged}));
+}
+(async()=>{for(const key of plan)await run(key);summary.finishedUtc=new Date().toISOString();fs.writeFileSync(path.join(outDir,'summary.json'),JSON.stringify(summary,null,2));})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,0 +1,54 @@
+
+Running 9 tests using 2 workers
+
+(node:83622) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:83623) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [chromium] › tests/e2e/studio-integration.spec.ts:38:1 › keyboard edits validate, invalidate approval, export draft and restore the embedded model (3.1s)
+  ✓  3 [chromium] › tests/e2e/studio-integration.spec.ts:49:1 › untrusted strings remain text in new Inspector, chart and evidence paths under offline CSP (6.4s)
+(node:83775) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [chromium] › tests/e2e/studio-integration.spec.ts:20:1 › keyboard-only Studio journey reaches graph, Inspector, playback, Results, resize and native exports (13.1s)
+(node:83825) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [firefox] › tests/e2e/studio-integration.spec.ts:20:1 › keyboard-only Studio journey reaches graph, Inspector, playback, Results, resize and native exports (33.8s)
+  ✓  6 [firefox] › tests/e2e/studio-integration.spec.ts:49:1 › untrusted strings remain text in new Inspector, chart and evidence paths under offline CSP (10.2s)
+(node:85340) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  5 [firefox] › tests/e2e/studio-integration.spec.ts:38:1 › keyboard edits validate, invalidate approval, export draft and restore the embedded model (43.1s)
+(node:85587) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  8 [webkit] › tests/e2e/studio-integration.spec.ts:38:1 › keyboard edits validate, invalidate approval, export draft and restore the embedded model (4.2s)
+  ✓  9 [webkit] › tests/e2e/studio-integration.spec.ts:49:1 › untrusted strings remain text in new Inspector, chart and evidence paths under offline CSP (4.5s)
+  ✓  7 [webkit] › tests/e2e/studio-integration.spec.ts:20:1 › keyboard-only Studio journey reaches graph, Inspector, playback, Results, resize and native exports (20.6s)
+
+
+  1) [firefox] › tests/e2e/studio-integration.spec.ts:38:1 › keyboard edits validate, invalidate approval, export draft and restore the embedded model 
+
+    Error: Target not reachable by Tab: <summary>Export</summary>
+
+      12 | async function tabTo(page:Page,target:Locator):Promise<void>{
+      13 |   for(let i=0;i<300;i++){if(await target.evaluate(n=>document.activeElement===n))return;await page.keyboard.press(page.context().browser()?.browserType().name()==='webkit'?'Alt+Tab':'Tab');}
+    > 14 |   throw new Error(`Target not reachable by Tab: ${await target.evaluate(n=>n.outerHTML.slice(0,200))}`);
+         |         ^
+      15 | }
+      16 | async function activate(page:Page,target:Locator):Promise<void>{await tabTo(page,target);await page.keyboard.press('Enter');}
+      17 | async function typeNumber(page:Page,target:Locator,text:string):Promise<void>{await tabTo(page,target);await page.keyboard.press('Meta+A');await page.keyboard.type(text);}
+        at tabTo (/Users/sean/Documents/projects/architecture-simulation/tests/e2e/studio-integration.spec.ts:14:9)
+        at activate (/Users/sean/Documents/projects/architecture-simulation/tests/e2e/studio-integration.spec.ts:16:65)
+        at /Users/sean/Documents/projects/architecture-simulation/tests/e2e/studio-integration.spec.ts:43:2
+
+    Error Context: test-results/studio-integration-keyboar-42950--restore-the-embedded-model-firefox/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/studio-integration-keyboar-42950--restore-the-embedded-model-firefox/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/studio-integration-keyboar-42950--restore-the-embedded-model-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [firefox] › tests/e2e/studio-integration.spec.ts:38:1 › keyboard edits validate, invalidate approval, export draft and restore the embedded model 
+  8 passed (1.4m)

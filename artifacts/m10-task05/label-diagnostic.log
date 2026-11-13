@@ -1,0 +1,35 @@
+[ 'label-content-name-mismatch' ]
+[
+  {
+    "name": "External Service: <img src=\"https://attacker.invalid/x\" onerror=\"globalThis.pwned=1\"><script>globalThis.pwned=1</script> (External Service)",
+    "text": "External Service <img src=\"https://attacker.invali…",
+    "spans": [
+      "<img src=\"https:/",
+      "/attacker.invali…"
+    ]
+  },
+  {
+    "name": "Consumer: <img src=\"https://attacker.invalid/x\" onerror=\"globalThis.pwned=1\"><script>globalThis.pwned=1</script> (Message Consumer)",
+    "text": "Consumer <img src=\"https://attacker.invali…",
+    "spans": [
+      "<img src=\"https:/",
+      "/attacker.invali…"
+    ]
+  },
+  {
+    "name": "REST API: <img src=\"https://attacker.invalid/x\" onerror=\"globalThis.pwned=1\"><script>globalThis.pwned=1</script> (HTTP Service)",
+    "text": "REST API <img src=\"https://attacker.invali…",
+    "spans": [
+      "<img src=\"https:/",
+      "/attacker.invali…"
+    ]
+  },
+  {
+    "name": "Queue: <img src=\"https://attacker.invalid/x\" onerror=\"globalThis.pwned=1\"><script>globalThis.pwned=1</script> (Queue)",
+    "text": "Queue <img src=\"https://attacker.invali…",
+    "spans": [
+      "<img src=\"https:/",
+      "/attacker.invali…"
+    ]
+  }
+]

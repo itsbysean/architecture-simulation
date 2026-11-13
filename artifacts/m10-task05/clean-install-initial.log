@@ -1,0 +1,15 @@
+file:///Users/sean/Documents/projects/architecture-simulation/scripts/m10-task05-clean.mjs:12
+ for(const args of commands){const r=spawnSync(pnpm,args,{cwd:target,encoding:'utf8',timeout:180000,env:{...process.env,NPM_CONFIG_CACHE:'/tmp/psim-npm-cache',CI:'1'}});rows.push({command:['pnpm',...args].join(' '),exitCode:r.status,stdout:r.stdout,stderr:r.stderr});await writeFile('artifacts/m10-task05/clean-install.json',JSON.stringify({method:'Fresh copied source tree without .git/node_modules/build/artifacts. Cached offline frozen-lockfile development install; no public distribution. Temporary tree removed after checks.',rows},null,2)+'\n');if(r.status!==0)throw new Error(`${args.join(' ')}: ${r.stderr||r.stdout}`);}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             ^
+
+Error: install --offline --frozen-lockfile: Error: ERR_PNPM_META_FETCH_FAIL
+
+  × installing dependencies
+  ╰─▶ ERR_PNPM_NO_OFFLINE_META: Failed to resolve @esbuild/freebsd-x64 in
+      package mirror /Users/sean/Library/Caches/pnpm/v12/metadata-full/
+      https%3A+registry.npmjs.org/@esbuild/freebsd-x64.jsonl
+
+
+    at file:///Users/sean/Documents/projects/architecture-simulation/scripts/m10-task05-clean.mjs:12:574
+
+Node.js v24.22.1

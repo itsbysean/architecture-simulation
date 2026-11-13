@@ -51,11 +51,11 @@ test('all twelve card kinds reuse icons and exact saved data; keyboard nodes and
         await expect(page.locator(`.edge-hit[data-edge-id="${options[1]}"]`)).toHaveAttribute('aria-pressed', 'true');
     }
     await page.getByRole('button', { name: 'Fit to view', exact: true }).click();
-    // The full post-interaction axe scan crashes Firefox 159 on this SVG fixture.
-    // Native keyboard/selection and the rendered contrast checks below still run
-    // in Firefox. Chromium/WebKit run the full audit; report this tool limit.
+    // Task05 reproduced a native Firefox159 signal11 crash for this exact
+    // post-interaction audit, including full-rule legacy/direct variants.
+    // Other full all-kinds/Inspector/Results Firefox audits run in studio-details.
     if (info.project.name !== 'firefox') expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-    else info.annotations.push({ type: 'audit-limit', description: 'Firefox 159 full post-interaction axe scan crashes; native keyboard and computed SVG contrast verified.' });
+    else info.annotations.push({type:'audit-limit',description:'Task05 exact post-interaction full axe audit crashes Firefox159; native journey/contrast run, full audits in stable states run separately. See M10-TASK05.'});
     const contrast = await page.locator('.graph-card').evaluateAll(cards => {
         const rgb = (s: string): number[] => s.match(/[\d.]+/g)!.slice(0, 3).map(Number).map(c => c / 255);
         const luminance = (s: string): number => rgb(s).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((sum, v, i) => sum + v * [ .2126, .7152, .0722 ][i]!, 0);

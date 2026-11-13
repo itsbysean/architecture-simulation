@@ -1,0 +1,44 @@
+{
+  "node": "v24.22.1",
+  "platform": "darwin",
+  "release": "27.2.0",
+  "arch": "arm64",
+  "cpu": "Apple M4",
+  "logicalCpus": 10,
+  "ramBytes": 25769803776,
+  "playwright": "1.65.0",
+  "browsers": [
+    {
+      "name": "chromium",
+      "browserVersion": "158.0.8127.18",
+      "revision": "1254"
+    },
+    {
+      "name": "chromium-headless-shell",
+      "browserVersion": "158.0.8127.18",
+      "revision": "1254"
+    },
+    {
+      "name": "firefox",
+      "browserVersion": "159.0",
+      "revision": "1572"
+    },
+    {
+      "name": "webkit",
+      "browserVersion": "27.2",
+      "revision": "2388"
+    },
+    {
+      "name": "ffmpeg",
+      "revision": "1013"
+    },
+    {
+      "name": "winldd",
+      "revision": "1007"
+    },
+    {
+      "name": "android",
+      "revision": "1001"
+    }
+  ]
+}

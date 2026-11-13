@@ -1,0 +1,4405 @@
+{
+  "method": "Dedicated Chromium CDP Runtime.getHeapUsage after two GC requests. Paused phase: two in-isolate exposed gc() calls immediately before debugger; running phase: HeapProfiler.collectGarbage twice. V8 isolate used/total, embedder heap, backing storage reported separately. Debugger/GC only in profiling runs. Not timing evidence.",
+  "phases": [
+    {
+      "name": "repository-v2",
+      "mode": "off",
+      "thread": "Main",
+      "label": "loaded-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 2067144,
+      "totalSize": 2457600,
+      "embedderHeapUsedSize": 1657088,
+      "backingStorageSize": 1682022
+    },
+    {
+      "name": "repository-v2",
+      "mode": "off",
+      "thread": "Worker",
+      "label": "initialized-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 714356,
+      "totalSize": 1310720,
+      "embedderHeapUsedSize": 18520,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "repository-v2",
+      "mode": "off",
+      "thread": "Worker",
+      "label": "des-completed-before-result-send",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 1163904,
+      "totalSize": 3293184,
+      "embedderHeapUsedSize": 19224,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "repository-v2",
+      "mode": "off",
+      "thread": "Main",
+      "label": "package-and-timeline-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 3587900,
+      "totalSize": 4063232,
+      "embedderHeapUsedSize": 1885144,
+      "backingStorageSize": 1683163
+    },
+    {
+      "name": "repository-v2",
+      "mode": "off",
+      "thread": "Worker",
+      "label": "handoff-cleared-before-release",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 1094032,
+      "totalSize": 1458176,
+      "embedderHeapUsedSize": 18592,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "repository-v2",
+      "mode": "off",
+      "thread": "Main",
+      "label": "simulation-reset",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 3603900,
+      "totalSize": 4063232,
+      "embedderHeapUsedSize": 1737880,
+      "backingStorageSize": 1683258
+    },
+    {
+      "name": "repository-v2",
+      "mode": "off",
+      "thread": "Main",
+      "label": "disposed-and-unmounted",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 3560328,
+      "totalSize": 4063232,
+      "embedderHeapUsedSize": 903488,
+      "backingStorageSize": 1683125
+    },
+    {
+      "name": "repository-v2",
+      "mode": "off",
+      "thread": "Worker",
+      "label": "released",
+      "status": "target terminated, not a zero-byte heap measurement",
+      "sampledPhases": [
+        "des-completed-before-result-send"
+      ],
+      "failures": []
+    },
+    {
+      "name": "repository-v2",
+      "mode": "on",
+      "thread": "Main",
+      "label": "loaded-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 2064752,
+      "totalSize": 2457600,
+      "embedderHeapUsedSize": 1660064,
+      "backingStorageSize": 1682022
+    },
+    {
+      "name": "repository-v2",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "initialized-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 813184,
+      "totalSize": 1310720,
+      "embedderHeapUsedSize": 18520,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "repository-v2",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "des-completed-before-result-send",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 1488028,
+      "totalSize": 4079616,
+      "embedderHeapUsedSize": 19224,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "repository-v2",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "package-encoded-before-start-send",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 1349124,
+      "totalSize": 6438912,
+      "embedderHeapUsedSize": 19336,
+      "backingStorageSize": 1115733
+    },
+    {
+      "name": "repository-v2",
+      "mode": "on",
+      "thread": "Main",
+      "label": "package-received-before-timeline",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 4957092,
+      "totalSize": 14811136,
+      "embedderHeapUsedSize": 2140320,
+      "backingStorageSize": 1684345
+    },
+    {
+      "name": "repository-v2",
+      "mode": "on",
+      "thread": "Main",
+      "label": "timeline-ready-before-play",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 4793096,
+      "totalSize": 13942784,
+      "embedderHeapUsedSize": 2506904,
+      "backingStorageSize": 1686261
+    },
+    {
+      "name": "repository-v2",
+      "mode": "on",
+      "thread": "Main",
+      "label": "package-and-timeline-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 4746380,
+      "totalSize": 5554176,
+      "embedderHeapUsedSize": 1904368,
+      "backingStorageSize": 1685381
+    },
+    {
+      "name": "repository-v2",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "handoff-cleared-before-release",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 1321092,
+      "totalSize": 1982464,
+      "embedderHeapUsedSize": 18592,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "repository-v2",
+      "mode": "on",
+      "thread": "Main",
+      "label": "playing",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 4747036,
+      "totalSize": 5554176,
+      "embedderHeapUsedSize": 1903496,
+      "backingStorageSize": 1685381
+    },
+    {
+      "name": "repository-v2",
+      "mode": "on",
+      "thread": "Main",
+      "label": "show-results",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 4783476,
+      "totalSize": 5554176,
+      "embedderHeapUsedSize": 1912728,
+      "backingStorageSize": 1685436
+    },
+    {
+      "name": "repository-v2",
+      "mode": "on",
+      "thread": "Main",
+      "label": "playback-reset",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 4784396,
+      "totalSize": 5554176,
+      "embedderHeapUsedSize": 1918152,
+      "backingStorageSize": 1685436
+    },
+    {
+      "name": "repository-v2",
+      "mode": "on",
+      "thread": "Main",
+      "label": "simulation-reset",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 4058880,
+      "totalSize": 4767744,
+      "embedderHeapUsedSize": 1629344,
+      "backingStorageSize": 1684027
+    },
+    {
+      "name": "repository-v2",
+      "mode": "on",
+      "thread": "Main",
+      "label": "disposed-and-unmounted",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 4006616,
+      "totalSize": 4767744,
+      "embedderHeapUsedSize": 824704,
+      "backingStorageSize": 1683894
+    },
+    {
+      "name": "repository-v2",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "released",
+      "status": "target terminated, not a zero-byte heap measurement",
+      "sampledPhases": [
+        "des-completed-before-result-send",
+        "package-encoded-before-start-send"
+      ],
+      "failures": []
+    },
+    {
+      "name": "reference",
+      "mode": "off",
+      "thread": "Main",
+      "label": "loaded-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 2390052,
+      "totalSize": 3244032,
+      "embedderHeapUsedSize": 2671664,
+      "backingStorageSize": 1687956
+    },
+    {
+      "name": "reference",
+      "mode": "off",
+      "thread": "Worker",
+      "label": "initialized-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 925900,
+      "totalSize": 1310720,
+      "embedderHeapUsedSize": 18520,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "reference",
+      "mode": "off",
+      "thread": "Worker",
+      "label": "des-completed-before-result-send",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 2317788,
+      "totalSize": 20512768,
+      "embedderHeapUsedSize": 20368,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "reference",
+      "mode": "off",
+      "thread": "Main",
+      "label": "package-and-timeline-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 3896180,
+      "totalSize": 4587520,
+      "embedderHeapUsedSize": 2937392,
+      "backingStorageSize": 1689113
+    },
+    {
+      "name": "reference",
+      "mode": "off",
+      "thread": "Worker",
+      "label": "handoff-cleared-before-release",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 2245512,
+      "totalSize": 2899968,
+      "embedderHeapUsedSize": 19832,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "reference",
+      "mode": "off",
+      "thread": "Main",
+      "label": "simulation-reset",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 3899312,
+      "totalSize": 4587520,
+      "embedderHeapUsedSize": 2770880,
+      "backingStorageSize": 1689208
+    },
+    {
+      "name": "reference",
+      "mode": "off",
+      "thread": "Main",
+      "label": "disposed-and-unmounted",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 3851844,
+      "totalSize": 4587520,
+      "embedderHeapUsedSize": 1010600,
+      "backingStorageSize": 1683117
+    },
+    {
+      "name": "reference",
+      "mode": "off",
+      "thread": "Worker",
+      "label": "released",
+      "status": "target terminated, not a zero-byte heap measurement",
+      "sampledPhases": [
+        "des-completed-before-result-send"
+      ],
+      "failures": []
+    },
+    {
+      "name": "reference",
+      "mode": "on",
+      "thread": "Main",
+      "label": "loaded-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 2390000,
+      "totalSize": 3244032,
+      "embedderHeapUsedSize": 2671664,
+      "backingStorageSize": 1687956
+    },
+    {
+      "name": "reference",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "initialized-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 969108,
+      "totalSize": 1310720,
+      "embedderHeapUsedSize": 18520,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "reference",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "des-completed-before-result-send",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 2561996,
+      "totalSize": 21037056,
+      "embedderHeapUsedSize": 20368,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "reference",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "package-encoded-before-start-send",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 2372960,
+      "totalSize": 20201472,
+      "embedderHeapUsedSize": 20480,
+      "backingStorageSize": 951795
+    },
+    {
+      "name": "reference",
+      "mode": "on",
+      "thread": "Main",
+      "label": "package-received-before-timeline",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 5035720,
+      "totalSize": 10125312,
+      "embedderHeapUsedSize": 3281976,
+      "backingStorageSize": 1722965
+    },
+    {
+      "name": "reference",
+      "mode": "on",
+      "thread": "Main",
+      "label": "timeline-ready-before-play",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 4802268,
+      "totalSize": 9748480,
+      "embedderHeapUsedSize": 3575392,
+      "backingStorageSize": 1724666
+    },
+    {
+      "name": "reference",
+      "mode": "on",
+      "thread": "Main",
+      "label": "package-and-timeline-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 4736336,
+      "totalSize": 5554176,
+      "embedderHeapUsedSize": 3154744,
+      "backingStorageSize": 1691000
+    },
+    {
+      "name": "reference",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "handoff-cleared-before-release",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 2343684,
+      "totalSize": 2899968,
+      "embedderHeapUsedSize": 19848,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "reference",
+      "mode": "on",
+      "thread": "Main",
+      "label": "playing",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 4736980,
+      "totalSize": 5554176,
+      "embedderHeapUsedSize": 3154744,
+      "backingStorageSize": 1691000
+    },
+    {
+      "name": "reference",
+      "mode": "on",
+      "thread": "Main",
+      "label": "show-results",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 4794900,
+      "totalSize": 5554176,
+      "embedderHeapUsedSize": 3166664,
+      "backingStorageSize": 1691055
+    },
+    {
+      "name": "reference",
+      "mode": "on",
+      "thread": "Main",
+      "label": "playback-reset",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 4795576,
+      "totalSize": 5554176,
+      "embedderHeapUsedSize": 3182312,
+      "backingStorageSize": 1691055
+    },
+    {
+      "name": "reference",
+      "mode": "on",
+      "thread": "Main",
+      "label": "simulation-reset",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 4327860,
+      "totalSize": 5029888,
+      "embedderHeapUsedSize": 2822464,
+      "backingStorageSize": 1689754
+    },
+    {
+      "name": "reference",
+      "mode": "on",
+      "thread": "Main",
+      "label": "disposed-and-unmounted",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 4264656,
+      "totalSize": 5029888,
+      "embedderHeapUsedSize": 1058864,
+      "backingStorageSize": 1683663
+    },
+    {
+      "name": "reference",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "released",
+      "status": "target terminated, not a zero-byte heap measurement",
+      "sampledPhases": [
+        "des-completed-before-result-send",
+        "package-encoded-before-start-send"
+      ],
+      "failures": []
+    },
+    {
+      "name": "dense",
+      "mode": "off",
+      "thread": "Main",
+      "label": "loaded-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 3120544,
+      "totalSize": 4030464,
+      "embedderHeapUsedSize": 17557688,
+      "backingStorageSize": 1785836
+    },
+    {
+      "name": "dense",
+      "mode": "off",
+      "thread": "Worker",
+      "label": "initialized-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 1165656,
+      "totalSize": 1572864,
+      "embedderHeapUsedSize": 18520,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "dense",
+      "mode": "off",
+      "thread": "Worker",
+      "label": "des-completed-before-result-send",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 1644004,
+      "totalSize": 5390336,
+      "embedderHeapUsedSize": 20464,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "dense",
+      "mode": "off",
+      "thread": "Main",
+      "label": "package-and-timeline-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 4640612,
+      "totalSize": 5373952,
+      "embedderHeapUsedSize": 18313560,
+      "backingStorageSize": 1787057
+    },
+    {
+      "name": "dense",
+      "mode": "off",
+      "thread": "Worker",
+      "label": "handoff-cleared-before-release",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 1571360,
+      "totalSize": 2244608,
+      "embedderHeapUsedSize": 19832,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "dense",
+      "mode": "off",
+      "thread": "Main",
+      "label": "simulation-reset",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 4612944,
+      "totalSize": 5373952,
+      "embedderHeapUsedSize": 18134056,
+      "backingStorageSize": 1787088
+    },
+    {
+      "name": "dense",
+      "mode": "off",
+      "thread": "Main",
+      "label": "disposed-and-unmounted",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 3912496,
+      "totalSize": 4325376,
+      "embedderHeapUsedSize": 1297896,
+      "backingStorageSize": 1683113
+    },
+    {
+      "name": "dense",
+      "mode": "off",
+      "thread": "Worker",
+      "label": "released",
+      "status": "target terminated, not a zero-byte heap measurement",
+      "sampledPhases": [
+        "des-completed-before-result-send"
+      ],
+      "failures": []
+    },
+    {
+      "name": "dense",
+      "mode": "on",
+      "thread": "Main",
+      "label": "loaded-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 3120560,
+      "totalSize": 3768320,
+      "embedderHeapUsedSize": 17557688,
+      "backingStorageSize": 1785836
+    },
+    {
+      "name": "dense",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "initialized-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 1290500,
+      "totalSize": 1572864,
+      "embedderHeapUsedSize": 18520,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "dense",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "des-completed-before-result-send",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 1855756,
+      "totalSize": 6701056,
+      "embedderHeapUsedSize": 20464,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "dense",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "package-encoded-before-start-send",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 1755524,
+      "totalSize": 6701056,
+      "embedderHeapUsedSize": 20576,
+      "backingStorageSize": 676997
+    },
+    {
+      "name": "dense",
+      "mode": "on",
+      "thread": "Main",
+      "label": "package-received-before-timeline",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 5592684,
+      "totalSize": 10534912,
+      "embedderHeapUsedSize": 18723512,
+      "backingStorageSize": 1808255
+    },
+    {
+      "name": "dense",
+      "mode": "on",
+      "thread": "Main",
+      "label": "timeline-ready-before-play",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 5153912,
+      "totalSize": 10010624,
+      "embedderHeapUsedSize": 19517048,
+      "backingStorageSize": 1808652
+    },
+    {
+      "name": "dense",
+      "mode": "on",
+      "thread": "Main",
+      "label": "package-and-timeline-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 5159908,
+      "totalSize": 6078464,
+      "embedderHeapUsedSize": 18623272,
+      "backingStorageSize": 1787640
+    },
+    {
+      "name": "dense",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "handoff-cleared-before-release",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 1716500,
+      "totalSize": 2244608,
+      "embedderHeapUsedSize": 19848,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "dense",
+      "mode": "on",
+      "thread": "Main",
+      "label": "playing",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 5159404,
+      "totalSize": 5816320,
+      "embedderHeapUsedSize": 18310800,
+      "backingStorageSize": 1787640
+    },
+    {
+      "name": "dense",
+      "mode": "on",
+      "thread": "Main",
+      "label": "show-results",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 5154296,
+      "totalSize": 5816320,
+      "embedderHeapUsedSize": 18193056,
+      "backingStorageSize": 1787695
+    },
+    {
+      "name": "dense",
+      "mode": "on",
+      "thread": "Main",
+      "label": "playback-reset",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 5176452,
+      "totalSize": 5816320,
+      "embedderHeapUsedSize": 20871744,
+      "backingStorageSize": 1787695
+    },
+    {
+      "name": "dense",
+      "mode": "on",
+      "thread": "Main",
+      "label": "simulation-reset",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 5015616,
+      "totalSize": 5554176,
+      "embedderHeapUsedSize": 17841608,
+      "backingStorageSize": 1787634
+    },
+    {
+      "name": "dense",
+      "mode": "on",
+      "thread": "Main",
+      "label": "disposed-and-unmounted",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 4326020,
+      "totalSize": 5029888,
+      "embedderHeapUsedSize": 1055272,
+      "backingStorageSize": 1683659
+    },
+    {
+      "name": "dense",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "released",
+      "status": "target terminated, not a zero-byte heap measurement",
+      "sampledPhases": [
+        "des-completed-before-result-send",
+        "package-encoded-before-start-send"
+      ],
+      "failures": []
+    },
+    {
+      "name": "late-spike",
+      "mode": "off",
+      "thread": "Main",
+      "label": "loaded-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 2035948,
+      "totalSize": 2719744,
+      "embedderHeapUsedSize": 1657520,
+      "backingStorageSize": 1682083
+    },
+    {
+      "name": "late-spike",
+      "mode": "off",
+      "thread": "Worker",
+      "label": "initialized-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 693372,
+      "totalSize": 1310720,
+      "embedderHeapUsedSize": 18520,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "late-spike",
+      "mode": "off",
+      "thread": "Worker",
+      "label": "des-completed-before-result-send",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 1436552,
+      "totalSize": 6701056,
+      "embedderHeapUsedSize": 20368,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "late-spike",
+      "mode": "off",
+      "thread": "Main",
+      "label": "package-and-timeline-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 3654996,
+      "totalSize": 4325376,
+      "embedderHeapUsedSize": 2006736,
+      "backingStorageSize": 1683309
+    },
+    {
+      "name": "late-spike",
+      "mode": "off",
+      "thread": "Worker",
+      "label": "handoff-cleared-before-release",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 1366460,
+      "totalSize": 1982464,
+      "embedderHeapUsedSize": 19832,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "late-spike",
+      "mode": "off",
+      "thread": "Main",
+      "label": "simulation-reset",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 3589200,
+      "totalSize": 4325376,
+      "embedderHeapUsedSize": 1737920,
+      "backingStorageSize": 1683340
+    },
+    {
+      "name": "late-spike",
+      "mode": "off",
+      "thread": "Main",
+      "label": "disposed-and-unmounted",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 3557136,
+      "totalSize": 4325376,
+      "embedderHeapUsedSize": 902992,
+      "backingStorageSize": 1683247
+    },
+    {
+      "name": "late-spike",
+      "mode": "off",
+      "thread": "Worker",
+      "label": "released",
+      "status": "target terminated, not a zero-byte heap measurement",
+      "sampledPhases": [
+        "des-completed-before-result-send"
+      ],
+      "failures": []
+    },
+    {
+      "name": "late-spike",
+      "mode": "on",
+      "thread": "Main",
+      "label": "loaded-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 2035948,
+      "totalSize": 2719744,
+      "embedderHeapUsedSize": 1656504,
+      "backingStorageSize": 1682083
+    },
+    {
+      "name": "late-spike",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "initialized-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 714664,
+      "totalSize": 1572864,
+      "embedderHeapUsedSize": 18520,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "late-spike",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "des-completed-before-result-send",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 1819364,
+      "totalSize": 7225344,
+      "embedderHeapUsedSize": 20368,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "late-spike",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "package-encoded-before-start-send",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 1488996,
+      "totalSize": 11157504,
+      "embedderHeapUsedSize": 20480,
+      "backingStorageSize": 1330767
+    },
+    {
+      "name": "late-spike",
+      "mode": "on",
+      "thread": "Main",
+      "label": "package-received-before-timeline",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 5063256,
+      "totalSize": 15286272,
+      "embedderHeapUsedSize": 2251016,
+      "backingStorageSize": 1702917
+    },
+    {
+      "name": "late-spike",
+      "mode": "on",
+      "thread": "Main",
+      "label": "timeline-ready-before-play",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 5066664,
+      "totalSize": 14204928,
+      "embedderHeapUsedSize": 2777216,
+      "backingStorageSize": 1704684
+    },
+    {
+      "name": "late-spike",
+      "mode": "on",
+      "thread": "Main",
+      "label": "package-and-timeline-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 5009604,
+      "totalSize": 5816320,
+      "embedderHeapUsedSize": 2241616,
+      "backingStorageSize": 1685378
+    },
+    {
+      "name": "late-spike",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "handoff-cleared-before-release",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 1462976,
+      "totalSize": 1982464,
+      "embedderHeapUsedSize": 19848,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "late-spike",
+      "mode": "on",
+      "thread": "Main",
+      "label": "playing",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 5010456,
+      "totalSize": 6078464,
+      "embedderHeapUsedSize": 2478584,
+      "backingStorageSize": 1685378
+    },
+    {
+      "name": "late-spike",
+      "mode": "on",
+      "thread": "Main",
+      "label": "show-results",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 5063308,
+      "totalSize": 5816320,
+      "embedderHeapUsedSize": 2287264,
+      "backingStorageSize": 1685433
+    },
+    {
+      "name": "late-spike",
+      "mode": "on",
+      "thread": "Main",
+      "label": "playback-reset",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 5064136,
+      "totalSize": 5816320,
+      "embedderHeapUsedSize": 2292688,
+      "backingStorageSize": 1685433
+    },
+    {
+      "name": "late-spike",
+      "mode": "on",
+      "thread": "Main",
+      "label": "simulation-reset",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 4054344,
+      "totalSize": 4767744,
+      "embedderHeapUsedSize": 1808160,
+      "backingStorageSize": 1684109
+    },
+    {
+      "name": "late-spike",
+      "mode": "on",
+      "thread": "Main",
+      "label": "disposed-and-unmounted",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 4012388,
+      "totalSize": 4767744,
+      "embedderHeapUsedSize": 969168,
+      "backingStorageSize": 1684016
+    },
+    {
+      "name": "late-spike",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "released",
+      "status": "target terminated, not a zero-byte heap measurement",
+      "sampledPhases": [
+        "des-completed-before-result-send",
+        "package-encoded-before-start-send"
+      ],
+      "failures": []
+    },
+    {
+      "name": "budget-pressure",
+      "mode": "off",
+      "thread": "Main",
+      "label": "loaded-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 5720256,
+      "totalSize": 6127616,
+      "embedderHeapUsedSize": 27271496,
+      "backingStorageSize": 2237858
+    },
+    {
+      "name": "budget-pressure",
+      "mode": "off",
+      "thread": "Worker",
+      "label": "initialized-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 1356884,
+      "totalSize": 1835008,
+      "embedderHeapUsedSize": 18520,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "budget-pressure",
+      "mode": "off",
+      "thread": "Worker",
+      "label": "des-completed-before-result-send",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 2452364,
+      "totalSize": 20365312,
+      "embedderHeapUsedSize": 20368,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "budget-pressure",
+      "mode": "off",
+      "thread": "Main",
+      "label": "package-and-timeline-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 7696896,
+      "totalSize": 8519680,
+      "embedderHeapUsedSize": 27551096,
+      "backingStorageSize": 2239081
+    },
+    {
+      "name": "budget-pressure",
+      "mode": "off",
+      "thread": "Worker",
+      "label": "handoff-cleared-before-release",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 2380096,
+      "totalSize": 3063808,
+      "embedderHeapUsedSize": 19832,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "budget-pressure",
+      "mode": "off",
+      "thread": "Main",
+      "label": "simulation-reset",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 7228524,
+      "totalSize": 7995392,
+      "embedderHeapUsedSize": 27345720,
+      "backingStorageSize": 2239112
+    },
+    {
+      "name": "budget-pressure",
+      "mode": "off",
+      "thread": "Main",
+      "label": "disposed-and-unmounted",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 3981912,
+      "totalSize": 4587520,
+      "embedderHeapUsedSize": 1355488,
+      "backingStorageSize": 1683125
+    },
+    {
+      "name": "budget-pressure",
+      "mode": "off",
+      "thread": "Worker",
+      "label": "released",
+      "status": "target terminated, not a zero-byte heap measurement",
+      "sampledPhases": [
+        "des-completed-before-result-send"
+      ],
+      "failures": []
+    },
+    {
+      "name": "budget-pressure",
+      "mode": "on",
+      "thread": "Main",
+      "label": "loaded-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 5704564,
+      "totalSize": 6127616,
+      "embedderHeapUsedSize": 27271496,
+      "backingStorageSize": 2252168
+    },
+    {
+      "name": "budget-pressure",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "initialized-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 1493744,
+      "totalSize": 2097152,
+      "embedderHeapUsedSize": 18520,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "budget-pressure",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "des-completed-before-result-send",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 3104696,
+      "totalSize": 20889600,
+      "embedderHeapUsedSize": 20368,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "budget-pressure",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "package-encoded-before-start-send",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 2587672,
+      "totalSize": 20889600,
+      "embedderHeapUsedSize": 20480,
+      "backingStorageSize": 1787734
+    },
+    {
+      "name": "budget-pressure",
+      "mode": "on",
+      "thread": "Main",
+      "label": "package-received-before-timeline",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 9154824,
+      "totalSize": 44105728,
+      "embedderHeapUsedSize": 27902792,
+      "backingStorageSize": 2271214
+    },
+    {
+      "name": "budget-pressure",
+      "mode": "on",
+      "thread": "Main",
+      "label": "timeline-ready-before-play",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 8800544,
+      "totalSize": 42778624,
+      "embedderHeapUsedSize": 32192328,
+      "backingStorageSize": 2272732
+    },
+    {
+      "name": "budget-pressure",
+      "mode": "on",
+      "thread": "Main",
+      "label": "package-and-timeline-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 8700240,
+      "totalSize": 9224192,
+      "embedderHeapUsedSize": 27761488,
+      "backingStorageSize": 2255069
+    },
+    {
+      "name": "budget-pressure",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "handoff-cleared-before-release",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 2559352,
+      "totalSize": 3063808,
+      "embedderHeapUsedSize": 19848,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "budget-pressure",
+      "mode": "on",
+      "thread": "Main",
+      "label": "playing",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 8700240,
+      "totalSize": 9224192,
+      "embedderHeapUsedSize": 27761488,
+      "backingStorageSize": 2255069
+    },
+    {
+      "name": "budget-pressure",
+      "mode": "on",
+      "thread": "Main",
+      "label": "show-results",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 8975088,
+      "totalSize": 9486336,
+      "embedderHeapUsedSize": 28813160,
+      "backingStorageSize": 2255069
+    },
+    {
+      "name": "budget-pressure",
+      "mode": "on",
+      "thread": "Main",
+      "label": "playback-reset",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 9007008,
+      "totalSize": 9486336,
+      "embedderHeapUsedSize": 28813160,
+      "backingStorageSize": 2255069
+    },
+    {
+      "name": "budget-pressure",
+      "mode": "on",
+      "thread": "Main",
+      "label": "simulation-reset",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 7824296,
+      "totalSize": 8437760,
+      "embedderHeapUsedSize": 28404392,
+      "backingStorageSize": 2253775
+    },
+    {
+      "name": "budget-pressure",
+      "mode": "on",
+      "thread": "Main",
+      "label": "disposed-and-unmounted",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 4313140,
+      "totalSize": 5029888,
+      "embedderHeapUsedSize": 2413832,
+      "backingStorageSize": 1683478
+    },
+    {
+      "name": "budget-pressure",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "released",
+      "status": "target terminated, not a zero-byte heap measurement",
+      "sampledPhases": [
+        "des-completed-before-result-send",
+        "package-encoded-before-start-send"
+      ],
+      "failures": []
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "off",
+      "thread": "Main",
+      "label": "loaded-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 5550996,
+      "totalSize": 6127616,
+      "embedderHeapUsedSize": 31608096,
+      "backingStorageSize": 2571344
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "off",
+      "thread": "Worker",
+      "label": "initialized-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 1773044,
+      "totalSize": 2097152,
+      "embedderHeapUsedSize": 18520,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "off",
+      "thread": "Worker",
+      "label": "des-completed-before-result-send",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 2820880,
+      "totalSize": 5390336,
+      "embedderHeapUsedSize": 19224,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "off",
+      "thread": "Main",
+      "label": "package-and-timeline-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 7182248,
+      "totalSize": 7733248,
+      "embedderHeapUsedSize": 31842560,
+      "backingStorageSize": 2572555
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "off",
+      "thread": "Worker",
+      "label": "handoff-cleared-before-release",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 2749300,
+      "totalSize": 3293184,
+      "embedderHeapUsedSize": 18592,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "off",
+      "thread": "Main",
+      "label": "simulation-reset",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 7053004,
+      "totalSize": 7733248,
+      "embedderHeapUsedSize": 31671840,
+      "backingStorageSize": 2572586
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "off",
+      "thread": "Main",
+      "label": "disposed-and-unmounted",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 3955932,
+      "totalSize": 4587520,
+      "embedderHeapUsedSize": 1413168,
+      "backingStorageSize": 1683132
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "off",
+      "thread": "Worker",
+      "label": "released",
+      "status": "target terminated, not a zero-byte heap measurement",
+      "sampledPhases": [
+        "des-completed-before-result-send"
+      ],
+      "failures": []
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "on",
+      "thread": "Main",
+      "label": "loaded-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 5550792,
+      "totalSize": 6127616,
+      "embedderHeapUsedSize": 31608096,
+      "backingStorageSize": 2571693
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "initialized-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 1917528,
+      "totalSize": 2621440,
+      "embedderHeapUsedSize": 18520,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "des-completed-before-result-send",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 3648796,
+      "totalSize": 8552448,
+      "embedderHeapUsedSize": 19224,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "package-encoded-before-start-send",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 3004008,
+      "totalSize": 14565376,
+      "embedderHeapUsedSize": 19336,
+      "backingStorageSize": 2267839
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "on",
+      "thread": "Main",
+      "label": "package-received-before-timeline",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 8885232,
+      "totalSize": 43401216,
+      "embedderHeapUsedSize": 32255392,
+      "backingStorageSize": 2612080
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "on",
+      "thread": "Main",
+      "label": "timeline-ready-before-play",
+      "gc": "two in-isolate gc() calls before pause",
+      "usedSize": 8441996,
+      "totalSize": 43040768,
+      "embedderHeapUsedSize": 36608792,
+      "backingStorageSize": 2617724
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "on",
+      "thread": "Main",
+      "label": "package-and-timeline-ready",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 8343664,
+      "totalSize": 8962048,
+      "embedderHeapUsedSize": 31999680,
+      "backingStorageSize": 2578708
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "handoff-cleared-before-release",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 2978812,
+      "totalSize": 3555328,
+      "embedderHeapUsedSize": 18592,
+      "backingStorageSize": 524887
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "on",
+      "thread": "Main",
+      "label": "playing",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 8343664,
+      "totalSize": 8962048,
+      "embedderHeapUsedSize": 31999680,
+      "backingStorageSize": 2578708
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "on",
+      "thread": "Main",
+      "label": "show-results",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 8663424,
+      "totalSize": 9224192,
+      "embedderHeapUsedSize": 33051256,
+      "backingStorageSize": 2578708
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "on",
+      "thread": "Main",
+      "label": "playback-reset",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 8701456,
+      "totalSize": 9224192,
+      "embedderHeapUsedSize": 33051256,
+      "backingStorageSize": 2578708
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "on",
+      "thread": "Main",
+      "label": "simulation-reset",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 7736748,
+      "totalSize": 8437760,
+      "embedderHeapUsedSize": 32729112,
+      "backingStorageSize": 2573253
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "on",
+      "thread": "Main",
+      "label": "disposed-and-unmounted",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 4323720,
+      "totalSize": 5029888,
+      "embedderHeapUsedSize": 2467296,
+      "backingStorageSize": 1683450
+    },
+    {
+      "name": "wire-pressure",
+      "mode": "on",
+      "thread": "Worker",
+      "label": "released",
+      "status": "target terminated, not a zero-byte heap measurement",
+      "sampledPhases": [
+        "des-completed-before-result-send",
+        "package-encoded-before-start-send"
+      ],
+      "failures": []
+    },
+    {
+      "name": "repository-v2",
+      "mode": "on",
+      "thread": "Main",
+      "label": "natural-playback-completed",
+      "gc": "two CDP collectGarbage calls",
+      "usedSize": 4514640,
+      "totalSize": 5111808,
+      "embedderHeapUsedSize": 1930520,
+      "backingStorageSize": 1685602
+    }
+  ],
+  "cycles": [
+    {
+      "kind": "replay-reset",
+      "cycle": -2,
+      "warmup": true,
+      "usedSize": 4438740,
+      "totalSize": 5373952,
+      "embedderHeapUsedSize": 1904568,
+      "backingStorageSize": 1685359,
+      "dom": {
+        "documents": 1,
+        "nodes": 2116,
+        "jsEventListeners": 170
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 1,
+      "drag": false
+    },
+    {
+      "kind": "replay-reset",
+      "cycle": -1,
+      "warmup": true,
+      "usedSize": 4478232,
+      "totalSize": 5373952,
+      "embedderHeapUsedSize": 1907856,
+      "backingStorageSize": 1685373,
+      "dom": {
+        "documents": 1,
+        "nodes": 2116,
+        "jsEventListeners": 170
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 1,
+      "drag": false
+    },
+    {
+      "kind": "replay-reset",
+      "cycle": 0,
+      "warmup": false,
+      "usedSize": 4507548,
+      "totalSize": 5373952,
+      "embedderHeapUsedSize": 1945480,
+      "backingStorageSize": 1685373,
+      "dom": {
+        "documents": 1,
+        "nodes": 2116,
+        "jsEventListeners": 170
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 1,
+      "drag": false
+    },
+    {
+      "kind": "replay-reset",
+      "cycle": 1,
+      "warmup": false,
+      "usedSize": 4507772,
+      "totalSize": 5373952,
+      "embedderHeapUsedSize": 1953920,
+      "backingStorageSize": 1685373,
+      "dom": {
+        "documents": 1,
+        "nodes": 2116,
+        "jsEventListeners": 170
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 1,
+      "drag": false
+    },
+    {
+      "kind": "replay-reset",
+      "cycle": 2,
+      "warmup": false,
+      "usedSize": 4519828,
+      "totalSize": 5373952,
+      "embedderHeapUsedSize": 1954048,
+      "backingStorageSize": 1685373,
+      "dom": {
+        "documents": 1,
+        "nodes": 2116,
+        "jsEventListeners": 170
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 1,
+      "drag": false
+    },
+    {
+      "kind": "replay-reset",
+      "cycle": 3,
+      "warmup": false,
+      "usedSize": 4520356,
+      "totalSize": 5373952,
+      "embedderHeapUsedSize": 1958920,
+      "backingStorageSize": 1685373,
+      "dom": {
+        "documents": 1,
+        "nodes": 2116,
+        "jsEventListeners": 170
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 1,
+      "drag": false
+    },
+    {
+      "kind": "replay-reset",
+      "cycle": 4,
+      "warmup": false,
+      "usedSize": 4520728,
+      "totalSize": 5373952,
+      "embedderHeapUsedSize": 1967616,
+      "backingStorageSize": 1685373,
+      "dom": {
+        "documents": 1,
+        "nodes": 2116,
+        "jsEventListeners": 170
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 1,
+      "drag": false
+    },
+    {
+      "kind": "replay-reset",
+      "cycle": 5,
+      "warmup": false,
+      "usedSize": 4522004,
+      "totalSize": 5373952,
+      "embedderHeapUsedSize": 1967344,
+      "backingStorageSize": 1685373,
+      "dom": {
+        "documents": 1,
+        "nodes": 2116,
+        "jsEventListeners": 170
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 1,
+      "drag": false
+    },
+    {
+      "kind": "replay-reset",
+      "cycle": 6,
+      "warmup": false,
+      "usedSize": 4529464,
+      "totalSize": 5373952,
+      "embedderHeapUsedSize": 1971952,
+      "backingStorageSize": 1685373,
+      "dom": {
+        "documents": 1,
+        "nodes": 2116,
+        "jsEventListeners": 170
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 1,
+      "drag": false
+    },
+    {
+      "kind": "replay-reset",
+      "cycle": 7,
+      "warmup": false,
+      "usedSize": 4555316,
+      "totalSize": 5373952,
+      "embedderHeapUsedSize": 1980648,
+      "backingStorageSize": 1685373,
+      "dom": {
+        "documents": 1,
+        "nodes": 2116,
+        "jsEventListeners": 170
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 1,
+      "drag": false
+    },
+    {
+      "kind": "replay-reset",
+      "cycle": 8,
+      "warmup": false,
+      "usedSize": 4556944,
+      "totalSize": 5373952,
+      "embedderHeapUsedSize": 1980600,
+      "backingStorageSize": 1685373,
+      "dom": {
+        "documents": 1,
+        "nodes": 2116,
+        "jsEventListeners": 170
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 1,
+      "drag": false
+    },
+    {
+      "kind": "replay-reset",
+      "cycle": 9,
+      "warmup": false,
+      "usedSize": 4557896,
+      "totalSize": 5373952,
+      "embedderHeapUsedSize": 1984760,
+      "backingStorageSize": 1685373,
+      "dom": {
+        "documents": 1,
+        "nodes": 2116,
+        "jsEventListeners": 170
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 1,
+      "drag": false
+    },
+    {
+      "kind": "replay-reset",
+      "cycle": 10,
+      "warmup": false,
+      "usedSize": 4564556,
+      "totalSize": 5373952,
+      "embedderHeapUsedSize": 1993928,
+      "backingStorageSize": 1685373,
+      "dom": {
+        "documents": 1,
+        "nodes": 2116,
+        "jsEventListeners": 170
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 1,
+      "drag": false
+    },
+    {
+      "kind": "replay-reset",
+      "cycle": 11,
+      "warmup": false,
+      "usedSize": 4566400,
+      "totalSize": 5373952,
+      "embedderHeapUsedSize": 1993112,
+      "backingStorageSize": 1685373,
+      "dom": {
+        "documents": 1,
+        "nodes": 2116,
+        "jsEventListeners": 170
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 1,
+      "drag": false
+    },
+    {
+      "kind": "replay-reset",
+      "cycle": 12,
+      "warmup": false,
+      "usedSize": 4592808,
+      "totalSize": 5373952,
+      "embedderHeapUsedSize": 1997816,
+      "backingStorageSize": 1685373,
+      "dom": {
+        "documents": 1,
+        "nodes": 2116,
+        "jsEventListeners": 170
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 1,
+      "drag": false
+    },
+    {
+      "kind": "replay-reset",
+      "cycle": 13,
+      "warmup": false,
+      "usedSize": 4592916,
+      "totalSize": 5373952,
+      "embedderHeapUsedSize": 2006472,
+      "backingStorageSize": 1685373,
+      "dom": {
+        "documents": 1,
+        "nodes": 2116,
+        "jsEventListeners": 170
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 1,
+      "drag": false
+    },
+    {
+      "kind": "replay-reset",
+      "cycle": 14,
+      "warmup": false,
+      "usedSize": 4594080,
+      "totalSize": 5373952,
+      "embedderHeapUsedSize": 2006424,
+      "backingStorageSize": 1685373,
+      "dom": {
+        "documents": 1,
+        "nodes": 2116,
+        "jsEventListeners": 170
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 1,
+      "drag": false
+    },
+    {
+      "kind": "replay-reset",
+      "cycle": 15,
+      "warmup": false,
+      "usedSize": 4594136,
+      "totalSize": 5373952,
+      "embedderHeapUsedSize": 2010728,
+      "backingStorageSize": 1685373,
+      "dom": {
+        "documents": 1,
+        "nodes": 2116,
+        "jsEventListeners": 170
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 1,
+      "drag": false
+    },
+    {
+      "kind": "replay-reset",
+      "cycle": 16,
+      "warmup": false,
+      "usedSize": 4597592,
+      "totalSize": 5373952,
+      "embedderHeapUsedSize": 2019816,
+      "backingStorageSize": 1685373,
+      "dom": {
+        "documents": 1,
+        "nodes": 2116,
+        "jsEventListeners": 170
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 1,
+      "drag": false
+    },
+    {
+      "kind": "replay-reset",
+      "cycle": 17,
+      "warmup": false,
+      "usedSize": 4602868,
+      "totalSize": 5373952,
+      "embedderHeapUsedSize": 2019512,
+      "backingStorageSize": 1685373,
+      "dom": {
+        "documents": 1,
+        "nodes": 2116,
+        "jsEventListeners": 170
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 1,
+      "drag": false
+    },
+    {
+      "kind": "replay-reset",
+      "cycle": 18,
+      "warmup": false,
+      "usedSize": 4608888,
+      "totalSize": 5373952,
+      "embedderHeapUsedSize": 2023816,
+      "backingStorageSize": 1685373,
+      "dom": {
+        "documents": 1,
+        "nodes": 2116,
+        "jsEventListeners": 170
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 1,
+      "drag": false
+    },
+    {
+      "kind": "replay-reset",
+      "cycle": 19,
+      "warmup": false,
+      "usedSize": 4608888,
+      "totalSize": 5373952,
+      "embedderHeapUsedSize": 2032472,
+      "backingStorageSize": 1685373,
+      "dom": {
+        "documents": 1,
+        "nodes": 2116,
+        "jsEventListeners": 170
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 1,
+      "drag": false
+    },
+    {
+      "kind": "simulation-reset",
+      "cycle": -2,
+      "warmup": true,
+      "usedSize": 3708960,
+      "totalSize": 4325376,
+      "embedderHeapUsedSize": 1657968,
+      "backingStorageSize": 1683950,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "simulation-reset",
+      "cycle": -1,
+      "warmup": true,
+      "usedSize": 3841612,
+      "totalSize": 4587520,
+      "embedderHeapUsedSize": 1701160,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "simulation-reset",
+      "cycle": 0,
+      "warmup": false,
+      "usedSize": 3918636,
+      "totalSize": 4587520,
+      "embedderHeapUsedSize": 1712600,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "simulation-reset",
+      "cycle": 1,
+      "warmup": false,
+      "usedSize": 4038528,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1810504,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "simulation-reset",
+      "cycle": 2,
+      "warmup": false,
+      "usedSize": 4066004,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1721184,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "simulation-reset",
+      "cycle": 3,
+      "warmup": false,
+      "usedSize": 4076596,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1727536,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "simulation-reset",
+      "cycle": 4,
+      "warmup": false,
+      "usedSize": 4093544,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1733824,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "simulation-reset",
+      "cycle": 5,
+      "warmup": false,
+      "usedSize": 4111044,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1741440,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "simulation-reset",
+      "cycle": 6,
+      "warmup": false,
+      "usedSize": 4148820,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1915472,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "simulation-reset",
+      "cycle": 7,
+      "warmup": false,
+      "usedSize": 4161140,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1752088,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "simulation-reset",
+      "cycle": 8,
+      "warmup": false,
+      "usedSize": 4162064,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1758368,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "simulation-reset",
+      "cycle": 9,
+      "warmup": false,
+      "usedSize": 4163392,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1944664,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "simulation-reset",
+      "cycle": 10,
+      "warmup": false,
+      "usedSize": 4173872,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1771088,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "simulation-reset",
+      "cycle": 11,
+      "warmup": false,
+      "usedSize": 4174756,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1777368,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "simulation-reset",
+      "cycle": 12,
+      "warmup": false,
+      "usedSize": 4197968,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1787928,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "simulation-reset",
+      "cycle": 13,
+      "warmup": false,
+      "usedSize": 4210296,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1790112,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "simulation-reset",
+      "cycle": 14,
+      "warmup": false,
+      "usedSize": 4211724,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1966816,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "simulation-reset",
+      "cycle": 15,
+      "warmup": false,
+      "usedSize": 4218900,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1802696,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "simulation-reset",
+      "cycle": 16,
+      "warmup": false,
+      "usedSize": 4224744,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1959912,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "simulation-reset",
+      "cycle": 17,
+      "warmup": false,
+      "usedSize": 4230800,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1888888,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "simulation-reset",
+      "cycle": 18,
+      "warmup": false,
+      "usedSize": 4234884,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1809912,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "simulation-reset",
+      "cycle": 19,
+      "warmup": false,
+      "usedSize": 4236428,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1989488,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "model-replace",
+      "cycle": -2,
+      "warmup": true,
+      "usedSize": 3784692,
+      "totalSize": 4587520,
+      "embedderHeapUsedSize": 1653920,
+      "backingStorageSize": 1683975,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "model-replace",
+      "cycle": -1,
+      "warmup": true,
+      "usedSize": 4035608,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1909592,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "model-replace",
+      "cycle": 0,
+      "warmup": false,
+      "usedSize": 4207952,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1922416,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "model-replace",
+      "cycle": 1,
+      "warmup": false,
+      "usedSize": 4465316,
+      "totalSize": 5111808,
+      "embedderHeapUsedSize": 1909640,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "model-replace",
+      "cycle": 2,
+      "warmup": false,
+      "usedSize": 4568204,
+      "totalSize": 5111808,
+      "embedderHeapUsedSize": 1896792,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "model-replace",
+      "cycle": 3,
+      "warmup": false,
+      "usedSize": 4800704,
+      "totalSize": 5373952,
+      "embedderHeapUsedSize": 1897392,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "model-replace",
+      "cycle": 4,
+      "warmup": false,
+      "usedSize": 4849608,
+      "totalSize": 5373952,
+      "embedderHeapUsedSize": 1904968,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "model-replace",
+      "cycle": 5,
+      "warmup": false,
+      "usedSize": 4930160,
+      "totalSize": 5636096,
+      "embedderHeapUsedSize": 1901120,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "model-replace",
+      "cycle": 6,
+      "warmup": false,
+      "usedSize": 4974212,
+      "totalSize": 5636096,
+      "embedderHeapUsedSize": 1895096,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "model-replace",
+      "cycle": 7,
+      "warmup": false,
+      "usedSize": 4992444,
+      "totalSize": 5636096,
+      "embedderHeapUsedSize": 1709160,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "model-replace",
+      "cycle": 8,
+      "warmup": false,
+      "usedSize": 4993796,
+      "totalSize": 5636096,
+      "embedderHeapUsedSize": 1914080,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "model-replace",
+      "cycle": 9,
+      "warmup": false,
+      "usedSize": 4995096,
+      "totalSize": 5636096,
+      "embedderHeapUsedSize": 1924368,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "model-replace",
+      "cycle": 10,
+      "warmup": false,
+      "usedSize": 5002836,
+      "totalSize": 5636096,
+      "embedderHeapUsedSize": 1906072,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "model-replace",
+      "cycle": 11,
+      "warmup": false,
+      "usedSize": 5015956,
+      "totalSize": 5636096,
+      "embedderHeapUsedSize": 1728976,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "model-replace",
+      "cycle": 12,
+      "warmup": false,
+      "usedSize": 5039188,
+      "totalSize": 5636096,
+      "embedderHeapUsedSize": 1915408,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "model-replace",
+      "cycle": 13,
+      "warmup": false,
+      "usedSize": 5041204,
+      "totalSize": 5636096,
+      "embedderHeapUsedSize": 1927256,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "model-replace",
+      "cycle": 14,
+      "warmup": false,
+      "usedSize": 5046976,
+      "totalSize": 5636096,
+      "embedderHeapUsedSize": 1921928,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "model-replace",
+      "cycle": 15,
+      "warmup": false,
+      "usedSize": 5054152,
+      "totalSize": 5636096,
+      "embedderHeapUsedSize": 1930696,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "model-replace",
+      "cycle": 16,
+      "warmup": false,
+      "usedSize": 5057776,
+      "totalSize": 5636096,
+      "embedderHeapUsedSize": 1935800,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "model-replace",
+      "cycle": 17,
+      "warmup": false,
+      "usedSize": 5064940,
+      "totalSize": 5636096,
+      "embedderHeapUsedSize": 1942792,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "model-replace",
+      "cycle": 18,
+      "warmup": false,
+      "usedSize": 5067868,
+      "totalSize": 5636096,
+      "embedderHeapUsedSize": 1947888,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "model-replace",
+      "cycle": 19,
+      "warmup": false,
+      "usedSize": 5070136,
+      "totalSize": 5636096,
+      "embedderHeapUsedSize": 1948496,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "motion-toggle",
+      "cycle": -2,
+      "warmup": true,
+      "usedSize": 3712428,
+      "totalSize": 4325376,
+      "embedderHeapUsedSize": 1730112,
+      "backingStorageSize": 1683950,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "motion-toggle",
+      "cycle": -1,
+      "warmup": true,
+      "usedSize": 3841792,
+      "totalSize": 4587520,
+      "embedderHeapUsedSize": 1751128,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "motion-toggle",
+      "cycle": 0,
+      "warmup": false,
+      "usedSize": 3918596,
+      "totalSize": 4587520,
+      "embedderHeapUsedSize": 1567904,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "motion-toggle",
+      "cycle": 1,
+      "warmup": false,
+      "usedSize": 4045188,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1572824,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "motion-toggle",
+      "cycle": 2,
+      "warmup": false,
+      "usedSize": 4067148,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1576488,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "motion-toggle",
+      "cycle": 3,
+      "warmup": false,
+      "usedSize": 4077064,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1582840,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "motion-toggle",
+      "cycle": 4,
+      "warmup": false,
+      "usedSize": 4093700,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1589128,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "motion-toggle",
+      "cycle": 5,
+      "warmup": false,
+      "usedSize": 4111268,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1596744,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "motion-toggle",
+      "cycle": 6,
+      "warmup": false,
+      "usedSize": 4148792,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1600992,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "motion-toggle",
+      "cycle": 7,
+      "warmup": false,
+      "usedSize": 4161140,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1740512,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "motion-toggle",
+      "cycle": 8,
+      "warmup": false,
+      "usedSize": 4162064,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1613672,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "motion-toggle",
+      "cycle": 9,
+      "warmup": false,
+      "usedSize": 4163364,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1620096,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "motion-toggle",
+      "cycle": 10,
+      "warmup": false,
+      "usedSize": 4173844,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1626392,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "motion-toggle",
+      "cycle": 11,
+      "warmup": false,
+      "usedSize": 4174728,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1632672,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "motion-toggle",
+      "cycle": 12,
+      "warmup": false,
+      "usedSize": 4199044,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1752288,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "motion-toggle",
+      "cycle": 13,
+      "warmup": false,
+      "usedSize": 4210268,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1836440,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "motion-toggle",
+      "cycle": 14,
+      "warmup": false,
+      "usedSize": 4212548,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1651720,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "motion-toggle",
+      "cycle": 15,
+      "warmup": false,
+      "usedSize": 4218872,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1848872,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "motion-toggle",
+      "cycle": 16,
+      "warmup": false,
+      "usedSize": 4225328,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1664288,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "motion-toggle",
+      "cycle": 17,
+      "warmup": false,
+      "usedSize": 4230772,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1665704,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "motion-toggle",
+      "cycle": 18,
+      "warmup": false,
+      "usedSize": 4234856,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1776720,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "motion-toggle",
+      "cycle": 19,
+      "warmup": false,
+      "usedSize": 4236400,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1668536,
+      "backingStorageSize": 1683964,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "viewer-dispose",
+      "cycle": -2,
+      "warmup": true,
+      "usedSize": 3782848,
+      "totalSize": 4587520,
+      "embedderHeapUsedSize": 1935600,
+      "backingStorageSize": 1683975,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "viewer-dispose",
+      "cycle": -1,
+      "warmup": true,
+      "usedSize": 4035828,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1909440,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "viewer-dispose",
+      "cycle": 0,
+      "warmup": false,
+      "usedSize": 4208088,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1916800,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "viewer-dispose",
+      "cycle": 1,
+      "warmup": false,
+      "usedSize": 4471112,
+      "totalSize": 5111808,
+      "embedderHeapUsedSize": 1677400,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "viewer-dispose",
+      "cycle": 2,
+      "warmup": false,
+      "usedSize": 4568216,
+      "totalSize": 5111808,
+      "embedderHeapUsedSize": 1882856,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "viewer-dispose",
+      "cycle": 3,
+      "warmup": false,
+      "usedSize": 4801028,
+      "totalSize": 5373952,
+      "embedderHeapUsedSize": 1895408,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "viewer-dispose",
+      "cycle": 4,
+      "warmup": false,
+      "usedSize": 4849608,
+      "totalSize": 5373952,
+      "embedderHeapUsedSize": 1884360,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "viewer-dispose",
+      "cycle": 5,
+      "warmup": false,
+      "usedSize": 4930216,
+      "totalSize": 5636096,
+      "embedderHeapUsedSize": 1905112,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "viewer-dispose",
+      "cycle": 6,
+      "warmup": false,
+      "usedSize": 4974152,
+      "totalSize": 5636096,
+      "embedderHeapUsedSize": 1895944,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "viewer-dispose",
+      "cycle": 7,
+      "warmup": false,
+      "usedSize": 4992808,
+      "totalSize": 5636096,
+      "embedderHeapUsedSize": 1711160,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "viewer-dispose",
+      "cycle": 8,
+      "warmup": false,
+      "usedSize": 4993684,
+      "totalSize": 5636096,
+      "embedderHeapUsedSize": 1906704,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "viewer-dispose",
+      "cycle": 9,
+      "warmup": false,
+      "usedSize": 4995012,
+      "totalSize": 5636096,
+      "embedderHeapUsedSize": 1721040,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "viewer-dispose",
+      "cycle": 10,
+      "warmup": false,
+      "usedSize": 5005012,
+      "totalSize": 5636096,
+      "embedderHeapUsedSize": 1919616,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "viewer-dispose",
+      "cycle": 11,
+      "warmup": false,
+      "usedSize": 5015976,
+      "totalSize": 5636096,
+      "embedderHeapUsedSize": 1730520,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "viewer-dispose",
+      "cycle": 12,
+      "warmup": false,
+      "usedSize": 5039156,
+      "totalSize": 5636096,
+      "embedderHeapUsedSize": 1735192,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "viewer-dispose",
+      "cycle": 13,
+      "warmup": false,
+      "usedSize": 5041784,
+      "totalSize": 5636096,
+      "embedderHeapUsedSize": 1925632,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "viewer-dispose",
+      "cycle": 14,
+      "warmup": false,
+      "usedSize": 5046964,
+      "totalSize": 5636096,
+      "embedderHeapUsedSize": 1927784,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "viewer-dispose",
+      "cycle": 15,
+      "warmup": false,
+      "usedSize": 5054164,
+      "totalSize": 5636096,
+      "embedderHeapUsedSize": 1750760,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "viewer-dispose",
+      "cycle": 16,
+      "warmup": false,
+      "usedSize": 5057788,
+      "totalSize": 5636096,
+      "embedderHeapUsedSize": 1941984,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "viewer-dispose",
+      "cycle": 17,
+      "warmup": false,
+      "usedSize": 5065120,
+      "totalSize": 5636096,
+      "embedderHeapUsedSize": 1945104,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "viewer-dispose",
+      "cycle": 18,
+      "warmup": false,
+      "usedSize": 5068108,
+      "totalSize": 5636096,
+      "embedderHeapUsedSize": 1767144,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "viewer-dispose",
+      "cycle": 19,
+      "warmup": false,
+      "usedSize": 5070472,
+      "totalSize": 5636096,
+      "embedderHeapUsedSize": 1951704,
+      "backingStorageSize": 1683977,
+      "dom": {
+        "documents": 1,
+        "nodes": 1121,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "studio-details",
+      "cycle": -2,
+      "warmup": true,
+      "usedSize": 3809576,
+      "totalSize": 4325376,
+      "embedderHeapUsedSize": 1683240,
+      "backingStorageSize": 1685646,
+      "dom": {
+        "documents": 1,
+        "nodes": 1134,
+        "jsEventListeners": 172
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "studio-details",
+      "cycle": -1,
+      "warmup": true,
+      "usedSize": 3899168,
+      "totalSize": 4587520,
+      "embedderHeapUsedSize": 1922264,
+      "backingStorageSize": 1685718,
+      "dom": {
+        "documents": 1,
+        "nodes": 1134,
+        "jsEventListeners": 172
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "studio-details",
+      "cycle": 0,
+      "warmup": false,
+      "usedSize": 3990744,
+      "totalSize": 4587520,
+      "embedderHeapUsedSize": 1895808,
+      "backingStorageSize": 1685718,
+      "dom": {
+        "documents": 1,
+        "nodes": 1134,
+        "jsEventListeners": 172
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "studio-details",
+      "cycle": 1,
+      "warmup": false,
+      "usedSize": 4109500,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1913672,
+      "backingStorageSize": 1685718,
+      "dom": {
+        "documents": 1,
+        "nodes": 1134,
+        "jsEventListeners": 172
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "studio-details",
+      "cycle": 2,
+      "warmup": false,
+      "usedSize": 4136784,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1718744,
+      "backingStorageSize": 1685718,
+      "dom": {
+        "documents": 1,
+        "nodes": 1134,
+        "jsEventListeners": 172
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "studio-details",
+      "cycle": 3,
+      "warmup": false,
+      "usedSize": 4145816,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1726208,
+      "backingStorageSize": 1685718,
+      "dom": {
+        "documents": 1,
+        "nodes": 1134,
+        "jsEventListeners": 172
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "studio-details",
+      "cycle": 4,
+      "warmup": false,
+      "usedSize": 4159572,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1896168,
+      "backingStorageSize": 1685718,
+      "dom": {
+        "documents": 1,
+        "nodes": 1134,
+        "jsEventListeners": 172
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "studio-details",
+      "cycle": 5,
+      "warmup": false,
+      "usedSize": 4168276,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1906776,
+      "backingStorageSize": 1685718,
+      "dom": {
+        "documents": 1,
+        "nodes": 1134,
+        "jsEventListeners": 172
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "studio-details",
+      "cycle": 6,
+      "warmup": false,
+      "usedSize": 4204716,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1918104,
+      "backingStorageSize": 1685718,
+      "dom": {
+        "documents": 1,
+        "nodes": 1134,
+        "jsEventListeners": 172
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "studio-details",
+      "cycle": 7,
+      "warmup": false,
+      "usedSize": 4215004,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1752336,
+      "backingStorageSize": 1685718,
+      "dom": {
+        "documents": 1,
+        "nodes": 1134,
+        "jsEventListeners": 172
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "studio-details",
+      "cycle": 8,
+      "warmup": false,
+      "usedSize": 4219176,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1925728,
+      "backingStorageSize": 1685718,
+      "dom": {
+        "documents": 1,
+        "nodes": 1134,
+        "jsEventListeners": 172
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "studio-details",
+      "cycle": 9,
+      "warmup": false,
+      "usedSize": 4221912,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1923488,
+      "backingStorageSize": 1685718,
+      "dom": {
+        "documents": 1,
+        "nodes": 1134,
+        "jsEventListeners": 172
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "studio-details",
+      "cycle": 10,
+      "warmup": false,
+      "usedSize": 4249880,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1767256,
+      "backingStorageSize": 1685718,
+      "dom": {
+        "documents": 1,
+        "nodes": 1134,
+        "jsEventListeners": 172
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "studio-details",
+      "cycle": 11,
+      "warmup": false,
+      "usedSize": 4254552,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1933800,
+      "backingStorageSize": 1685718,
+      "dom": {
+        "documents": 1,
+        "nodes": 1134,
+        "jsEventListeners": 172
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "studio-details",
+      "cycle": 12,
+      "warmup": false,
+      "usedSize": 4276876,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1941728,
+      "backingStorageSize": 1685718,
+      "dom": {
+        "documents": 1,
+        "nodes": 1134,
+        "jsEventListeners": 172
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "studio-details",
+      "cycle": 13,
+      "warmup": false,
+      "usedSize": 4289184,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1947000,
+      "backingStorageSize": 1685718,
+      "dom": {
+        "documents": 1,
+        "nodes": 1134,
+        "jsEventListeners": 172
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "studio-details",
+      "cycle": 14,
+      "warmup": false,
+      "usedSize": 4292732,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1953656,
+      "backingStorageSize": 1685718,
+      "dom": {
+        "documents": 1,
+        "nodes": 1134,
+        "jsEventListeners": 172
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "studio-details",
+      "cycle": 15,
+      "warmup": false,
+      "usedSize": 4294580,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1959896,
+      "backingStorageSize": 1685718,
+      "dom": {
+        "documents": 1,
+        "nodes": 1134,
+        "jsEventListeners": 172
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "studio-details",
+      "cycle": 16,
+      "warmup": false,
+      "usedSize": 4299952,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1805224,
+      "backingStorageSize": 1685718,
+      "dom": {
+        "documents": 1,
+        "nodes": 1134,
+        "jsEventListeners": 172
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "studio-details",
+      "cycle": 17,
+      "warmup": false,
+      "usedSize": 4305348,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1967080,
+      "backingStorageSize": 1685718,
+      "dom": {
+        "documents": 1,
+        "nodes": 1134,
+        "jsEventListeners": 172
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "studio-details",
+      "cycle": 18,
+      "warmup": false,
+      "usedSize": 4315832,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1968304,
+      "backingStorageSize": 1685718,
+      "dom": {
+        "documents": 1,
+        "nodes": 1134,
+        "jsEventListeners": 172
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "studio-details",
+      "cycle": 19,
+      "warmup": false,
+      "usedSize": 4317968,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1970112,
+      "backingStorageSize": 1685718,
+      "dom": {
+        "documents": 1,
+        "nodes": 1134,
+        "jsEventListeners": 172
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "run-stop",
+      "cycle": -2,
+      "warmup": true,
+      "usedSize": 3789956,
+      "totalSize": 4325376,
+      "embedderHeapUsedSize": 1930416,
+      "backingStorageSize": 1683967,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "run-stop",
+      "cycle": -1,
+      "warmup": true,
+      "usedSize": 4028436,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1718512,
+      "backingStorageSize": 1683981,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "run-stop",
+      "cycle": 0,
+      "warmup": false,
+      "usedSize": 4052112,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1739120,
+      "backingStorageSize": 1683981,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "run-stop",
+      "cycle": 1,
+      "warmup": false,
+      "usedSize": 4072504,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1738208,
+      "backingStorageSize": 1683981,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "run-stop",
+      "cycle": 2,
+      "warmup": false,
+      "usedSize": 4102920,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1830400,
+      "backingStorageSize": 1683981,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "run-stop",
+      "cycle": 3,
+      "warmup": false,
+      "usedSize": 4114800,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1759152,
+      "backingStorageSize": 1683981,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "run-stop",
+      "cycle": 4,
+      "warmup": false,
+      "usedSize": 4122908,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1766192,
+      "backingStorageSize": 1683981,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "run-stop",
+      "cycle": 5,
+      "warmup": false,
+      "usedSize": 4135952,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1990000,
+      "backingStorageSize": 1683981,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "run-stop",
+      "cycle": 6,
+      "warmup": false,
+      "usedSize": 4178984,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1785624,
+      "backingStorageSize": 1683981,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "run-stop",
+      "cycle": 7,
+      "warmup": false,
+      "usedSize": 4184076,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 2010880,
+      "backingStorageSize": 1683981,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "run-stop",
+      "cycle": 8,
+      "warmup": false,
+      "usedSize": 4195444,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1884184,
+      "backingStorageSize": 1683981,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "run-stop",
+      "cycle": 9,
+      "warmup": false,
+      "usedSize": 4217772,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1812728,
+      "backingStorageSize": 1683981,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "run-stop",
+      "cycle": 10,
+      "warmup": false,
+      "usedSize": 4222880,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 2029160,
+      "backingStorageSize": 1683981,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "run-stop",
+      "cycle": 11,
+      "warmup": false,
+      "usedSize": 4225260,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1816880,
+      "backingStorageSize": 1683981,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "run-stop",
+      "cycle": 12,
+      "warmup": false,
+      "usedSize": 4227588,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1820664,
+      "backingStorageSize": 1683981,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "run-stop",
+      "cycle": 13,
+      "warmup": false,
+      "usedSize": 4249700,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1820288,
+      "backingStorageSize": 1683981,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "run-stop",
+      "cycle": 14,
+      "warmup": false,
+      "usedSize": 4252908,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1826296,
+      "backingStorageSize": 1683981,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "run-stop",
+      "cycle": 15,
+      "warmup": false,
+      "usedSize": 4257080,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 2037248,
+      "backingStorageSize": 1683981,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "run-stop",
+      "cycle": 16,
+      "warmup": false,
+      "usedSize": 4279688,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1825352,
+      "backingStorageSize": 1683981,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "run-stop",
+      "cycle": 17,
+      "warmup": false,
+      "usedSize": 4285584,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1827096,
+      "backingStorageSize": 1683981,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "run-stop",
+      "cycle": 18,
+      "warmup": false,
+      "usedSize": 4301012,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 2042216,
+      "backingStorageSize": 1683981,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    },
+    {
+      "kind": "run-stop",
+      "cycle": 19,
+      "warmup": false,
+      "usedSize": 4303616,
+      "totalSize": 4849664,
+      "embedderHeapUsedSize": 1913184,
+      "backingStorageSize": 1683981,
+      "dom": {
+        "documents": 1,
+        "nodes": 1144,
+        "jsEventListeners": 173
+      },
+      "oldCollected": true,
+      "particles": 0,
+      "observers": 1,
+      "chartSvgs": 0,
+      "drag": false
+    }
+  ],
+  "recordedAtUtc": "2026-11-13T08:31:50.450Z",
+  "chromium": "158.0.8127.18",
+  "crossBrowserHeap": "NOT RUN: Firefox/WebKit do not expose Chromium CDP isolate measurements; no inferred values."
+}

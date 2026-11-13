@@ -1,0 +1,14 @@
+Progress prompt-v1/4x {"virtualUs":"825000","presentationMs":"117991.59999995232"}
+Duration prompt-v1/4x: 35799.0ms PASS
+Duration prompt-v1/8x: 17913.1ms PASS
+Progress repository-v1/4x {"virtualUs":"922000","presentationMs":"115733.99999990463"}
+Duration repository-v1/4x: 45569.2ms PASS
+Duration repository-v1/8x: 22788.9ms PASS
+Progress repository-v2/4x {"virtualUs":"922000","presentationMs":"115637.19999995231"}
+Duration repository-v2/4x: 42310.0ms PASS
+Duration repository-v2/8x: 21160.2ms PASS
+Progress late-spike/4x {"virtualUs":"11967000","presentationMs":"114181.20000014306"}
+Progress late-spike/4x {"virtualUs":"27902000","presentationMs":"233910.00000014305"}
+Duration late-spike/4x: 63995.9ms PASS
+Progress late-spike/8x {"virtualUs":"25964500","presentationMs":"227634.39999990462"}
+Duration late-spike/8x: 32004.9ms PASS

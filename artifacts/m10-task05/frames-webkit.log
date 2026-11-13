@@ -1,0 +1,76 @@
+m10-task05/webkit/prompt-v1/1x/0: p95 callback 1ms; interval 19ms
+m10-task05/webkit/prompt-v1/1x/1: p95 callback 1ms; interval 20ms
+m10-task05/webkit/prompt-v1/1x/2: p95 callback 1ms; interval 19ms
+m10-task05/webkit/prompt-v1/4x/0: p95 callback 1ms; interval 18ms
+m10-task05/webkit/prompt-v1/4x/1: p95 callback 1ms; interval 19ms
+m10-task05/webkit/prompt-v1/4x/2: p95 callback 1ms; interval 19ms
+m10-task05/webkit/prompt-v1/8x/0: p95 callback 1ms; interval 24ms
+m10-task05/webkit/prompt-v1/8x/1: p95 callback 1ms; interval 18ms
+m10-task05/webkit/prompt-v1/8x/2: p95 callback 1ms; interval 21ms
+m10-task05/webkit/repository-v1/1x/0: p95 callback 1ms; interval 19ms
+m10-task05/webkit/repository-v1/1x/1: p95 callback 1ms; interval 18ms
+m10-task05/webkit/repository-v1/1x/2: p95 callback 1ms; interval 19ms
+m10-task05/webkit/repository-v1/4x/0: p95 callback 1ms; interval 19ms
+m10-task05/webkit/repository-v1/4x/1: p95 callback 1ms; interval 18ms
+m10-task05/webkit/repository-v1/4x/2: p95 callback 1ms; interval 19ms
+m10-task05/webkit/repository-v1/8x/0: p95 callback 1ms; interval 19ms
+m10-task05/webkit/repository-v1/8x/1: p95 callback 1ms; interval 19ms
+m10-task05/webkit/repository-v1/8x/2: p95 callback 2ms; interval 19ms
+m10-task05/webkit/repository-v2/1x/0: p95 callback 1ms; interval 19ms
+m10-task05/webkit/repository-v2/1x/1: p95 callback 1ms; interval 19ms
+m10-task05/webkit/repository-v2/1x/2: p95 callback 1ms; interval 19ms
+m10-task05/webkit/repository-v2/4x/0: p95 callback 1ms; interval 18ms
+m10-task05/webkit/repository-v2/4x/1: p95 callback 2ms; interval 21ms
+m10-task05/webkit/repository-v2/4x/2: p95 callback 1ms; interval 19ms
+m10-task05/webkit/repository-v2/8x/0: p95 callback 1ms; interval 19ms
+m10-task05/webkit/repository-v2/8x/1: p95 callback 1ms; interval 25ms
+m10-task05/webkit/repository-v2/8x/2: p95 callback 2ms; interval 24ms
+m10-task05/webkit/reference/1x/0: p95 callback 2ms; interval 18ms
+m10-task05/webkit/reference/1x/1: p95 callback 1ms; interval 18ms
+m10-task05/webkit/reference/1x/2: p95 callback 1ms; interval 18ms
+m10-task05/webkit/reference/4x/0: p95 callback 2ms; interval 19ms
+m10-task05/webkit/reference/4x/1: p95 callback 1ms; interval 19ms
+BUDGET FAILURE {"name":"reference","speed":4,"repeat":2,"readyMs":3246.191458000001,"preparation":{"completedToPreparedMs":683,"validationMs":[0,0,0,0,0,0,22],"loadMs":[4],"messages":[{"type":"READY","at":3212},{"type":"PROGRESS","at":3297},{"type":"SNAPSHOT","at":3297},{"type":"PROGRESS","at":3403},{"type":"SNAPSHOT","at":3404},{"type":"PROGRESS","at":3506},{"type":"SNAPSHOT","at":3506},{"type":"PROGRESS","at":3616},{"type":"SNAPSHOT","at":3617},{"type":"PROGRESS","at":3717},{"type":"SNAPSHOT","at":3718},{"type":"PROGRESS","at":3829},{"type":"SNAPSHOT","at":3829},{"type":"COMPLETED","at":3891},{"type":"VISUALIZATION_START","at":3920},{"type":"VISUALIZATION_CHUNK","at":3920,"bytes":65536},{"type":"VISUALIZATION_CHUNK","at":4030,"bytes":65536},{"type":"VISUALIZATION_CHUNK","at":4130,"bytes":65536},{"type":"VISUALIZATION_CHUNK","at":4231,"bytes":65536},{"type":"VISUALIZATION_CHUNK","at":4336,"bytes":65536},{"type":"VISUALIZATION_CHUNK","at":4439,"bytes":65536},{"type":"VISUALIZATION_CHUNK","at":4546,"bytes":33692}]},"callback":{"count":97,"p50":0,"p95":2,"p99":2,"max":2},"interval":{"count":96,"p50":17,"p95":18,"p99":19,"max":19}}
+m10-task05/webkit/reference/4x/2: p95 callback 2ms; interval 18ms
+m10-task05/webkit/reference/8x/0: p95 callback 2ms; interval 19ms
+m10-task05/webkit/reference/8x/1: p95 callback 1ms; interval 19ms
+m10-task05/webkit/reference/8x/2: p95 callback 2ms; interval 18ms
+m10-task05/webkit/dense/1x/0: p95 callback 4ms; interval 19ms
+m10-task05/webkit/dense/1x/1: p95 callback 4ms; interval 19ms
+m10-task05/webkit/dense/1x/2: p95 callback 4ms; interval 19ms
+m10-task05/webkit/dense/4x/0: p95 callback 3ms; interval 19ms
+m10-task05/webkit/dense/4x/1: p95 callback 5ms; interval 18ms
+m10-task05/webkit/dense/4x/2: p95 callback 4ms; interval 19ms
+m10-task05/webkit/dense/8x/0: p95 callback 3ms; interval 18ms
+m10-task05/webkit/dense/8x/1: p95 callback 3ms; interval 18ms
+m10-task05/webkit/dense/8x/2: p95 callback 2ms; interval 18ms
+m10-task05/webkit/backlog/1x/0: p95 callback 1ms; interval 19ms
+m10-task05/webkit/backlog/1x/1: p95 callback 1ms; interval 19ms
+m10-task05/webkit/backlog/1x/2: p95 callback 1ms; interval 19ms
+m10-task05/webkit/backlog/4x/0: p95 callback 1ms; interval 19ms
+m10-task05/webkit/backlog/4x/1: p95 callback 1ms; interval 19ms
+m10-task05/webkit/backlog/4x/2: p95 callback 1ms; interval 19ms
+m10-task05/webkit/backlog/8x/0: p95 callback 1ms; interval 19ms
+m10-task05/webkit/backlog/8x/1: p95 callback 1ms; interval 19ms
+m10-task05/webkit/backlog/8x/2: p95 callback 1ms; interval 19ms
+m10-task05/webkit/late-spike/1x/0: p95 callback 1ms; interval 19ms
+m10-task05/webkit/late-spike/1x/1: p95 callback 2ms; interval 19ms
+m10-task05/webkit/late-spike/1x/2: p95 callback 1ms; interval 19ms
+m10-task05/webkit/late-spike/4x/0: p95 callback 1ms; interval 18ms
+m10-task05/webkit/late-spike/4x/1: p95 callback 1ms; interval 18ms
+m10-task05/webkit/late-spike/4x/2: p95 callback 1ms; interval 18ms
+m10-task05/webkit/late-spike/8x/0: p95 callback 1ms; interval 19ms
+m10-task05/webkit/late-spike/8x/1: p95 callback 1ms; interval 19ms
+m10-task05/webkit/late-spike/8x/2: p95 callback 1ms; interval 19ms
+m10-task05/webkit/kafka-hot/1x/0: p95 callback 1ms; interval 19ms
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 15000ms exceeded.
+    at /Users/sean/Documents/projects/architecture-simulation/scripts/m10-task05-frames.mjs:16:119 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.1

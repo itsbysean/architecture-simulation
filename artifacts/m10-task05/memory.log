@@ -1,0 +1,43 @@
+Attach repository-v2/off: worker
+Attach repository-v2/off: worker
+Heap repository-v2/off: 0 errors
+Attach repository-v2/on: worker
+Attach repository-v2/on: worker
+Heap repository-v2/on: 0 errors
+Attach reference/off: worker
+Attach reference/off: worker
+Heap reference/off: 0 errors
+Attach reference/on: worker
+Attach reference/on: worker
+Heap reference/on: 0 errors
+Attach dense/off: worker
+Attach dense/off: worker
+Heap dense/off: 0 errors
+Attach dense/on: worker
+Attach dense/on: worker
+Heap dense/on: 0 errors
+Attach late-spike/off: worker
+Attach late-spike/off: worker
+Heap late-spike/off: 0 errors
+Attach late-spike/on: worker
+Attach late-spike/on: worker
+Heap late-spike/on: 0 errors
+Attach budget-pressure/off: worker
+Attach budget-pressure/off: worker
+Heap budget-pressure/off: 0 errors
+Attach budget-pressure/on: worker
+Attach budget-pressure/on: worker
+Heap budget-pressure/on: 0 errors
+Attach wire-pressure/off: worker
+Attach wire-pressure/off: worker
+Heap wire-pressure/off: 0 errors
+Attach wire-pressure/on: worker
+Attach wire-pressure/on: worker
+Heap wire-pressure/on: 0 errors
+Heap cycles replay-reset: 20 measured + 2 warmup
+Heap cycles simulation-reset: 20 measured + 2 warmup
+Heap cycles model-replace: 20 measured + 2 warmup
+Heap cycles motion-toggle: 20 measured + 2 warmup
+Heap cycles viewer-dispose: 20 measured + 2 warmup
+Heap cycles studio-details: 20 measured + 2 warmup
+Heap cycles run-stop: 20 measured + 2 warmup

@@ -1,0 +1,44 @@
+2026-11-13T18:13:38.770Z pw:browser <launching> /tmp/psim-browsers/firefox-1572/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/tf/g_hb1dxn3qqf7195bhmfmdk80000gn/T/playwright_firefoxdev_profile-oFNgfq -juggler-pipe -silent
+2026-11-13T18:13:38.775Z pw:browser <launched> pid=85854
+2026-11-13T18:13:38.965Z pw:browser [pid=85854][err] *** You are running in headless mode.
+2026-11-13T18:13:38.985Z pw:browser [pid=85854][err] sandbox_extension_issue_file_to_process failed for /tmp/psim-browsers/firefox-1572/firefox/Nightly.app: 1 (Operation not permitted)
+2026-11-13T18:13:39.763Z pw:browser [pid=85854][err] JavaScript warning: resource://services-settings/Utils.sys.mjs, line 125: unreachable code after return statement
+2026-11-13T18:13:40.330Z pw:browser [pid=85854][out] 
+2026-11-13T18:13:40.330Z pw:browser [pid=85854][out] Juggler listening to the pipe
+2026-11-13T18:13:40.350Z pw:browser [pid=85854][err] sandbox_extension_issue_file_to_process failed for /tmp/psim-browsers/firefox-1572/firefox/Nightly.app/Contents/MacOS/plugin-container.app: 1 (Operation not permitted)
+2026-11-13T18:13:40.973Z pw:browser [pid=85854][err] [WARN  rkv::backend::impl_safe::environment] `load_ratio()` is irrelevant for this storage backend.
+2026-11-13T18:13:41.210Z pw:browser [pid=85854][err] sandbox_extension_issue_file_to_process failed for /tmp/psim-browsers/firefox-1572/firefox/Nightly.app/Contents/MacOS/plugin-container.app: 1 (Operation not permitted)
+2026-11-13T18:13:41.315Z pw:browser [pid=85854][err] sandbox_extension_issue_file_to_process failed for /tmp/psim-browsers/firefox-1572/firefox/Nightly.app/Contents/MacOS/plugin-container.app: 1 (Operation not permitted)
+2026-11-13T18:13:41.842Z pw:browser [pid=85854][err] sandbox_extension_issue_file_to_process failed for /tmp/psim-browsers/firefox-1572/firefox/Nightly.app/Contents/MacOS/plugin-container.app: 1 (Operation not permitted)
+2026-11-13T18:13:42.688Z pw:browser [pid=85854][out] console.error: [Exception... "Component returned failure code: 0x80040111 (NS_ERROR_NOT_AVAILABLE) [nsIContentSniffer.getMIMETypeFromContent]"  nsresult: "0x80040111 (NS_ERROR_NOT_AVAILABLE)"  location: "JS frame :: resource:///modules/FaviconLoader.sys.mjs :: onStopRequest :: line 356"  data: no]
+2026-11-13T18:13:42.718Z pw:browser [pid=85854][out] console.error: (new NotFoundError("Could not find fa0fc42c-d91d-fca7-34eb-806ff46062dc in cache or dump", "resource://services-settings/Attachments.sys.mjs", 48))
+2026-11-13T18:13:42.719Z pw:browser [pid=85854][out] console.warn: "Unable to find the attachment for" "fa0fc42c-d91d-fca7-34eb-806ff46062dc"
+PAGE_CRASH
+2026-11-13T18:13:48.319Z pw:browser [pid=85854] <gracefully close start>
+2026-11-13T18:13:48.351Z pw:browser [pid=85854][out] 
+2026-11-13T18:13:48.352Z pw:browser [pid=85854][out]         ERROR: Failed "callFunction": connector for namespace "page" in channel "undefined" is disposed. _rejectCallbacksFromConnector@chrome://juggler/content/SimpleChannel.js:108:25
+2026-11-13T18:13:48.352Z pw:browser [pid=85854][out] dispose@chrome://juggler/content/SimpleChannel.js:119:27
+2026-11-13T18:13:48.352Z pw:browser [pid=85854][out] dispose@chrome://juggler/content/protocol/PageHandler.js:151:23
+2026-11-13T18:13:48.352Z pw:browser [pid=85854][out] _dispose@chrome://juggler/content/protocol/Dispatcher.js:117:21
+2026-11-13T18:13:48.352Z pw:browser [pid=85854][out] destroySession@chrome://juggler/content/protocol/Dispatcher.js:35:13
+2026-11-13T18:13:48.352Z pw:browser [pid=85854][out] dispose@chrome://juggler/content/protocol/BrowserHandler.js:77:24
+2026-11-13T18:13:48.352Z pw:browser [pid=85854][out] _dispose@chrome://juggler/content/protocol/Dispatcher.js:117:21
+2026-11-13T18:13:48.352Z pw:browser [pid=85854][out] _dispose@chrome://juggler/content/protocol/Dispatcher.js:41:23
+2026-11-13T18:13:48.352Z pw:browser [pid=85854][out] observe/browserHandler<@chrome://juggler/content/components/Juggler.js:143:22
+2026-11-13T18:13:48.352Z pw:browser [pid=85854][out] Browser.close@chrome://juggler/content/protocol/BrowserHandler.js:156:10
+2026-11-13T18:13:48.352Z pw:browser [pid=85854][out] 
+2026-11-13T18:13:48.357Z pw:browser [pid=85854][err] [Parent 85854, IPC I/O Parent] WARNING: process 85931 exited on signal 11: file ipc/chromium/src/chrome/common/process_watcher_posix_sigchld.cc:161
+2026-11-13T18:13:48.692Z pw:browser [pid=85854][err] JavaScript error: chrome://juggler/content/components/Juggler.js, line 135: NS_ERROR_FAILURE: Component returned failure code: 0x80004005 (NS_ERROR_FAILURE) [nsIRemoteDebuggingPipe.sendMessage]
+2026-11-13T18:13:48.805Z pw:browser [pid=85854][err] [Parent 85854, IPC I/O Parent] WARNING: process 85987 exited with status 1: file ipc/chromium/src/chrome/common/process_watcher_posix_sigchld.cc:155
+2026-11-13T18:13:48.829Z pw:browser [pid=85854][out]       
+2026-11-13T18:13:48.830Z pw:browser [pid=85854] <process did exit: exitCode=0, signal=null>
+2026-11-13T18:13:48.833Z pw:browser [pid=85854] starting temporary directories cleanup
+2026-11-13T18:13:48.868Z pw:browser [pid=85854] finished temporary directories cleanup
+2026-11-13T18:13:48.868Z pw:browser [pid=85854] <gracefully close end>
+frame.evaluate: Page crashed
+    at AxeBuilder.runPartialRecursive (/Users/sean/Documents/projects/architecture-simulation/node_modules/.pnpm/@axe-core+playwright@4.14.0_playwright-core@1.65.0/node_modules/@axe-core/playwright/dist/index.js:320:34)
+    at async AxeBuilder.analyze (/Users/sean/Documents/projects/architecture-simulation/node_modules/.pnpm/@axe-core+playwright@4.14.0_playwright-core@1.65.0/node_modules/@axe-core/playwright/dist/index.js:246:28)
+    at async /private/tmp/psim-m10-task05-axe/runner/exact-library.cjs:64:13
+    at async /private/tmp/psim-m10-task05-axe/runner/exact-library.cjs:80:527 {
+  log: []
+}

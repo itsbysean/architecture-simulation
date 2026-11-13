@@ -1,0 +1,27 @@
+
+Running 1 test using 1 worker
+
+(node:48909) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/1] [firefox] › tests/e2e/graph-design.spec.ts:16:1 › all twelve card kinds reuse icons and exact saved data; keyboard nodes and edge Inspector stay synchronized
+  1) [firefox] › tests/e2e/graph-design.spec.ts:16:1 › all twelve card kinds reuse icons and exact saved data; keyboard nodes and edge Inspector stay synchronized 
+
+    Error: frame.evaluate: Page crashed
+
+      54 |     // Task05 rechecked the historical Firefox159 crash in dev and standalone.
+      55 |     // The default full audit now completes; keep it enabled in every engine.
+    > 56 |     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+         |             ^
+      57 |     const contrast = await page.locator('.graph-card').evaluateAll(cards => {
+      58 |         const rgb = (s: string): number[] => s.match(/[\d.]+/g)!.slice(0, 3).map(Number).map(c => c / 255);
+      59 |         const luminance = (s: string): number => rgb(s).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((sum, v, i) => sum + v * [ .2126, .7152, .0722 ][i]!, 0);
+        at AxeBuilder.runPartialRecursive (/Users/sean/Documents/projects/architecture-simulation/node_modules/.pnpm/@axe-core+playwright@4.14.0_playwright-core@1.65.0/node_modules/@axe-core/playwright/dist/index.mjs:285:34)
+        at AxeBuilder.analyze (/Users/sean/Documents/projects/architecture-simulation/node_modules/.pnpm/@axe-core+playwright@4.14.0_playwright-core@1.65.0/node_modules/@axe-core/playwright/dist/index.mjs:211:28)
+        at /Users/sean/Documents/projects/architecture-simulation/tests/e2e/graph-design.spec.ts:56:13
+
+    Error Context: ../../../../../tmp/psim-m10-task05-axe/runner/default-no-trace/graph-design-all-twelve-ca-abca2-Inspector-stay-synchronized-firefox/error-context.md
+
+
+  1 failed
+    [firefox] › tests/e2e/graph-design.spec.ts:16:1 › all twelve card kinds reuse icons and exact saved data; keyboard nodes and edge Inspector stay synchronized 

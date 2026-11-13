@@ -1,0 +1,245 @@
+{
+  "scope": "Completed normal offline cases; frozen capture phase follows",
+  "reports": [
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "name": "default-studio",
+      "kpis": "Offered\n999\nSucceeded\n999\nFailed\n0\nUnfinished\n0\nFailure rate\n0%\nSuccess p95\n10.919 ms",
+      "e2e": "Offered\n999\nSucceeded\n999\nFailed\n0\nUnfinished\n0\nFailure rate\n0%\nSuccess p95\n24.919 ms",
+      "errors": [],
+      "network": [],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "name": "prompt-v1",
+      "kpis": "Offered\n79\nSucceeded\n79\nFailed\n0\nUnfinished\n0\nFailure rate\n0%\nSuccess p95\n10 ms",
+      "e2e": "Offered\n79\nSucceeded\n79\nFailed\n0\nUnfinished\n0\nFailure rate\n0%\nSuccess p95\n10 ms",
+      "errors": [],
+      "network": [],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "name": "repository-v1",
+      "kpis": "Offered\n99\nSucceeded\n99\nFailed\n0\nUnfinished\n0\nFailure rate\n0%\nSuccess p95\n3 ms",
+      "e2e": "Offered\n99\nSucceeded\n99\nFailed\n0\nUnfinished\n0\nFailure rate\n0%\nSuccess p95\n1438 ms",
+      "errors": [],
+      "network": [],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "name": "repository-v2",
+      "kpis": "Offered\n199\nSucceeded\n180\nFailed\n19\nUnfinished\n0\nFailure rate\n9.548%\nSuccess p95\n3 ms",
+      "e2e": "Offered\n199\nSucceeded\n180\nFailed\n19\nUnfinished\n0\nFailure rate\n9.548%\nSuccess p95\n1273 ms",
+      "errors": [],
+      "network": [],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "name": "all-kinds",
+      "kpis": "Offered\n999\nSucceeded\n924\nFailed\n75\nUnfinished\n0\nFailure rate\n7.508%\nSuccess p95\n25.367 ms",
+      "e2e": "Offered\n999\nSucceeded\n924\nFailed\n75\nUnfinished\n0\nFailure rate\n7.508%\nSuccess p95\n37.542 ms",
+      "errors": [],
+      "network": [],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "name": "http-e2e-failure",
+      "kpis": "Offered\n1\nSucceeded\n1\nFailed\n0\nUnfinished\n0\nFailure rate\n0%\nSuccess p95\n3 ms",
+      "e2e": "Offered\n1\nSucceeded\n0\nFailed\n1\nUnfinished\n0\nFailure rate\n100%\nSuccess p95\nNo samples",
+      "errors": [],
+      "network": [],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "name": "overflow-unfinished",
+      "kpis": "Offered\n3\nSucceeded\n0\nFailed\n2\nUnfinished\n1\nFailure rate\n66.667%\nSuccess p95\nNo samples",
+      "e2e": "Offered\n3\nSucceeded\n0\nFailed\n2\nUnfinished\n1\nFailure rate\n66.667%\nSuccess p95\nNo samples",
+      "errors": [],
+      "network": [],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "name": "long-dense",
+      "kpis": "Offered\n2000\nSucceeded\n2000\nFailed\n0\nUnfinished\n0\nFailure rate\n0%\nSuccess p95\n6 ms",
+      "e2e": "Offered\n2000\nSucceeded\n2000\nFailed\n0\nUnfinished\n0\nFailure rate\n0%\nSuccess p95\n6 ms",
+      "errors": [],
+      "network": [],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "name": "default-studio",
+      "kpis": "Offered\n999\nSucceeded\n999\nFailed\n0\nUnfinished\n0\nFailure rate\n0%\nSuccess p95\n10.919 ms",
+      "e2e": "Offered\n999\nSucceeded\n999\nFailed\n0\nUnfinished\n0\nFailure rate\n0%\nSuccess p95\n24.919 ms",
+      "errors": [],
+      "network": [],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "name": "prompt-v1",
+      "kpis": "Offered\n79\nSucceeded\n79\nFailed\n0\nUnfinished\n0\nFailure rate\n0%\nSuccess p95\n10 ms",
+      "e2e": "Offered\n79\nSucceeded\n79\nFailed\n0\nUnfinished\n0\nFailure rate\n0%\nSuccess p95\n10 ms",
+      "errors": [],
+      "network": [],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "name": "repository-v1",
+      "kpis": "Offered\n99\nSucceeded\n99\nFailed\n0\nUnfinished\n0\nFailure rate\n0%\nSuccess p95\n3 ms",
+      "e2e": "Offered\n99\nSucceeded\n99\nFailed\n0\nUnfinished\n0\nFailure rate\n0%\nSuccess p95\n1438 ms",
+      "errors": [],
+      "network": [],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "name": "repository-v2",
+      "kpis": "Offered\n199\nSucceeded\n180\nFailed\n19\nUnfinished\n0\nFailure rate\n9.548%\nSuccess p95\n3 ms",
+      "e2e": "Offered\n199\nSucceeded\n180\nFailed\n19\nUnfinished\n0\nFailure rate\n9.548%\nSuccess p95\n1273 ms",
+      "errors": [],
+      "network": [],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "name": "all-kinds",
+      "kpis": "Offered\n999\nSucceeded\n924\nFailed\n75\nUnfinished\n0\nFailure rate\n7.508%\nSuccess p95\n25.367 ms",
+      "e2e": "Offered\n999\nSucceeded\n924\nFailed\n75\nUnfinished\n0\nFailure rate\n7.508%\nSuccess p95\n37.542 ms",
+      "errors": [],
+      "network": [],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "name": "http-e2e-failure",
+      "kpis": "Offered\n1\nSucceeded\n1\nFailed\n0\nUnfinished\n0\nFailure rate\n0%\nSuccess p95\n3 ms",
+      "e2e": "Offered\n1\nSucceeded\n0\nFailed\n1\nUnfinished\n0\nFailure rate\n100%\nSuccess p95\nNo samples",
+      "errors": [],
+      "network": [],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "name": "overflow-unfinished",
+      "kpis": "Offered\n3\nSucceeded\n0\nFailed\n2\nUnfinished\n1\nFailure rate\n66.667%\nSuccess p95\nNo samples",
+      "e2e": "Offered\n3\nSucceeded\n0\nFailed\n2\nUnfinished\n1\nFailure rate\n66.667%\nSuccess p95\nNo samples",
+      "errors": [],
+      "network": [],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "name": "long-dense",
+      "kpis": "Offered\n2000\nSucceeded\n2000\nFailed\n0\nUnfinished\n0\nFailure rate\n0%\nSuccess p95\n6 ms",
+      "e2e": "Offered\n2000\nSucceeded\n2000\nFailed\n0\nUnfinished\n0\nFailure rate\n0%\nSuccess p95\n6 ms",
+      "errors": [],
+      "network": [],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "name": "default-studio",
+      "kpis": "Offered\n999\nSucceeded\n999\nFailed\n0\nUnfinished\n0\nFailure rate\n0%\nSuccess p95\n10.919 ms",
+      "e2e": "Offered\n999\nSucceeded\n999\nFailed\n0\nUnfinished\n0\nFailure rate\n0%\nSuccess p95\n24.919 ms",
+      "errors": [],
+      "network": [],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "name": "prompt-v1",
+      "kpis": "Offered\n79\nSucceeded\n79\nFailed\n0\nUnfinished\n0\nFailure rate\n0%\nSuccess p95\n10 ms",
+      "e2e": "Offered\n79\nSucceeded\n79\nFailed\n0\nUnfinished\n0\nFailure rate\n0%\nSuccess p95\n10 ms",
+      "errors": [],
+      "network": [],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "name": "repository-v1",
+      "kpis": "Offered\n99\nSucceeded\n99\nFailed\n0\nUnfinished\n0\nFailure rate\n0%\nSuccess p95\n3 ms",
+      "e2e": "Offered\n99\nSucceeded\n99\nFailed\n0\nUnfinished\n0\nFailure rate\n0%\nSuccess p95\n1438 ms",
+      "errors": [],
+      "network": [],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "name": "repository-v2",
+      "kpis": "Offered\n199\nSucceeded\n180\nFailed\n19\nUnfinished\n0\nFailure rate\n9.548%\nSuccess p95\n3 ms",
+      "e2e": "Offered\n199\nSucceeded\n180\nFailed\n19\nUnfinished\n0\nFailure rate\n9.548%\nSuccess p95\n1273 ms",
+      "errors": [],
+      "network": [],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "name": "all-kinds",
+      "kpis": "Offered\n999\nSucceeded\n924\nFailed\n75\nUnfinished\n0\nFailure rate\n7.508%\nSuccess p95\n25.367 ms",
+      "e2e": "Offered\n999\nSucceeded\n924\nFailed\n75\nUnfinished\n0\nFailure rate\n7.508%\nSuccess p95\n37.542 ms",
+      "errors": [],
+      "network": [],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "name": "http-e2e-failure",
+      "kpis": "Offered\n1\nSucceeded\n1\nFailed\n0\nUnfinished\n0\nFailure rate\n0%\nSuccess p95\n3 ms",
+      "e2e": "Offered\n1\nSucceeded\n0\nFailed\n1\nUnfinished\n0\nFailure rate\n100%\nSuccess p95\nNo samples",
+      "errors": [],
+      "network": [],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "name": "overflow-unfinished",
+      "kpis": "Offered\n3\nSucceeded\n0\nFailed\n2\nUnfinished\n1\nFailure rate\n66.667%\nSuccess p95\nNo samples",
+      "e2e": "Offered\n3\nSucceeded\n0\nFailed\n2\nUnfinished\n1\nFailure rate\n66.667%\nSuccess p95\nNo samples",
+      "errors": [],
+      "network": [],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "name": "long-dense",
+      "kpis": "Offered\n2000\nSucceeded\n2000\nFailed\n0\nUnfinished\n0\nFailure rate\n0%\nSuccess p95\n6 ms",
+      "e2e": "Offered\n2000\nSucceeded\n2000\nFailed\n0\nUnfinished\n0\nFailure rate\n0%\nSuccess p95\n6 ms",
+      "errors": [],
+      "network": [],
+      "pass": true
+    }
+  ]
+}

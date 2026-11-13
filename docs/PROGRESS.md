@@ -1,6 +1,6 @@
 # Implementation progress
 
-Date: 2026-11-13. Scope: MVP milestones M1–M10; §15 Future phases are excluded. M1–M8 technical verification is accepted. M9-Task01–06 are complete; M9-Task07 final product acceptance is deferred for M10 Viewer design refinement. Product acceptance/Release remains on hold. Completed work is merged into local `main` before starting the next feature branch.
+Date: 2026-11-14. Scope: MVP milestones M1–M10; §15 Future phases are excluded. M1–M8 technical verification is accepted. M9-Task01–06 are complete; M9-Task07 final product acceptance is deferred for M10 Viewer design refinement. Product acceptance/Release remains on hold. Completed work is merged into local `main` before starting the next feature branch.
 
 ## Current stage — M10
 
@@ -12,10 +12,10 @@ M10-Task01 design specification is complete: [DESIGN](m10/DESIGN.md), [PLAN](m10
 | M10-Task02 | Complete | [Research/plan](m10/TASK02.md), [verification](verification/M10-TASK02.md); viewport shell, native panel resize/collapse/drawers, existing-feature regression and standalone review HTML |
 | M10-Task03 | Complete | [Research/plan](m10/TASK03.md), [verification](verification/M10-TASK03.md); twelve-kind cards, exact saved state, shared curves, camera, selection and ResizeObserver fix |
 | M10-Task04 | Complete | [Research/plan](m10/TASK04.md), [verification](verification/M10-TASK04.md); kind-specific Inspector, exact saved/current vs final data, contextual playback, Results KPI/navigation and truthful charts |
-| M10-Task05 | Not started | Integrated UX/visual/performance/offline regression; depends on Task04 |
+| M10-Task05 | Complete — PASS WITH LIMITATIONS | [Plan](m10/TASK05.md), [evidence](verification/M10-TASK05.md); 351 comparable-host performance runs and174 browser cases pass; declared tool/platform limits remain |
 | M9-Task07 | Deferred | Final product acceptance; user decides after M10 |
 
-Task04 was separately authorized through local-main delivery and is complete. Stop after its delivery and pause. Task05, M9-Task07, M11, remote push, deployment and public Release are not authorized. Task01 design/verification and all M8/M9 historical records remain unchanged.
+Task04 is complete on local main. The user separately authorized Task05 verification, scoped corrections and conditional local-main merge. Task05 final comparable-host gates pass, with earlier contention failures preserved. Its verification is complete with disclosed limitations; independent review supports its local-main delivery. M9-Task07, M11, remote push, Git tags, deployment and public Release are excluded. Task01 design/verification and historical M8/M9/M10 records remain unchanged.
 
 ## Planned milestone — M11
 

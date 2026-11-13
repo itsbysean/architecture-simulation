@@ -1,0 +1,387 @@
+{
+  "technicalChecksPass": true,
+  "performanceComplete": true,
+  "preservation": true,
+  "size": true,
+  "engine": true,
+  "memory": true,
+  "frames": [
+    {
+      "browser": "chromium",
+      "runs": 117,
+      "maxReadyMs": 610.4967919999617,
+      "maxHandoffMs": 2975.600000023842,
+      "maxValidationMs": 46.69999998807907,
+      "maxLoadMs": 10.699999988079071,
+      "canonicalResultsPass": true,
+      "displayPackagesPass": true,
+      "passedRows": 117,
+      "measuredFrameRows": 99,
+      "runtimeAttestation": {
+        "missing": 0,
+        "mismatched": 0
+      },
+      "executionFailures": [],
+      "failures": [],
+      "worstCallbackP95": 2.800000011920929,
+      "worstIntervalP95": 16.800000000000182,
+      "maxInput": 50.59999996423721,
+      "notMeasured": [
+        {
+          "name": "budget-pressure",
+          "speed": 1,
+          "repeat": 0
+        },
+        {
+          "name": "budget-pressure",
+          "speed": 1,
+          "repeat": 1
+        },
+        {
+          "name": "budget-pressure",
+          "speed": 1,
+          "repeat": 2
+        },
+        {
+          "name": "budget-pressure",
+          "speed": 4,
+          "repeat": 0
+        },
+        {
+          "name": "budget-pressure",
+          "speed": 4,
+          "repeat": 1
+        },
+        {
+          "name": "budget-pressure",
+          "speed": 4,
+          "repeat": 2
+        },
+        {
+          "name": "budget-pressure",
+          "speed": 8,
+          "repeat": 0
+        },
+        {
+          "name": "budget-pressure",
+          "speed": 8,
+          "repeat": 1
+        },
+        {
+          "name": "budget-pressure",
+          "speed": 8,
+          "repeat": 2
+        },
+        {
+          "name": "wire-pressure",
+          "speed": 1,
+          "repeat": 0
+        },
+        {
+          "name": "wire-pressure",
+          "speed": 1,
+          "repeat": 1
+        },
+        {
+          "name": "wire-pressure",
+          "speed": 1,
+          "repeat": 2
+        },
+        {
+          "name": "wire-pressure",
+          "speed": 4,
+          "repeat": 0
+        },
+        {
+          "name": "wire-pressure",
+          "speed": 4,
+          "repeat": 1
+        },
+        {
+          "name": "wire-pressure",
+          "speed": 4,
+          "repeat": 2
+        },
+        {
+          "name": "wire-pressure",
+          "speed": 8,
+          "repeat": 0
+        },
+        {
+          "name": "wire-pressure",
+          "speed": 8,
+          "repeat": 1
+        },
+        {
+          "name": "wire-pressure",
+          "speed": 8,
+          "repeat": 2
+        }
+      ],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "runs": 117,
+      "maxReadyMs": 673.9128750000382,
+      "maxHandoffMs": 2791,
+      "maxValidationMs": 64,
+      "maxLoadMs": 16,
+      "canonicalResultsPass": true,
+      "displayPackagesPass": true,
+      "passedRows": 117,
+      "measuredFrameRows": 99,
+      "runtimeAttestation": {
+        "missing": 0,
+        "mismatched": 0
+      },
+      "executionFailures": [],
+      "failures": [],
+      "worstCallbackP95": 4,
+      "worstIntervalP95": 18.659999999999854,
+      "maxInput": 80,
+      "notMeasured": [
+        {
+          "name": "budget-pressure",
+          "speed": 1,
+          "repeat": 0
+        },
+        {
+          "name": "budget-pressure",
+          "speed": 1,
+          "repeat": 1
+        },
+        {
+          "name": "budget-pressure",
+          "speed": 1,
+          "repeat": 2
+        },
+        {
+          "name": "budget-pressure",
+          "speed": 4,
+          "repeat": 0
+        },
+        {
+          "name": "budget-pressure",
+          "speed": 4,
+          "repeat": 1
+        },
+        {
+          "name": "budget-pressure",
+          "speed": 4,
+          "repeat": 2
+        },
+        {
+          "name": "budget-pressure",
+          "speed": 8,
+          "repeat": 0
+        },
+        {
+          "name": "budget-pressure",
+          "speed": 8,
+          "repeat": 1
+        },
+        {
+          "name": "budget-pressure",
+          "speed": 8,
+          "repeat": 2
+        },
+        {
+          "name": "wire-pressure",
+          "speed": 1,
+          "repeat": 0
+        },
+        {
+          "name": "wire-pressure",
+          "speed": 1,
+          "repeat": 1
+        },
+        {
+          "name": "wire-pressure",
+          "speed": 1,
+          "repeat": 2
+        },
+        {
+          "name": "wire-pressure",
+          "speed": 4,
+          "repeat": 0
+        },
+        {
+          "name": "wire-pressure",
+          "speed": 4,
+          "repeat": 1
+        },
+        {
+          "name": "wire-pressure",
+          "speed": 4,
+          "repeat": 2
+        },
+        {
+          "name": "wire-pressure",
+          "speed": 8,
+          "repeat": 0
+        },
+        {
+          "name": "wire-pressure",
+          "speed": 8,
+          "repeat": 1
+        },
+        {
+          "name": "wire-pressure",
+          "speed": 8,
+          "repeat": 2
+        }
+      ],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "runs": 117,
+      "maxReadyMs": 600.78125,
+      "maxHandoffMs": 2935,
+      "maxValidationMs": 35,
+      "maxLoadMs": 14,
+      "canonicalResultsPass": true,
+      "displayPackagesPass": true,
+      "passedRows": 117,
+      "measuredFrameRows": 99,
+      "runtimeAttestation": {
+        "missing": 0,
+        "mismatched": 0
+      },
+      "executionFailures": [],
+      "failures": [],
+      "worstCallbackP95": 4,
+      "worstIntervalP95": 26,
+      "maxInput": 170,
+      "notMeasured": [
+        {
+          "name": "budget-pressure",
+          "speed": 1,
+          "repeat": 0
+        },
+        {
+          "name": "budget-pressure",
+          "speed": 1,
+          "repeat": 1
+        },
+        {
+          "name": "budget-pressure",
+          "speed": 1,
+          "repeat": 2
+        },
+        {
+          "name": "budget-pressure",
+          "speed": 4,
+          "repeat": 0
+        },
+        {
+          "name": "budget-pressure",
+          "speed": 4,
+          "repeat": 1
+        },
+        {
+          "name": "budget-pressure",
+          "speed": 4,
+          "repeat": 2
+        },
+        {
+          "name": "budget-pressure",
+          "speed": 8,
+          "repeat": 0
+        },
+        {
+          "name": "budget-pressure",
+          "speed": 8,
+          "repeat": 1
+        },
+        {
+          "name": "budget-pressure",
+          "speed": 8,
+          "repeat": 2
+        },
+        {
+          "name": "wire-pressure",
+          "speed": 1,
+          "repeat": 0
+        },
+        {
+          "name": "wire-pressure",
+          "speed": 1,
+          "repeat": 1
+        },
+        {
+          "name": "wire-pressure",
+          "speed": 1,
+          "repeat": 2
+        },
+        {
+          "name": "wire-pressure",
+          "speed": 4,
+          "repeat": 0
+        },
+        {
+          "name": "wire-pressure",
+          "speed": 4,
+          "repeat": 1
+        },
+        {
+          "name": "wire-pressure",
+          "speed": 4,
+          "repeat": 2
+        },
+        {
+          "name": "wire-pressure",
+          "speed": 8,
+          "repeat": 0
+        },
+        {
+          "name": "wire-pressure",
+          "speed": 8,
+          "repeat": 1
+        },
+        {
+          "name": "wire-pressure",
+          "speed": 8,
+          "repeat": 2
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "logs": {
+    "unit24": {
+      "file": "artifacts/m10-task05/unit-node24.log",
+      "pass": true
+    },
+    "unit26": {
+      "file": "artifacts/m10-task05/unit-node26.log",
+      "pass": true
+    },
+    "browser": {
+      "file": "artifacts/m10-task05/browser-e2e.log",
+      "pass": true
+    },
+    "lint": {
+      "file": "artifacts/m10-task05/lint.log",
+      "pass": true
+    },
+    "typecheck": {
+      "file": "artifacts/m10-task05/typecheck.log",
+      "pass": true
+    },
+    "skill": {
+      "file": "artifacts/m10-task05/skill.log",
+      "pass": true
+    },
+    "clean": {
+      "file": "artifacts/m10-task05/clean-install.log",
+      "pass": true
+    },
+    "install": {
+      "file": "artifacts/m10-task05/installation.log",
+      "pass": true
+    }
+  },
+  "missingLinks": []
+}

@@ -1,0 +1,123 @@
+{
+  "scope": "Normal shipping HTML plus separate test-only probes; no approved publication",
+  "models": [
+    {
+      "name": "prompt-v1",
+      "input": "artifacts/m10-task05/fixtures/prompt-v1.json",
+      "bytes": 1198119,
+      "sha256": "873c7487284c2f3b2e60158abfcd8f6992c686e6dcb2363e210f626ecde4642c"
+    },
+    {
+      "name": "repository-v1",
+      "input": "artifacts/m10-task05/fixtures/repository-v1.json",
+      "bytes": 1196427,
+      "sha256": "b5834fa4ca3f8dee61d8161633a2e87f6a49969c8d8d8669ecd61767b5a29fba"
+    },
+    {
+      "name": "repository-v2",
+      "input": "artifacts/m10-task05/fixtures/repository-v2.json",
+      "bytes": 1197171,
+      "sha256": "8430beb01b1c1729e9f8356cf5ca2a5cba633f90891efd1ce00caf9c78e90901"
+    },
+    {
+      "name": "reference",
+      "input": "artifacts/m10-task05/fixtures/reference.json",
+      "bytes": 1200855,
+      "sha256": "802147caca7699421fb6297519440ed2363fa866d58d7deebeb0f2fe23206f08"
+    },
+    {
+      "name": "backlog",
+      "input": "artifacts/m10-task05/fixtures/backlog.json",
+      "bytes": 1191599,
+      "sha256": "4728fb1bd3b4ade533a687824f274569262e1803de746fa91a5d528663e8671b"
+    },
+    {
+      "name": "dense",
+      "input": "artifacts/m10-task05/fixtures/dense.json",
+      "bytes": 1348799,
+      "sha256": "756cbd88214bca81ec20461ac2ffb71e5ede186513ff5c858e9cd1ab5947d7e1"
+    },
+    {
+      "name": "budget-pressure",
+      "input": "artifacts/m10-task05/fixtures/budget-pressure.json",
+      "bytes": 1520059,
+      "sha256": "86806e28f0d042b516b678feb9236ce96706c3f59d3f897539cb3828bd53a31d"
+    },
+    {
+      "name": "wire-pressure",
+      "input": "artifacts/m10-task05/fixtures/wire-pressure.json",
+      "bytes": 1905627,
+      "sha256": "8286f23f5e820a9a4ab8d4a74a93231c7c47416f347895becd2dc488fd0bff7d"
+    },
+    {
+      "name": "late-spike",
+      "input": "artifacts/m10-task05/fixtures/late-spike.json",
+      "bytes": 1191831,
+      "sha256": "ac0c5f0712f25a6015dd866d1d89f2b93dba50834554fadae9a7091bd2596a5f"
+    },
+    {
+      "name": "kafka-p-less",
+      "input": "artifacts/m10-task05/fixtures/kafka-p-less.json",
+      "bytes": 1191903,
+      "sha256": "c34d13883eba2444eba68d9df7fb7556320086d053321e1bdc7c183d914c26a0"
+    },
+    {
+      "name": "kafka-p-equal",
+      "input": "artifacts/m10-task05/fixtures/kafka-p-equal.json",
+      "bytes": 1191903,
+      "sha256": "6fbbfc7f83a594d0d581efc5aa7854bcb7882daf23b04d828d6d72dea6396a31"
+    },
+    {
+      "name": "kafka-p-more",
+      "input": "artifacts/m10-task05/fixtures/kafka-p-more.json",
+      "bytes": 1191903,
+      "sha256": "970bd353aa649b2638fb93fa56a589a3e0c8914722b31b4dbdd8c181066ab3fa"
+    },
+    {
+      "name": "kafka-hot",
+      "input": "artifacts/m10-task05/fixtures/kafka-hot.json",
+      "bytes": 1191899,
+      "sha256": "4df4ac15160f6c4ddedfcce3ee110eec23bfb75b7ac1afab1a405221569416ab"
+    },
+    {
+      "name": "default-studio",
+      "input": "artifacts/m10-task05/fixtures/default-studio.json",
+      "bytes": 1191967,
+      "sha256": "d121066e7f45161c30567947b7f8b2c9900f502b0316cd4274ae14c47a5774c9"
+    },
+    {
+      "name": "all-kinds",
+      "input": "artifacts/m10-task05/fixtures/all-kinds.json",
+      "bytes": 1198483,
+      "sha256": "7bba300515fafa91f4893d5c95d55ecb7852dcd44cf5c9bdd747ac671814db84"
+    },
+    {
+      "name": "http-e2e-failure",
+      "input": "artifacts/m10-task05/fixtures/http-e2e-failure.json",
+      "bytes": 1191795,
+      "sha256": "91ebc74ce372a12a9aa0be36564cb02a036f275541494bb83cef403465616ec8"
+    },
+    {
+      "name": "overflow-unfinished",
+      "input": "artifacts/m10-task05/fixtures/overflow-unfinished.json",
+      "bytes": 1191735,
+      "sha256": "5337cc2bf4154b39607062fef5ee83500552fa4fb09da01d3031624a6f53b5d1"
+    },
+    {
+      "name": "branching",
+      "input": "artifacts/m10-task05/fixtures/branching.json",
+      "bytes": 1191783,
+      "sha256": "08d301231c242bc9f988dc5b84c0f0b2de79ccf22fed6ac25e091e9485c89774"
+    },
+    {
+      "name": "long-dense",
+      "input": "artifacts/m10-task05/fixtures/long-dense.json",
+      "bytes": 1366119,
+      "sha256": "57a6ab10dcd14a9daa2955eb5382b690d76b46fb582bb3f099a85af73bbd613c"
+    }
+  ],
+  "comparison": {
+    "bytes": 1196323,
+    "sha256": "a1f1a3fb4f6626821c97cbd5d84267d408d2e963f80946cd48cdf14a48d83c94"
+  }
+}

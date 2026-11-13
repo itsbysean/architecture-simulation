@@ -1,0 +1,73 @@
+{
+  "method": "Independent verification stages run serially even when another stage fails; no failure becomes a pass and fixed budgets remain unchanged.",
+  "rows": [
+    {
+      "name": "quiet-frames-chromium",
+      "startedUtc": "2026-11-13T23:24:51.768Z",
+      "finishedUtc": "2026-11-13T23:32:00.368Z",
+      "loadBefore": [
+        4.30810546875,
+        4.181640625,
+        4.07861328125
+      ],
+      "loadAfter": [
+        5.49755859375,
+        4.72216796875,
+        4.32275390625
+      ],
+      "exitCode": 0,
+      "result": "command completed; inspect row gates"
+    },
+    {
+      "name": "quiet-frames-firefox",
+      "startedUtc": "2026-11-13T23:32:00.369Z",
+      "finishedUtc": "2026-11-13T23:39:57.316Z",
+      "loadBefore": [
+        5.49755859375,
+        4.72216796875,
+        4.32275390625
+      ],
+      "loadAfter": [
+        5.12939453125,
+        4.60693359375,
+        4.41455078125
+      ],
+      "exitCode": 0,
+      "result": "command completed; inspect row gates"
+    },
+    {
+      "name": "quiet-frames-webkit",
+      "startedUtc": "2026-11-13T23:39:57.317Z",
+      "finishedUtc": "2026-11-13T23:47:32.772Z",
+      "loadBefore": [
+        5.12939453125,
+        4.60693359375,
+        4.41455078125
+      ],
+      "loadAfter": [
+        4.6767578125,
+        4.84423828125,
+        4.6162109375
+      ],
+      "exitCode": 0,
+      "result": "command completed; inspect row gates"
+    },
+    {
+      "name": "quiet-paired",
+      "startedUtc": "2026-11-13T23:47:32.773Z",
+      "finishedUtc": "2026-11-13T23:47:48.352Z",
+      "loadBefore": [
+        4.6767578125,
+        4.84423828125,
+        4.6162109375
+      ],
+      "loadAfter": [
+        4.4580078125,
+        4.7861328125,
+        4.5986328125
+      ],
+      "exitCode": 0,
+      "result": "command completed; inspect row gates"
+    }
+  ]
+}

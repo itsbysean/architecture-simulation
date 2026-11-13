@@ -1,0 +1,338 @@
+{
+  "recordedAtUtc": "2026-11-13T08:32:14.775Z",
+  "browser": "158.0.8127.18",
+  "method": "Native Worker close events, CDP Target inventory and intercepted Blob URL create/revoke ownership. No GC inference or synthetic close events.",
+  "pass": true,
+  "rows": [
+    {
+      "cycle": 0,
+      "afterHandoff": {
+        "workerTargets": 0,
+        "created": 1,
+        "closed": 1,
+        "urls": 0,
+        "pending": true,
+        "particles": 0
+      },
+      "afterReplacement": {
+        "workerTargets": 1,
+        "urls": 1,
+        "particles": 0
+      }
+    },
+    {
+      "cycle": 1,
+      "afterHandoff": {
+        "workerTargets": 0,
+        "created": 2,
+        "closed": 2,
+        "urls": 0,
+        "pending": true,
+        "particles": 0
+      },
+      "afterReplacement": {
+        "workerTargets": 1,
+        "urls": 1,
+        "particles": 0
+      }
+    },
+    {
+      "cycle": 2,
+      "afterHandoff": {
+        "workerTargets": 0,
+        "created": 3,
+        "closed": 3,
+        "urls": 0,
+        "pending": true,
+        "particles": 0
+      },
+      "afterReplacement": {
+        "workerTargets": 1,
+        "urls": 1,
+        "particles": 0
+      }
+    },
+    {
+      "cycle": 3,
+      "afterHandoff": {
+        "workerTargets": 0,
+        "created": 4,
+        "closed": 4,
+        "urls": 0,
+        "pending": true,
+        "particles": 0
+      },
+      "afterReplacement": {
+        "workerTargets": 1,
+        "urls": 1,
+        "particles": 0
+      }
+    },
+    {
+      "cycle": 4,
+      "afterHandoff": {
+        "workerTargets": 0,
+        "created": 5,
+        "closed": 5,
+        "urls": 0,
+        "pending": true,
+        "particles": 0
+      },
+      "afterReplacement": {
+        "workerTargets": 1,
+        "urls": 1,
+        "particles": 0
+      }
+    },
+    {
+      "cycle": 5,
+      "afterHandoff": {
+        "workerTargets": 0,
+        "created": 6,
+        "closed": 6,
+        "urls": 0,
+        "pending": true,
+        "particles": 0
+      },
+      "afterReplacement": {
+        "workerTargets": 1,
+        "urls": 1,
+        "particles": 0
+      }
+    },
+    {
+      "cycle": 6,
+      "afterHandoff": {
+        "workerTargets": 0,
+        "created": 7,
+        "closed": 7,
+        "urls": 0,
+        "pending": true,
+        "particles": 0
+      },
+      "afterReplacement": {
+        "workerTargets": 1,
+        "urls": 1,
+        "particles": 0
+      }
+    },
+    {
+      "cycle": 7,
+      "afterHandoff": {
+        "workerTargets": 0,
+        "created": 8,
+        "closed": 8,
+        "urls": 0,
+        "pending": true,
+        "particles": 0
+      },
+      "afterReplacement": {
+        "workerTargets": 1,
+        "urls": 1,
+        "particles": 0
+      }
+    },
+    {
+      "cycle": 8,
+      "afterHandoff": {
+        "workerTargets": 0,
+        "created": 9,
+        "closed": 9,
+        "urls": 0,
+        "pending": true,
+        "particles": 0
+      },
+      "afterReplacement": {
+        "workerTargets": 1,
+        "urls": 1,
+        "particles": 0
+      }
+    },
+    {
+      "cycle": 9,
+      "afterHandoff": {
+        "workerTargets": 0,
+        "created": 10,
+        "closed": 10,
+        "urls": 0,
+        "pending": true,
+        "particles": 0
+      },
+      "afterReplacement": {
+        "workerTargets": 1,
+        "urls": 1,
+        "particles": 0
+      }
+    },
+    {
+      "cycle": 10,
+      "afterHandoff": {
+        "workerTargets": 0,
+        "created": 11,
+        "closed": 11,
+        "urls": 0,
+        "pending": true,
+        "particles": 0
+      },
+      "afterReplacement": {
+        "workerTargets": 1,
+        "urls": 1,
+        "particles": 0
+      }
+    },
+    {
+      "cycle": 11,
+      "afterHandoff": {
+        "workerTargets": 0,
+        "created": 12,
+        "closed": 12,
+        "urls": 0,
+        "pending": true,
+        "particles": 0
+      },
+      "afterReplacement": {
+        "workerTargets": 1,
+        "urls": 1,
+        "particles": 0
+      }
+    },
+    {
+      "cycle": 12,
+      "afterHandoff": {
+        "workerTargets": 0,
+        "created": 13,
+        "closed": 13,
+        "urls": 0,
+        "pending": true,
+        "particles": 0
+      },
+      "afterReplacement": {
+        "workerTargets": 1,
+        "urls": 1,
+        "particles": 0
+      }
+    },
+    {
+      "cycle": 13,
+      "afterHandoff": {
+        "workerTargets": 0,
+        "created": 14,
+        "closed": 14,
+        "urls": 0,
+        "pending": true,
+        "particles": 0
+      },
+      "afterReplacement": {
+        "workerTargets": 1,
+        "urls": 1,
+        "particles": 0
+      }
+    },
+    {
+      "cycle": 14,
+      "afterHandoff": {
+        "workerTargets": 0,
+        "created": 15,
+        "closed": 15,
+        "urls": 0,
+        "pending": true,
+        "particles": 0
+      },
+      "afterReplacement": {
+        "workerTargets": 1,
+        "urls": 1,
+        "particles": 0
+      }
+    },
+    {
+      "cycle": 15,
+      "afterHandoff": {
+        "workerTargets": 0,
+        "created": 16,
+        "closed": 16,
+        "urls": 0,
+        "pending": true,
+        "particles": 0
+      },
+      "afterReplacement": {
+        "workerTargets": 1,
+        "urls": 1,
+        "particles": 0
+      }
+    },
+    {
+      "cycle": 16,
+      "afterHandoff": {
+        "workerTargets": 0,
+        "created": 17,
+        "closed": 17,
+        "urls": 0,
+        "pending": true,
+        "particles": 0
+      },
+      "afterReplacement": {
+        "workerTargets": 1,
+        "urls": 1,
+        "particles": 0
+      }
+    },
+    {
+      "cycle": 17,
+      "afterHandoff": {
+        "workerTargets": 0,
+        "created": 18,
+        "closed": 18,
+        "urls": 0,
+        "pending": true,
+        "particles": 0
+      },
+      "afterReplacement": {
+        "workerTargets": 1,
+        "urls": 1,
+        "particles": 0
+      }
+    },
+    {
+      "cycle": 18,
+      "afterHandoff": {
+        "workerTargets": 0,
+        "created": 19,
+        "closed": 19,
+        "urls": 0,
+        "pending": true,
+        "particles": 0
+      },
+      "afterReplacement": {
+        "workerTargets": 1,
+        "urls": 1,
+        "particles": 0
+      }
+    },
+    {
+      "cycle": 19,
+      "afterHandoff": {
+        "workerTargets": 0,
+        "created": 20,
+        "closed": 20,
+        "urls": 0,
+        "pending": true,
+        "particles": 0
+      },
+      "afterReplacement": {
+        "workerTargets": 1,
+        "urls": 1,
+        "particles": 0
+      }
+    }
+  ],
+  "disposed": {
+    "workerTargets": 0,
+    "created": 21,
+    "closed": 21,
+    "urls": 0,
+    "particles": 0,
+    "retainedPoolDom": 0,
+    "charts": 0,
+    "observers": 0
+  }
+}

@@ -1,0 +1,125 @@
+[
+  {
+    browser: 'chromium',
+    scope: 'normal first-open Workspace',
+    result: 'PASS'
+  },
+  {
+    browser: 'chromium',
+    scope: 'Queue Inspector and Results chart',
+    result: 'PASS'
+  },
+  {
+    browser: 'chromium',
+    scope: 'Inspector drawer 1024px',
+    result: 'PASS'
+  },
+  {
+    browser: 'chromium',
+    scope: 'Inspector drawer 768px',
+    result: 'PASS'
+  },
+  {
+    browser: 'chromium',
+    scope: 'Inspector drawer 390px',
+    result: 'PASS'
+  },
+  {
+    browser: 'chromium',
+    scope: 'Inspector drawer 320px',
+    result: 'PASS'
+  },
+  { browser: 'chromium', scope: '200% text reflow', result: 'PASS' },
+  {
+    browser: 'chromium',
+    scope: 'forced colors, static final data',
+    result: 'PASS'
+  },
+  {
+    browser: 'chromium',
+    scope: 'responsive/capabilities',
+    result: 'PASS'
+  },
+  {
+    browser: 'firefox',
+    scope: 'normal first-open Workspace',
+    result: 'PASS'
+  },
+  {
+    browser: 'firefox',
+    scope: 'Queue Inspector and Results chart',
+    result: 'PASS'
+  },
+  {
+    browser: 'firefox',
+    scope: 'Inspector drawer 1024px',
+    result: 'PASS'
+  },
+  {
+    browser: 'firefox',
+    scope: 'Inspector drawer 768px',
+    result: 'PASS'
+  },
+  {
+    browser: 'firefox',
+    scope: 'Inspector drawer 390px',
+    result: 'PASS'
+  },
+  {
+    browser: 'firefox',
+    scope: 'Inspector drawer 320px',
+    result: 'PASS'
+  },
+  { browser: 'firefox', scope: '200% text reflow', result: 'PASS' },
+  {
+    browser: 'firefox',
+    scope: 'forced colors, static final data',
+    result: 'PASS'
+  },
+  {
+    browser: 'firefox',
+    scope: 'responsive/capabilities',
+    result: 'PASS'
+  },
+  {
+    browser: 'webkit',
+    scope: 'normal first-open Workspace',
+    result: 'PASS'
+  },
+  {
+    browser: 'webkit',
+    scope: 'Queue Inspector and Results chart',
+    result: 'PASS'
+  },
+  {
+    browser: 'webkit',
+    scope: 'Inspector drawer 1024px',
+    result: 'PASS'
+  },
+  {
+    browser: 'webkit',
+    scope: 'Inspector drawer 768px',
+    result: 'PASS'
+  },
+  {
+    browser: 'webkit',
+    scope: 'Inspector drawer 390px',
+    result: 'PASS'
+  },
+  {
+    browser: 'webkit',
+    scope: 'Inspector drawer 320px',
+    result: 'PASS'
+  },
+  { browser: 'webkit', scope: '200% text reflow', result: 'PASS' },
+  {
+    browser: 'webkit',
+    scope: 'forced colors, static final data',
+    result: 'PASS'
+  },
+  {
+    browser: 'webkit',
+    scope: 'responsive/capabilities',
+    result: 'PASS'
+  }
+]

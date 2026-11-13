@@ -32,13 +32,12 @@ test('configuration revision refreshes real capacity, preserves pending input on
   await page.locator('#run').click(); await page.locator('#show-results:not([disabled])').waitFor(); await page.locator('#show-results').click(); await componentPicker(page); await page.locator('#component-select').selectOption('worker'); await inspectorSection(page,'Detailed counters and sampled events'); await page.locator('#replay-edge').selectOption('subscription:order_subscription'); await expect(page.locator('#component-select')).toHaveValue('events'); await inspectorSection(page); await expect(page.getByRole('form',{name:'Component parameters'}).getByLabel('Backlog capacity',{exact:true})).toHaveValue('7');
 });
 
-test('all kinds expose correct saved vs final overview and real histories without replica history fabrication',async({page},info)=>{
+test('all kinds expose correct saved vs final overview and real histories without replica history fabrication',async({page})=>{
   await load(page,fixture('all-kinds'));await page.locator('#run').click();await page.locator('#show-results:not([disabled])').waitFor();await page.locator('#show-results').click();
   for(const c of fixture('all-kinds').components){await page.locator(`button[data-explorer-id="${c.id}"]`).click();await expect(page.locator('.inspector-component')).toContainText(c.label);await expect(page.locator('.inspector-asof')).toContainText('Final state');await expect(page.locator('.inspector-primary strong')).not.toHaveText('—');}
   const stream=fixture('all-kinds').components.find(c=>c.kind==='event-stream')!;await page.locator(`button[data-explorer-id="${stream.id}"]`).click();await expect(page.locator('.inspector-overview')).toContainText('replication, commits and rebalancing are not modeled');await expect(page.locator('.compact-chart').first().locator('figcaption')).toContainText('Full calculated run');
   await resultsSection(page,'Consumer replica occupancy');await expect(page.getByText('Exact current replica history is unavailable',{exact:false})).toBeVisible();
-  // Keep Task03's known Firefox full all-kinds axe tool limit explicit.
-  if(info.project.name!=='firefox')expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
+  expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
 });
 
 test('HTTP success remains separate from asynchronous E2E failure and unfinished work',async({page})=>{

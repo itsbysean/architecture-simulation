@@ -1,0 +1,7 @@
+$ vite --config packages/viewer/vite.config.ts --host 127.0.0.1 --port 4173 --strictPort
+
+  VITE v8.3.8  ready in 108 ms
+
+  ➜  Local:   http://127.0.0.1:4173/
+9:26:54 PM [vite] (client) page reload src/app.ts
+9:38:11 PM [vite] (client) page reload src/graph.ts

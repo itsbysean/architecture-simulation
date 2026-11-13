@@ -1,0 +1,3739 @@
+{
+  "method": "Diagnostic only: six alternating repeats of archived Task04 normal, current normal and current test probe; extra bounded Worker command/message/error transcript. No forced GC, debugger, CSP change or modified timeout. Not a primary performance gate.",
+  "browser": "27.2",
+  "recordedAtUtc": "2026-11-13T23:23:51.431Z",
+  "rows": [
+    {
+      "variant": "task04-normal",
+      "repeat": 0,
+      "file": "artifacts/m10-task04/review/repository-v1.html",
+      "htmlSha256": "fde7111d3cb066eb40b75c0253d4143e60e9396b88e3bae86e6d58f7ed4e6482",
+      "run": "completed",
+      "replay": "playing",
+      "note": "Edge replay playing · virtual 10.0 ms · 0 active particles. Partial display coverage; Metrics include all work.",
+      "events": [
+        {
+          "direction": "Main→Worker",
+          "type": "INIT",
+          "sequence": 1,
+          "at": 240
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "READY",
+          "sequence": 1,
+          "at": 293
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "RUN",
+          "sequence": 2,
+          "at": 344
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "COMPLETED",
+          "sequence": 2,
+          "at": 356
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_START",
+          "sequence": 3,
+          "at": 374
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 4,
+          "index": 0,
+          "bytes": 65536,
+          "at": 374
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 3,
+          "index": 0,
+          "at": 374
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 5,
+          "index": 1,
+          "bytes": 65536,
+          "at": 478
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 4,
+          "index": 1,
+          "at": 478
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 6,
+          "index": 2,
+          "bytes": 65536,
+          "at": 582
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 5,
+          "index": 2,
+          "at": 582
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 7,
+          "index": 3,
+          "bytes": 65536,
+          "at": 690
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 6,
+          "index": 3,
+          "at": 690
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 8,
+          "index": 4,
+          "bytes": 65536,
+          "at": 795
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 7,
+          "index": 4,
+          "at": 795
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 9,
+          "index": 5,
+          "bytes": 65536,
+          "at": 905
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 8,
+          "index": 5,
+          "at": 905
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 10,
+          "index": 6,
+          "bytes": 65536,
+          "at": 1008
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 9,
+          "index": 6,
+          "at": 1008
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 11,
+          "index": 7,
+          "bytes": 65536,
+          "at": 1110
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 10,
+          "index": 7,
+          "at": 1110
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 12,
+          "index": 8,
+          "bytes": 65536,
+          "at": 1213
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 11,
+          "index": 8,
+          "at": 1214
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 13,
+          "index": 9,
+          "bytes": 24156,
+          "at": 1318
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 12,
+          "index": 9,
+          "at": 1350
+        },
+        {
+          "direction": "Main terminated Worker",
+          "at": 1350
+        }
+      ],
+      "transcriptMeta": {
+        "omitted": 0
+      },
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "canonicalPass": true,
+      "displayReady": true,
+      "errors": [],
+      "network": [],
+      "omitted": {
+        "errors": 0,
+        "network": 0
+      }
+    },
+    {
+      "variant": "current-normal",
+      "repeat": 0,
+      "file": "artifacts/m10-task05/review/repository-v1.html",
+      "htmlSha256": "b5834fa4ca3f8dee61d8161633a2e87f6a49969c8d8d8669ecd61767b5a29fba",
+      "run": "completed",
+      "replay": "playing",
+      "note": "Edge replay playing · virtual 10.0 ms · 0 active particles. Partial display coverage; Metrics include all work.",
+      "events": [
+        {
+          "direction": "Main→Worker",
+          "type": "INIT",
+          "sequence": 1,
+          "at": 91
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "READY",
+          "sequence": 1,
+          "at": 130
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "RUN",
+          "sequence": 2,
+          "at": 179
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "COMPLETED",
+          "sequence": 2,
+          "at": 190
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_START",
+          "sequence": 3,
+          "at": 212
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 4,
+          "index": 0,
+          "bytes": 65536,
+          "at": 212
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 3,
+          "index": 0,
+          "at": 212
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 5,
+          "index": 1,
+          "bytes": 65536,
+          "at": 317
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 4,
+          "index": 1,
+          "at": 317
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 6,
+          "index": 2,
+          "bytes": 65536,
+          "at": 427
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 5,
+          "index": 2,
+          "at": 428
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 7,
+          "index": 3,
+          "bytes": 65536,
+          "at": 538
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 6,
+          "index": 3,
+          "at": 538
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 8,
+          "index": 4,
+          "bytes": 65536,
+          "at": 641
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 7,
+          "index": 4,
+          "at": 641
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 9,
+          "index": 5,
+          "bytes": 65536,
+          "at": 751
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 8,
+          "index": 5,
+          "at": 751
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 10,
+          "index": 6,
+          "bytes": 65536,
+          "at": 853
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 9,
+          "index": 6,
+          "at": 853
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 11,
+          "index": 7,
+          "bytes": 65536,
+          "at": 957
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 10,
+          "index": 7,
+          "at": 957
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 12,
+          "index": 8,
+          "bytes": 65536,
+          "at": 1059
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 11,
+          "index": 8,
+          "at": 1060
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 13,
+          "index": 9,
+          "bytes": 24156,
+          "at": 1168
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 12,
+          "index": 9,
+          "at": 1201
+        },
+        {
+          "direction": "Main terminated Worker",
+          "at": 1201
+        }
+      ],
+      "transcriptMeta": {
+        "omitted": 0
+      },
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "canonicalPass": true,
+      "displayReady": true,
+      "errors": [],
+      "network": [],
+      "omitted": {
+        "errors": 0,
+        "network": 0
+      }
+    },
+    {
+      "variant": "current-probe",
+      "repeat": 0,
+      "file": "artifacts/m10-task05/review/repository-v1.probe.html",
+      "htmlSha256": "992e3255cbee5d2549fb3944dd6ba4349c0dd7b9bdf2d47ce8d13ca5ea096e7c",
+      "run": "completed",
+      "replay": "playing",
+      "note": "Edge replay playing · virtual 10.0 ms · 0 active particles. Partial display coverage; Metrics include all work.",
+      "receipt": "ready",
+      "events": [
+        {
+          "direction": "Main→Worker",
+          "type": "INIT",
+          "sequence": 1,
+          "at": 90
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "READY",
+          "sequence": 1,
+          "at": 126
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "RUN",
+          "sequence": 2,
+          "at": 179
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "COMPLETED",
+          "sequence": 2,
+          "at": 191
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_START",
+          "sequence": 3,
+          "at": 211
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 4,
+          "index": 0,
+          "bytes": 65536,
+          "at": 211
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 3,
+          "index": 0,
+          "at": 211
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 5,
+          "index": 1,
+          "bytes": 65536,
+          "at": 315
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 4,
+          "index": 1,
+          "at": 315
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 6,
+          "index": 2,
+          "bytes": 65536,
+          "at": 425
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 5,
+          "index": 2,
+          "at": 425
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 7,
+          "index": 3,
+          "bytes": 65536,
+          "at": 537
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 6,
+          "index": 3,
+          "at": 538
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 8,
+          "index": 4,
+          "bytes": 65536,
+          "at": 644
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 7,
+          "index": 4,
+          "at": 644
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 9,
+          "index": 5,
+          "bytes": 65536,
+          "at": 752
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 8,
+          "index": 5,
+          "at": 752
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 10,
+          "index": 6,
+          "bytes": 65536,
+          "at": 862
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 9,
+          "index": 6,
+          "at": 862
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 11,
+          "index": 7,
+          "bytes": 65536,
+          "at": 968
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 10,
+          "index": 7,
+          "at": 968
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 12,
+          "index": 8,
+          "bytes": 65536,
+          "at": 1073
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 11,
+          "index": 8,
+          "at": 1073
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 13,
+          "index": 9,
+          "bytes": 24156,
+          "at": 1175
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 12,
+          "index": 9,
+          "at": 1205
+        },
+        {
+          "direction": "Main terminated Worker",
+          "at": 1205
+        }
+      ],
+      "transcriptMeta": {
+        "omitted": 0
+      },
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "canonicalPass": true,
+      "displayReady": true,
+      "errors": [],
+      "network": [],
+      "omitted": {
+        "errors": 0,
+        "network": 0
+      }
+    },
+    {
+      "variant": "task04-normal",
+      "repeat": 1,
+      "file": "artifacts/m10-task04/review/repository-v1.html",
+      "htmlSha256": "fde7111d3cb066eb40b75c0253d4143e60e9396b88e3bae86e6d58f7ed4e6482",
+      "run": "completed",
+      "replay": "playing",
+      "note": "Edge replay playing · virtual 10.0 ms · 0 active particles. Partial display coverage; Metrics include all work.",
+      "events": [
+        {
+          "direction": "Main→Worker",
+          "type": "INIT",
+          "sequence": 1,
+          "at": 92
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "READY",
+          "sequence": 1,
+          "at": 125
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "RUN",
+          "sequence": 2,
+          "at": 173
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "COMPLETED",
+          "sequence": 2,
+          "at": 187
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_START",
+          "sequence": 3,
+          "at": 204
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 4,
+          "index": 0,
+          "bytes": 65536,
+          "at": 204
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 3,
+          "index": 0,
+          "at": 204
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 5,
+          "index": 1,
+          "bytes": 65536,
+          "at": 308
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 4,
+          "index": 1,
+          "at": 308
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 6,
+          "index": 2,
+          "bytes": 65536,
+          "at": 413
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 5,
+          "index": 2,
+          "at": 413
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 7,
+          "index": 3,
+          "bytes": 65536,
+          "at": 517
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 6,
+          "index": 3,
+          "at": 517
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 8,
+          "index": 4,
+          "bytes": 65536,
+          "at": 625
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 7,
+          "index": 4,
+          "at": 626
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 9,
+          "index": 5,
+          "bytes": 65536,
+          "at": 735
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 8,
+          "index": 5,
+          "at": 735
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 10,
+          "index": 6,
+          "bytes": 65536,
+          "at": 842
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 9,
+          "index": 6,
+          "at": 842
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 11,
+          "index": 7,
+          "bytes": 65536,
+          "at": 951
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 10,
+          "index": 7,
+          "at": 951
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 12,
+          "index": 8,
+          "bytes": 65536,
+          "at": 1053
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 11,
+          "index": 8,
+          "at": 1053
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 13,
+          "index": 9,
+          "bytes": 24156,
+          "at": 1158
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 12,
+          "index": 9,
+          "at": 1192
+        },
+        {
+          "direction": "Main terminated Worker",
+          "at": 1192
+        }
+      ],
+      "transcriptMeta": {
+        "omitted": 0
+      },
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "canonicalPass": true,
+      "displayReady": true,
+      "errors": [],
+      "network": [],
+      "omitted": {
+        "errors": 0,
+        "network": 0
+      }
+    },
+    {
+      "variant": "current-normal",
+      "repeat": 1,
+      "file": "artifacts/m10-task05/review/repository-v1.html",
+      "htmlSha256": "b5834fa4ca3f8dee61d8161633a2e87f6a49969c8d8d8669ecd61767b5a29fba",
+      "run": "completed",
+      "replay": "playing",
+      "note": "Edge replay playing · virtual 10.0 ms · 0 active particles. Partial display coverage; Metrics include all work.",
+      "events": [
+        {
+          "direction": "Main→Worker",
+          "type": "INIT",
+          "sequence": 1,
+          "at": 95
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "READY",
+          "sequence": 1,
+          "at": 129
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "RUN",
+          "sequence": 2,
+          "at": 174
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "COMPLETED",
+          "sequence": 2,
+          "at": 186
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_START",
+          "sequence": 3,
+          "at": 203
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 4,
+          "index": 0,
+          "bytes": 65536,
+          "at": 204
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 3,
+          "index": 0,
+          "at": 204
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 5,
+          "index": 1,
+          "bytes": 65536,
+          "at": 312
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 4,
+          "index": 1,
+          "at": 312
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 6,
+          "index": 2,
+          "bytes": 65536,
+          "at": 414
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 5,
+          "index": 2,
+          "at": 414
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 7,
+          "index": 3,
+          "bytes": 65536,
+          "at": 518
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 6,
+          "index": 3,
+          "at": 518
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 8,
+          "index": 4,
+          "bytes": 65536,
+          "at": 619
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 7,
+          "index": 4,
+          "at": 619
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 9,
+          "index": 5,
+          "bytes": 65536,
+          "at": 728
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 8,
+          "index": 5,
+          "at": 728
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 10,
+          "index": 6,
+          "bytes": 65536,
+          "at": 833
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 9,
+          "index": 6,
+          "at": 833
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 11,
+          "index": 7,
+          "bytes": 65536,
+          "at": 937
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 10,
+          "index": 7,
+          "at": 937
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 12,
+          "index": 8,
+          "bytes": 65536,
+          "at": 1043
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 11,
+          "index": 8,
+          "at": 1043
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 13,
+          "index": 9,
+          "bytes": 24156,
+          "at": 1151
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 12,
+          "index": 9,
+          "at": 1183
+        },
+        {
+          "direction": "Main terminated Worker",
+          "at": 1183
+        }
+      ],
+      "transcriptMeta": {
+        "omitted": 0
+      },
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "canonicalPass": true,
+      "displayReady": true,
+      "errors": [],
+      "network": [],
+      "omitted": {
+        "errors": 0,
+        "network": 0
+      }
+    },
+    {
+      "variant": "current-probe",
+      "repeat": 1,
+      "file": "artifacts/m10-task05/review/repository-v1.probe.html",
+      "htmlSha256": "992e3255cbee5d2549fb3944dd6ba4349c0dd7b9bdf2d47ce8d13ca5ea096e7c",
+      "run": "completed",
+      "replay": "playing",
+      "note": "Edge replay playing · virtual 10.0 ms · 0 active particles. Partial display coverage; Metrics include all work.",
+      "receipt": "ready",
+      "events": [
+        {
+          "direction": "Main→Worker",
+          "type": "INIT",
+          "sequence": 1,
+          "at": 90
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "READY",
+          "sequence": 1,
+          "at": 124
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "RUN",
+          "sequence": 2,
+          "at": 170
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "COMPLETED",
+          "sequence": 2,
+          "at": 182
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_START",
+          "sequence": 3,
+          "at": 199
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 4,
+          "index": 0,
+          "bytes": 65536,
+          "at": 199
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 3,
+          "index": 0,
+          "at": 199
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 5,
+          "index": 1,
+          "bytes": 65536,
+          "at": 303
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 4,
+          "index": 1,
+          "at": 303
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 6,
+          "index": 2,
+          "bytes": 65536,
+          "at": 413
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 5,
+          "index": 2,
+          "at": 413
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 7,
+          "index": 3,
+          "bytes": 65536,
+          "at": 515
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 6,
+          "index": 3,
+          "at": 515
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 8,
+          "index": 4,
+          "bytes": 65536,
+          "at": 625
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 7,
+          "index": 4,
+          "at": 625
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 9,
+          "index": 5,
+          "bytes": 65536,
+          "at": 732
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 8,
+          "index": 5,
+          "at": 732
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 10,
+          "index": 6,
+          "bytes": 65536,
+          "at": 842
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 9,
+          "index": 6,
+          "at": 843
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 11,
+          "index": 7,
+          "bytes": 65536,
+          "at": 953
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 10,
+          "index": 7,
+          "at": 953
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 12,
+          "index": 8,
+          "bytes": 65536,
+          "at": 1060
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 11,
+          "index": 8,
+          "at": 1060
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 13,
+          "index": 9,
+          "bytes": 24156,
+          "at": 1169
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 12,
+          "index": 9,
+          "at": 1204
+        },
+        {
+          "direction": "Main terminated Worker",
+          "at": 1204
+        }
+      ],
+      "transcriptMeta": {
+        "omitted": 0
+      },
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "canonicalPass": true,
+      "displayReady": true,
+      "errors": [],
+      "network": [],
+      "omitted": {
+        "errors": 0,
+        "network": 0
+      }
+    },
+    {
+      "variant": "task04-normal",
+      "repeat": 2,
+      "file": "artifacts/m10-task04/review/repository-v1.html",
+      "htmlSha256": "fde7111d3cb066eb40b75c0253d4143e60e9396b88e3bae86e6d58f7ed4e6482",
+      "run": "completed",
+      "replay": "playing",
+      "note": "Edge replay playing · virtual 10.0 ms · 0 active particles. Partial display coverage; Metrics include all work.",
+      "events": [
+        {
+          "direction": "Main→Worker",
+          "type": "INIT",
+          "sequence": 1,
+          "at": 94
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "READY",
+          "sequence": 1,
+          "at": 128
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "RUN",
+          "sequence": 2,
+          "at": 178
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "COMPLETED",
+          "sequence": 2,
+          "at": 189
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_START",
+          "sequence": 3,
+          "at": 206
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 4,
+          "index": 0,
+          "bytes": 65536,
+          "at": 207
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 3,
+          "index": 0,
+          "at": 207
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 5,
+          "index": 1,
+          "bytes": 65536,
+          "at": 311
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 4,
+          "index": 1,
+          "at": 311
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 6,
+          "index": 2,
+          "bytes": 65536,
+          "at": 421
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 5,
+          "index": 2,
+          "at": 421
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 7,
+          "index": 3,
+          "bytes": 65536,
+          "at": 531
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 6,
+          "index": 3,
+          "at": 531
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 8,
+          "index": 4,
+          "bytes": 65536,
+          "at": 641
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 7,
+          "index": 4,
+          "at": 641
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 9,
+          "index": 5,
+          "bytes": 65536,
+          "at": 751
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 8,
+          "index": 5,
+          "at": 751
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 10,
+          "index": 6,
+          "bytes": 65536,
+          "at": 858
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 9,
+          "index": 6,
+          "at": 858
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 11,
+          "index": 7,
+          "bytes": 65536,
+          "at": 968
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 10,
+          "index": 7,
+          "at": 968
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 12,
+          "index": 8,
+          "bytes": 65536,
+          "at": 1077
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 11,
+          "index": 8,
+          "at": 1077
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 13,
+          "index": 9,
+          "bytes": 24156,
+          "at": 1185
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 12,
+          "index": 9,
+          "at": 1218
+        },
+        {
+          "direction": "Main terminated Worker",
+          "at": 1218
+        }
+      ],
+      "transcriptMeta": {
+        "omitted": 0
+      },
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "canonicalPass": true,
+      "displayReady": true,
+      "errors": [],
+      "network": [],
+      "omitted": {
+        "errors": 0,
+        "network": 0
+      }
+    },
+    {
+      "variant": "current-normal",
+      "repeat": 2,
+      "file": "artifacts/m10-task05/review/repository-v1.html",
+      "htmlSha256": "b5834fa4ca3f8dee61d8161633a2e87f6a49969c8d8d8669ecd61767b5a29fba",
+      "run": "completed",
+      "replay": "playing",
+      "note": "Edge replay playing · virtual 10.0 ms · 0 active particles. Partial display coverage; Metrics include all work.",
+      "events": [
+        {
+          "direction": "Main→Worker",
+          "type": "INIT",
+          "sequence": 1,
+          "at": 93
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "READY",
+          "sequence": 1,
+          "at": 128
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "RUN",
+          "sequence": 2,
+          "at": 180
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "COMPLETED",
+          "sequence": 2,
+          "at": 190
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_START",
+          "sequence": 3,
+          "at": 210
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 4,
+          "index": 0,
+          "bytes": 65536,
+          "at": 210
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 3,
+          "index": 0,
+          "at": 210
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 5,
+          "index": 1,
+          "bytes": 65536,
+          "at": 314
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 4,
+          "index": 1,
+          "at": 315
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 6,
+          "index": 2,
+          "bytes": 65536,
+          "at": 425
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 5,
+          "index": 2,
+          "at": 425
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 7,
+          "index": 3,
+          "bytes": 65536,
+          "at": 529
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 6,
+          "index": 3,
+          "at": 529
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 8,
+          "index": 4,
+          "bytes": 65536,
+          "at": 635
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 7,
+          "index": 4,
+          "at": 635
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 9,
+          "index": 5,
+          "bytes": 65536,
+          "at": 738
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 8,
+          "index": 5,
+          "at": 738
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 10,
+          "index": 6,
+          "bytes": 65536,
+          "at": 844
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 9,
+          "index": 6,
+          "at": 844
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 11,
+          "index": 7,
+          "bytes": 65536,
+          "at": 953
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 10,
+          "index": 7,
+          "at": 953
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 12,
+          "index": 8,
+          "bytes": 65536,
+          "at": 1061
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 11,
+          "index": 8,
+          "at": 1061
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 13,
+          "index": 9,
+          "bytes": 24156,
+          "at": 1166
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 12,
+          "index": 9,
+          "at": 1200
+        },
+        {
+          "direction": "Main terminated Worker",
+          "at": 1200
+        }
+      ],
+      "transcriptMeta": {
+        "omitted": 0
+      },
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "canonicalPass": true,
+      "displayReady": true,
+      "errors": [],
+      "network": [],
+      "omitted": {
+        "errors": 0,
+        "network": 0
+      }
+    },
+    {
+      "variant": "current-probe",
+      "repeat": 2,
+      "file": "artifacts/m10-task05/review/repository-v1.probe.html",
+      "htmlSha256": "992e3255cbee5d2549fb3944dd6ba4349c0dd7b9bdf2d47ce8d13ca5ea096e7c",
+      "run": "completed",
+      "replay": "playing",
+      "note": "Edge replay playing · virtual 10.0 ms · 0 active particles. Partial display coverage; Metrics include all work.",
+      "receipt": "ready",
+      "events": [
+        {
+          "direction": "Main→Worker",
+          "type": "INIT",
+          "sequence": 1,
+          "at": 89
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "READY",
+          "sequence": 1,
+          "at": 122
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "RUN",
+          "sequence": 2,
+          "at": 171
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "COMPLETED",
+          "sequence": 2,
+          "at": 184
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_START",
+          "sequence": 3,
+          "at": 200
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 4,
+          "index": 0,
+          "bytes": 65536,
+          "at": 201
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 3,
+          "index": 0,
+          "at": 201
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 5,
+          "index": 1,
+          "bytes": 65536,
+          "at": 308
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 4,
+          "index": 1,
+          "at": 308
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 6,
+          "index": 2,
+          "bytes": 65536,
+          "at": 415
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 5,
+          "index": 2,
+          "at": 415
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 7,
+          "index": 3,
+          "bytes": 65536,
+          "at": 525
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 6,
+          "index": 3,
+          "at": 526
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 8,
+          "index": 4,
+          "bytes": 65536,
+          "at": 635
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 7,
+          "index": 4,
+          "at": 635
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 9,
+          "index": 5,
+          "bytes": 65536,
+          "at": 736
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 8,
+          "index": 5,
+          "at": 737
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 10,
+          "index": 6,
+          "bytes": 65536,
+          "at": 844
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 9,
+          "index": 6,
+          "at": 844
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 11,
+          "index": 7,
+          "bytes": 65536,
+          "at": 951
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 10,
+          "index": 7,
+          "at": 951
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 12,
+          "index": 8,
+          "bytes": 65536,
+          "at": 1061
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 11,
+          "index": 8,
+          "at": 1061
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 13,
+          "index": 9,
+          "bytes": 24156,
+          "at": 1168
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 12,
+          "index": 9,
+          "at": 1201
+        },
+        {
+          "direction": "Main terminated Worker",
+          "at": 1202
+        }
+      ],
+      "transcriptMeta": {
+        "omitted": 0
+      },
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "canonicalPass": true,
+      "displayReady": true,
+      "errors": [],
+      "network": [],
+      "omitted": {
+        "errors": 0,
+        "network": 0
+      }
+    },
+    {
+      "variant": "task04-normal",
+      "repeat": 3,
+      "file": "artifacts/m10-task04/review/repository-v1.html",
+      "htmlSha256": "fde7111d3cb066eb40b75c0253d4143e60e9396b88e3bae86e6d58f7ed4e6482",
+      "run": "completed",
+      "replay": "playing",
+      "note": "Edge replay playing · virtual 10.0 ms · 0 active particles. Partial display coverage; Metrics include all work.",
+      "events": [
+        {
+          "direction": "Main→Worker",
+          "type": "INIT",
+          "sequence": 1,
+          "at": 93
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "READY",
+          "sequence": 1,
+          "at": 124
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "RUN",
+          "sequence": 2,
+          "at": 171
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "COMPLETED",
+          "sequence": 2,
+          "at": 183
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_START",
+          "sequence": 3,
+          "at": 201
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 4,
+          "index": 0,
+          "bytes": 65536,
+          "at": 202
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 3,
+          "index": 0,
+          "at": 202
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 5,
+          "index": 1,
+          "bytes": 65536,
+          "at": 306
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 4,
+          "index": 1,
+          "at": 306
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 6,
+          "index": 2,
+          "bytes": 65536,
+          "at": 416
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 5,
+          "index": 2,
+          "at": 416
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 7,
+          "index": 3,
+          "bytes": 65536,
+          "at": 527
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 6,
+          "index": 3,
+          "at": 527
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 8,
+          "index": 4,
+          "bytes": 65536,
+          "at": 634
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 7,
+          "index": 4,
+          "at": 634
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 9,
+          "index": 5,
+          "bytes": 65536,
+          "at": 735
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 8,
+          "index": 5,
+          "at": 735
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 10,
+          "index": 6,
+          "bytes": 65536,
+          "at": 837
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 9,
+          "index": 6,
+          "at": 837
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 11,
+          "index": 7,
+          "bytes": 65536,
+          "at": 945
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 10,
+          "index": 7,
+          "at": 946
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 12,
+          "index": 8,
+          "bytes": 65536,
+          "at": 1048
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 11,
+          "index": 8,
+          "at": 1048
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 13,
+          "index": 9,
+          "bytes": 24156,
+          "at": 1158
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 12,
+          "index": 9,
+          "at": 1192
+        },
+        {
+          "direction": "Main terminated Worker",
+          "at": 1192
+        }
+      ],
+      "transcriptMeta": {
+        "omitted": 0
+      },
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "canonicalPass": true,
+      "displayReady": true,
+      "errors": [],
+      "network": [],
+      "omitted": {
+        "errors": 0,
+        "network": 0
+      }
+    },
+    {
+      "variant": "current-normal",
+      "repeat": 3,
+      "file": "artifacts/m10-task05/review/repository-v1.html",
+      "htmlSha256": "b5834fa4ca3f8dee61d8161633a2e87f6a49969c8d8d8669ecd61767b5a29fba",
+      "run": "completed",
+      "replay": "playing",
+      "note": "Edge replay playing · virtual 10.0 ms · 0 active particles. Partial display coverage; Metrics include all work.",
+      "events": [
+        {
+          "direction": "Main→Worker",
+          "type": "INIT",
+          "sequence": 1,
+          "at": 93
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "READY",
+          "sequence": 1,
+          "at": 127
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "RUN",
+          "sequence": 2,
+          "at": 174
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "COMPLETED",
+          "sequence": 2,
+          "at": 185
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_START",
+          "sequence": 3,
+          "at": 203
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 4,
+          "index": 0,
+          "bytes": 65536,
+          "at": 203
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 3,
+          "index": 0,
+          "at": 203
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 5,
+          "index": 1,
+          "bytes": 65536,
+          "at": 306
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 4,
+          "index": 1,
+          "at": 306
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 6,
+          "index": 2,
+          "bytes": 65536,
+          "at": 416
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 5,
+          "index": 2,
+          "at": 416
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 7,
+          "index": 3,
+          "bytes": 65536,
+          "at": 523
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 6,
+          "index": 3,
+          "at": 523
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 8,
+          "index": 4,
+          "bytes": 65536,
+          "at": 629
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 7,
+          "index": 4,
+          "at": 629
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 9,
+          "index": 5,
+          "bytes": 65536,
+          "at": 738
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 8,
+          "index": 5,
+          "at": 738
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 10,
+          "index": 6,
+          "bytes": 65536,
+          "at": 843
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 9,
+          "index": 6,
+          "at": 843
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 11,
+          "index": 7,
+          "bytes": 65536,
+          "at": 948
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 10,
+          "index": 7,
+          "at": 948
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 12,
+          "index": 8,
+          "bytes": 65536,
+          "at": 1052
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 11,
+          "index": 8,
+          "at": 1052
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 13,
+          "index": 9,
+          "bytes": 24156,
+          "at": 1155
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 12,
+          "index": 9,
+          "at": 1189
+        },
+        {
+          "direction": "Main terminated Worker",
+          "at": 1189
+        }
+      ],
+      "transcriptMeta": {
+        "omitted": 0
+      },
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "canonicalPass": true,
+      "displayReady": true,
+      "errors": [],
+      "network": [],
+      "omitted": {
+        "errors": 0,
+        "network": 0
+      }
+    },
+    {
+      "variant": "current-probe",
+      "repeat": 3,
+      "file": "artifacts/m10-task05/review/repository-v1.probe.html",
+      "htmlSha256": "992e3255cbee5d2549fb3944dd6ba4349c0dd7b9bdf2d47ce8d13ca5ea096e7c",
+      "run": "completed",
+      "replay": "playing",
+      "note": "Edge replay playing · virtual 10.0 ms · 0 active particles. Partial display coverage; Metrics include all work.",
+      "receipt": "ready",
+      "events": [
+        {
+          "direction": "Main→Worker",
+          "type": "INIT",
+          "sequence": 1,
+          "at": 92
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "READY",
+          "sequence": 1,
+          "at": 123
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "RUN",
+          "sequence": 2,
+          "at": 173
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "COMPLETED",
+          "sequence": 2,
+          "at": 185
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_START",
+          "sequence": 3,
+          "at": 203
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 4,
+          "index": 0,
+          "bytes": 65536,
+          "at": 203
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 3,
+          "index": 0,
+          "at": 203
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 5,
+          "index": 1,
+          "bytes": 65536,
+          "at": 306
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 4,
+          "index": 1,
+          "at": 306
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 6,
+          "index": 2,
+          "bytes": 65536,
+          "at": 417
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 5,
+          "index": 2,
+          "at": 417
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 7,
+          "index": 3,
+          "bytes": 65536,
+          "at": 520
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 6,
+          "index": 3,
+          "at": 520
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 8,
+          "index": 4,
+          "bytes": 65536,
+          "at": 626
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 7,
+          "index": 4,
+          "at": 626
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 9,
+          "index": 5,
+          "bytes": 65536,
+          "at": 733
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 8,
+          "index": 5,
+          "at": 733
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 10,
+          "index": 6,
+          "bytes": 65536,
+          "at": 842
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 9,
+          "index": 6,
+          "at": 842
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 11,
+          "index": 7,
+          "bytes": 65536,
+          "at": 949
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 10,
+          "index": 7,
+          "at": 949
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 12,
+          "index": 8,
+          "bytes": 65536,
+          "at": 1058
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 11,
+          "index": 8,
+          "at": 1058
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 13,
+          "index": 9,
+          "bytes": 24156,
+          "at": 1164
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 12,
+          "index": 9,
+          "at": 1195
+        },
+        {
+          "direction": "Main terminated Worker",
+          "at": 1195
+        }
+      ],
+      "transcriptMeta": {
+        "omitted": 0
+      },
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "canonicalPass": true,
+      "displayReady": true,
+      "errors": [],
+      "network": [],
+      "omitted": {
+        "errors": 0,
+        "network": 0
+      }
+    },
+    {
+      "variant": "task04-normal",
+      "repeat": 4,
+      "file": "artifacts/m10-task04/review/repository-v1.html",
+      "htmlSha256": "fde7111d3cb066eb40b75c0253d4143e60e9396b88e3bae86e6d58f7ed4e6482",
+      "run": "completed",
+      "replay": "playing",
+      "note": "Edge replay playing · virtual 10.0 ms · 0 active particles. Partial display coverage; Metrics include all work.",
+      "events": [
+        {
+          "direction": "Main→Worker",
+          "type": "INIT",
+          "sequence": 1,
+          "at": 93
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "READY",
+          "sequence": 1,
+          "at": 127
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "RUN",
+          "sequence": 2,
+          "at": 178
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "COMPLETED",
+          "sequence": 2,
+          "at": 189
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_START",
+          "sequence": 3,
+          "at": 211
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 4,
+          "index": 0,
+          "bytes": 65536,
+          "at": 211
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 3,
+          "index": 0,
+          "at": 211
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 5,
+          "index": 1,
+          "bytes": 65536,
+          "at": 321
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 4,
+          "index": 1,
+          "at": 321
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 6,
+          "index": 2,
+          "bytes": 65536,
+          "at": 426
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 5,
+          "index": 2,
+          "at": 426
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 7,
+          "index": 3,
+          "bytes": 65536,
+          "at": 536
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 6,
+          "index": 3,
+          "at": 536
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 8,
+          "index": 4,
+          "bytes": 65536,
+          "at": 640
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 7,
+          "index": 4,
+          "at": 640
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 9,
+          "index": 5,
+          "bytes": 65536,
+          "at": 750
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 8,
+          "index": 5,
+          "at": 750
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 10,
+          "index": 6,
+          "bytes": 65536,
+          "at": 857
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 9,
+          "index": 6,
+          "at": 857
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 11,
+          "index": 7,
+          "bytes": 65536,
+          "at": 967
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 10,
+          "index": 7,
+          "at": 967
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 12,
+          "index": 8,
+          "bytes": 65536,
+          "at": 1078
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 11,
+          "index": 8,
+          "at": 1078
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 13,
+          "index": 9,
+          "bytes": 24156,
+          "at": 1188
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 12,
+          "index": 9,
+          "at": 1222
+        },
+        {
+          "direction": "Main terminated Worker",
+          "at": 1222
+        }
+      ],
+      "transcriptMeta": {
+        "omitted": 0
+      },
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "canonicalPass": true,
+      "displayReady": true,
+      "errors": [],
+      "network": [],
+      "omitted": {
+        "errors": 0,
+        "network": 0
+      }
+    },
+    {
+      "variant": "current-normal",
+      "repeat": 4,
+      "file": "artifacts/m10-task05/review/repository-v1.html",
+      "htmlSha256": "b5834fa4ca3f8dee61d8161633a2e87f6a49969c8d8d8669ecd61767b5a29fba",
+      "run": "completed",
+      "replay": "playing",
+      "note": "Edge replay playing · virtual 10.0 ms · 0 active particles. Partial display coverage; Metrics include all work.",
+      "events": [
+        {
+          "direction": "Main→Worker",
+          "type": "INIT",
+          "sequence": 1,
+          "at": 88
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "READY",
+          "sequence": 1,
+          "at": 119
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "RUN",
+          "sequence": 2,
+          "at": 173
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "COMPLETED",
+          "sequence": 2,
+          "at": 185
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_START",
+          "sequence": 3,
+          "at": 203
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 4,
+          "index": 0,
+          "bytes": 65536,
+          "at": 203
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 3,
+          "index": 0,
+          "at": 203
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 5,
+          "index": 1,
+          "bytes": 65536,
+          "at": 307
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 4,
+          "index": 1,
+          "at": 307
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 6,
+          "index": 2,
+          "bytes": 65536,
+          "at": 417
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 5,
+          "index": 2,
+          "at": 417
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 7,
+          "index": 3,
+          "bytes": 65536,
+          "at": 528
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 6,
+          "index": 3,
+          "at": 528
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 8,
+          "index": 4,
+          "bytes": 65536,
+          "at": 637
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 7,
+          "index": 4,
+          "at": 637
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 9,
+          "index": 5,
+          "bytes": 65536,
+          "at": 745
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 8,
+          "index": 5,
+          "at": 745
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 10,
+          "index": 6,
+          "bytes": 65536,
+          "at": 852
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 9,
+          "index": 6,
+          "at": 852
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 11,
+          "index": 7,
+          "bytes": 65536,
+          "at": 954
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 10,
+          "index": 7,
+          "at": 954
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 12,
+          "index": 8,
+          "bytes": 65536,
+          "at": 1054
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 11,
+          "index": 8,
+          "at": 1054
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 13,
+          "index": 9,
+          "bytes": 24156,
+          "at": 1156
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 12,
+          "index": 9,
+          "at": 1173
+        },
+        {
+          "direction": "Main terminated Worker",
+          "at": 1173
+        }
+      ],
+      "transcriptMeta": {
+        "omitted": 0
+      },
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "canonicalPass": true,
+      "displayReady": true,
+      "errors": [],
+      "network": [],
+      "omitted": {
+        "errors": 0,
+        "network": 0
+      }
+    },
+    {
+      "variant": "current-probe",
+      "repeat": 4,
+      "file": "artifacts/m10-task05/review/repository-v1.probe.html",
+      "htmlSha256": "992e3255cbee5d2549fb3944dd6ba4349c0dd7b9bdf2d47ce8d13ca5ea096e7c",
+      "run": "completed",
+      "replay": "playing",
+      "note": "Edge replay playing · virtual 10.0 ms · 0 active particles. Partial display coverage; Metrics include all work.",
+      "receipt": "ready",
+      "events": [
+        {
+          "direction": "Main→Worker",
+          "type": "INIT",
+          "sequence": 1,
+          "at": 92
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "READY",
+          "sequence": 1,
+          "at": 124
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "RUN",
+          "sequence": 2,
+          "at": 174
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "COMPLETED",
+          "sequence": 2,
+          "at": 186
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_START",
+          "sequence": 3,
+          "at": 204
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 4,
+          "index": 0,
+          "bytes": 65536,
+          "at": 204
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 3,
+          "index": 0,
+          "at": 204
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 5,
+          "index": 1,
+          "bytes": 65536,
+          "at": 312
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 4,
+          "index": 1,
+          "at": 312
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 6,
+          "index": 2,
+          "bytes": 65536,
+          "at": 414
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 5,
+          "index": 2,
+          "at": 414
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 7,
+          "index": 3,
+          "bytes": 65536,
+          "at": 524
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 6,
+          "index": 3,
+          "at": 524
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 8,
+          "index": 4,
+          "bytes": 65536,
+          "at": 634
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 7,
+          "index": 4,
+          "at": 634
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 9,
+          "index": 5,
+          "bytes": 65536,
+          "at": 739
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 8,
+          "index": 5,
+          "at": 739
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 10,
+          "index": 6,
+          "bytes": 65536,
+          "at": 849
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 9,
+          "index": 6,
+          "at": 849
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 11,
+          "index": 7,
+          "bytes": 65536,
+          "at": 956
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 10,
+          "index": 7,
+          "at": 956
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 12,
+          "index": 8,
+          "bytes": 65536,
+          "at": 1058
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 11,
+          "index": 8,
+          "at": 1058
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 13,
+          "index": 9,
+          "bytes": 24156,
+          "at": 1166
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 12,
+          "index": 9,
+          "at": 1199
+        },
+        {
+          "direction": "Main terminated Worker",
+          "at": 1199
+        }
+      ],
+      "transcriptMeta": {
+        "omitted": 0
+      },
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "canonicalPass": true,
+      "displayReady": true,
+      "errors": [],
+      "network": [],
+      "omitted": {
+        "errors": 0,
+        "network": 0
+      }
+    },
+    {
+      "variant": "task04-normal",
+      "repeat": 5,
+      "file": "artifacts/m10-task04/review/repository-v1.html",
+      "htmlSha256": "fde7111d3cb066eb40b75c0253d4143e60e9396b88e3bae86e6d58f7ed4e6482",
+      "run": "completed",
+      "replay": "playing",
+      "note": "Edge replay playing · virtual 10.0 ms · 0 active particles. Partial display coverage; Metrics include all work.",
+      "events": [
+        {
+          "direction": "Main→Worker",
+          "type": "INIT",
+          "sequence": 1,
+          "at": 91
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "READY",
+          "sequence": 1,
+          "at": 123
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "RUN",
+          "sequence": 2,
+          "at": 171
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "COMPLETED",
+          "sequence": 2,
+          "at": 184
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_START",
+          "sequence": 3,
+          "at": 201
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 4,
+          "index": 0,
+          "bytes": 65536,
+          "at": 201
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 3,
+          "index": 0,
+          "at": 201
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 5,
+          "index": 1,
+          "bytes": 65536,
+          "at": 309
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 4,
+          "index": 1,
+          "at": 309
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 6,
+          "index": 2,
+          "bytes": 65536,
+          "at": 418
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 5,
+          "index": 2,
+          "at": 418
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 7,
+          "index": 3,
+          "bytes": 65536,
+          "at": 524
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 6,
+          "index": 3,
+          "at": 524
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 8,
+          "index": 4,
+          "bytes": 65536,
+          "at": 629
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 7,
+          "index": 4,
+          "at": 629
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 9,
+          "index": 5,
+          "bytes": 65536,
+          "at": 735
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 8,
+          "index": 5,
+          "at": 735
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 10,
+          "index": 6,
+          "bytes": 65536,
+          "at": 835
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 9,
+          "index": 6,
+          "at": 835
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 11,
+          "index": 7,
+          "bytes": 65536,
+          "at": 943
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 10,
+          "index": 7,
+          "at": 943
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 12,
+          "index": 8,
+          "bytes": 65536,
+          "at": 1044
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 11,
+          "index": 8,
+          "at": 1044
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 13,
+          "index": 9,
+          "bytes": 24156,
+          "at": 1151
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 12,
+          "index": 9,
+          "at": 1168
+        },
+        {
+          "direction": "Main terminated Worker",
+          "at": 1168
+        }
+      ],
+      "transcriptMeta": {
+        "omitted": 0
+      },
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "canonicalPass": true,
+      "displayReady": true,
+      "errors": [],
+      "network": [],
+      "omitted": {
+        "errors": 0,
+        "network": 0
+      }
+    },
+    {
+      "variant": "current-normal",
+      "repeat": 5,
+      "file": "artifacts/m10-task05/review/repository-v1.html",
+      "htmlSha256": "b5834fa4ca3f8dee61d8161633a2e87f6a49969c8d8d8669ecd61767b5a29fba",
+      "run": "completed",
+      "replay": "playing",
+      "note": "Edge replay playing · virtual 10.0 ms · 0 active particles. Partial display coverage; Metrics include all work.",
+      "events": [
+        {
+          "direction": "Main→Worker",
+          "type": "INIT",
+          "sequence": 1,
+          "at": 87
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "READY",
+          "sequence": 1,
+          "at": 120
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "RUN",
+          "sequence": 2,
+          "at": 170
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "COMPLETED",
+          "sequence": 2,
+          "at": 184
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_START",
+          "sequence": 3,
+          "at": 200
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 4,
+          "index": 0,
+          "bytes": 65536,
+          "at": 201
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 3,
+          "index": 0,
+          "at": 201
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 5,
+          "index": 1,
+          "bytes": 65536,
+          "at": 302
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 4,
+          "index": 1,
+          "at": 302
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 6,
+          "index": 2,
+          "bytes": 65536,
+          "at": 411
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 5,
+          "index": 2,
+          "at": 411
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 7,
+          "index": 3,
+          "bytes": 65536,
+          "at": 521
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 6,
+          "index": 3,
+          "at": 521
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 8,
+          "index": 4,
+          "bytes": 65536,
+          "at": 628
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 7,
+          "index": 4,
+          "at": 628
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 9,
+          "index": 5,
+          "bytes": 65536,
+          "at": 736
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 8,
+          "index": 5,
+          "at": 736
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 10,
+          "index": 6,
+          "bytes": 65536,
+          "at": 845
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 9,
+          "index": 6,
+          "at": 845
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 11,
+          "index": 7,
+          "bytes": 65536,
+          "at": 951
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 10,
+          "index": 7,
+          "at": 951
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 12,
+          "index": 8,
+          "bytes": 65536,
+          "at": 1056
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 11,
+          "index": 8,
+          "at": 1056
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 13,
+          "index": 9,
+          "bytes": 24156,
+          "at": 1165
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 12,
+          "index": 9,
+          "at": 1198
+        },
+        {
+          "direction": "Main terminated Worker",
+          "at": 1198
+        }
+      ],
+      "transcriptMeta": {
+        "omitted": 0
+      },
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "canonicalPass": true,
+      "displayReady": true,
+      "errors": [],
+      "network": [],
+      "omitted": {
+        "errors": 0,
+        "network": 0
+      }
+    },
+    {
+      "variant": "current-probe",
+      "repeat": 5,
+      "file": "artifacts/m10-task05/review/repository-v1.probe.html",
+      "htmlSha256": "992e3255cbee5d2549fb3944dd6ba4349c0dd7b9bdf2d47ce8d13ca5ea096e7c",
+      "run": "completed",
+      "replay": "playing",
+      "note": "Edge replay playing · virtual 10.0 ms · 0 active particles. Partial display coverage; Metrics include all work.",
+      "receipt": "ready",
+      "events": [
+        {
+          "direction": "Main→Worker",
+          "type": "INIT",
+          "sequence": 1,
+          "at": 93
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "READY",
+          "sequence": 1,
+          "at": 126
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "RUN",
+          "sequence": 2,
+          "at": 174
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "COMPLETED",
+          "sequence": 2,
+          "at": 186
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_START",
+          "sequence": 3,
+          "at": 204
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 4,
+          "index": 0,
+          "bytes": 65536,
+          "at": 205
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 3,
+          "index": 0,
+          "at": 205
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 5,
+          "index": 1,
+          "bytes": 65536,
+          "at": 309
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 4,
+          "index": 1,
+          "at": 309
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 6,
+          "index": 2,
+          "bytes": 65536,
+          "at": 416
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 5,
+          "index": 2,
+          "at": 416
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 7,
+          "index": 3,
+          "bytes": 65536,
+          "at": 526
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 6,
+          "index": 3,
+          "at": 527
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 8,
+          "index": 4,
+          "bytes": 65536,
+          "at": 630
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 7,
+          "index": 4,
+          "at": 630
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 9,
+          "index": 5,
+          "bytes": 65536,
+          "at": 737
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 8,
+          "index": 5,
+          "at": 737
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 10,
+          "index": 6,
+          "bytes": 65536,
+          "at": 839
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 9,
+          "index": 6,
+          "at": 839
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 11,
+          "index": 7,
+          "bytes": 65536,
+          "at": 949
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 10,
+          "index": 7,
+          "at": 949
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 12,
+          "index": 8,
+          "bytes": 65536,
+          "at": 1053
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 11,
+          "index": 8,
+          "at": 1053
+        },
+        {
+          "direction": "Worker→Main",
+          "type": "VISUALIZATION_CHUNK",
+          "sequence": 13,
+          "index": 9,
+          "bytes": 24156,
+          "at": 1160
+        },
+        {
+          "direction": "Main→Worker",
+          "type": "VISUALIZATION_ACK",
+          "sequence": 12,
+          "index": 9,
+          "at": 1196
+        },
+        {
+          "direction": "Main terminated Worker",
+          "at": 1196
+        }
+      ],
+      "transcriptMeta": {
+        "omitted": 0
+      },
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "canonicalPass": true,
+      "displayReady": true,
+      "errors": [],
+      "network": [],
+      "omitted": {
+        "errors": 0,
+        "network": 0
+      }
+    }
+  ]
+}

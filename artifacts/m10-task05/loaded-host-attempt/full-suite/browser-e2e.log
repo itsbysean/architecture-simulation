@@ -1,0 +1,260 @@
+
+Running 174 tests using 2 workers
+
+(node:46303) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:46302) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓    2 [chromium] › tests/e2e/core-determinism.spec.ts:26:1 › matches Node PRNG, portable math, microsecond samples, and ramp arrivals (890ms)
+  ✓    1 [chromium] › tests/e2e/core-determinism.spec.ts:33:1 › matches Node synchronous component results across seeds, batches, and pauses (980ms)
+  ✓    3 [chromium] › tests/e2e/core-determinism.spec.ts:55:1 › matches complete twelve-kind asynchronous results and message conservation (663ms)
+  ✓    5 [chromium] › tests/e2e/graph-design.spec.ts:72:1 › direct edge selection has a wide hit target and preserves dirty-form guard (883ms)
+  ✓    6 [chromium] › tests/e2e/graph-design.spec.ts:89:1 › blank-space pan, cancel, wheel zoom, Fit and Explorer reveal preserve one graph and model bytes (1.3s)
+  ✓    4 [chromium] › tests/e2e/graph-design.spec.ts:16:1 › all twelve card kinds reuse icons and exact saved data; keyboard nodes and edge Inspector stay synchronized (4.6s)
+  ✓    7 [chromium] › tests/e2e/graph-design.spec.ts:131:1 › real particles stay on shared curves through pan/zoom and panel resize; paused state and reset are stable (3.5s)
+  ✓    8 [chromium] › tests/e2e/graph-design.spec.ts:177:1 › development resize transitions have no ResizeObserver warning, including moving playback and reduced motion (2.8s)
+  ✓    9 [chromium] › tests/e2e/graph-design.spec.ts:201:1 › edge keyboard access works before Run and selection survives preparation but clears on Escape/model replacement (2.4s)
+  ✓   11 [chromium] › tests/e2e/installed.spec.ts:63:1 › resets before partition-owner edits and rebuilds unreviewed JSON through the copied CLI (2.3s)
+  ✓   10 [chromium] › tests/e2e/installed.spec.ts:21:1 › installs the Skill, publishes verified pairs, deletes installation, and replays every seed offline (4.5s)
+  ✓   13 [chromium] › tests/e2e/long-coverage.spec.ts:27:1 › configured byte/event pressure uses aggregate-only fallback without invented particles (1.4s)
+  ✓   12 [chromium] › tests/e2e/long-coverage.spec.ts:11:1 › long late-spike package keeps late rejection cues and exact final state offline (3.0s)
+  ✓   14 [chromium] › tests/e2e/offline.spec.ts:12:1 › moves HTML alone and runs/imports/exports offline under strict CSP (922ms)
+  ✓   15 [chromium] › tests/e2e/offline.spec.ts:42:1 › blocks a tampered embedded payload before creating a Worker (253ms)
+  ✓   16 [chromium] › tests/e2e/particles.spec.ts:38:69 › standalone prompt-v1 moves actual edge particles offline and preserves Metrics/Inspector (2.2s)
+  ✓   17 [chromium] › tests/e2e/particles.spec.ts:38:69 › standalone repository-v1 moves actual edge particles offline and preserves Metrics/Inspector (2.7s)
+  ✓   18 [chromium] › tests/e2e/particles.spec.ts:38:69 › standalone repository-v2 moves actual edge particles offline and preserves Metrics/Inspector (2.9s)
+  ✓   19 [chromium] › tests/e2e/particles.spec.ts:69:1 › new run and model replacement clear old particles; reduced motion keeps final Metrics (2.4s)
+  ✓   20 [chromium] › tests/e2e/particles.spec.ts:92:1 › native SVG pool reaches 128 without exceeding it and cleans up detached/disposed viewers (1.5s)
+  ✓   21 [chromium] › tests/e2e/playback.spec.ts:23:1 › prepared playback pauses, changes speed, shows final results and replays without another DES run (2.0s)
+  ✓   22 [chromium] › tests/e2e/playback.spec.ts:54:1 › OS reduced motion wins over system mode and motion-off changes keep final state without auto-restart (1.3s)
+  ✓   24 [chromium] › tests/e2e/playback.spec.ts:81:1 › visibility pauses the same clock and requires manual resume, with an explicit headless fallback (1.1s)
+  ✓   25 [chromium] › tests/e2e/playback.spec.ts:97:1 › keyboard controls retain names/focus and prepared paused replay passes accessibility smoke (1.6s)
+  ✓   23 [chromium] › tests/e2e/playback.spec.ts:66:1 › pause and resume during the bounded package handoff determine autoplay without recalculation (3.8s)
+  ✓   26 [chromium] › tests/e2e/playback.spec.ts:110:1 › replacement and disposal release Viewer policy listeners, Worker URLs and particle callbacks (661ms)
+  ✓   28 [chromium] › tests/e2e/replay-states.spec.ts:56:1 › reduced motion preserves overflow and actual unfinished counters without invented completion (867ms)
+  ✓   29 [chromium] › tests/e2e/startup.spec.ts:3:1 › starts the development viewer with the shared contract (418ms)
+  ✓   27 [chromium] › tests/e2e/replay-states.spec.ts:13:1 › offline lifecycle replay separates HTTP, copy and E2E failure and exposes static Inspector records (3.4s)
+  ✓   30 [chromium] › tests/e2e/studio-details.spec.ts:13:65 › offline prompt-v1 shows exact KPI scopes and preserves replay across result sections (2.3s)
+  ✓   31 [chromium] › tests/e2e/studio-details.spec.ts:13:65 › offline repository-v1 shows exact KPI scopes and preserves replay across result sections (2.6s)
+  ✓   32 [chromium] › tests/e2e/studio-details.spec.ts:13:65 › offline repository-v2 shows exact KPI scopes and preserves replay across result sections (2.7s)
+  ✓   33 [chromium] › tests/e2e/studio-details.spec.ts:27:1 › configuration revision refreshes real capacity, preserves pending input on Escape and keeps edge selection on Discard (1.2s)
+  ✓   35 [chromium] › tests/e2e/studio-details.spec.ts:43:1 › HTTP success remains separate from asynchronous E2E failure and unfinished work (922ms)
+  ✓   36 [chromium] › tests/e2e/studio-details.spec.ts:50:1 › contextual controls, menu Escape/outside focus and current chart cursor keep one lifecycle (1.1s)
+  ✓   37 [chromium] › tests/e2e/studio-details.spec.ts:58:1 › Results section popup stays inside desktop and narrow viewports (958ms)
+  ✓   34 [chromium] › tests/e2e/studio-details.spec.ts:35:1 › all kinds expose correct saved vs final overview and real histories without replica history fabrication (4.8s)
+  ✓   39 [chromium] › tests/e2e/studio-integration.spec.ts:44:1 › keyboard edits validate, invalidate approval, export draft and restore the embedded model (2.2s)
+  ✓   40 [chromium] › tests/e2e/studio-integration.spec.ts:55:1 › untrusted strings remain text in new Inspector, chart and evidence paths under offline CSP (3.6s)
+  ✓   38 [chromium] › tests/e2e/studio-integration.spec.ts:26:1 › keyboard-only Studio journey reaches graph, Inspector, playback, Results, resize and native exports (7.8s)
+  ✓   41 [chromium] › tests/e2e/viewer.spec.ts:24:1 › runs in the Worker and exports exact headless results with separate HTTP/E2E (1.1s)
+  ✓   42 [chromium] › tests/e2e/viewer.spec.ts:36:1 › keeps invalid values out, clears approval after edits, and restores the embedded original (1.4s)
+  ✓   43 [chromium] › tests/e2e/viewer.spec.ts:56:1 › supports distribution/traffic changes and keyboard inspection of all twelve kinds (1.5s)
+  ✓   45 [chromium] › tests/e2e/viewer.spec.ts:95:1 › shows partial and unfinished work and rejects unsafe imports as plain data (1.0s)
+  ✓   46 [chromium] › tests/e2e/viewer.spec.ts:107:1 › opens the inspector in a compact drawer at 900px and stays operable at 200 nodes (879ms)
+  ✓   44 [chromium] › tests/e2e/viewer.spec.ts:75:1 › handles pause/reset and stop/new-run races without stale snapshots (2.3s)
+  ✓   47 [chromium] › tests/e2e/viewer.spec.ts:122:1 › passes accessibility smoke checks and returns explicit cancelled results within the response budget (1.6s)
+  ✓   48 [chromium] › tests/e2e/visualization-contract.spec.ts:13:1 › native Blob Worker display data matches Node for the three approved models (3.5s)
+  ✓   49 [chromium] › tests/e2e/workspace.spec.ts:13:1 › keeps a viewport Studio at desktop sizes and all panels reachable through responsive modes (2.6s)
+  ✓   51 [chromium] › tests/e2e/workspace.spec.ts:69:1 › cleans pointer capture on cancel and supports repeat drags without document-wide drag handlers (946ms)
+  ✓   50 [chromium] › tests/e2e/workspace.spec.ts:43:1 › resizes and collapses each panel by keyboard with a readable Canvas and preserved focus (1.6s)
+  ✓   53 [chromium] › tests/e2e/workspace.spec.ts:106:1 › small-screen modal transitions retain dirty input and restore panes without losing controls (893ms)
+  ✓   52 [chromium] › tests/e2e/workspace.spec.ts:86:1 › navigation, collapse and Explorer retain draft form values, selection and validation guards (4.4s)
+  ✓   54 [chromium] › tests/e2e/workspace.spec.ts:119:1 › panel interactions preserve a prepared playback, geometry and exact final results without another RUN (3.5s)
+  ✓   55 [chromium] › tests/e2e/workspace.spec.ts:143:1 › desktop and modal content retain names, focus indicators and accessibility semantics (1.7s)
+  ✓   56 [chromium] › tests/e2e/workspace.spec.ts:153:1 › motion preferences label final only when final data exists, including after reset (2.1s)
+  ✓   58 [chromium] › tests/e2e/workspace.spec.ts:175:1 › long names and 200% text keep every navigation section reachable in a 200-component model (1.2s)
+(node:47819) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   57 [chromium] › tests/e2e/workspace.spec.ts:162:1 › display handoff failure remains visible while final Metrics and export remain usable (6.0s)
+(node:47967) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   59 [firefox] › tests/e2e/core-determinism.spec.ts:26:1 › matches Node PRNG, portable math, microsecond samples, and ramp arrivals (3.8s)
+  ✓   61 [firefox] › tests/e2e/core-determinism.spec.ts:55:1 › matches complete twelve-kind asynchronous results and message conservation (1.9s)
+  ✓   60 [firefox] › tests/e2e/core-determinism.spec.ts:33:1 › matches Node synchronous component results across seeds, batches, and pauses (4.1s)
+  ✓   63 [firefox] › tests/e2e/graph-design.spec.ts:72:1 › direct edge selection has a wide hit target and preserves dirty-form guard (3.2s)
+  ✓   62 [firefox] › tests/e2e/graph-design.spec.ts:16:1 › all twelve card kinds reuse icons and exact saved data; keyboard nodes and edge Inspector stay synchronized (8.9s)
+  ✓   64 [firefox] › tests/e2e/graph-design.spec.ts:89:1 › blank-space pan, cancel, wheel zoom, Fit and Explorer reveal preserve one graph and model bytes (4.7s)
+  ✓   65 [firefox] › tests/e2e/graph-design.spec.ts:131:1 › real particles stay on shared curves through pan/zoom and panel resize; paused state and reset are stable (7.0s)
+  ✓   66 [firefox] › tests/e2e/graph-design.spec.ts:177:1 › development resize transitions have no ResizeObserver warning, including moving playback and reduced motion (4.9s)
+  ✓   67 [firefox] › tests/e2e/graph-design.spec.ts:201:1 › edge keyboard access works before Run and selection survives preparation but clears on Escape/model replacement (4.8s)
+  ✓   69 [firefox] › tests/e2e/installed.spec.ts:63:1 › resets before partition-owner edits and rebuilds unreviewed JSON through the copied CLI (12.1s)
+  ✓   68 [firefox] › tests/e2e/installed.spec.ts:21:1 › installs the Skill, publishes verified pairs, deletes installation, and replays every seed offline (17.4s)
+  ✓   71 [firefox] › tests/e2e/long-coverage.spec.ts:27:1 › configured byte/event pressure uses aggregate-only fallback without invented particles (3.3s)
+  ✓   70 [firefox] › tests/e2e/long-coverage.spec.ts:11:1 › long late-spike package keeps late rejection cues and exact final state offline (4.6s)
+  ✓   73 [firefox] › tests/e2e/offline.spec.ts:42:1 › blocks a tampered embedded payload before creating a Worker (424ms)
+  ✓   72 [firefox] › tests/e2e/offline.spec.ts:12:1 › moves HTML alone and runs/imports/exports offline under strict CSP (1.7s)
+  ✓   74 [firefox] › tests/e2e/particles.spec.ts:38:69 › standalone prompt-v1 moves actual edge particles offline and preserves Metrics/Inspector (6.6s)
+  ✓   75 [firefox] › tests/e2e/particles.spec.ts:38:69 › standalone repository-v1 moves actual edge particles offline and preserves Metrics/Inspector (15.5s)
+  ✓   76 [firefox] › tests/e2e/particles.spec.ts:38:69 › standalone repository-v2 moves actual edge particles offline and preserves Metrics/Inspector (10.3s)
+  ✓   78 [firefox] › tests/e2e/particles.spec.ts:92:1 › native SVG pool reaches 128 without exceeding it and cleans up detached/disposed viewers (3.6s)
+  ✓   77 [firefox] › tests/e2e/particles.spec.ts:69:1 › new run and model replacement clear old particles; reduced motion keeps final Metrics (7.2s)
+  ✓   80 [firefox] › tests/e2e/playback.spec.ts:54:1 › OS reduced motion wins over system mode and motion-off changes keep final state without auto-restart (4.1s)
+  ✘   79 [firefox] › tests/e2e/playback.spec.ts:23:1 › prepared playback pauses, changes speed, shows final results and replays without another DES run (8.7s)
+(node:50441) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   81 [firefox] › tests/e2e/playback.spec.ts:66:1 › pause and resume during the bounded package handoff determine autoplay without recalculation (5.5s)
+  ✓   83 [firefox] › tests/e2e/playback.spec.ts:97:1 › keyboard controls retain names/focus and prepared paused replay passes accessibility smoke (5.2s)
+  ✓   82 [firefox] › tests/e2e/playback.spec.ts:81:1 › visibility pauses the same clock and requires manual resume, with an explicit headless fallback (6.1s)
+  ✓   84 [firefox] › tests/e2e/playback.spec.ts:110:1 › replacement and disposal release Viewer policy listeners, Worker URLs and particle callbacks (1.5s)
+  ✓   86 [firefox] › tests/e2e/replay-states.spec.ts:56:1 › reduced motion preserves overflow and actual unfinished counters without invented completion (977ms)
+  ✓   87 [firefox] › tests/e2e/startup.spec.ts:3:1 › starts the development viewer with the shared contract (1.2s)
+  ✓   85 [firefox] › tests/e2e/replay-states.spec.ts:13:1 › offline lifecycle replay separates HTTP, copy and E2E failure and exposes static Inspector records (5.2s)
+  ✓   88 [firefox] › tests/e2e/studio-details.spec.ts:13:65 › offline prompt-v1 shows exact KPI scopes and preserves replay across result sections (7.0s)
+  ✓   89 [firefox] › tests/e2e/studio-details.spec.ts:13:65 › offline repository-v1 shows exact KPI scopes and preserves replay across result sections (6.3s)
+  ✓   90 [firefox] › tests/e2e/studio-details.spec.ts:13:65 › offline repository-v2 shows exact KPI scopes and preserves replay across result sections (5.2s)
+  ✓   91 [firefox] › tests/e2e/studio-details.spec.ts:27:1 › configuration revision refreshes real capacity, preserves pending input on Escape and keeps edge selection on Discard (3.5s)
+  ✓   93 [firefox] › tests/e2e/studio-details.spec.ts:43:1 › HTTP success remains separate from asynchronous E2E failure and unfinished work (3.9s)
+  ✓   94 [firefox] › tests/e2e/studio-details.spec.ts:50:1 › contextual controls, menu Escape/outside focus and current chart cursor keep one lifecycle (4.8s)
+  ✓   95 [firefox] › tests/e2e/studio-details.spec.ts:58:1 › Results section popup stays inside desktop and narrow viewports (6.0s)
+  ✓   92 [firefox] › tests/e2e/studio-details.spec.ts:35:1 › all kinds expose correct saved vs final overview and real histories without replica history fabrication (17.0s)
+  ✓   97 [firefox] › tests/e2e/studio-integration.spec.ts:44:1 › keyboard edits validate, invalidate approval, export draft and restore the embedded model (15.7s)
+  ✓   96 [firefox] › tests/e2e/studio-integration.spec.ts:26:1 › keyboard-only Studio journey reaches graph, Inspector, playback, Results, resize and native exports (25.6s)
+  ✓   98 [firefox] › tests/e2e/studio-integration.spec.ts:55:1 › untrusted strings remain text in new Inspector, chart and evidence paths under offline CSP (8.4s)
+  ✓   99 [firefox] › tests/e2e/viewer.spec.ts:24:1 › runs in the Worker and exports exact headless results with separate HTTP/E2E (5.2s)
+  ✓  101 [firefox] › tests/e2e/viewer.spec.ts:56:1 › supports distribution/traffic changes and keyboard inspection of all twelve kinds (5.5s)
+  ✓  100 [firefox] › tests/e2e/viewer.spec.ts:36:1 › keeps invalid values out, clears approval after edits, and restores the embedded original (25.7s)
+  ✓  102 [firefox] › tests/e2e/viewer.spec.ts:75:1 › handles pause/reset and stop/new-run races without stale snapshots (15.4s)
+  ✓  103 [firefox] › tests/e2e/viewer.spec.ts:95:1 › shows partial and unfinished work and rejects unsafe imports as plain data (1.0s)
+  ✓  104 [firefox] › tests/e2e/viewer.spec.ts:107:1 › opens the inspector in a compact drawer at 900px and stays operable at 200 nodes (3.6s)
+  ✓  106 [firefox] › tests/e2e/visualization-contract.spec.ts:13:1 › native Blob Worker display data matches Node for the three approved models (6.1s)
+  ✘  105 [firefox] › tests/e2e/viewer.spec.ts:122:1 › passes accessibility smoke checks and returns explicit cancelled results within the response budget (6.8s)
+(node:54899) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  108 [firefox] › tests/e2e/workspace.spec.ts:43:1 › resizes and collapses each panel by keyboard with a readable Canvas and preserved focus (9.2s)
+  ✓  107 [firefox] › tests/e2e/workspace.spec.ts:13:1 › keeps a viewport Studio at desktop sizes and all panels reachable through responsive modes (13.9s)
+  ✓  109 [firefox] › tests/e2e/workspace.spec.ts:69:1 › cleans pointer capture on cancel and supports repeat drags without document-wide drag handlers (4.7s)
+  ✓  110 [firefox] › tests/e2e/workspace.spec.ts:86:1 › navigation, collapse and Explorer retain draft form values, selection and validation guards (4.8s)
+  ✓  111 [firefox] › tests/e2e/workspace.spec.ts:106:1 › small-screen modal transitions retain dirty input and restore panes without losing controls (1.7s)
+  ✓  113 [firefox] › tests/e2e/workspace.spec.ts:143:1 › desktop and modal content retain names, focus indicators and accessibility semantics (7.0s)
+  ✓  112 [firefox] › tests/e2e/workspace.spec.ts:119:1 › panel interactions preserve a prepared playback, geometry and exact final results without another RUN (10.5s)
+  ✓  114 [firefox] › tests/e2e/workspace.spec.ts:153:1 › motion preferences label final only when final data exists, including after reset (3.2s)
+  ✓  116 [firefox] › tests/e2e/workspace.spec.ts:175:1 › long names and 200% text keep every navigation section reachable in a 200-component model (3.9s)
+(node:56169) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  115 [firefox] › tests/e2e/workspace.spec.ts:162:1 › display handoff failure remains visible while final Metrics and export remain usable (6.8s)
+  ✓  117 [webkit] › tests/e2e/core-determinism.spec.ts:26:1 › matches Node PRNG, portable math, microsecond samples, and ramp arrivals (1.5s)
+(node:56278) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  118 [webkit] › tests/e2e/core-determinism.spec.ts:55:1 › matches complete twelve-kind asynchronous results and message conservation (805ms)
+  ✓  119 [webkit] › tests/e2e/core-determinism.spec.ts:33:1 › matches Node synchronous component results across seeds, batches, and pauses (1.1s)
+  ✓  121 [webkit] › tests/e2e/graph-design.spec.ts:72:1 › direct edge selection has a wide hit target and preserves dirty-form guard (1.3s)
+  ✓  122 [webkit] › tests/e2e/graph-design.spec.ts:89:1 › blank-space pan, cancel, wheel zoom, Fit and Explorer reveal preserve one graph and model bytes (1.9s)
+  ✓  120 [webkit] › tests/e2e/graph-design.spec.ts:16:1 › all twelve card kinds reuse icons and exact saved data; keyboard nodes and edge Inspector stay synchronized (5.8s)
+  ✓  123 [webkit] › tests/e2e/graph-design.spec.ts:131:1 › real particles stay on shared curves through pan/zoom and panel resize; paused state and reset are stable (4.2s)
+  ✓  124 [webkit] › tests/e2e/graph-design.spec.ts:177:1 › development resize transitions have no ResizeObserver warning, including moving playback and reduced motion (3.2s)
+  ✓  125 [webkit] › tests/e2e/graph-design.spec.ts:201:1 › edge keyboard access works before Run and selection survives preparation but clears on Escape/model replacement (2.8s)
+  ✓  126 [webkit] › tests/e2e/installed.spec.ts:21:1 › installs the Skill, publishes verified pairs, deletes installation, and replays every seed offline (4.5s)
+  ✓  127 [webkit] › tests/e2e/installed.spec.ts:63:1 › resets before partition-owner edits and rebuilds unreviewed JSON through the copied CLI (3.0s)
+  ✓  128 [webkit] › tests/e2e/long-coverage.spec.ts:11:1 › long late-spike package keeps late rejection cues and exact final state offline (3.9s)
+  ✓  130 [webkit] › tests/e2e/offline.spec.ts:12:1 › moves HTML alone and runs/imports/exports offline under strict CSP (1.3s)
+  ✓  131 [webkit] › tests/e2e/offline.spec.ts:42:1 › blocks a tampered embedded payload before creating a Worker (418ms)
+  ✓  129 [webkit] › tests/e2e/long-coverage.spec.ts:27:1 › configured byte/event pressure uses aggregate-only fallback without invented particles (5.6s)
+  ✓  132 [webkit] › tests/e2e/particles.spec.ts:38:69 › standalone prompt-v1 moves actual edge particles offline and preserves Metrics/Inspector (3.0s)
+  ✓  134 [webkit] › tests/e2e/particles.spec.ts:38:69 › standalone repository-v2 moves actual edge particles offline and preserves Metrics/Inspector (3.2s)
+  ✓  133 [webkit] › tests/e2e/particles.spec.ts:38:69 › standalone repository-v1 moves actual edge particles offline and preserves Metrics/Inspector (5.7s)
+  ✓  136 [webkit] › tests/e2e/particles.spec.ts:92:1 › native SVG pool reaches 128 without exceeding it and cleans up detached/disposed viewers (1.3s)
+  ✓  135 [webkit] › tests/e2e/particles.spec.ts:69:1 › new run and model replacement clear old particles; reduced motion keeps final Metrics (3.0s)
+  ✓  137 [webkit] › tests/e2e/playback.spec.ts:23:1 › prepared playback pauses, changes speed, shows final results and replays without another DES run (2.9s)
+  ✓  138 [webkit] › tests/e2e/playback.spec.ts:54:1 › OS reduced motion wins over system mode and motion-off changes keep final state without auto-restart (1.9s)
+  ✓  140 [webkit] › tests/e2e/playback.spec.ts:81:1 › visibility pauses the same clock and requires manual resume, with an explicit headless fallback (2.2s)
+  ✓  139 [webkit] › tests/e2e/playback.spec.ts:66:1 › pause and resume during the bounded package handoff determine autoplay without recalculation (4.0s)
+  ✓  142 [webkit] › tests/e2e/playback.spec.ts:110:1 › replacement and disposal release Viewer policy listeners, Worker URLs and particle callbacks (1.1s)
+  ✓  141 [webkit] › tests/e2e/playback.spec.ts:97:1 › keyboard controls retain names/focus and prepared paused replay passes accessibility smoke (2.4s)
+  ✓  144 [webkit] › tests/e2e/replay-states.spec.ts:56:1 › reduced motion preserves overflow and actual unfinished counters without invented completion (1.2s)
+  ✓  145 [webkit] › tests/e2e/startup.spec.ts:3:1 › starts the development viewer with the shared contract (629ms)
+  ✓  143 [webkit] › tests/e2e/replay-states.spec.ts:13:1 › offline lifecycle replay separates HTTP, copy and E2E failure and exposes static Inspector records (3.8s)
+  ✓  146 [webkit] › tests/e2e/studio-details.spec.ts:13:65 › offline prompt-v1 shows exact KPI scopes and preserves replay across result sections (2.9s)
+  ✓  147 [webkit] › tests/e2e/studio-details.spec.ts:13:65 › offline repository-v1 shows exact KPI scopes and preserves replay across result sections (3.8s)
+  ✓  148 [webkit] › tests/e2e/studio-details.spec.ts:13:65 › offline repository-v2 shows exact KPI scopes and preserves replay across result sections (3.8s)
+  ✓  149 [webkit] › tests/e2e/studio-details.spec.ts:27:1 › configuration revision refreshes real capacity, preserves pending input on Escape and keeps edge selection on Discard (2.4s)
+  ✓  151 [webkit] › tests/e2e/studio-details.spec.ts:43:1 › HTTP success remains separate from asynchronous E2E failure and unfinished work (1.4s)
+  ✓  152 [webkit] › tests/e2e/studio-details.spec.ts:50:1 › contextual controls, menu Escape/outside focus and current chart cursor keep one lifecycle (1.7s)
+  ✓  153 [webkit] › tests/e2e/studio-details.spec.ts:58:1 › Results section popup stays inside desktop and narrow viewports (1.5s)
+  ✓  150 [webkit] › tests/e2e/studio-details.spec.ts:35:1 › all kinds expose correct saved vs final overview and real histories without replica history fabrication (6.2s)
+  ✓  155 [webkit] › tests/e2e/studio-integration.spec.ts:44:1 › keyboard edits validate, invalidate approval, export draft and restore the embedded model (2.9s)
+  ✓  156 [webkit] › tests/e2e/studio-integration.spec.ts:55:1 › untrusted strings remain text in new Inspector, chart and evidence paths under offline CSP (4.3s)
+  ✓  157 [webkit] › tests/e2e/viewer.spec.ts:24:1 › runs in the Worker and exports exact headless results with separate HTTP/E2E (1.4s)
+  ✓  154 [webkit] › tests/e2e/studio-integration.spec.ts:26:1 › keyboard-only Studio journey reaches graph, Inspector, playback, Results, resize and native exports (10.7s)
+  ✓  158 [webkit] › tests/e2e/viewer.spec.ts:36:1 › keeps invalid values out, clears approval after edits, and restores the embedded original (1.7s)
+  ✓  159 [webkit] › tests/e2e/viewer.spec.ts:56:1 › supports distribution/traffic changes and keyboard inspection of all twelve kinds (1.9s)
+  ✓  160 [webkit] › tests/e2e/viewer.spec.ts:75:1 › handles pause/reset and stop/new-run races without stale snapshots (2.7s)
+  ✓  161 [webkit] › tests/e2e/viewer.spec.ts:95:1 › shows partial and unfinished work and rejects unsafe imports as plain data (1.3s)
+  ✓  162 [webkit] › tests/e2e/viewer.spec.ts:107:1 › opens the inspector in a compact drawer at 900px and stays operable at 200 nodes (1.5s)
+  ✓  163 [webkit] › tests/e2e/viewer.spec.ts:122:1 › passes accessibility smoke checks and returns explicit cancelled results within the response budget (2.5s)
+  ✓  164 [webkit] › tests/e2e/visualization-contract.spec.ts:13:1 › native Blob Worker display data matches Node for the three approved models (3.8s)
+  ✓  165 [webkit] › tests/e2e/workspace.spec.ts:13:1 › keeps a viewport Studio at desktop sizes and all panels reachable through responsive modes (3.1s)
+  ✓  167 [webkit] › tests/e2e/workspace.spec.ts:69:1 › cleans pointer capture on cancel and supports repeat drags without document-wide drag handlers (1.3s)
+  ✓  166 [webkit] › tests/e2e/workspace.spec.ts:43:1 › resizes and collapses each panel by keyboard with a readable Canvas and preserved focus (2.1s)
+  ✓  169 [webkit] › tests/e2e/workspace.spec.ts:106:1 › small-screen modal transitions retain dirty input and restore panes without losing controls (1.2s)
+  ✓  168 [webkit] › tests/e2e/workspace.spec.ts:86:1 › navigation, collapse and Explorer retain draft form values, selection and validation guards (1.9s)
+  ✓  170 [webkit] › tests/e2e/workspace.spec.ts:119:1 › panel interactions preserve a prepared playback, geometry and exact final results without another RUN (3.3s)
+  ✓  171 [webkit] › tests/e2e/workspace.spec.ts:143:1 › desktop and modal content retain names, focus indicators and accessibility semantics (3.1s)
+  ✓  172 [webkit] › tests/e2e/workspace.spec.ts:153:1 › motion preferences label final only when final data exists, including after reset (2.5s)
+  ✓  174 [webkit] › tests/e2e/workspace.spec.ts:175:1 › long names and 200% text keep every navigation section reachable in a 200-component model (1.6s)
+  ✓  173 [webkit] › tests/e2e/workspace.spec.ts:162:1 › display handoff failure remains visible while final Metrics and export remain usable (6.5s)
+
+
+  1) [firefox] › tests/e2e/playback.spec.ts:23:1 › prepared playback pauses, changes speed, shows final results and replays without another DES run 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('#flow-replay')
+    Expected: "playing"
+    Received: "completed"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('#flow-replay') with timeout 5000ms
+      - waiting for locator('#flow-replay')
+        12 × locator resolved to <p data-speed="4" data-active="0" data-pooled="1" id="flow-replay" class="flow-note" data-pause-reason="" data-omitted-cues="0" data-state="completed" data-virtual-us="18000" data-duration-ms="2417" data-presentation-ms="2417" data-completion-reason="timeline">Edge replay completed · virtual 18.0 ms · 0 activ…</p>
+           - unexpected value "completed"
+
+
+      33 |   const frozen = await pose(page); await page.waitForTimeout(180); expect(await pose(page)).toEqual(frozen);
+      34 |   await page.getByLabel('Playback speed', { exact: true }).selectOption('4'); expect(await pose(page)).toEqual(frozen);
+    > 35 |   await page.locator('#playback-action[data-action=resume]').click(); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing');
+         |                                                                                                                  ^
+      36 |   await page.waitForFunction(p => Number(document.getElementById('flow-replay')!.dataset['presentationMs']) > Number(p), frozen.p);
+      37 |   await page.getByLabel('Playback speed', { exact: true }).selectOption('2'); await page.locator('#show-results').click();
+      38 |   await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'completed'); await expect(page.locator('.flow-particle')).toHaveCount(0);
+        at /Users/sean/Documents/projects/architecture-simulation/tests/e2e/playback.spec.ts:35:114
+
+    Error Context: test-results/playback-prepared-playback-907c5-ays-without-another-DES-run-firefox/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/playback-prepared-playback-907c5-ays-without-another-DES-run-firefox/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/playback-prepared-playback-907c5-ays-without-another-DES-run-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [firefox] › tests/e2e/viewer.spec.ts:122:1 › passes accessibility smoke checks and returns explicit cancelled results within the response budget 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 250
+    Received:    251
+
+      132 |     }); return performance.now() - start;
+      133 |   });
+    > 134 |   expect(stoppedWithin).toBeLessThanOrEqual(250);
+          |                         ^
+      135 |   writeFileSync(testInfo.outputPath('stop-response.json'), JSON.stringify({ browser: testInfo.project.name, stopMs: stoppedWithin, limitMs: 250, fixture: 'reference-20-nodes', afterProgress: true, axeViolations: audit.violations.length }));
+      136 |   const cancelled = JSON.parse(await exportJson(page, 'Export results JSON')) as { status: string; cutoffReason: string };
+      137 |   expect(cancelled).toMatchObject({ status: 'cancelled', cutoffReason: 'cancelled' });
+        at /Users/sean/Documents/projects/architecture-simulation/tests/e2e/viewer.spec.ts:134:25
+
+    Error Context: test-results/viewer-passes-accessibilit-da9ae--within-the-response-budget-firefox/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/viewer-passes-accessibilit-da9ae--within-the-response-budget-firefox/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/viewer-passes-accessibilit-da9ae--within-the-response-budget-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [firefox] › tests/e2e/playback.spec.ts:23:1 › prepared playback pauses, changes speed, shows final results and replays without another DES run 
+    [firefox] › tests/e2e/viewer.spec.ts:122:1 › passes accessibility smoke checks and returns explicit cancelled results within the response budget 
+  172 passed (6.0m)

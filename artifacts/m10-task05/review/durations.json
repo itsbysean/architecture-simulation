@@ -1,0 +1,214 @@
+{
+  "recordedAtUtc": "2026-11-13T19:27:53.638Z",
+  "version": "158.0.8127.18",
+  "conditions": "Serial real wall playback, offline normal standalone HTML, one full run per model/speed; 30s primitive progress heartbeat, no debugger or forced GC. Observer timestamps after DOM mutations, not latency or GPU paint.",
+  "reports": [
+    {
+      "name": "prompt-v1",
+      "speed": 4,
+      "htmlSha256": "873c7487284c2f3b2e60158abfcd8f6992c686e6dcb2363e210f626ecde4642c",
+      "start": 845,
+      "logicalMs": 143185,
+      "end": 36644,
+      "actualWallMs": 35799,
+      "roots": "Roots offered 79; budget admitted 79, denied 0. HTTP: success 79, failure 0, unfinished 0. Root E2E: success 79, failure 0, unfinished 0.",
+      "copies": "Message copies: accepted 0 = queued 0 + in flight 0 + completed 0 + failed 0. Publish attempts 0; capacity rejections 0. Queued includes pre-ack reservations.",
+      "expectedWallMs": 35796.25,
+      "pass": true,
+      "resultSha256": "0854050d4cdf48eaeacb54b6ee1e1601f2ba49a6e55b10db3a2856f80e7653c6",
+      "show": {
+        "handlerMs": 0.9000000357627869,
+        "afterTwoFramesMs": 26.80000001192093
+      },
+      "reduced": {
+        "handlerMs": 0.40000003576278687,
+        "state": "completed",
+        "particles": 0
+      }
+    },
+    {
+      "name": "prompt-v1",
+      "speed": 8,
+      "htmlSha256": "873c7487284c2f3b2e60158abfcd8f6992c686e6dcb2363e210f626ecde4642c",
+      "start": 780.8999999761581,
+      "logicalMs": 143185,
+      "end": 18694,
+      "actualWallMs": 17913.100000023842,
+      "roots": "Roots offered 79; budget admitted 79, denied 0. HTTP: success 79, failure 0, unfinished 0. Root E2E: success 79, failure 0, unfinished 0.",
+      "copies": "Message copies: accepted 0 = queued 0 + in flight 0 + completed 0 + failed 0. Publish attempts 0; capacity rejections 0. Queued includes pre-ack reservations.",
+      "expectedWallMs": 17898.125,
+      "pass": true,
+      "resultSha256": "0854050d4cdf48eaeacb54b6ee1e1601f2ba49a6e55b10db3a2856f80e7653c6",
+      "show": {
+        "handlerMs": 0.5999999642372131,
+        "afterTwoFramesMs": 22.5
+      },
+      "reduced": {
+        "handlerMs": 0.3999999761581421,
+        "state": "completed",
+        "particles": 0
+      }
+    },
+    {
+      "name": "repository-v1",
+      "speed": 4,
+      "htmlSha256": "b5834fa4ca3f8dee61d8161633a2e87f6a49969c8d8d8669ecd61767b5a29fba",
+      "start": 1239.199999988079,
+      "logicalMs": 182238,
+      "end": 46808.39999997616,
+      "actualWallMs": 45569.19999998808,
+      "roots": "Roots offered 99; budget admitted 99, denied 0. HTTP: success 99, failure 0, unfinished 0. Root E2E: success 99, failure 0, unfinished 0.",
+      "copies": "Message copies: accepted 99 = queued 0 + in flight 0 + completed 99 + failed 0. Publish attempts 99; capacity rejections 0. Queued includes pre-ack reservations.",
+      "expectedWallMs": 45559.5,
+      "pass": true,
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "show": {
+        "handlerMs": 0.5,
+        "afterTwoFramesMs": 24.5
+      },
+      "reduced": {
+        "handlerMs": 0.699999988079071,
+        "state": "completed",
+        "particles": 0
+      }
+    },
+    {
+      "name": "repository-v1",
+      "speed": 8,
+      "htmlSha256": "b5834fa4ca3f8dee61d8161633a2e87f6a49969c8d8d8669ecd61767b5a29fba",
+      "start": 1218.0999999642372,
+      "logicalMs": 182238,
+      "end": 24007,
+      "actualWallMs": 22788.900000035763,
+      "roots": "Roots offered 99; budget admitted 99, denied 0. HTTP: success 99, failure 0, unfinished 0. Root E2E: success 99, failure 0, unfinished 0.",
+      "copies": "Message copies: accepted 99 = queued 0 + in flight 0 + completed 99 + failed 0. Publish attempts 99; capacity rejections 0. Queued includes pre-ack reservations.",
+      "expectedWallMs": 22779.75,
+      "pass": true,
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "show": {
+        "handlerMs": 0.6000000238418579,
+        "afterTwoFramesMs": 25.100000023841858
+      },
+      "reduced": {
+        "handlerMs": 0.800000011920929,
+        "state": "completed",
+        "particles": 0
+      }
+    },
+    {
+      "name": "repository-v2",
+      "speed": 4,
+      "htmlSha256": "8430beb01b1c1729e9f8356cf5ca2a5cba633f90891efd1ce00caf9c78e90901",
+      "start": 1210.699999988079,
+      "logicalMs": 169178,
+      "end": 43520.69999998808,
+      "actualWallMs": 42310,
+      "roots": "Roots offered 199; budget admitted 199, denied 0. HTTP: success 180, failure 19, unfinished 0. Root E2E: success 180, failure 19, unfinished 0.",
+      "copies": "Message copies: accepted 180 = queued 0 + in flight 0 + completed 180 + failed 0. Publish attempts 199; capacity rejections 19. Queued includes pre-ack reservations.",
+      "expectedWallMs": 42294.5,
+      "pass": true,
+      "resultSha256": "4b5e42ab628366d81bdc10d4383763382f76601f6d520af1718efa40a2743ba3",
+      "show": {
+        "handlerMs": 0.40000003576278687,
+        "afterTwoFramesMs": 24.19999998807907
+      },
+      "reduced": {
+        "handlerMs": 0.5,
+        "state": "completed",
+        "particles": 0
+      }
+    },
+    {
+      "name": "repository-v2",
+      "speed": 8,
+      "htmlSha256": "8430beb01b1c1729e9f8356cf5ca2a5cba633f90891efd1ce00caf9c78e90901",
+      "start": 1198.800000011921,
+      "logicalMs": 169178,
+      "end": 22359,
+      "actualWallMs": 21160.19999998808,
+      "roots": "Roots offered 199; budget admitted 199, denied 0. HTTP: success 180, failure 19, unfinished 0. Root E2E: success 180, failure 19, unfinished 0.",
+      "copies": "Message copies: accepted 180 = queued 0 + in flight 0 + completed 180 + failed 0. Publish attempts 199; capacity rejections 19. Queued includes pre-ack reservations.",
+      "expectedWallMs": 21147.25,
+      "pass": true,
+      "resultSha256": "4b5e42ab628366d81bdc10d4383763382f76601f6d520af1718efa40a2743ba3",
+      "show": {
+        "handlerMs": 0.6000000238418579,
+        "afterTwoFramesMs": 25.30000001192093
+      },
+      "reduced": {
+        "handlerMs": 0.6000000238418579,
+        "state": "completed",
+        "particles": 0
+      }
+    },
+    {
+      "name": "late-spike",
+      "speed": 4,
+      "htmlSha256": "ac0c5f0712f25a6015dd866d1d89f2b93dba50834554fadae9a7091bd2596a5f",
+      "start": 1607.8999999761581,
+      "logicalMs": 255952,
+      "end": 65603.80000001192,
+      "actualWallMs": 63995.90000003576,
+      "roots": "Roots offered 7967; budget admitted 7967, denied 0. HTTP: success 3005, failure 4962, unfinished 0. Root E2E: success 3005, failure 4962, unfinished 0.",
+      "copies": "Message copies: accepted 3005 = queued 0 + in flight 0 + completed 3005 + failed 0. Publish attempts 7967; capacity rejections 4962. Queued includes pre-ack reservations.",
+      "expectedWallMs": 63988,
+      "pass": true,
+      "resultSha256": "4eec38698228f4c8ffe0d4d581ce8cab448d6639be5f9939e58007c492ddc241",
+      "show": {
+        "handlerMs": 0.30000001192092896,
+        "afterTwoFramesMs": 25
+      },
+      "reduced": {
+        "handlerMs": 0.30000001192092896,
+        "state": "completed",
+        "particles": 0
+      }
+    },
+    {
+      "name": "late-spike",
+      "speed": 8,
+      "htmlSha256": "ac0c5f0712f25a6015dd866d1d89f2b93dba50834554fadae9a7091bd2596a5f",
+      "start": 1649.5999999642372,
+      "logicalMs": 255952,
+      "end": 33654.5,
+      "actualWallMs": 32004.900000035763,
+      "roots": "Roots offered 7967; budget admitted 7967, denied 0. HTTP: success 3005, failure 4962, unfinished 0. Root E2E: success 3005, failure 4962, unfinished 0.",
+      "copies": "Message copies: accepted 3005 = queued 0 + in flight 0 + completed 3005 + failed 0. Publish attempts 7967; capacity rejections 4962. Queued includes pre-ack reservations.",
+      "expectedWallMs": 31994,
+      "pass": true,
+      "resultSha256": "4eec38698228f4c8ffe0d4d581ce8cab448d6639be5f9939e58007c492ddc241",
+      "show": {
+        "handlerMs": 0.30000001192092896,
+        "afterTwoFramesMs": 27.80000001192093
+      },
+      "reduced": {
+        "handlerMs": 0.30000001192092896,
+        "state": "completed",
+        "particles": 0
+      }
+    },
+    {
+      "name": "late-spike",
+      "speed": 1,
+      "htmlSha256": "ac0c5f0712f25a6015dd866d1d89f2b93dba50834554fadae9a7091bd2596a5f",
+      "start": 1562.5,
+      "logicalMs": 255952,
+      "end": 257533.10000002384,
+      "actualWallMs": 255970.60000002384,
+      "roots": "Roots offered 7967; budget admitted 7967, denied 0. HTTP: success 3005, failure 4962, unfinished 0. Root E2E: success 3005, failure 4962, unfinished 0.",
+      "copies": "Message copies: accepted 3005 = queued 0 + in flight 0 + completed 3005 + failed 0. Publish attempts 7967; capacity rejections 4962. Queued includes pre-ack reservations.",
+      "expectedWallMs": 255952,
+      "pass": true,
+      "resultSha256": "4eec38698228f4c8ffe0d4d581ce8cab448d6639be5f9939e58007c492ddc241",
+      "show": {
+        "handlerMs": 0.5,
+        "afterTwoFramesMs": 22.69999998807907
+      },
+      "reduced": {
+        "handlerMs": 0.3999999761581421,
+        "state": "completed",
+        "particles": 0
+      }
+    }
+  ]
+}

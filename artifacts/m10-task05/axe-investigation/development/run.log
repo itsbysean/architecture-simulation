@@ -1,0 +1,8 @@
+START firefox:default:1
+END firefox:default:1 {"result":"completed","crashed":false,"violations":[],"incomplete":["aria-prohibited-attr","color-contrast","label-content-name-mismatch"],"ruleCount":90,"auditMs":801.1979999999999,"domUnchanged":true}
+START firefox:default:2
+END firefox:default:2 {"result":"completed","crashed":false,"violations":[],"incomplete":["aria-prohibited-attr","color-contrast","label-content-name-mismatch"],"ruleCount":90,"auditMs":798.0205409999999,"domUnchanged":true}
+START firefox:legacy:1
+END firefox:legacy:1 {"result":"completed","crashed":false,"violations":[],"incomplete":["aria-prohibited-attr","color-contrast","label-content-name-mismatch"],"ruleCount":90,"auditMs":429.4708330000012,"domUnchanged":true}
+START firefox:direct:1
+END firefox:direct:1 {"result":"completed","crashed":false,"violations":[],"incomplete":["aria-prohibited-attr","color-contrast","label-content-name-mismatch"],"ruleCount":90,"auditMs":362.14795799999956,"domUnchanged":true}

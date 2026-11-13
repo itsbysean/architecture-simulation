@@ -1,0 +1,9 @@
+{
+  "capturedUtc": "2026-11-13T18:14:21.353Z",
+  "files": {
+    "packages/viewer/src/app.ts": "84f861cbb95afd3e30fb21648aae37c9b15097adbfb00adaf39ce0e406e34bf4",
+    "packages/viewer/src/graph.ts": "89b39bdd7fdbc77d501d6d610e591cde0bdb1ebe0922c4e389585decfbb75625",
+    "packages/builder/src/generated/assets.ts": "6afae76aa70c413a862044ad120538cc8a5e7fdb826a36c638646e13fd6100e3",
+    "fixtures/valid/all-kinds.json": "42113dcefd739802aeebfa46a5893e8ded83607a4779c762001626f2a022432b"
+  }
+}

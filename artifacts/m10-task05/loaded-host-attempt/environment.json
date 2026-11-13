@@ -1,0 +1,10 @@
+{
+  "recordedUtc": "2026-11-13T18:26:49.285275+00:00",
+  "loadAverage": [
+    172.18896484375,
+    148.97021484375,
+    115.45703125
+  ],
+  "logicalCpus": 10,
+  "status": "Interrupted after systematic input+two-RAF budget failures. No application errors or canonical differences found. Frame CPU/interval and wall scheduling are separate; high host load is a measured condition, not a proved sole cause. No unrelated processes were stopped."
+}

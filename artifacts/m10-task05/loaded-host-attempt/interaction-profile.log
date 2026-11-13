@@ -1,0 +1,18 @@
+[
+  {
+    version: 'baseline',
+    maxInput: 34.30000001192093,
+    maxHandler: 3.399999976158142,
+    longTasks: [],
+    longFrames: [],
+    load: [ 82.2705078125, 98.92578125, 121.53125 ]
+  },
+  {
+    version: 'current',
+    maxInput: 101.60000002384186,
+    maxHandler: 15.5,
+    longTasks: [ [Object] ],
+    longFrames: [ [Object] ],
+    load: [ 78.96533203125, 97.9638671875, 121.05908203125 ]
+  }
+]

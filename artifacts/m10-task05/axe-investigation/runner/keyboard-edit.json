@@ -1,0 +1,951 @@
+[
+  {
+    "name": "firefox",
+    "key": "Tab",
+    "events": [
+      {
+        "label": "Configuration",
+        "reached": true,
+        "count": 10
+      },
+      {
+        "label": "Duration",
+        "reached": true,
+        "count": 3
+      },
+      {
+        "label": "invalid Apply",
+        "reached": true,
+        "count": 7
+      },
+      {
+        "afterInvalid": {
+          "tag": "INPUT",
+          "id": "parameter-3",
+          "label": null,
+          "text": "",
+          "html": "<input id=\"parameter-3\" name=\"/simulation/durationMs\" type=\"number\" required=\"\" min=\"1\" max=\"3600000\" step=\"any\" aria-describedby=\"parameter-3-hint fo"
+        },
+        "value": "0"
+      },
+      {
+        "label": "valid Apply",
+        "reached": true,
+        "count": 7
+      },
+      {
+        "afterValid": {
+          "tag": "BUTTON",
+          "id": "",
+          "label": null,
+          "text": "Apply changes",
+          "html": "<button type=\"submit\">Apply changes</button>"
+        },
+        "value": "1200",
+        "approval": "○ Draft · UNREVIEWED"
+      },
+      {
+        "label": "Export summary",
+        "reached": false,
+        "seen": [
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Mail provider (External Service)",
+            "text": "Mail provider",
+            "html": "<button class=\"explorer-item kind-external-service\" type=\"button\" data-explorer-id=\"mail_provider\" aria-label=\"Mail provider (External Service)\" aria-"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Notification consumer (Message Consumer)",
+            "text": "Notification consumer",
+            "html": "<button class=\"explorer-item kind-message-consumer\" type=\"button\" data-explorer-id=\"notification\" aria-label=\"Notification consumer (Message Consumer)"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Order API (HTTP Service)",
+            "text": "Order API",
+            "html": "<button class=\"explorer-item kind-http-service\" type=\"button\" data-explorer-id=\"order_api\" aria-label=\"Order API (HTTP Service)\" aria-pressed=\"true\"><"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "orders.created (Queue)",
+            "text": "orders.created",
+            "html": "<button class=\"explorer-item kind-queue\" type=\"button\" data-explorer-id=\"order_queue\" aria-label=\"orders.created (Queue)\" aria-pressed=\"false\"><svg cl"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "label": "Resize Simulation",
+            "text": "",
+            "html": "<div class=\"panel-resizer resizer-sidebar\" tabindex=\"0\" role=\"separator\" aria-label=\"Resize Simulation\" aria-controls=\"studio-sidebar\" aria-orientatio"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Fit to view",
+            "text": "Fit",
+            "html": "<button type=\"button\" aria-label=\"Fit to view\">Fit</button>"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Zoom out",
+            "text": "−",
+            "html": "<button type=\"button\" aria-label=\"Zoom out\">−</button>"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Zoom in",
+            "text": "+",
+            "html": "<button type=\"button\" aria-label=\"Zoom in\">+</button>"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Actual size 100%",
+            "text": "100%",
+            "html": "<button type=\"button\" aria-label=\"Actual size 100%\">100%</button>"
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "label": null,
+            "text": "Canvas tools",
+            "html": "<summary>Canvas tools</summary>"
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "label": null,
+            "text": "Playback details",
+            "html": "<summary>Playback details</summary>"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "label": null,
+            "text": "Architecture diagramUse Canvas tools to pan, zoom or fit. Al",
+            "html": "<div class=\"diagram-scroll\" aria-labelledby=\"diagram-title\" tabindex=\"0\" role=\"group\"><svg class=\"architecture-graph\" role=\"group\" aria-label=\"Archite"
+          },
+          {
+            "tag": "path",
+            "id": "",
+            "label": "order_queue → notification: delivery",
+            "text": "",
+            "html": "<path d=\"M552,100 C596,100 596,100 640,100\" class=\"edge-hit\" role=\"button\" tabindex=\"0\" aria-label=\"order_queue → notification: delivery\" aria-pressed"
+          },
+          {
+            "tag": "g",
+            "id": "",
+            "label": "REST API: Order API (HTTP Service)",
+            "text": "REST API Order API",
+            "html": "<g class=\"graph-node capacity-unavailable\" role=\"button\" tabindex=\"0\" aria-label=\"REST API: Order API (HTTP Service)\" aria-describedby=\"psim-graph-1-o"
+          },
+          {
+            "tag": "INPUT",
+            "id": "result-http",
+            "label": null,
+            "text": "",
+            "html": "<input type=\"radio\" name=\"result-scope\" id=\"result-http\">"
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "label": null,
+            "text": "Overview",
+            "html": "<summary>Overview</summary>"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Collapse Results",
+            "text": "⌄",
+            "html": "<button class=\"panel-toggle\" type=\"button\" aria-controls=\"studio-results-content\" aria-expanded=\"true\" aria-label=\"Collapse Results\">⌄</button>"
+          },
+          {
+            "tag": "DIV",
+            "id": "studio-results-content",
+            "label": "Results content",
+            "text": "ResultsFinal calculation not availableRun the model to compa",
+            "html": "<div class=\"panel-scroll\" id=\"studio-results-content\" tabindex=\"0\" role=\"region\" aria-label=\"Results content\"><section class=\"results-panel\"><h2>Resul"
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "label": null,
+            "text": "Run details",
+            "html": "<summary>Run details</summary>"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "label": "Resize Results",
+            "text": "",
+            "html": "<div class=\"panel-resizer resizer-results\" tabindex=\"0\" role=\"separator\" aria-label=\"Resize Results\" aria-controls=\"studio-results\" aria-orientation=\""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Collapse Inspector",
+            "text": "›",
+            "html": "<button class=\"panel-toggle\" type=\"button\" aria-controls=\"studio-inspector-content\" aria-expanded=\"true\" aria-label=\"Collapse Inspector\">›</button>"
+          },
+          {
+            "tag": "DIV",
+            "id": "studio-inspector-content",
+            "label": "Inspector content",
+            "text": "Select componentComponentMail provider (External Service)Not",
+            "html": "<div class=\"panel-scroll\" id=\"studio-inspector-content\" tabindex=\"0\" role=\"region\" aria-label=\"Inspector content\"><aside class=\"inspector-panel\"><deta"
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "label": null,
+            "text": "Select component",
+            "html": "<summary>Select component</summary>"
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "label": null,
+            "text": "Configuration",
+            "html": "<summary>Configuration</summary>"
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "label": null,
+            "text": "Detailed counters and sampled events",
+            "html": "<summary>Detailed counters and sampled events</summary>"
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "label": null,
+            "text": "Sources and assumptions",
+            "html": "<summary>Sources and assumptions</summary>"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "label": "Resize Inspector",
+            "text": "",
+            "html": "<div class=\"panel-resizer resizer-inspector\" tabindex=\"0\" role=\"separator\" aria-label=\"Resize Inspector\" aria-controls=\"studio-inspector\" aria-orienta"
+          },
+          {
+            "tag": "BODY",
+            "id": "",
+            "label": null,
+            "text": "Skip to Architecture◇ pSimOrder notification: HTTP acceptanc",
+            "html": "<body><main id=\"app\"><a class=\"skip-link\" href=\"#diagram-title\">Skip to Architecture</a><div class=\"studio-workspace\" data-mode=\"desktop\" data-flow=\"f"
+          },
+          {
+            "tag": "INPUT",
+            "id": "parameter-10",
+            "label": null,
+            "text": "",
+            "html": "<input id=\"parameter-10\" name=\"/simulation/budgets/maxMessages\" type=\"number\" required=\"\" min=\"1\" max=\"500000\" step=\"1\" aria-describedby=\"parameter-10"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": null,
+            "text": "Discard changes",
+            "html": "<button type=\"button\">Discard changes</button>"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": null,
+            "text": "Apply changes",
+            "html": "<button type=\"submit\">Apply changes</button>"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Mail provider (External Service)",
+            "text": "Mail provider",
+            "html": "<button class=\"explorer-item kind-external-service\" type=\"button\" data-explorer-id=\"mail_provider\" aria-label=\"Mail provider (External Service)\" aria-"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Notification consumer (Message Consumer)",
+            "text": "Notification consumer",
+            "html": "<button class=\"explorer-item kind-message-consumer\" type=\"button\" data-explorer-id=\"notification\" aria-label=\"Notification consumer (Message Consumer)"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Order API (HTTP Service)",
+            "text": "Order API",
+            "html": "<button class=\"explorer-item kind-http-service\" type=\"button\" data-explorer-id=\"order_api\" aria-label=\"Order API (HTTP Service)\" aria-pressed=\"true\"><"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "orders.created (Queue)",
+            "text": "orders.created",
+            "html": "<button class=\"explorer-item kind-queue\" type=\"button\" data-explorer-id=\"order_queue\" aria-label=\"orders.created (Queue)\" aria-pressed=\"false\"><svg cl"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "label": "Resize Simulation",
+            "text": "",
+            "html": "<div class=\"panel-resizer resizer-sidebar\" tabindex=\"0\" role=\"separator\" aria-label=\"Resize Simulation\" aria-controls=\"studio-sidebar\" aria-orientatio"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Fit to view",
+            "text": "Fit",
+            "html": "<button type=\"button\" aria-label=\"Fit to view\">Fit</button>"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Zoom out",
+            "text": "−",
+            "html": "<button type=\"button\" aria-label=\"Zoom out\">−</button>"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Zoom in",
+            "text": "+",
+            "html": "<button type=\"button\" aria-label=\"Zoom in\">+</button>"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Actual size 100%",
+            "text": "100%",
+            "html": "<button type=\"button\" aria-label=\"Actual size 100%\">100%</button>"
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "label": null,
+            "text": "Canvas tools",
+            "html": "<summary>Canvas tools</summary>"
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "label": null,
+            "text": "Playback details",
+            "html": "<summary>Playback details</summary>"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "label": null,
+            "text": "Architecture diagramUse Canvas tools to pan, zoom or fit. Al",
+            "html": "<div class=\"diagram-scroll\" aria-labelledby=\"diagram-title\" tabindex=\"0\" role=\"group\"><svg class=\"architecture-graph\" role=\"group\" aria-label=\"Archite"
+          },
+          {
+            "tag": "path",
+            "id": "",
+            "label": "order_queue → notification: delivery",
+            "text": "",
+            "html": "<path d=\"M552,100 C596,100 596,100 640,100\" class=\"edge-hit\" role=\"button\" tabindex=\"0\" aria-label=\"order_queue → notification: delivery\" aria-pressed"
+          },
+          {
+            "tag": "g",
+            "id": "",
+            "label": "REST API: Order API (HTTP Service)",
+            "text": "REST API Order API",
+            "html": "<g class=\"graph-node capacity-unavailable\" role=\"button\" tabindex=\"0\" aria-label=\"REST API: Order API (HTTP Service)\" aria-describedby=\"psim-graph-1-o"
+          },
+          {
+            "tag": "INPUT",
+            "id": "result-http",
+            "label": null,
+            "text": "",
+            "html": "<input type=\"radio\" name=\"result-scope\" id=\"result-http\">"
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "label": null,
+            "text": "Overview",
+            "html": "<summary>Overview</summary>"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Collapse Results",
+            "text": "⌄",
+            "html": "<button class=\"panel-toggle\" type=\"button\" aria-controls=\"studio-results-content\" aria-expanded=\"true\" aria-label=\"Collapse Results\">⌄</button>"
+          },
+          {
+            "tag": "DIV",
+            "id": "studio-results-content",
+            "label": "Results content",
+            "text": "ResultsFinal calculation not availableRun the model to compa",
+            "html": "<div class=\"panel-scroll\" id=\"studio-results-content\" tabindex=\"0\" role=\"region\" aria-label=\"Results content\"><section class=\"results-panel\"><h2>Resul"
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "label": null,
+            "text": "Run details",
+            "html": "<summary>Run details</summary>"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "label": "Resize Results",
+            "text": "",
+            "html": "<div class=\"panel-resizer resizer-results\" tabindex=\"0\" role=\"separator\" aria-label=\"Resize Results\" aria-controls=\"studio-results\" aria-orientation=\""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Collapse Inspector",
+            "text": "›",
+            "html": "<button class=\"panel-toggle\" type=\"button\" aria-controls=\"studio-inspector-content\" aria-expanded=\"true\" aria-label=\"Collapse Inspector\">›</button>"
+          },
+          {
+            "tag": "DIV",
+            "id": "studio-inspector-content",
+            "label": "Inspector content",
+            "text": "Select componentComponentMail provider (External Service)Not",
+            "html": "<div class=\"panel-scroll\" id=\"studio-inspector-content\" tabindex=\"0\" role=\"region\" aria-label=\"Inspector content\"><aside class=\"inspector-panel\"><deta"
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "label": null,
+            "text": "Select component",
+            "html": "<summary>Select component</summary>"
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "label": null,
+            "text": "Configuration",
+            "html": "<summary>Configuration</summary>"
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "label": null,
+            "text": "Detailed counters and sampled events",
+            "html": "<summary>Detailed counters and sampled events</summary>"
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "label": null,
+            "text": "Sources and assumptions",
+            "html": "<summary>Sources and assumptions</summary>"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "label": "Resize Inspector",
+            "text": "",
+            "html": "<div class=\"panel-resizer resizer-inspector\" tabindex=\"0\" role=\"separator\" aria-label=\"Resize Inspector\" aria-controls=\"studio-inspector\" aria-orienta"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "label": "Resize Inspector",
+            "text": "",
+            "html": "<div class=\"panel-resizer resizer-inspector\" tabindex=\"0\" role=\"separator\" aria-label=\"Resize Inspector\" aria-controls=\"studio-inspector\" aria-orienta"
+          },
+          {
+            "tag": "BODY",
+            "id": "",
+            "label": null,
+            "text": "Skip to Architecture◇ pSimOrder notification: HTTP acceptanc",
+            "html": "<body><main id=\"app\"><a class=\"skip-link\" href=\"#diagram-title\">Skip to Architecture</a><div class=\"studio-workspace\" data-mode=\"desktop\" data-flow=\"f"
+          },
+          {
+            "tag": "INPUT",
+            "id": "parameter-10",
+            "label": null,
+            "text": "",
+            "html": "<input id=\"parameter-10\" name=\"/simulation/budgets/maxMessages\" type=\"number\" required=\"\" min=\"1\" max=\"500000\" step=\"1\" aria-describedby=\"parameter-10"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": null,
+            "text": "Discard changes",
+            "html": "<button type=\"button\">Discard changes</button>"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": null,
+            "text": "Apply changes",
+            "html": "<button type=\"submit\">Apply changes</button>"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Mail provider (External Service)",
+            "text": "Mail provider",
+            "html": "<button class=\"explorer-item kind-external-service\" type=\"button\" data-explorer-id=\"mail_provider\" aria-label=\"Mail provider (External Service)\" aria-"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Notification consumer (Message Consumer)",
+            "text": "Notification consumer",
+            "html": "<button class=\"explorer-item kind-message-consumer\" type=\"button\" data-explorer-id=\"notification\" aria-label=\"Notification consumer (Message Consumer)"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Order API (HTTP Service)",
+            "text": "Order API",
+            "html": "<button class=\"explorer-item kind-http-service\" type=\"button\" data-explorer-id=\"order_api\" aria-label=\"Order API (HTTP Service)\" aria-pressed=\"true\"><"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "orders.created (Queue)",
+            "text": "orders.created",
+            "html": "<button class=\"explorer-item kind-queue\" type=\"button\" data-explorer-id=\"order_queue\" aria-label=\"orders.created (Queue)\" aria-pressed=\"false\"><svg cl"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "label": "Resize Simulation",
+            "text": "",
+            "html": "<div class=\"panel-resizer resizer-sidebar\" tabindex=\"0\" role=\"separator\" aria-label=\"Resize Simulation\" aria-controls=\"studio-sidebar\" aria-orientatio"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Fit to view",
+            "text": "Fit",
+            "html": "<button type=\"button\" aria-label=\"Fit to view\">Fit</button>"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Zoom out",
+            "text": "−",
+            "html": "<button type=\"button\" aria-label=\"Zoom out\">−</button>"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Zoom in",
+            "text": "+",
+            "html": "<button type=\"button\" aria-label=\"Zoom in\">+</button>"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Actual size 100%",
+            "text": "100%",
+            "html": "<button type=\"button\" aria-label=\"Actual size 100%\">100%</button>"
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "label": null,
+            "text": "Canvas tools",
+            "html": "<summary>Canvas tools</summary>"
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "label": null,
+            "text": "Playback details",
+            "html": "<summary>Playback details</summary>"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "label": null,
+            "text": "Architecture diagramUse Canvas tools to pan, zoom or fit. Al",
+            "html": "<div class=\"diagram-scroll\" aria-labelledby=\"diagram-title\" tabindex=\"0\" role=\"group\"><svg class=\"architecture-graph\" role=\"group\" aria-label=\"Archite"
+          },
+          {
+            "tag": "path",
+            "id": "",
+            "label": "order_queue → notification: delivery",
+            "text": "",
+            "html": "<path d=\"M552,100 C596,100 596,100 640,100\" class=\"edge-hit\" role=\"button\" tabindex=\"0\" aria-label=\"order_queue → notification: delivery\" aria-pressed"
+          },
+          {
+            "tag": "g",
+            "id": "",
+            "label": "REST API: Order API (HTTP Service)",
+            "text": "REST API Order API",
+            "html": "<g class=\"graph-node capacity-unavailable\" role=\"button\" tabindex=\"0\" aria-label=\"REST API: Order API (HTTP Service)\" aria-describedby=\"psim-graph-1-o"
+          },
+          {
+            "tag": "INPUT",
+            "id": "result-http",
+            "label": null,
+            "text": "",
+            "html": "<input type=\"radio\" name=\"result-scope\" id=\"result-http\">"
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "label": null,
+            "text": "Overview",
+            "html": "<summary>Overview</summary>"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Collapse Results",
+            "text": "⌄",
+            "html": "<button class=\"panel-toggle\" type=\"button\" aria-controls=\"studio-results-content\" aria-expanded=\"true\" aria-label=\"Collapse Results\">⌄</button>"
+          },
+          {
+            "tag": "DIV",
+            "id": "studio-results-content",
+            "label": "Results content",
+            "text": "ResultsFinal calculation not availableRun the model to compa",
+            "html": "<div class=\"panel-scroll\" id=\"studio-results-content\" tabindex=\"0\" role=\"region\" aria-label=\"Results content\"><section class=\"results-panel\"><h2>Resul"
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "label": null,
+            "text": "Run details",
+            "html": "<summary>Run details</summary>"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "label": "Resize Results",
+            "text": "",
+            "html": "<div class=\"panel-resizer resizer-results\" tabindex=\"0\" role=\"separator\" aria-label=\"Resize Results\" aria-controls=\"studio-results\" aria-orientation=\""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Collapse Inspector",
+            "text": "›",
+            "html": "<button class=\"panel-toggle\" type=\"button\" aria-controls=\"studio-inspector-content\" aria-expanded=\"true\" aria-label=\"Collapse Inspector\">›</button>"
+          },
+          {
+            "tag": "DIV",
+            "id": "studio-inspector-content",
+            "label": "Inspector content",
+            "text": "Select componentComponentMail provider (External Service)Not",
+            "html": "<div class=\"panel-scroll\" id=\"studio-inspector-content\" tabindex=\"0\" role=\"region\" aria-label=\"Inspector content\"><aside class=\"inspector-panel\"><deta"
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "label": null,
+            "text": "Select component",
+            "html": "<summary>Select component</summary>"
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "label": null,
+            "text": "Configuration",
+            "html": "<summary>Configuration</summary>"
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "label": null,
+            "text": "Detailed counters and sampled events",
+            "html": "<summary>Detailed counters and sampled events</summary>"
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "label": null,
+            "text": "Sources and assumptions",
+            "html": "<summary>Sources and assumptions</summary>"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "label": "Resize Inspector",
+            "text": "",
+            "html": "<div class=\"panel-resizer resizer-inspector\" tabindex=\"0\" role=\"separator\" aria-label=\"Resize Inspector\" aria-controls=\"studio-inspector\" aria-orienta"
+          },
+          {
+            "tag": "BODY",
+            "id": "",
+            "label": null,
+            "text": "Skip to Architecture◇ pSimOrder notification: HTTP acceptanc",
+            "html": "<body><main id=\"app\"><a class=\"skip-link\" href=\"#diagram-title\">Skip to Architecture</a><div class=\"studio-workspace\" data-mode=\"desktop\" data-flow=\"f"
+          },
+          {
+            "tag": "INPUT",
+            "id": "parameter-10",
+            "label": null,
+            "text": "",
+            "html": "<input id=\"parameter-10\" name=\"/simulation/budgets/maxMessages\" type=\"number\" required=\"\" min=\"1\" max=\"500000\" step=\"1\" aria-describedby=\"parameter-10"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": null,
+            "text": "Discard changes",
+            "html": "<button type=\"button\">Discard changes</button>"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": null,
+            "text": "Apply changes",
+            "html": "<button type=\"submit\">Apply changes</button>"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Mail provider (External Service)",
+            "text": "Mail provider",
+            "html": "<button class=\"explorer-item kind-external-service\" type=\"button\" data-explorer-id=\"mail_provider\" aria-label=\"Mail provider (External Service)\" aria-"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Notification consumer (Message Consumer)",
+            "text": "Notification consumer",
+            "html": "<button class=\"explorer-item kind-message-consumer\" type=\"button\" data-explorer-id=\"notification\" aria-label=\"Notification consumer (Message Consumer)"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Order API (HTTP Service)",
+            "text": "Order API",
+            "html": "<button class=\"explorer-item kind-http-service\" type=\"button\" data-explorer-id=\"order_api\" aria-label=\"Order API (HTTP Service)\" aria-pressed=\"true\"><"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "orders.created (Queue)",
+            "text": "orders.created",
+            "html": "<button class=\"explorer-item kind-queue\" type=\"button\" data-explorer-id=\"order_queue\" aria-label=\"orders.created (Queue)\" aria-pressed=\"false\"><svg cl"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "label": "Resize Simulation",
+            "text": "",
+            "html": "<div class=\"panel-resizer resizer-sidebar\" tabindex=\"0\" role=\"separator\" aria-label=\"Resize Simulation\" aria-controls=\"studio-sidebar\" aria-orientatio"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Fit to view",
+            "text": "Fit",
+            "html": "<button type=\"button\" aria-label=\"Fit to view\">Fit</button>"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Zoom out",
+            "text": "−",
+            "html": "<button type=\"button\" aria-label=\"Zoom out\">−</button>"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Zoom in",
+            "text": "+",
+            "html": "<button type=\"button\" aria-label=\"Zoom in\">+</button>"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Actual size 100%",
+            "text": "100%",
+            "html": "<button type=\"button\" aria-label=\"Actual size 100%\">100%</button>"
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "label": null,
+            "text": "Canvas tools",
+            "html": "<summary>Canvas tools</summary>"
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "label": null,
+            "text": "Playback details",
+            "html": "<summary>Playback details</summary>"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "label": null,
+            "text": "Architecture diagramUse Canvas tools to pan, zoom or fit. Al",
+            "html": "<div class=\"diagram-scroll\" aria-labelledby=\"diagram-title\" tabindex=\"0\" role=\"group\"><svg class=\"architecture-graph\" role=\"group\" aria-label=\"Archite"
+          },
+          {
+            "tag": "path",
+            "id": "",
+            "label": "order_queue → notification: delivery",
+            "text": "",
+            "html": "<path d=\"M552,100 C596,100 596,100 640,100\" class=\"edge-hit\" role=\"button\" tabindex=\"0\" aria-label=\"order_queue → notification: delivery\" aria-pressed"
+          },
+          {
+            "tag": "g",
+            "id": "",
+            "label": "REST API: Order API (HTTP Service)",
+            "text": "REST API Order API",
+            "html": "<g class=\"graph-node capacity-unavailable\" role=\"button\" tabindex=\"0\" aria-label=\"REST API: Order API (HTTP Service)\" aria-describedby=\"psim-graph-1-o"
+          },
+          {
+            "tag": "INPUT",
+            "id": "result-http",
+            "label": null,
+            "text": "",
+            "html": "<input type=\"radio\" name=\"result-scope\" id=\"result-http\">"
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "label": null,
+            "text": "Overview",
+            "html": "<summary>Overview</summary>"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Collapse Results",
+            "text": "⌄",
+            "html": "<button class=\"panel-toggle\" type=\"button\" aria-controls=\"studio-results-content\" aria-expanded=\"true\" aria-label=\"Collapse Results\">⌄</button>"
+          },
+          {
+            "tag": "DIV",
+            "id": "studio-results-content",
+            "label": "Results content",
+            "text": "ResultsFinal calculation not availableRun the model to compa",
+            "html": "<div class=\"panel-scroll\" id=\"studio-results-content\" tabindex=\"0\" role=\"region\" aria-label=\"Results content\"><section class=\"results-panel\"><h2>Resul"
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "label": null,
+            "text": "Run details",
+            "html": "<summary>Run details</summary>"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "label": "Resize Results",
+            "text": "",
+            "html": "<div class=\"panel-resizer resizer-results\" tabindex=\"0\" role=\"separator\" aria-label=\"Resize Results\" aria-controls=\"studio-results\" aria-orientation=\""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Collapse Inspector",
+            "text": "›",
+            "html": "<button class=\"panel-toggle\" type=\"button\" aria-controls=\"studio-inspector-content\" aria-expanded=\"true\" aria-label=\"Collapse Inspector\">›</button>"
+          },
+          {
+            "tag": "DIV",
+            "id": "studio-inspector-content",
+            "label": "Inspector content",
+            "text": "Select componentComponentMail provider (External Service)Not",
+            "html": "<div class=\"panel-scroll\" id=\"studio-inspector-content\" tabindex=\"0\" role=\"region\" aria-label=\"Inspector content\"><aside class=\"inspector-panel\"><deta"
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "label": null,
+            "text": "Select component",
+            "html": "<summary>Select component</summary>"
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "label": null,
+            "text": "Configuration",
+            "html": "<summary>Configuration</summary>"
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "label": null,
+            "text": "Detailed counters and sampled events",
+            "html": "<summary>Detailed counters and sampled events</summary>"
+          },
+          {
+            "tag": "SUMMARY",
+            "id": "",
+            "label": null,
+            "text": "Sources and assumptions",
+            "html": "<summary>Sources and assumptions</summary>"
+          }
+        ]
+      }
+    ],
+    "error": "Error: Not reached Export summary",
+    "closedUtc": "2026-11-13T18:11:53.329Z"
+  },
+  {
+    "name": "webkit",
+    "key": "Alt+Tab",
+    "events": [
+      {
+        "label": "Configuration",
+        "reached": true,
+        "count": 10
+      },
+      {
+        "label": "Duration",
+        "reached": true,
+        "count": 3
+      },
+      {
+        "label": "invalid Apply",
+        "reached": true,
+        "count": 7
+      },
+      {
+        "afterInvalid": {
+          "tag": "INPUT",
+          "id": "parameter-3",
+          "label": null,
+          "text": "",
+          "html": "<input id=\"parameter-3\" name=\"/simulation/durationMs\" type=\"number\" required=\"\" min=\"1\" max=\"3600000\" step=\"any\" aria-describedby=\"parameter-3-hint fo"
+        },
+        "value": "0"
+      },
+      {
+        "label": "valid Apply",
+        "reached": true,
+        "count": 7
+      },
+      {
+        "afterValid": {
+          "tag": "BUTTON",
+          "id": "",
+          "label": null,
+          "text": "Apply changes",
+          "html": "<button type=\"submit\">Apply changes</button>"
+        },
+        "value": "1200",
+        "approval": "○ Draft · UNREVIEWED"
+      },
+      {
+        "label": "Export summary",
+        "reached": true,
+        "count": 32
+      }
+    ],
+    "result": "completed",
+    "closedUtc": "2026-11-13T18:11:57.618Z"
+  }
+]

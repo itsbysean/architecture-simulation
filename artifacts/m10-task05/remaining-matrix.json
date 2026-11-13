@@ -1,0 +1,107 @@
+{
+  "method": "Independent verification stages run serially even when another stage fails; no failure becomes a pass and fixed budgets remain unchanged.",
+  "rows": [
+    {
+      "name": "frames-firefox",
+      "startedUtc": "2026-11-13T19:03:22.478Z",
+      "finishedUtc": "2026-11-13T19:14:17.328Z",
+      "loadBefore": [
+        76.55908203125,
+        82.548828125,
+        95.3623046875
+      ],
+      "loadAfter": [
+        56.59033203125,
+        64.06591796875,
+        78.365234375
+      ],
+      "exitCode": 1,
+      "result": "FAIL; negative evidence retained"
+    },
+    {
+      "name": "frames-webkit",
+      "startedUtc": "2026-11-13T19:14:17.333Z",
+      "finishedUtc": "2026-11-13T19:18:41.765Z",
+      "loadBefore": [
+        56.59033203125,
+        64.06591796875,
+        78.365234375
+      ],
+      "loadAfter": [
+        122.5458984375,
+        93.69189453125,
+        87.84716796875
+      ],
+      "exitCode": 1,
+      "result": "FAIL; negative evidence retained"
+    },
+    {
+      "name": "durations",
+      "startedUtc": "2026-11-13T19:18:41.766Z",
+      "finishedUtc": "2026-11-13T19:23:35.574Z",
+      "loadBefore": [
+        122.5458984375,
+        93.69189453125,
+        87.84716796875
+      ],
+      "loadAfter": [
+        108.92578125,
+        98.931640625,
+        91.42138671875
+      ],
+      "exitCode": 0,
+      "result": "command completed; inspect row gates"
+    },
+    {
+      "name": "duration-late-1x",
+      "startedUtc": "2026-11-13T19:23:35.575Z",
+      "finishedUtc": "2026-11-13T19:27:53.691Z",
+      "loadBefore": [
+        108.92578125,
+        98.931640625,
+        91.42138671875
+      ],
+      "loadAfter": [
+        87.8291015625,
+        93.64501953125,
+        90.95556640625
+      ],
+      "exitCode": 0,
+      "result": "command completed; inspect row gates"
+    },
+    {
+      "name": "stress",
+      "startedUtc": "2026-11-13T19:27:53.693Z",
+      "finishedUtc": "2026-11-13T19:28:28.055Z",
+      "loadBefore": [
+        87.8291015625,
+        93.64501953125,
+        90.95556640625
+      ],
+      "loadAfter": [
+        66.88916015625,
+        87.7734375,
+        88.92333984375
+      ],
+      "exitCode": 0,
+      "result": "command completed; inspect row gates"
+    },
+    {
+      "name": "native",
+      "startedUtc": "2026-11-13T19:28:28.057Z",
+      "finishedUtc": "2026-11-13T19:28:46.194Z",
+      "loadBefore": [
+        66.88916015625,
+        87.7734375,
+        88.92333984375
+      ],
+      "loadAfter": [
+        80.06396484375,
+        89.46240234375,
+        89.50341796875
+      ],
+      "exitCode": 0,
+      "result": "command completed; inspect row gates"
+    }
+  ]
+}

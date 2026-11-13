@@ -1,0 +1,9 @@
+Progress late-spike/1x {"virtualUs":"1953000","presentationMs":"28559.50000001192"}
+Progress late-spike/1x {"virtualUs":"5939500","presentationMs":"58541.600000011924"}
+Progress late-spike/1x {"virtualUs":"9925000","presentationMs":"88490.50000001192"}
+Progress late-spike/1x {"virtualUs":"13903000","presentationMs":"118505.90000001193"}
+Progress late-spike/1x {"virtualUs":"16517200","presentationMs":"148504.70000001192"}
+Progress late-spike/1x {"virtualUs":"19965500","presentationMs":"178520.20000001192"}
+Progress late-spike/1x {"virtualUs":"23952000","presentationMs":"208552.30000001192"}
+Progress late-spike/1x {"virtualUs":"27904500","presentationMs":"238584.40000001193"}
+Duration late-spike/1x: 255970.6ms PASS

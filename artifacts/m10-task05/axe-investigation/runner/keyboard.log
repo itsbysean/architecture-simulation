@@ -1,0 +1,7 @@
+{"name":"chromium","key":"Tab","run":true,"export":true,"more":true,"unique":40}
+{"name":"chromium","key":"Alt+Tab","run":true,"export":true,"more":true,"unique":40}
+{"name":"firefox","key":"Tab","run":true,"export":true,"more":true,"unique":40}
+{"name":"firefox","key":"Alt+Tab","run":false,"export":false,"more":false,"unique":1}
+{"name":"webkit","key":"Tab","run":false,"export":true,"more":true,"unique":22}
+{"name":"webkit","key":"Alt+Tab","run":true,"export":true,"more":true,"unique":40}
+{"name":"firefox","key":"Tab","prefs":{"accessibility.tabfocus":7},"run":true,"export":true,"more":true,"unique":40}

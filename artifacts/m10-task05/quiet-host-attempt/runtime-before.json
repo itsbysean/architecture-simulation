@@ -1,0 +1,30 @@
+{
+  "method": "Pre-run runtime snapshots before serial quiet-host remeasurement. No numerical budget, model, UI or Worker semantics changed. All earlier failed matrices and logs retained in loaded-host-attempt/full-final. Record per-run load and current probe hashes. Run no competing profiler or browser suite.",
+  "files": {
+    "packages/viewer/src/app.ts": "84f861cbb95afd3e30fb21648aae37c9b15097adbfb00adaf39ce0e406e34bf4",
+    "packages/viewer/src/graph.ts": "89b39bdd7fdbc77d501d6d610e591cde0bdb1ebe0922c4e389585decfbb75625",
+    "packages/builder/src/generated/assets.ts": "6afae76aa70c413a862044ad120538cc8a5e7fdb826a36c638646e13fd6100e3",
+    "skills/architecture-simulation/scripts/psim.mjs": "f5bf4a667fe25e82ac33619e9c5d43b2fbebbf8690914f8ee8c7d395b2ee8066",
+    "scripts/m10-task05-probe.mjs": "58e3e4a61b2433afb63c8467b60545ff572b21ef2bf91ba4708837dc7224c3e1",
+    "scripts/m10-task05-frames.mjs": "f80f5fd8022125148396859d58e62002d616efbac92e893d9d4e178edfb7f795",
+    "artifacts/m10-task05/review/budget-pressure.probe.html": "36eeaf1af3c0358486b650d3d51168a604de42174ef6d6ff6185c574a83939da",
+    "artifacts/m10-task05/review/repository-v2.probe.html": "22ae80b9951f9129993245117f2360fa0e81709d18a0005611ecbdd733d4e095",
+    "artifacts/m10-task05/review/all-kinds.probe.html": "83b1ce9f120b8a4c10d56e2125d47f35de9505948d7123cb20cd75d9d3b1848f",
+    "artifacts/m10-task05/review/late-spike.probe.html": "ba408f0aa649afd0814f8949ac18bd8b94fbac2ceda8a3995937dec3f908aec7",
+    "artifacts/m10-task05/review/backlog.probe.html": "3a5a550799c51471fa610d6f7a60f2feb3967dff1dccba7e96ced7152a1b45d0",
+    "artifacts/m10-task05/review/prompt-v1.probe.html": "724c98999bf29b3734a639256e3fe7f309b242af1a033bedd7ef88ae6071743e",
+    "artifacts/m10-task05/review/kafka-hot.probe.html": "54fc8b679510fe3bebd9d984a6527ad7e850cbb1cccf45d774cc4a804c3e1239",
+    "artifacts/m10-task05/review/long-dense.probe.html": "841a2d907b1d0fc815df3c989d8d7511470da5b367530f2e00f1d6e18855b3d4",
+    "artifacts/m10-task05/review/dense.probe.html": "ea0e37df1d89f85f21df5955dc7cb577589eaa296487539f789a79c4a731b583",
+    "artifacts/m10-task05/review/reference.probe.html": "9423964d54d86da67cf3f101176fd0391ad75df5db978f54cf6163c77c74b8e1",
+    "artifacts/m10-task05/review/branching.probe.html": "a9b94f24dbac1c4dd1f13cd5a232e9a04c9eb72a334b04102e294e3791cd491b",
+    "artifacts/m10-task05/review/repository-v1.probe.html": "992e3255cbee5d2549fb3944dd6ba4349c0dd7b9bdf2d47ce8d13ca5ea096e7c",
+    "artifacts/m10-task05/review/wire-pressure.probe.html": "2a0f3a8b9cb720cb2af2d498d662287930f84ed19dbb76e7979f726f456488dc",
+    "artifacts/m10-task05/review/kafka-p-less.probe.html": "ea1ee1f0aa856c1957bef8f4627330fd6d938f1e47fab048493cefddf5c92c7f",
+    "artifacts/m10-task05/review/kafka-p-more.probe.html": "14f6adf475d7a60b9454eb5f11737c4c3dd358fc984c8945c1f8790b69bc24e0",
+    "artifacts/m10-task05/review/kafka-p-equal.probe.html": "f2762867c00db7c7ff54349194bfb796c84d935c21ca458b698d7a944480e17a",
+    "artifacts/m10-task05/review/http-e2e-failure.probe.html": "e2da47480860772d018b8b335933f7fe76d67a5fa54c4b102b2c367ab183a205",
+    "artifacts/m10-task05/review/default-studio.probe.html": "f1f05ea4f699f8215ba9d098719a913640913da3faf90c52f90bf9b7f4ef35a1",
+    "artifacts/m10-task05/review/overflow-unfinished.probe.html": "891d4df889dec95de85d65dd8ce8935b64c294f21a29a2d1b746fe052c68fd6e"
+  }
+}
