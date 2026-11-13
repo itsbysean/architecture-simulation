@@ -815,6 +815,10 @@ M8's report is complete and its technical results are accepted. Its product HOLD
 
 M10-Task01 supplies the [design system](docs/m10/DESIGN.md), official reference, feature mapping, static preview and [implementation plan](docs/m10/PLAN.md). It does not redesign the production runtime. Task02 is Studio Workspace Layout; Task03 is Architecture Node & Edge Design; Task04 is Inspector, Playback & Results; Task05 is UX Integration & Regression. Each later task requires approval and has dependencies, tests and exit criteria in the plan. M9-Task07 is deferred; final product acceptance/Release remains on hold. M10 is presentation refinement of the MVP, not a §15 future phase.
 
+### M11 — Framework-independent Scheduled Jobs (planned)
+
+The user assigned generic scheduled/background job support to M11, independent of programming language and framework. The [milestone note](docs/m11/README.md) records topics for future trigger/execution/metric design. No policy defaults, new scheduler input, component kind or Engine/schema change is approved or implemented here. The scheduled-input topic in §15 now has this planned milestone; the other future execution features remain outside current work. M10 and M9-Task07 scope/gates remain unchanged. M11 requires a separate execution instruction.
+
 ### M9 — Request Flow Visualization & MVP Completion
 
 The [detailed plan](docs/m9/PLAN.md) defines ownership boundaries, display semantics, budgets, test fixtures, and exit criteria. This table summarizes scope. Task01–06 are complete. Task06 measured budgets pass on the recorded host; its platform/API limits are explicit in [verification](docs/verification/M9-TASK06.md). Task07 final acceptance remains pending.

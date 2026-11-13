@@ -17,6 +17,10 @@ M10-Task01 design specification is complete: [DESIGN](m10/DESIGN.md), [PLAN](m10
 
 Stop after Task01 delivery and pause. No later task, remote push, deployment or public Release is authorized by Task01.
 
+## Planned milestone — M11
+
+The user assigned framework-independent Scheduled Job support to **M11**. [Milestone note](m11/README.md) records the direction and topics for later research: triggers, overlap/concurrency, multiple instances, job metrics and contract compatibility. M11 is **not started**; policies, task scope and implementation still require a separate instruction. M10 scope, the deferred M9-Task07 gate and the paused execution state remain unchanged.
+
 ## Completed technical stage — M9
 
 The current user instruction resolves the scope recorded in the historical M8 entries below. Bounded request-driven particles are required for the MVP. Unlimited continuous simulation/rendering remains excluded. M8 technical completion does not mean final product acceptance.
