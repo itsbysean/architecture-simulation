@@ -1,3 +1,4 @@
+import { componentPicker, inspectorSection } from '../helpers/studio';
 import { toolbarMenu } from '../helpers/studio';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -36,11 +37,11 @@ test('offline lifecycle replay separates HTTP, copy and E2E failure and exposes 
   await expect(page.locator('.replay-summary')).toHaveAttribute('data-basis', 'final');
   await expect(page.locator('.replay-roots')).toContainText('HTTP: success 1, failure 0, unfinished 0. Root E2E: success 0, failure 1, unfinished 0.');
   await expect(page.locator('.replay-copies')).toContainText('accepted 1 = queued 0 + in flight 0 + completed 0 + failed 1');
-  await page.locator('#component-select').selectOption('events');
+  await componentPicker(page); await page.locator('#component-select').selectOption('events');
   await expect(page.locator('.replay-component')).toContainText('Broker copies: queued/reserved 0, in flight 0, completed 0, failed 1');
-  await page.locator('#replay-edge').selectOption('subscription:order_subscription');
+  await inspectorSection(page, 'Detailed counters and sampled events'); await page.locator('#replay-edge').selectOption('subscription:order_subscription');
   await expect(page.locator('.replay-edge-counts')).toContainText('entered 1, success 0, failure 1 (including 0 rejections)');
-  await page.getByText('Sampled request/message events', { exact: true }).click();
+  await inspectorSection(page, 'Detailed counters and sampled events'); await page.getByText('Sampled request/message events', { exact: true }).click();
   await expect(page.locator('.replay-inspector table')).toContainText('✓ HTTP success'); await expect(page.locator('.replay-inspector table')).toContainText('× message copy failed'); await expect(page.locator('.replay-inspector table')).toContainText('× Root E2E failure');
   expect(await page.locator('.replay-inspector tbody tr').count()).toBeLessThanOrEqual(64);
   const download = page.waitForEvent('download'); await toolbarMenu(page, 'Export'); await page.getByRole('button', { name: 'Export results JSON', exact: true }).click();
@@ -63,7 +64,7 @@ test('reduced motion preserves overflow and actual unfinished counters without i
   await expect(page.locator('.replay-roots')).toContainText('HTTP: success 0, failure 2, unfinished 1. Root E2E: success 0, failure 2, unfinished 1.');
   await expect(page.locator('.replay-copies')).toContainText('accepted 1 = queued 1 + in flight 0 + completed 0 + failed 0');
   await expect(page.locator('.replay-copies')).toContainText('capacity rejections 2');
-  await page.getByText('Sampled request/message events', { exact: true }).click(); await page.locator('#replay-root').selectOption('orders:2');
+  await inspectorSection(page, 'Detailed counters and sampled events'); await page.getByText('Sampled request/message events', { exact: true }).click(); await page.locator('#replay-root').selectOption('orders:2');
   await expect(page.locator('.replay-inspector table')).toContainText('× publish rejected: capacity');
   await page.locator('#replay-root').selectOption('orders:1');
   await expect(page.locator('.replay-root-coverage')).toContainText('No retained Root E2E terminal');

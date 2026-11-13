@@ -1,0 +1,23 @@
+[
+  {
+    "browser": "chromium",
+    "calls": 38,
+    "changes": 0,
+    "errors": [],
+    "windowErrors": []
+  },
+  {
+    "browser": "firefox",
+    "calls": 43,
+    "changes": 0,
+    "errors": [],
+    "windowErrors": []
+  },
+  {
+    "browser": "webkit",
+    "calls": 38,
+    "changes": 0,
+    "errors": [],
+    "windowErrors": []
+  }
+]

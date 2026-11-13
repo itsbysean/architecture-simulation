@@ -4,18 +4,18 @@ Date: 2026-11-13. Scope: MVP milestones M1–M10; §15 Future phases are exclude
 
 ## Current stage — M10
 
-M10-Task01 design specification is complete: [DESIGN](m10/DESIGN.md), [PLAN](m10/PLAN.md), [official reference](m10/reference/README.md), [static preview](m10/prototype/studio.html) and [verification](verification/M10-TASK01.md). Task01 was documentation/design work. All existing Viewer functionality has a Studio placement. Task02 implements the Workspace shell; Task03 now refines cards/edges and view-only camera interactions. Engine/Worker and playback contracts remain intact. Six approved outputs and historical M8/M9/M10 records are preserved.
+M10-Task01 design specification is complete: [DESIGN](m10/DESIGN.md), [PLAN](m10/PLAN.md), [official reference](m10/reference/README.md), [static preview](m10/prototype/studio.html) and [verification](verification/M10-TASK01.md). Task01 was documentation/design work. All existing Viewer functionality has a Studio placement. Task02 implements the Workspace shell; Task03 refines cards/edges and view-only camera interactions; Task04 refines Inspector, contextual playback and Results. Engine/Worker and playback contracts remain intact. Six approved outputs and historical M8/M9/M10 records are preserved.
 
 | Task | Status | Next gate |
 | --- | --- | --- |
 | M10-Task01 | Complete — design only | Independent review, verification and local-main delivery recorded in its report |
 | M10-Task02 | Complete | [Research/plan](m10/TASK02.md), [verification](verification/M10-TASK02.md); viewport shell, native panel resize/collapse/drawers, existing-feature regression and standalone review HTML |
 | M10-Task03 | Complete | [Research/plan](m10/TASK03.md), [verification](verification/M10-TASK03.md); twelve-kind cards, exact saved state, shared curves, camera, selection and ResizeObserver fix |
-| M10-Task04 | Not started | Inspector, contextual controls and Results; depends on Task03 |
+| M10-Task04 | Complete | [Research/plan](m10/TASK04.md), [verification](verification/M10-TASK04.md); kind-specific Inspector, exact saved/current vs final data, contextual playback, Results KPI/navigation and truthful charts |
 | M10-Task05 | Not started | Integrated UX/visual/performance/offline regression; depends on Task04 |
 | M9-Task07 | Deferred | Final product acceptance; user decides after M10 |
 
-Task03 was separately authorized, including the Task02 ResizeObserver investigation, and is complete. Stop after its local-main delivery and pause. Task04+, M9-Task07, remote push, deployment and public Release are not authorized. Task01 design/verification and all M8/M9 historical records remain unchanged.
+Task04 was separately authorized through local-main delivery and is complete. Stop after its delivery and pause. Task05, M9-Task07, M11, remote push, deployment and public Release are not authorized. Task01 design/verification and all M8/M9 historical records remain unchanged.
 
 ## Planned milestone — M11
 

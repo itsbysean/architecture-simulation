@@ -1,0 +1,35 @@
+{
+  "stage": "final",
+  "reports": [
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "errors": [],
+      "probe": {
+        "calls": 38,
+        "changes": [],
+        "errors": []
+      }
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "errors": [],
+      "probe": {
+        "calls": 43,
+        "changes": [],
+        "errors": []
+      }
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "errors": [],
+      "probe": {
+        "calls": 38,
+        "changes": [],
+        "errors": []
+      }
+    }
+  ]
+}

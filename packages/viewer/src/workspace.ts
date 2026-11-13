@@ -80,6 +80,7 @@ export class StudioWorkspace {
     this.canvas.setAttribute('aria-labelledby', 'diagram-title');
     this.measure();
   }
+  header(id: PanelId): HTMLElement { return this.panes[id].toggle.parentElement!; }
   body(id: PanelId): HTMLElement { return this.panes[id].body; }
   mount(): void {
     if (this.disposed || this.observer) return;

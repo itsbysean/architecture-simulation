@@ -1,3 +1,4 @@
+import { componentPicker, inspectorSection } from '../helpers/studio';
 import { toolbarMenu, clickMore, studioSection } from '../helpers/studio';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
@@ -36,7 +37,7 @@ test('keeps invalid values out, clears approval after edits, and restores the em
   const model = fixture('http-fixed'); model.assumptions.forEach(assumption => { assumption.accepted = true; });
   model.review = { status: 'approved', approvedModelHash: modelHash(model), approvedAt: '2026-11-12T00:00:00Z' };
   await load(page, model);
-  const form = page.getByRole('form', { name: 'Component parameters' });
+  await inspectorSection(page); const form = page.getByRole('form', { name: 'Component parameters' });
   await form.getByLabel('Replicas', { exact: true }).fill('0'); await expect(page.locator('#run')).toBeDisabled();
   await form.getByRole('button', { name: 'Apply changes', exact: true }).click();
   await expect(form.getByText('Changes were not applied', { exact: false })).toBeVisible();
@@ -55,9 +56,9 @@ test('keeps invalid values out, clears approval after edits, and restores the em
 test('supports distribution/traffic changes and keyboard inspection of all twelve kinds', async ({ page }) => {
   await load(page, fixture('all-kinds'));
   await expect(page.locator('.graph-node')).toHaveCount(15);
-  await page.locator('#component-select').selectOption('lookup');
-  await expect(page.getByText('Hit ratio is fixed and independent for every lookup.', { exact: false })).toBeVisible();
-  const form = page.getByRole('form', { name: 'Component parameters' });
+  await componentPicker(page); await page.locator('#component-select').selectOption('lookup');
+  await inspectorSection(page); await expect(page.getByText('Hit ratio is fixed and independent for every lookup.', { exact: false })).toBeVisible();
+  await inspectorSection(page); const form = page.getByRole('form', { name: 'Component parameters' });
   await form.getByRole('radio', { name: 'uniform', exact: true }).check();
   await form.getByLabel('Minimum time (ms)', { exact: true }).fill('1'); await form.getByLabel('Maximum time (ms)', { exact: true }).fill('2');
   await form.getByRole('button', { name: 'Apply changes', exact: true }).click(); await expect(page.locator('#run')).toBeEnabled();
@@ -76,14 +77,14 @@ test('handles pause/reset and stop/new-run races without stale snapshots', async
   await page.locator('#run').click();
   await page.waitForFunction(() => (document.querySelector('progress') as HTMLProgressElement).value > 0 && document.querySelector('#run-state')?.getAttribute('data-state') === 'running');
   const pausedWithin = await page.evaluate(async () => {
-    const start = performance.now(); (document.querySelector('#pause') as HTMLButtonElement).click();
+    const start = performance.now(); (document.querySelector('#playback-action[data-action=pause]') as HTMLButtonElement).click();
     await new Promise<void>((resolve, reject) => {
       const poll = (): void => { if (document.querySelector('#run-state')?.getAttribute('data-state') === 'paused') resolve(); else if (performance.now() - start > 2000) reject(new Error('Pause did not acknowledge.')); else setTimeout(poll, 1); }; poll();
     }); return performance.now() - start;
   });
   expect(pausedWithin).toBeLessThanOrEqual(250);
   writeFileSync(testInfo.outputPath('pause-response.json'), JSON.stringify({ browser: testInfo.project.name, pauseMs: pausedWithin, limitMs: 250, fixture: 'reference-20-nodes', afterProgress: true }));
-  await page.evaluate(() => { (document.querySelector('#resume') as HTMLButtonElement).click(); (document.querySelector('#reset') as HTMLButtonElement).click(); });
+  await page.evaluate(() => { (document.querySelector('#playback-action[data-action=resume]') as HTMLButtonElement).click(); (document.querySelector('#reset') as HTMLButtonElement).click(); });
   await expect(page.locator('#run-state')).toHaveAttribute('data-state', 'ready');
   await expect(page.locator('#export-results')).toBeDisabled();
   await page.evaluate(() => { (document.querySelector('#run') as HTMLButtonElement).click(); (document.querySelector('#stop') as HTMLButtonElement).click(); (document.querySelector('#run') as HTMLButtonElement).click(); });

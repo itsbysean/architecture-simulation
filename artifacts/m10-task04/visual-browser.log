@@ -1,0 +1,132 @@
+[
+  {
+    "browser": "chromium",
+    "name": "prompt-v1",
+    "pass": true,
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "name": "repository-v1",
+    "pass": true,
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "name": "repository-v2",
+    "pass": true,
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "name": "all-kinds",
+    "pass": true,
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "name": "http-e2e-failure",
+    "pass": true,
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "name": "overflow-unfinished",
+    "pass": true,
+    "errors": []
+  },
+  {
+    "browser": "firefox",
+    "name": "prompt-v1",
+    "pass": true,
+    "errors": []
+  },
+  {
+    "browser": "firefox",
+    "name": "repository-v1",
+    "pass": true,
+    "errors": []
+  },
+  {
+    "browser": "firefox",
+    "name": "repository-v2",
+    "pass": true,
+    "errors": []
+  },
+  {
+    "browser": "firefox",
+    "name": "all-kinds",
+    "pass": true,
+    "errors": []
+  },
+  {
+    "browser": "firefox",
+    "name": "http-e2e-failure",
+    "pass": true,
+    "errors": []
+  },
+  {
+    "browser": "firefox",
+    "name": "overflow-unfinished",
+    "pass": true,
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "name": "prompt-v1",
+    "pass": true,
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "name": "repository-v1",
+    "pass": true,
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "name": "repository-v2",
+    "pass": true,
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "name": "all-kinds",
+    "pass": true,
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "name": "http-e2e-failure",
+    "pass": true,
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "name": "overflow-unfinished",
+    "pass": true,
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "name": "repository-v2",
+    "pass": true,
+    "frame": {
+      "presentationMs": 111057,
+      "virtualUs": 902000,
+      "ordinal": 2406,
+      "asOf": "900000"
+    }
+  },
+  {
+    "browser": "firefox",
+    "name": "repository-v2",
+    "pass": true,
+    "frame": {
+      "presentationMs": 111057,
+      "virtualUs": 902000,
+      "ordinal": 2406,
+      "asOf": "900000"
+    }
+  }
+]

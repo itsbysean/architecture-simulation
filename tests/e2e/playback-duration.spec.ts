@@ -36,14 +36,14 @@ if (process.env['PSIM_MEASURE_PLAYBACK'] === '1') {
     const actualWallMs = measured.end - measured.start; const expectedWallMs = measured.duration / speed;
     expect(Math.abs(actualWallMs - expectedWallMs)).toBeLessThan(Math.max(2500, expectedWallMs * 0.05));
     const finalText = await page.locator('.replay-roots').textContent(); const copies = await page.locator('.replay-copies').textContent();
-    await page.locator('#play').click();
+    await page.locator('#playback-action[data-action=play]').click();
     const showResults = await page.evaluate(async () => {
       const start = performance.now(); (document.getElementById('show-results') as HTMLButtonElement).click(); const handlerMs = performance.now() - start;
       await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
       return { handlerMs, afterTwoFramesMs: performance.now() - start, state: document.getElementById('flow-replay')!.dataset['state'], particles: document.querySelectorAll('.flow-particle').length };
     });
     expect(showResults.state).toBe('completed'); expect(showResults.particles).toBe(0); expect(await page.locator('.replay-roots').textContent()).toBe(finalText);
-    await page.emulateMedia({ reducedMotion: 'reduce' }); await clickMore(page, '#reset-playback'); await page.locator('#play').click();
+    await page.emulateMedia({ reducedMotion: 'reduce' }); await clickMore(page, '#reset-playback'); await page.locator('#playback-action[data-action=play]').click();
     await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'completed'); await expect(page.locator('.flow-particle')).toHaveCount(0); expect(await page.locator('.replay-roots').textContent()).toBe(finalText);
     const download = page.waitForEvent('download'); await toolbarMenu(page, 'Export'); await page.getByRole('button', { name: 'Export results JSON', exact: true }).click();
     const result = readFileSync((await (await download).path())!, 'utf8'); expect(result).toBe(canonicalJson(expected));

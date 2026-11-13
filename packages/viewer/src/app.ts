@@ -15,6 +15,9 @@ import type { PlaybackSpeed } from './particle-renderer';
 import { ReplayView } from './replay-view';
 import { StudioWorkspace } from './workspace';
 import { componentIcon } from './icons';
+import { InspectorView } from './inspector-view';
+import { disclosure } from './metric-ui';
+import { playbackAction } from './playback-presentation';
 
 export interface Integrity { text: string; fileHash: string; modelHash: string }
 const stateLabels: Record<ViewerState, string> = { loading: 'Starting Worker…', ready: 'Ready', running: 'Running', pausing: 'Pausing…', paused: 'Paused', stopping: 'Stopping…', completed: 'Completed', cancelled: 'Cancelled — partial results', 'limit-exceeded': 'Limit reached — partial results', error: 'Worker error — simulation unavailable' };
@@ -36,7 +39,12 @@ export class Viewer {
   private readonly draft: DraftModel;
   private readonly controller: WorkerController;
   private graph!: GraphView;
-  private readonly results = new ResultsView();
+  private readonly results = new ResultsView(() => this.exportResults.click());
+  private readonly inspectorView = new InspectorView();
+  private readonly componentConfiguration = element('details');
+  private readonly inspectorTechnical = element('details');
+  private readonly inspectorEvidence = element('details');
+  private readonly contextual = this.control('Play', () => { const action = this.contextual.dataset['action']; (action === 'pause' ? this.pause : action === 'resume' ? this.resume : this.play).click(); });
   private readonly replay = new ReplayView(id => this.selectEdge(id));
   private readonly zoomLevel = element('span', '100%', 'zoom-level');
   private readonly edgeSelection = element('p', '', 'edge-selection');
@@ -85,7 +93,7 @@ export class Viewer {
   private readonly run = this.control('Run', () => {
     if (this.disposed || this.pending()) return;
     this.graph.particles.reset(); this.replayIntent = 'play';
-    this.hasRun = true; this.result = undefined; this.results.clear(); this.controller.run();
+    this.hasRun = true; this.result = undefined; this.results.clear(); this.inspectorView.setResult(undefined); this.controller.run();
   }, 'primary');
   private readonly play = this.control('Play', () => { this.replayIntent = 'play'; this.graph.particles.play(); });
   private readonly pause = this.control('Pause', () => { this.replayIntent = 'pause'; this.controller.pause(); this.graph.particles.pause(); this.updatePlaybackState(this.graph.particles.status); this.updateControls(); });
@@ -111,7 +119,7 @@ export class Viewer {
     this.disposed = true; this.importGeneration++;
     document.removeEventListener('visibilitychange', this.visibilityListener); this.motionPreference?.removeEventListener('change', this.motionListener);
     this.workspace.dispose(); this.interactions.abort();
-    this.graph.dispose(); this.controller.dispose(); this.replay.dispose();
+    this.graph.dispose(); this.controller.dispose(); this.replay.dispose(); this.inspectorView.dispose(); this.results.dispose();
     for (const key of Object.keys(this.flowNote.dataset)) delete this.flowNote.dataset[key];
     this.flowNote.dataset['state'] = 'disposed'; this.flowNote.textContent = 'Replay ended.';
     this.playbackState.dataset['state'] = 'disposed'; this.playbackState.textContent = 'Playback disposed.'; this.playbackProgress.value = 0; this.playbackTime.textContent = '';
@@ -141,12 +149,13 @@ export class Viewer {
     this.run.id = 'run'; this.pause.id = 'pause'; this.resume.id = 'resume'; this.stop.id = 'stop';
     this.play.id = 'play'; this.resetPlayback.id = 'reset-playback'; this.showResults.id = 'show-results';
     const reset = this.control('Reset Simulation', () => this.reset()); reset.id = 'reset';
-    const restore = this.control('Restore Original Model', () => { this.importGeneration++; this.importing = false; this.draft.restore(); this.currentText = this.originalText; this.hasRun = false; this.result = undefined; this.results.clear(); this.renderModel(); this.controller.configure(this.draft.model); this.announce('Original model restored.'); });
+    const restore = this.control('Restore Original Model', () => { this.importGeneration++; this.importing = false; this.draft.restore(); this.currentText = this.originalText; this.hasRun = false; this.result = undefined; this.results.clear(); this.inspectorView.setResult(undefined); this.renderModel(); this.controller.configure(this.draft.model); this.announce('Original model restored.'); });
     const speedLabel = element('label', 'Speed'); speedLabel.htmlFor = 'playback-speed'; this.speedSelect.id = speedLabel.htmlFor; this.speedSelect.setAttribute('aria-label', 'Playback speed');
     for (const speed of PLAYBACK_SPEEDS) { const option = element('option', `${speed}×`); option.value = String(speed); this.speedSelect.append(option); } this.speedSelect.value = '4';
     this.speedSelect.addEventListener('change', () => this.graph.particles.setSpeed(Number(this.speedSelect.value) as PlaybackSpeed), { signal: this.interactions.signal });
     const speedField = element('div', undefined, 'toolbar-speed'); speedField.append(speedLabel, this.speedSelect);
-    controls.append(this.run, this.play, this.pause, this.resume, speedField, this.showResults);
+    this.contextual.id = 'playback-action'; this.contextual.dataset['action'] = 'play';
+    controls.append(this.run, this.contextual, speedField, this.showResults);
     const exports = element('details', undefined, 'toolbar-menu'); exports.append(element('summary', 'Export'));
     const exportBody = element('div', undefined, 'menu-body'); exportBody.append(this.exportModel, this.exportResults); exports.append(exportBody);
     this.exportModel.id = 'export-model'; this.exportResults.id = 'export-results';
@@ -161,11 +170,14 @@ export class Viewer {
     const motionHelp = element('p', 'OS reduced motion always takes priority. Off also disables movement. Turning motion back on requires explicit Replay.', 'hint'); motionHelp.id = 'motion-help'; this.motionSelect.setAttribute('aria-describedby', motionHelp.id);
     moreBody.append(this.stop, this.resetPlayback, reset, restore, importLabel, this.importInput, motionLabel, this.motionSelect, motionHelp, element('p', 'pSim uses deterministic model assumptions. No target-system traffic is generated.', 'hint'));
     // Native disclosures retain all controls without adding a menu framework or another state store.
-    for (const menu of [exports, more]) menu.addEventListener('toggle', () => { if (menu.open) for (const other of [exports, more]) if (other !== menu) other.open = false; }, { signal: this.interactions.signal });
+    for (const menu of [exports, more, this.results.sectionMenu]) menu.addEventListener('toggle', () => { if (menu.open) for (const other of [exports, more, this.results.sectionMenu]) if (other !== menu) other.open = false; }, { signal: this.interactions.signal });
     this.root.addEventListener('click', event => {
       if (!(event.target instanceof Node)) return;
-      for (const menu of [exports, more]) if (menu.open && !menu.contains(event.target)) menu.open = false;
+      for (const menu of [exports, more, this.results.sectionMenu]) if (menu.open && !menu.contains(event.target)) { const focusInside = menu.contains(document.activeElement); menu.open = false; if (focusInside) menu.querySelector('summary')?.focus({ preventScroll: true }); }
     }, { signal: this.interactions.signal });
+    for (const menu of [exports, more, this.results.sectionMenu]) {
+      menu.addEventListener('keydown', event => { if (event.key === 'Escape' && menu.open) { event.preventDefault(); event.stopPropagation(); menu.open = false; menu.querySelector('summary')?.focus(); } }, { signal: this.interactions.signal });
+    }
     this.notice.setAttribute('role', 'status');
     header.append(brand, modelHeading, this.approval, controls, exports, more, this.workspace.launchers, this.notice);
 
@@ -208,7 +220,7 @@ export class Viewer {
     const details = element('details', undefined, 'canvas-disclosure'); details.append(element('summary', 'Playback details'));
     const detailBody = element('div', undefined, 'menu-body');
     const help = element('p', 'Run calculates. Play/Replay and Reset playback reuse the prepared data. Final Metrics are ready after calculation; Show results completes only the replay and shows final component state. Fast playback can pass cues between frames. No sampled movement does not mean idle.', 'hint'); help.id = 'playback-help';
-    for (const control of [this.play, this.resetPlayback, this.showResults, this.speedSelect]) control.setAttribute('aria-describedby', help.id);
+    for (const control of [this.contextual, this.resetPlayback, this.showResults, this.speedSelect]) control.setAttribute('aria-describedby', help.id);
     this.playbackState.id = 'playback-state'; this.playbackBadge.setAttribute('role', 'status');
     this.playbackTime.id = 'playback-time'; this.playbackProgress.id = 'playback-progress'; this.playbackProgress.max = 1; this.playbackProgress.value = 0; this.playbackProgress.setAttribute('aria-label', 'Playback progress');
     this.flowNote.id = 'flow-replay';
@@ -226,8 +238,12 @@ export class Viewer {
 
     const componentLabel = element('label', 'Component'); this.componentSelect.id = 'component-select'; componentLabel.htmlFor = this.componentSelect.id;
     this.componentSelect.addEventListener('change', () => this.select(this.componentSelect.value), { signal: this.interactions.signal });
-    this.inspector.append(componentLabel, this.componentSelect, this.inspectorHeading, this.edgeSelection, this.replay.inspector, this.inspectorFormHost, this.inspectorNotes);
+    this.componentConfiguration.className = 'inspector-configuration'; this.componentConfiguration.append(element('summary', 'Configuration'), this.inspectorFormHost);
+    this.inspectorTechnical.className = 'inspector-technical'; this.inspectorTechnical.append(element('summary', 'Detailed counters and sampled events'), this.edgeSelection, this.replay.inspector);
+    this.inspectorEvidence.append(element('summary', 'Sources and assumptions'), this.inspectorNotes);
+    this.inspector.append(disclosure('Select component', componentLabel, this.componentSelect), this.inspectorHeading, this.inspectorView.node, this.componentConfiguration, this.inspectorTechnical, this.inspectorEvidence);
     this.workspace.body('inspector').append(this.inspector);
+    this.workspace.header('results').insertBefore(this.results.controls, this.workspace.header('results').lastElementChild);
     this.workspace.body('results').append(this.results.node);
     this.root.append(skip, this.workspace.node); this.navigate('Overview');
   }
@@ -260,6 +276,7 @@ export class Viewer {
     this.componentSelect.replaceChildren(); for (const component of [...model.components].sort((a, b) => a.id < b.id ? -1 : 1)) { const option = element('option', `${component.label} (${kindLabels[component.kind]})`); option.value = component.id; this.componentSelect.append(option); }
     this.flowSelect.replaceChildren(); const all = element('option', 'All flows'); all.value = ''; this.flowSelect.append(all);
     for (const flow of model.flows) { const option = element('option', flow.id); option.value = flow.id; this.flowSelect.append(option); }
+    this.inspectorView.configure(model);
     this.graph?.dispose(); this.edgeSelection.textContent = ''; this.replayIntent = 'ready';
     this.graph = new GraphView(model, id => this.select(id), status => this.flowUpdate(status), (id, from) => { this.selectEdge(id, from); }); this.diagram.replaceChildren(this.graph.node); this.graph.mount(this.diagram, scale => { this.zoomLevel.textContent = `${Math.round(scale * 1000) / 10}%`; }); this.graph.select(this.selected);
     if (this.graph.overlaps) this.announce('Supplied positions overlap larger cards. Use Explorer and Inspector; positions are preserved.');
@@ -289,8 +306,8 @@ export class Viewer {
     const result = this.draft.apply(changes);
     if (!result.ok) return { ok: false, message: result.diagnostics[0]?.message ?? 'Invalid model.', paths: result.diagnostics.map(item => item.path) };
     if (result.changed) {
-      this.currentText = canonicalJson(result.model); this.result = undefined; this.results.clear(); this.renderMetadata(); this.renderInspectorNotes(); this.controller.configure(result.model);
-      this.graph.snapshot({ atUs: 0, httpSucceeded: 0, e2eSucceeded: 0, queuedCopies: 0, inFlightCopies: 0, components: result.model.components.map(component => ({ componentId: component.id, active: 0, queued: 0 })) });
+      this.currentText = canonicalJson(result.model); this.result = undefined; this.results.clear(); this.inspectorView.setResult(undefined); this.renderMetadata(); this.renderInspectorNotes(); this.controller.configure(result.model);
+      this.graph.updatePresentationModel(result.model); this.inspectorView.configure(result.model); this.refreshInspectorSelection();
       this.announce('Changes applied. The model is UNREVIEWED.');
     }
     return { ok: true };
@@ -314,19 +331,27 @@ export class Viewer {
   }
   private select(id: string): void {
     if (this.disposed) return;
-    if (this.componentForm?.dirty) { this.componentSelect.value = this.selected; this.announce('Apply or discard component changes before selecting another node.'); return; }
-    this.edgeSelection.textContent = ''; this.selected = id; this.graph.select(id); this.renderInspector(); this.replay.update(this.graph.particles.status.frame, id, this.graph.connectedEdges(id));
+    if (this.componentForm?.dirty) { this.componentConfiguration.open = true; this.componentSelect.value = this.selected; this.announce('Apply or discard component changes before selecting another node.'); return; }
+    this.edgeSelection.textContent = ''; this.selected = id; this.graph.select(id); this.renderInspector(); this.inspectorView.update(this.replay.update(this.graph.particles.status.frame, id, this.graph.connectedEdges(id)));
   }
   private selectEdge(id: string, from?: string): boolean {
     if (this.disposed) return false;
-    if (!id) { this.graph.selectEdge(''); this.edgeSelection.textContent = ''; return true; }
-    if (this.componentForm?.dirty) { this.announce('Apply or discard component changes before selecting an edge.'); return false; }
-    if (from && from !== this.selected) this.select(from);
-    const edge = connections(this.draft.model).find(edge => edge.visualizationId === id);
-    if (!edge) return false;
-    this.graph.selectEdge(id); this.replay.inspectEdge(id);
-    this.edgeSelection.textContent = `${edge.from} → ${edge.to} · ${edge.async ? 'Asynchronous delivery' : 'Synchronous ' + edge.label} · ${edge.visualizationId}. ${edge.async ? 'Message-copy completion is separate from HTTP completion.' : 'Response/ack returns on the same path.'}`;
-    return true;
+    if (!id) { this.graph.selectEdge(''); this.refreshInspectorSelection(); return true; }
+    if (this.componentForm?.dirty) { this.componentConfiguration.open = true; this.announce('Apply or discard component changes before selecting an edge.'); return false; }
+    const edge = connections(this.draft.model).find(edge => edge.visualizationId === id); if (!edge || from && from !== edge.from) return false;
+    if (edge.from !== this.selected) this.select(edge.from);
+    this.graph.selectEdge(id); this.replay.inspectEdge(id); this.refreshInspectorSelection(); return true;
+  }
+  private refreshInspectorSelection(): void {
+    const model = this.draft.model, c = model.components.find(c => c.id === this.selected)!;
+    const edge = connections(model).find(edge => edge.visualizationId === this.graph.selectedEdgeId);
+    if (edge) {
+      this.inspectorHeading.textContent = `${model.components.find(c => c.id === edge.from)!.label} → ${model.components.find(c => c.id === edge.to)!.label}`;
+      this.edgeSelection.textContent = `${edge.from} → ${edge.to} · ${edge.async ? 'Asynchronous delivery' : 'Synchronous ' + edge.label} · ${edge.visualizationId}. ${edge.async ? 'Message-copy completion is separate from HTTP completion.' : 'Response/ack returns on the same path.'}`;
+    } else { this.edgeSelection.textContent = ''; this.inspectorHeading.replaceChildren(componentIcon(c.kind), element('span', `${c.label} — ${kindLabels[c.kind]}`)); }
+    this.inspectorHeading.className = `inspector-component kind-${c.kind}`;
+    this.componentConfiguration.querySelector('summary')!.textContent = edge ? 'Source component configuration' : 'Configuration';
+    this.inspectorView.select(this.selected, edge); this.inspectorView.update(this.replay.update(this.graph.particles.status.frame, this.selected, this.graph.connectedEdges(this.selected)));
   }
   private renderInspector(): void {
     if (this.disposed) return;
@@ -344,7 +369,7 @@ export class Viewer {
     if (component.kind === 'message-consumer') form.note('Waiting remains at the broker; Consumer waiting capacity must be zero.');
     if (component.kind === 'event-stream') form.note('Simplified partitions and static owners only. Lag means backlog plus in flight, not Kafka offset lag. Replication, commits, and rebalancing are not modeled.');
     this.componentForm = form; this.inspectorFormHost.replaceChildren(form.node); form.lock(this.hasRun);
-    this.renderInspectorNotes();
+    this.renderInspectorNotes(); this.refreshInspectorSelection();
   }
   private renderInspectorNotes(): void {
     const model = this.draft.model; const index = model.components.findIndex(component => component.id === this.selected); const component = model.components[index]!;
@@ -375,7 +400,7 @@ export class Viewer {
   private reset(): void {
     this.importGeneration++; this.importing = false;
     this.replayIntent = 'ready'; this.graph.particles.reset();
-    this.hasRun = false; this.result = undefined; this.results.clear(); this.progress.value = 0;
+    this.hasRun = false; this.result = undefined; this.results.clear(); this.inspectorView.setResult(undefined); this.progress.value = 0;
     this.renderParameters(); this.renderInspector(); this.controller.reset(); this.announce('Simulation reset with the current draft and seed.');
   }
   private updateControls(): void {
@@ -394,6 +419,10 @@ export class Viewer {
     this.exportModel.disabled = this.importing || this.pending(); this.exportResults.disabled = !this.result;
     this.importInput.disabled = this.hasRun || this.importing; this.parameterForm?.lock(this.hasRun || this.importing); this.componentForm?.lock(this.hasRun || this.importing);
     this.workloadSelect.disabled = this.hasRun || this.importing;
+    const contextual = playbackAction(state, receiving, this.replayIntent, replay?.state);
+    this.contextual.dataset['action'] = contextual.action; this.contextual.textContent = contextual.label;
+    this.contextual.disabled = (contextual.action === 'play' ? this.play : contextual.action === 'pause' ? this.pause : this.resume).disabled;
+    this.stop.textContent = ['running', 'pausing', 'paused', 'stopping'].includes(state) ? 'Stop calculation' : receiving ? 'Stop replay preparation' : 'Stop playback';
   }
   private workerUpdate(state: ViewerState, message?: WorkerResponse): void {
     if (this.disposed) return;
@@ -402,7 +431,7 @@ export class Viewer {
     this.status.dataset['state'] = state;
     if (message?.type === 'PROGRESS') this.progress.value = message.fraction;
     if (message?.type === 'SNAPSHOT' || message?.type === 'PAUSED') this.graph.snapshot(message.snapshot);
-    if (message?.type === 'COMPLETED' || message?.type === 'CANCELLED') { this.result = message.result; this.results.set(message.result); this.graph.snapshot(message.result.snapshots.at(-1)!); this.progress.value = message.result.status === 'completed' ? 1 : this.progress.value; }
+    if (message?.type === 'COMPLETED' || message?.type === 'CANCELLED') { this.result = message.result; this.results.set(message.result, { title: this.draft.model.title, version: this.draft.model.modelVersion }); this.inspectorView.setResult(message.result); this.graph.snapshot(message.result.snapshots.at(-1)!); this.progress.value = message.result.status === 'completed' ? 1 : this.progress.value; }
     if (state === 'error') this.announce(message?.type === 'ERROR' ? this.diagnostics(message.diagnostics) : 'A Web Worker could not start. Simulation requires Web Worker support.');
     this.updatePlaybackState(this.graph.particles.status);
     this.updateControls();
@@ -427,11 +456,11 @@ export class Viewer {
   private flowUpdate(status: ParticleStatus): void {
     if (this.disposed) return;
     if (status.timeline) {
-      this.replay.setData(status.timeline.data);
+      this.replay.setData(status.timeline.data); this.inspectorView.setData(status.timeline.data); this.results.setVisualization(status.timeline.data); this.results.setCursor(status.frame?.timeUs);
       if (this.graph.selectedEdgeId) this.replay.inspectEdge(this.graph.selectedEdgeId);
       const state = this.replay.update(status.frame, this.selected, this.graph.connectedEdges(this.selected));
-      if (state) { this.graph.replay(state); this.savedClock.textContent = state.aggregate ? `${state.basis === 'final' ? 'Final state' : 'Saved state'} ${(state.aggregate.timeUs / 1000).toFixed(3)} ms` : 'Saved state unavailable'; }
-    } else { this.replay.clear(); this.graph?.clearReplay(); this.savedClock.textContent = 'Saved state unavailable'; }
+      if (state) { this.graph.replay(state); this.inspectorView.update(state); this.savedClock.textContent = state.aggregate ? `${state.basis === 'final' ? 'Final state' : 'Saved state'} ${(state.aggregate.timeUs / 1000).toFixed(3)} ms` : 'Saved state unavailable'; }
+    } else { this.replay.clear(); this.graph?.clearReplay(); this.inspectorView.setData(undefined); this.inspectorView.update(undefined); this.results.setCursor(undefined); this.savedClock.textContent = 'Saved state unavailable'; }
     const coverage = status.timeline?.coverage;
     const omitted = coverage ? coverage.gappedCues + coverage.capOmissions + coverage.invalidCues : 0;
     const partial = Boolean(coverage && (coverage.sourceOmittedEvents || omitted || coverage.invalidRoots || status.geometryFaults));
@@ -468,7 +497,7 @@ export class Viewer {
       if (generation !== this.importGeneration || this.hasRun) return;
       const result = this.draft.import(bytes);
       if (!result.ok) { this.announce(`Import rejected. ${this.diagnostics(result.diagnostics)}`); return; }
-      this.currentText = new TextDecoder('utf-8', { fatal: true }).decode(bytes); this.hasRun = false; this.result = undefined; this.results.clear(); this.renderModel(); this.controller.configure(result.model);
+      this.currentText = new TextDecoder('utf-8', { fatal: true }).decode(bytes); this.hasRun = false; this.result = undefined; this.results.clear(); this.inspectorView.setResult(undefined); this.renderModel(); this.controller.configure(result.model);
       this.announce('Model imported. Review its approval status and assumptions before running.'); this.title.focus();
     } catch { this.announce('Import rejected: the file could not be read as UTF-8 JSON.'); }
     finally { if (generation === this.importGeneration) { this.importing = false; this.importInput.value = ''; this.updateControls(); } }

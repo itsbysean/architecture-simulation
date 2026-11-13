@@ -1,0 +1,1 @@
+$ eslint . && node scripts/generate-types.mjs --check && node scripts/generate-validators.mjs --check && node scripts/generate-assets.mjs --check

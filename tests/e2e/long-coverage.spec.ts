@@ -1,3 +1,4 @@
+import { inspectorSection } from '../helpers/studio';
 import { toolbarMenu } from '../helpers/studio';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -17,7 +18,7 @@ test('long late-spike package keeps late rejection cues and exact final state of
   await expect(page.locator('#run-state')).toHaveAttribute('data-state', 'ready'); await expect(page.locator('#playback-speed')).toHaveValue('4');
   await page.locator('#run').click(); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing'); await page.locator('#show-results').click();
   await expect(page.locator('.replay-summary')).toHaveAttribute('data-basis', 'final'); await expect(page.locator('.replay-copies')).toContainText(`capacity rejections ${expected.result.messages.rejectedPublishes}`);
-  await page.getByText('Sampled request/message events', { exact: true }).click(); await page.locator('#replay-root').selectOption(late.rootId);
+  await inspectorSection(page, 'Detailed counters and sampled events'); await page.getByText('Sampled request/message events', { exact: true }).click(); await page.locator('#replay-root').selectOption(late.rootId);
   await expect(page.locator('.replay-inspector tbody')).toContainText(String(late.timeUs / 1000));
   const download = page.waitForEvent('download'); await toolbarMenu(page, 'Export'); await page.getByRole('button', { name: 'Export results JSON', exact: true }).click(); expect(readFileSync((await (await download).path())!, 'utf8')).toBe(canonicalJson(runSimulation(model)));
   expect(errors).toEqual([]); expect(requests).toEqual([]);

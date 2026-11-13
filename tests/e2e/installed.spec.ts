@@ -1,3 +1,4 @@
+import { inspectorSection, componentPicker, resultsSection } from '../helpers/studio';
 import { toolbarMenu, clickMore } from '../helpers/studio';
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -50,7 +51,7 @@ test('installs the Skill, publishes verified pairs, deletes installation, and re
       const download = page.waitForEvent('download'); await toolbarMenu(page, 'Export'); await page.getByRole('button', { name: 'Export results JSON', exact: true }).click();
       expect(readFileSync((await (await download).path())!, 'utf8')).toBe(entry.expected);
       if (entry.model.simulation.seed === 0) {
-        await page.getByText('Consumer replica occupancy', { exact: true }).click();
+        await resultsSection(page, 'Consumer replica occupancy');
         const idle = page.getByRole('table', { name: 'Consumer replicas', exact: true }).getByRole('row').filter({ has: page.getByRole('rowheader', { name: 'worker', exact: true }) }).filter({ has: page.getByRole('cell', { name: '2', exact: true }) });
         await expect(idle).toContainText('No message started'); await expect(idle).toContainText('0%');
       }
@@ -72,8 +73,8 @@ test('resets before partition-owner edits and rebuilds unreviewed JSON through t
     model.assumptions.forEach(assumption => { assumption.accepted = true; }); model.review = { status: 'approved', approvedModelHash: modelHash(model), approvedAt: '2026-11-12T00:00:00Z' };
     const input = join(directory, 'original.json'); writeFileSync(input, canonicalJson(model)); const html = join(directory, 'original.html');
     cli(executable, ['build', '--input', input, '--output', html], directory); await context.setOffline(true);
-    await page.goto(pathToFileURL(html).href); await expect(page.locator('#run')).toBeEnabled(); await page.locator('#component-select').selectOption('worker');
-    const replicas = page.getByRole('form', { name: 'Component parameters' }).getByLabel('Replicas', { exact: true });
+    await page.goto(pathToFileURL(html).href); await expect(page.locator('#run')).toBeEnabled(); await componentPicker(page); await page.locator('#component-select').selectOption('worker');
+    await inspectorSection(page); const replicas = page.getByRole('form', { name: 'Component parameters' }).getByLabel('Replicas', { exact: true });
     await page.locator('#run').click(); await expect(page.locator('#export-results')).toBeEnabled(); await expect(replicas).toBeDisabled();
     await clickMore(page, '#reset'); await expect(replicas).toBeEnabled(); await replicas.fill('1'); await page.getByRole('form', { name: 'Component parameters' }).getByRole('button', { name: 'Apply changes', exact: true }).click();
     const exported = page.waitForEvent('download'); await toolbarMenu(page, 'Export'); await page.getByRole('button', { name: 'Export architecture JSON', exact: true }).click();

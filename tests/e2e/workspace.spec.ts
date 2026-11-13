@@ -1,3 +1,4 @@
+import { componentPicker, inspectorSection } from '../helpers/studio';
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
@@ -31,7 +32,7 @@ test('keeps a viewport Studio at desktop sizes and all panels reachable through 
       await studioSection(page, 'Configuration'); await expect(page.getByLabel('Duration (ms)', { exact: true })).toBeVisible();
       if (expectedMode === 'narrow') await page.getByRole('button', { name: 'Close Simulation', exact: true }).click();
       await page.locator('.panel-launchers').getByRole('button', { name: 'Inspector', exact: true }).click();
-      await expect(page.getByRole('dialog', { name: 'Inspector', exact: true })).toBeVisible(); await expect(page.locator('#component-select')).toBeVisible();
+      await expect(page.getByRole('dialog', { name: 'Inspector', exact: true })).toBeVisible(); await componentPicker(page); await expect(page.locator('#component-select')).toBeVisible();
       await page.keyboard.press('Escape'); await expect(page.getByRole('dialog')).toHaveCount(0);
     }
     await expect(page.locator('#run')).toBeVisible(); await toolbarMenu(page, 'More'); await expect(page.locator('#import-model')).toBeVisible();
@@ -83,7 +84,7 @@ test('cleans pointer capture on cancel and supports repeat drags without documen
 });
 
 test('navigation, collapse and Explorer retain draft form values, selection and validation guards', async ({ page }) => {
-  const component = page.getByRole('form', { name: 'Component parameters', exact: true });
+  await inspectorSection(page); const component = page.getByRole('form', { name: 'Component parameters', exact: true });
   const replicas = component.getByLabel('Replicas', { exact: true }); await replicas.fill('3');
   const selected = await page.locator('#component-select').inputValue();
   await page.getByRole('button', { name: 'Collapse Inspector', exact: true }).click(); await page.getByRole('button', { name: 'Expand Inspector', exact: true }).click();
@@ -126,17 +127,17 @@ test('panel interactions preserve a prepared playback, geometry and exact final 
   await page.getByRole('button', { name: 'Expand Simulation', exact: true }).click();
   await page.getByRole('separator', { name: 'Resize Inspector', exact: true }).focus(); await page.keyboard.press('ArrowLeft');
   await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing');
-  await page.locator('#pause').click();
+  await page.locator('#playback-action[data-action=pause]').click();
   const pose = () => page.evaluate(() => ({ cursor: document.querySelector('#flow-replay')!.getAttribute('data-presentation-ms'), particles: [...document.querySelectorAll('.flow-particle')].map(n => n.getAttribute('transform')), nodes: [...document.querySelectorAll('.graph-node')].map(n => [n.getAttribute('data-observed'), n.getAttribute('data-processing')]) }));
   const paused = await pose();
   await page.getByRole('button', { name: 'Collapse Results', exact: true }).click(); await page.getByRole('button', { name: 'Expand Results', exact: true }).click();
   expect(await pose()).toEqual(paused); expect(await page.locator('.edge').evaluateAll(nodes => nodes.map(n => n.getAttribute('d')))).toEqual(edges);
   expect(await page.locator('.graph-node').count()).toBe(count); expect(await page.locator('.flow-particle').count()).toBeLessThanOrEqual(128);
-  await page.locator('#resume').click(); await page.locator('#show-results').click();
+  await page.locator('#playback-action[data-action=resume]').click(); await page.locator('#show-results').click();
   await toolbarMenu(page, 'Export'); const download = page.waitForEvent('download'); await page.getByRole('button', { name: 'Export results JSON', exact: true }).click();
   expect(readFileSync((await (await download).path())!, 'utf8')).toBe(canonicalJson(runSimulation(model)));
   expect(await page.evaluate(() => (globalThis as typeof globalThis & { runs: number }).runs)).toBe(1);
-  await clickMore(page, '#reset-playback'); await page.locator('#play').click(); await page.locator('#show-results').click();
+  await clickMore(page, '#reset-playback'); await page.locator('#playback-action[data-action=play]').click(); await page.locator('#show-results').click();
 });
 
 test('desktop and modal content retain names, focus indicators and accessibility semantics', async ({ page }) => {

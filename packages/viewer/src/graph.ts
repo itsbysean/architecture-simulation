@@ -120,7 +120,7 @@ export class GraphView {
         top: number;
     } | undefined;
     readonly overlaps: boolean;
-    constructor(private readonly model: Architecture, select: (id: string) => void, flowChanged?: (status: ParticleStatus) => void, private readonly edgeSelected?: (id: string, from: string) => void) {
+    constructor(private model: Architecture, select: (id: string) => void, flowChanged?: (status: ParticleStatus) => void, private readonly edgeSelected?: (id: string, from: string) => void) {
         const positions = this.positions = layout(model);
         const all = [...positions.values()];
         const items = connections(model);
@@ -282,6 +282,10 @@ export class GraphView {
     displayFlow(id: string): void { if (!this.disposed)
         for (const item of this.edges)
             item.path.classList.toggle('edge-flow', item.edge.flowId === id); }
+    updatePresentationModel(model: Architecture): void {
+        if (this.disposed) return;
+        this.model = model; this.clearReplay();
+    }
     snapshot(snapshot: SimulationSnapshot): void {
         if (this.disposed || this.particles.status.timeline)
             return;

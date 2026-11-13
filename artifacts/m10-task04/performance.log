@@ -1,0 +1,254 @@
+[
+  {
+    "browser": "chromium",
+    "name": "prompt-v1",
+    "pass": true,
+    "readyMs": 109,
+    "cpuP95": 0.5999999940395355,
+    "intervalP95": 16.799999999999955,
+    "maxInput": 33.5,
+    "nodes": [
+      853,
+      853
+    ],
+    "cleanup": {
+      "pending": 0,
+      "observers": 0,
+      "particles": 0,
+      "drawer": 0,
+      "chartSvg": 0
+    },
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "name": "repository-v1",
+    "pass": true,
+    "readyMs": 81,
+    "cpuP95": 0.699999988079071,
+    "intervalP95": 16.799999999999955,
+    "maxInput": 33.5,
+    "nodes": [
+      1120,
+      1120
+    ],
+    "cleanup": {
+      "pending": 0,
+      "observers": 0,
+      "particles": 0,
+      "drawer": 0,
+      "chartSvg": 0
+    },
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "name": "repository-v2",
+    "pass": true,
+    "readyMs": 78,
+    "cpuP95": 0.699999988079071,
+    "intervalP95": 16.799999999999727,
+    "maxInput": 34.099999994039536,
+    "nodes": [
+      1093,
+      1093
+    ],
+    "cleanup": {
+      "pending": 0,
+      "observers": 0,
+      "particles": 0,
+      "drawer": 0,
+      "chartSvg": 0
+    },
+    "errors": []
+  },
+  {
+    "browser": "chromium",
+    "name": "dense",
+    "pass": true,
+    "readyMs": 210,
+    "cpuP95": 3.0999999940395355,
+    "intervalP95": 16.700000000000273,
+    "maxInput": 34.10000002384186,
+    "nodes": [
+      10109,
+      10109
+    ],
+    "cleanup": {
+      "pending": 0,
+      "observers": 0,
+      "particles": 0,
+      "drawer": 0,
+      "chartSvg": 0
+    },
+    "errors": []
+  },
+  {
+    "browser": "firefox",
+    "name": "prompt-v1",
+    "pass": true,
+    "readyMs": 152,
+    "cpuP95": 1,
+    "intervalP95": 17.199999999999818,
+    "maxInput": 35,
+    "nodes": [
+      853,
+      853
+    ],
+    "cleanup": {
+      "pending": 0,
+      "observers": 0,
+      "particles": 0,
+      "drawer": 0,
+      "chartSvg": 0
+    },
+    "errors": []
+  },
+  {
+    "browser": "firefox",
+    "name": "repository-v1",
+    "pass": true,
+    "readyMs": 143,
+    "cpuP95": 1,
+    "intervalP95": 17.539999999999964,
+    "maxInput": 34,
+    "nodes": [
+      1120,
+      1120
+    ],
+    "cleanup": {
+      "pending": 0,
+      "observers": 0,
+      "particles": 0,
+      "drawer": 0,
+      "chartSvg": 0
+    },
+    "errors": []
+  },
+  {
+    "browser": "firefox",
+    "name": "repository-v2",
+    "pass": true,
+    "readyMs": 143,
+    "cpuP95": 1,
+    "intervalP95": 17.480000000000018,
+    "maxInput": 34,
+    "nodes": [
+      1093,
+      1093
+    ],
+    "cleanup": {
+      "pending": 0,
+      "observers": 0,
+      "particles": 0,
+      "drawer": 0,
+      "chartSvg": 0
+    },
+    "errors": []
+  },
+  {
+    "browser": "firefox",
+    "name": "dense",
+    "pass": true,
+    "readyMs": 313,
+    "cpuP95": 5,
+    "intervalP95": 17.340000000000146,
+    "maxInput": 34,
+    "nodes": [
+      10109,
+      10109
+    ],
+    "cleanup": {
+      "pending": 0,
+      "observers": 0,
+      "particles": 0,
+      "drawer": 0,
+      "chartSvg": 0
+    },
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "name": "prompt-v1",
+    "pass": true,
+    "readyMs": 142,
+    "cpuP95": 1,
+    "intervalP95": 18,
+    "maxInput": 34,
+    "nodes": [
+      853,
+      853
+    ],
+    "cleanup": {
+      "pending": 0,
+      "observers": 0,
+      "particles": 0,
+      "drawer": 0,
+      "chartSvg": 0
+    },
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "name": "repository-v1",
+    "pass": true,
+    "readyMs": 140,
+    "cpuP95": 2,
+    "intervalP95": 17,
+    "maxInput": 34,
+    "nodes": [
+      1120,
+      1120
+    ],
+    "cleanup": {
+      "pending": 0,
+      "observers": 0,
+      "particles": 0,
+      "drawer": 0,
+      "chartSvg": 0
+    },
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "name": "repository-v2",
+    "pass": true,
+    "readyMs": 143,
+    "cpuP95": 1,
+    "intervalP95": 18,
+    "maxInput": 34,
+    "nodes": [
+      1093,
+      1093
+    ],
+    "cleanup": {
+      "pending": 0,
+      "observers": 0,
+      "particles": 0,
+      "drawer": 0,
+      "chartSvg": 0
+    },
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "name": "dense",
+    "pass": true,
+    "readyMs": 265,
+    "cpuP95": 4,
+    "intervalP95": 17,
+    "maxInput": 44,
+    "nodes": [
+      10109,
+      10109
+    ],
+    "cleanup": {
+      "pending": 0,
+      "observers": 0,
+      "particles": 0,
+      "drawer": 0,
+      "chartSvg": 0
+    },
+    "errors": []
+  }
+]

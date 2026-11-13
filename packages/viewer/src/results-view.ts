@@ -1,94 +1,116 @@
-import type { CompletionMetrics, SimulationResult } from '@psim/contract';
-import { button, element, svg } from './dom';
+import type { CompletionMetrics, SimulationResult, VisualizationData } from '@psim/contract';
+import { button, element } from './dom';
 import { kindLabels } from './graph';
-
-const number = (value: number | null, suffix = ''): string => value === null ? 'No samples' : `${Number(value.toFixed(3))}${suffix}`;
-function summary(items: [string, string][]): HTMLDListElement {
-  const list = element('dl', undefined, 'metric-grid');
-  for (const [label, value] of items) { const cell = element('div'); cell.append(element('dt', label), element('dd', value)); list.append(cell); }
-  return list;
-}
-function table(title: string, headings: string[], rows: (string | number)[][]): HTMLElement {
-  const wrapper = element('div', undefined, 'table-scroll'); const node = element('table'); const caption = element('caption', title); node.append(caption);
-  const head = element('thead'); const heading = element('tr');
-  for (const text of headings) { const cell = element('th', text); cell.scope = 'col'; heading.append(cell); } head.append(heading); node.append(head);
-  const body = element('tbody'); node.append(body); wrapper.append(node);
-  let page = 0; const controls = element('div', undefined, 'table-pages');
-  const previous = button('Previous rows', () => { page--; draw(); }); const next = button('Next rows', () => { page++; draw(); });
-  const draw = (): void => {
-    body.replaceChildren();
-    for (const row of rows.slice(page * 200, (page + 1) * 200)) { const tr = element('tr'); row.forEach((value, index) => { const cell = element(index === 0 ? 'th' : 'td', String(value)); if (index === 0) (cell as HTMLTableCellElement).scope = 'row'; tr.append(cell); }); body.append(tr); }
-    caption.textContent = `${title}${rows.length > 200 ? ` — rows ${page * 200 + 1}–${Math.min(rows.length, (page + 1) * 200)} of ${rows.length}` : ''}`;
-    previous.disabled = page === 0; next.disabled = (page + 1) * 200 >= rows.length;
-  };
-  if (rows.length > 200) { controls.append(previous, next); wrapper.append(controls); }
-  draw(); return wrapper;
-}
-function details(label: string, child: Node): HTMLDetailsElement { const node = element('details'); node.append(element('summary', label), child); return node; }
-
+import { formatMetric as number, metricGrid as summary, metricTable as table, disclosure as details } from './metric-ui';
+import { StepChart, brokerHistory, componentHistory } from './chart-view';
+const SECTIONS = ['Overview', 'Time series', 'Components', 'Brokers & partitions', 'Consumer replica occupancy', 'Message copies', 'Signals to inspect'] as const;
+type Section = typeof SECTIONS[number];
 export class ResultsView {
   readonly node = element('section', undefined, 'results-panel');
-  private readonly content = element('div');
+  readonly controls = element('div', undefined, 'results-header-controls');
+  private readonly events = new AbortController();
+  private readonly content = element('div', undefined, 'results-content');
+  private readonly navigation = element('nav', undefined, 'results-navigation menu-body');
+  readonly sectionMenu = element('details', undefined, 'results-section-menu canvas-disclosure');
+  private readonly sectionLabel = element('summary', 'Overview');
+  private readonly finalBadge = element('span', 'No result', 'result-final-badge');
+  private readonly status = element('p', '', 'result-status');
+  private readonly identity = element('p', '', 'result-identity');
+  private readonly exportButton: HTMLButtonElement;
+  private readonly sectionButtons = new Map<Section, HTMLButtonElement>();
   private result: SimulationResult | undefined;
+  private data: VisualizationData | undefined;
   private scope: 'http' | 'e2e' = 'http';
-  constructor() {
+  private section: Section = 'Overview';
+  private chart: StepChart | undefined;
+  private cursorUs: number | undefined;
+  private chartSelection = '';
+  constructor(exportResult?: () => void) {
     this.node.append(element('h2', 'Results'));
     const choices = element('fieldset', undefined, 'result-scope'); choices.append(element('legend', 'Completion boundary'));
     for (const [value, label] of [['http', 'HTTP'], ['e2e', 'Root E2E']] as const) {
       const radio = element('input'); radio.type = 'radio'; radio.name = 'result-scope'; radio.id = `result-${value}`; radio.checked = value === this.scope;
       const text = element('label', label); text.htmlFor = radio.id;
-      radio.addEventListener('change', () => { this.scope = value; this.render(); }); choices.append(radio, text);
+      radio.addEventListener('change', () => { this.scope = value; this.render(); }, { signal: this.events.signal }); choices.append(radio, text);
     }
-    this.node.append(choices, this.content); this.render();
+    this.exportButton = button('Export results', () => exportResult?.(), undefined, this.events.signal); this.exportButton.disabled = true;
+    this.sectionMenu.append(this.sectionLabel, this.navigation);
+    this.controls.append(choices, this.sectionMenu, this.exportButton, this.finalBadge);
+    this.sectionMenu.addEventListener('toggle', () => { if (this.sectionMenu.open) this.positionSections(); }, { signal: this.events.signal });
+    window.addEventListener('resize', () => { if (this.sectionMenu.open) this.positionSections(); }, { signal: this.events.signal });
+    this.sectionMenu.addEventListener('keydown', event => { if (event.key === 'Escape' && this.sectionMenu.open) { event.preventDefault(); event.stopPropagation(); this.sectionMenu.open = false; this.sectionLabel.focus(); } }, { signal: this.events.signal });
+    this.navigation.setAttribute('aria-label', 'Results sections'); this.content.id = 'results-section';
+    for (const name of SECTIONS) { const control = button(name, () => { this.section = name; this.chartSelection = ''; this.render(); this.sectionMenu.open = false; this.sectionLabel.focus(); }, undefined, this.events.signal); control.setAttribute('aria-controls', this.content.id); this.sectionButtons.set(name, control); this.navigation.append(control); }
+    this.node.append(this.status, this.content, details('Run details', this.identity)); this.render();
   }
-  clear(): void { this.result = undefined; this.render(); }
-  set(result: SimulationResult): void { this.result = result; this.render(); }
+  dispose(): void { this.events.abort(); this.chart?.dispose(); this.clear(); }
+  clear(): void { this.result = undefined; this.data = undefined; this.render(); }
+  set(result: SimulationResult, context?: { title: string; version: number }): void {
+    this.result = result;
+    this.identity.textContent = `Final calculation${context ? ` · ${context.title} / v${context.version}` : ''} · seed ${result.seed} · model ${result.modelHash.slice(0, 12)} · computed ${(result.simulatedUntilUs / 1000).toFixed(3)} ms`;
+    this.render();
+  }
+  setVisualization(data: VisualizationData): void { if (this.data === data) return; this.data = data; if (this.section === 'Brokers & partitions') this.render(); }
+  setCursor(timeUs?: number): void { this.cursorUs = timeUs; this.chart?.setCursor(timeUs); }
   private render(): void {
-    this.content.replaceChildren();
+    this.chart?.dispose(); this.chart = undefined; this.content.replaceChildren(); this.exportButton.disabled = !this.result; this.sectionLabel.textContent = this.section;
+    for (const [name, button] of this.sectionButtons) { button.disabled = !this.result; button.setAttribute('aria-pressed', String(name === this.section)); }
     const result = this.result;
-    if (!result) { this.content.append(element('p', 'Run the model to compare HTTP and asynchronous root completion.', 'hint')); return; }
-    const metrics = result[this.scope]; const partial = result.status !== 'completed';
-    const status = partial ? `Partial results — ${result.status}: ${result.cutoffReason}` : result.e2e.unfinished || result.http.unfinished ? 'Drain ended with unfinished work' : result.e2e.failed || result.http.failed ? 'Run ended with modeled failures' : metrics.offered ? 'All modeled roots completed' : 'No arrivals in the modeled interval';
-    this.content.append(element('p', status, 'result-status'), element('p', this.scope === 'http' ? 'HTTP ends at response or failure, including publish acknowledgement.' : 'Root E2E waits for HTTP and every asynchronous descendant. A failure is terminal only when all descendants finish.', 'hint'));
-    this.content.append(summary([
-      ['Offered', String(metrics.offered)], ['Succeeded', String(metrics.succeeded)], ['Failed', String(metrics.failed)], ['Unfinished', String(metrics.unfinished)],
-      [`Failure rate${partial ? ' (partial)' : ''}`, metrics.failureRate === null ? 'No arrivals' : number(metrics.failureRate * 100, '%')], ['Unfinished ratio', metrics.unfinishedRatio === null ? 'No arrivals' : number(metrics.unfinishedRatio * 100, '%')],
-      ['Success p50', number(metrics.successLatency.p50Us === null ? null : metrics.successLatency.p50Us / 1000, ' ms')], ['Success p95', number(metrics.successLatency.p95Us === null ? null : metrics.successLatency.p95Us / 1000, ' ms')],
-      ['Success p99', number(metrics.successLatency.p99Us === null ? null : metrics.successLatency.p99Us / 1000, ' ms')], ['Success max', number(metrics.successLatency.maxUs === null ? null : metrics.successLatency.maxUs / 1000, ' ms')],
-      ['Arrival-interval throughput', number(metrics.arrivalInterval.perSecond, '/s')], ['Drain throughput', number(metrics.drainInterval.perSecond, '/s')]
-    ]));
-    this.content.append(element('p', `Arrival observation: ${metrics.arrivalInterval.startUs / 1000}–${metrics.arrivalInterval.endUs / 1000} ms. Drain observation: ${metrics.drainInterval.startUs / 1000}–${metrics.drainInterval.endUs / 1000} ms. Drain throughput is not steady-state throughput.`, 'hint'));
-    this.content.append(details('Failed latency samples', summary(this.latencies(metrics))));
-    const messages = result.messages;
-    this.content.append(element('h3', 'Asynchronous copies'), summary([
-      ['Publish attempts', String(messages.publishAttempts)], ['Accepted copies', String(messages.acceptedCopies)], ['Rejected publishes', String(messages.rejectedPublishes)], ['Completed copies', String(messages.completedCopies)],
-      ['Failed copies', String(messages.failedCopies)], ['Waiting / reserved copies', String(messages.queuedCopies)], ['In-flight copies', String(messages.inFlightCopies)]
-    ]));
-    this.content.append(element('p', 'Occupancy measures held slots, including downstream waits. It is not CPU utilization.', 'hint'));
-    this.content.append(details('Component occupancy and waiting', table('Components', ['ID', 'Kind', 'Started', 'Rejected', 'Waiting', 'Mean waiting', 'Mean wait (ms)', 'Occupancy', 'Cache hits', 'Cache misses', 'External failures', 'Clamps'], result.components.map(component => [component.componentId, kindLabels[component.kind], component.started, component.capacityRejected, component.queued, number(component.meanQueue), number(component.meanWaitUs === null ? null : component.meanWaitUs / 1000), component.occupancy === null ? 'Not a slot resource' : number(component.occupancy * 100, '%'), component.cacheHits, component.cacheMisses, component.externalFailures, component.distributionClamps]))));
-    this.content.append(details('Broker backlog', table('Brokers', ['ID', 'Accepted', 'Completed', 'Failed', 'Waiting / reserved', 'In flight', 'Mean backlog', 'Lag'], result.brokers.map(broker => [broker.componentId, broker.acceptedCopies, broker.completedCopies, broker.failedCopies, broker.queuedCopies, broker.inFlightCopies, number(broker.meanBacklog), broker.lag]))));
-    this.content.append(details('Event Stream partitions and owners', table('Partitions', ['Broker', 'Partition', 'Owner replica', 'Accepted', 'Backlog', 'In flight', 'Completed', 'Failed'], result.partitions.map(partition => [partition.brokerId, partition.partition, partition.ownerReplica, partition.accepted, partition.backlog, partition.inFlight, partition.completed, partition.failed]))));
-    this.content.append(details('Consumer replica occupancy', table('Consumer replicas', ['Consumer', 'Replica', 'Occupancy', 'Idle'], result.consumerReplicas.map(replica => [replica.componentId, replica.replica, number(replica.occupancy === null ? null : replica.occupancy * 100, '%'), replica.idle ? 'No message started' : 'Used']))));
-    this.chart(result);
-    const signals = result.components.filter(component => (component.occupancy ?? 0) >= 0.85 || component.capacityRejected > 0).map(component => `${component.componentId}: ${component.capacityRejected ? 'capacity rejected' : 'occupancy ≥85%'}`);
-    signals.push(...result.brokers.filter(broker => broker.queuedCopies > 0).map(broker => `${broker.componentId}: backlog remains at cutoff`));
-    if (signals.length) { const list = element('ul'); signals.forEach(text => list.append(element('li', text))); this.content.append(element('h3', 'Signals to inspect'), element('p', 'These heuristics do not prove a cause or prescribe replica counts.', 'hint'), list); }
+    if (!result) { this.finalBadge.textContent = 'No result'; this.status.textContent = 'Final calculation not available'; this.identity.textContent = ''; this.content.append(element('p', 'Run the model to compare HTTP and asynchronous root completion.', 'hint')); return; }
+    const m = result[this.scope], partial = result.status !== 'completed';
+    this.status.textContent = partial ? `Partial results — ${result.status}: ${result.cutoffReason}` : result.e2e.unfinished || result.http.unfinished ? 'Drain ended with unfinished work' : result.e2e.failed || result.http.failed ? 'Run ended with modeled failures' : m.offered ? 'All modeled roots completed' : 'No arrivals in the modeled interval';
+    this.finalBadge.textContent = partial ? 'Partial calculation' : m.unfinished ? 'Final · unfinished' : 'Final calculation';
+    const explanation = element('p', this.scope === 'http' ? 'HTTP ends at response or failure, including publish acknowledgement.' : 'Root E2E waits for HTTP and every asynchronous descendant. A failure is terminal only when all descendants finish.', 'hint');
+    if (this.section === 'Overview') {
+      this.content.append(summary([['Offered', String(m.offered)], ['Succeeded', String(m.succeeded)], ['Failed', String(m.failed)], ['Unfinished', String(m.unfinished)], ['Failure rate', m.failureRate === null ? 'No arrivals' : number(m.failureRate * 100, '%')], ['Success p95', number(m.successLatency.p95Us === null ? null : m.successLatency.p95Us / 1000, ' ms')]], 'metric-grid result-kpis'));
+      this.content.append(summary([['Success p50', number(m.successLatency.p50Us === null ? null : m.successLatency.p50Us / 1000, ' ms')], ['Arrival-interval throughput', number(m.arrivalInterval.perSecond, '/s')]], 'metric-grid result-secondary'));
+      this.content.append(details('Latency and throughput details', summary([
+        ['Success sample count', String(m.successLatency.count)], ['Success p99', number(m.successLatency.p99Us === null ? null : m.successLatency.p99Us / 1000, ' ms')], ['Success max', number(m.successLatency.maxUs === null ? null : m.successLatency.maxUs / 1000, ' ms')],
+        ['Unfinished ratio', m.unfinishedRatio === null ? 'No arrivals' : number(m.unfinishedRatio * 100, '%')], ['Drain throughput', number(m.drainInterval.perSecond, '/s')]
+      ]), element('p', `Successful latency percentiles use successful samples only. Failure rate uses all offered roots. Arrival observation: ${m.arrivalInterval.startUs / 1000}–${m.arrivalInterval.endUs / 1000} ms. Drain observation: ${m.drainInterval.startUs / 1000}–${m.drainInterval.endUs / 1000} ms. Drain throughput is not steady-state throughput. ${partial ? 'Partial/cutoff result.' : ''}`, 'hint'), element('code', result.modelHash)));
+      this.content.append(details('Failed latency samples', summary(this.latencies(m))));
+    } else if (this.section === 'Message copies') {
+      const c = result.messages;
+      this.content.append(element('h3', 'Asynchronous copies'), summary([['Publish attempts', String(c.publishAttempts)], ['Accepted copies', String(c.acceptedCopies)], ['Rejected publishes', String(c.rejectedPublishes)], ['Completed copies', String(c.completedCopies)], ['Failed copies', String(c.failedCopies)], ['Waiting / reserved copies', String(c.queuedCopies)], ['In-flight copies', String(c.inFlightCopies)]]), element('p', 'Message copies are separate from HTTP/Root E2E. Accepted = completed + failed + queued/reserved + in flight. Rejected publishes are not added to root failure again.', 'hint'));
+    } else if (this.section === 'Components') {
+      this.content.append(element('p', 'Final occupancy integrates held slots, including downstream waits, over the computed run. It is not current fill or CPU utilization.', 'hint'));
+      this.content.append(table('Components', ['ID', 'Kind', 'Started', 'Rejected', 'Waiting', 'Mean waiting', 'Mean wait (ms)', 'Occupancy', 'Cache hits', 'Cache misses', 'External failures', 'Clamps'], result.components, c => [c.componentId, kindLabels[c.kind], c.started, c.capacityRejected, c.queued, number(c.meanQueue), number(c.meanWaitUs === null ? null : c.meanWaitUs / 1000), c.occupancy === null ? 'Not a slot resource' : number(c.occupancy * 100, '%'), c.cacheHits, c.cacheMisses, c.externalFailures, c.distributionClamps]));
+      this.selectChart(result.components.map(c => c.componentId), id => new StepChart('Component occupied slots and waiting', componentHistory(result, id), result.simulatedUntilUs, 'Canonical component snapshots. Local/blocked split history is unavailable.'));
+    } else if (this.section === 'Brokers & partitions') {
+      this.content.append(table('Brokers', ['ID', 'Accepted', 'Completed', 'Failed', 'Waiting / reserved', 'In flight', 'Mean backlog', 'Lag'], result.brokers, b => [b.componentId, b.acceptedCopies, b.completedCopies, b.failedCopies, b.queuedCopies, b.inFlightCopies, number(b.meanBacklog), b.lag]));
+      this.content.append(details('Event Stream partitions and owners', table('Partitions', ['Broker', 'Partition', 'Owner replica', 'Accepted', 'Backlog', 'In flight', 'Completed', 'Failed'], result.partitions, p => [p.brokerId, p.partition, p.ownerReplica, p.accepted, p.backlog, p.inFlight, p.completed, p.failed])), element('p', 'Partition ownership is final static-owner model data. No replication, offset lag or delivery guarantee is inferred. Lag includes backlog and in flight.', 'hint'));
+      this.selectChart(result.brokers.map(b => b.componentId), id => new StepChart('Broker backlog and in flight', brokerHistory(this.data, id), result.simulatedUntilUs, 'Retained exact visualization frames; gaps are possible.'));
+    } else if (this.section === 'Consumer replica occupancy') {
+      this.content.append(element('p', 'Final time-integrated replica occupancy. Exact current replica history is unavailable; sampled identities do not establish it.', 'hint'), table('Consumer replicas', ['Consumer', 'Replica', 'Occupancy', 'Idle'], result.consumerReplicas, r => [r.componentId, r.replica, number(r.occupancy === null ? null : r.occupancy * 100, '%'), r.idle ? 'No message started' : 'Used']));
+    } else if (this.section === 'Time series') {
+      const samples = result.snapshots;
+      this.chart = new StepChart('Successful completions and asynchronous waiting copies over simulation time', [{ label: `${this.scope === 'http' ? 'HTTP' : 'Root E2E'} successful completions`, values: samples.map(s => ({ timeUs: s.atUs, value: this.scope === 'http' ? s.httpSucceeded : s.e2eSucceeded })) }, { label: 'Waiting / reserved message copies', values: samples.map(s => ({ timeUs: s.atUs, value: s.queuedCopies })) }], result.simulatedUntilUs, 'Canonical simulation snapshots.'); this.content.append(this.chart.node);
+      this.content.append(details('Time-series values', table('Simulation-time snapshots', ['Time (ms)', 'HTTP succeeded', 'E2E succeeded', 'Waiting / reserved copies', 'In-flight copies'], samples, s => [s.atUs / 1000, s.httpSucceeded, s.e2eSucceeded, s.queuedCopies, s.inFlightCopies])));
+    } else {
+      const signals = result.components.filter(c => (c.occupancy ?? 0) >= .85 || c.capacityRejected > 0).map(c => `${c.componentId}: ${c.capacityRejected ? 'capacity rejected' : 'occupancy ≥85%'}`);
+      signals.push(...result.brokers.filter(b => b.queuedCopies > 0).map(b => `${b.componentId}: backlog remains at cutoff`));
+      const list = element('ul'); for (const signal of signals) list.append(element('li', signal)); this.content.append(element('h3', 'Signals to inspect'), element('p', 'These heuristics do not prove a cause or prescribe replica counts.', 'hint'), signals.length ? list : element('p', 'No existing heuristic signal was triggered.'));
+    }
+    this.content.append(explanation); this.chart?.setCursor(this.cursorUs);
   }
-  private latencies(metrics: CompletionMetrics): [string, string][] {
-    const latency = metrics.failedLatency;
-    return [['Failed sample count', String(latency.count)], ['Failed p50', number(latency.p50Us === null ? null : latency.p50Us / 1000, ' ms')], ['Failed p95', number(latency.p95Us === null ? null : latency.p95Us / 1000, ' ms')], ['Failed p99', number(latency.p99Us === null ? null : latency.p99Us / 1000, ' ms')], ['Failed max', number(latency.maxUs === null ? null : latency.maxUs / 1000, ' ms')]];
+  private positionSections(): void {
+    const rect = this.sectionLabel.getBoundingClientRect();
+    const above = rect.top - 8, below = window.innerHeight - rect.bottom - 8;
+    const side = above >= Math.min(300, below) ? 'above' : 'below';
+    this.sectionMenu.dataset['side'] = side;
+    this.navigation.style.maxBlockSize = `${Math.max(48, side === 'above' ? above : below)}px`;
+    this.navigation.style.transform = 'none';
+    const box = this.navigation.getBoundingClientRect();
+    const shift = box.left < 8 ? 8 - box.left : box.right > window.innerWidth - 8 ? window.innerWidth - 8 - box.right : 0;
+    this.navigation.style.transform = `translateX(${shift}px)`;
   }
-  private chart(result: SimulationResult): void {
-    const figure = element('figure'); const chart = svg('svg', { viewBox: '0 0 760 190', class: 'series-chart', role: 'img', 'aria-labelledby': 'series-title', 'aria-describedby': 'series-caption' });
-    chart.append(svg('title', { id: 'series-title' }, 'Successful completions and asynchronous waiting copies over simulation time'));
-    const values = result.snapshots.map(snapshot => this.scope === 'http' ? snapshot.httpSucceeded : snapshot.e2eSucceeded); const maximum = Math.max(1, ...values, ...result.snapshots.map(snapshot => snapshot.queuedCopies));
-    const until = Math.max(1, result.simulatedUntilUs);
-    chart.append(svg('path', { d: 'M35 10 V160 H745', class: 'chart-axis' }));
-    chart.append(svg('polyline', { points: result.snapshots.map((snapshot, index) => `${35 + snapshot.atUs / until * 710},${160 - values[index]! / maximum * 140}`).join(' '), class: 'series-completions' }));
-    chart.append(svg('polyline', { points: result.snapshots.map(snapshot => `${35 + snapshot.atUs / until * 710},${160 - snapshot.queuedCopies / maximum * 140}`).join(' '), class: 'series-backlog' }));
-    chart.append(svg('text', { x: 35, y: 181 }, '0 ms'), svg('text', { x: 640, y: 181 }, `${result.simulatedUntilUs / 1000} ms`));
-    const caption = element('figcaption', 'Solid: successful root completions (count). Dashed: waiting / reserved message copies (count). Full values are in the time-series table.'); caption.id = 'series-caption';
-    figure.append(chart, caption); this.content.append(figure);
-    this.content.append(details('Time-series values', table('Simulation-time snapshots', ['Time (ms)', 'HTTP succeeded', 'E2E succeeded', 'Waiting / reserved copies', 'In-flight copies'], result.snapshots.map(snapshot => [snapshot.atUs / 1000, snapshot.httpSucceeded, snapshot.e2eSucceeded, snapshot.queuedCopies, snapshot.inFlightCopies]))));
+  private selectChart(ids: string[], create: (id: string) => StepChart): void {
+    if (!ids.length) { this.content.append(element('p', 'No matching component or broker in this model.', 'hint')); return; }
+    if (!ids.includes(this.chartSelection)) this.chartSelection = ids[0]!;
+    const label = element('label', 'History component'); const select = element('select'); label.htmlFor = 'result-chart-component'; select.id = label.htmlFor;
+    for (const id of ids) { const o = element('option', id); o.value = id; select.append(o); } select.value = this.chartSelection;
+    const host = element('div'); const draw = (): void => { this.chart?.dispose(); this.chart = create(this.chartSelection); this.chart.setCursor(this.cursorUs); host.replaceChildren(this.chart.node); };
+    select.addEventListener('change', () => { this.chartSelection = select.value; draw(); }); this.content.append(label, select, host); draw();
   }
+  private latencies(m: CompletionMetrics): [string, string][] { const l = m.failedLatency; return [['Failed sample count', String(l.count)], ['Failed p50', number(l.p50Us === null ? null : l.p50Us / 1000, ' ms')], ['Failed p95', number(l.p95Us === null ? null : l.p95Us / 1000, ' ms')], ['Failed p99', number(l.p99Us === null ? null : l.p99Us / 1000, ' ms')], ['Failed max', number(l.maxUs === null ? null : l.maxUs / 1000, ' ms')]]; }
 }

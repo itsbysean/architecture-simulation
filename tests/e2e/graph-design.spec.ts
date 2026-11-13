@@ -1,3 +1,4 @@
+import { inspectorSection } from '../helpers/studio';
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
@@ -46,7 +47,7 @@ test('all twelve card kinds reuse icons and exact saved data; keyboard nodes and
     await expect(page.locator('#replay-edge')).toHaveValue(edgeId!);
     const options = await page.locator('#replay-edge option').evaluateAll(nodes => nodes.map(n => (n as HTMLOptionElement).value));
     if (options.length > 1) {
-        await page.locator('#replay-edge').selectOption(options[1]!);
+        await inspectorSection(page, 'Detailed counters and sampled events'); await page.locator('#replay-edge').selectOption(options[1]!);
         await expect(page.locator(`.edge-hit[data-edge-id="${options[1]}"]`)).toHaveAttribute('aria-pressed', 'true');
     }
     await page.getByRole('button', { name: 'Fit to view', exact: true }).click();
@@ -76,7 +77,7 @@ test('direct edge selection has a wide hit target and preserves dirty-form guard
     await expect(edge).toHaveAttribute('aria-pressed', 'true');
     expect(await edge.evaluate(n => parseFloat(getComputedStyle(n).strokeWidth))).toBeGreaterThanOrEqual(12);
     const chosen = await page.locator('#component-select').inputValue();
-    const field = page.locator('.inspector-panel input[type=number]').first();
+    await inspectorSection(page); const field = page.locator('.inspector-panel input[type=number]').first();
     await field.fill('2');
     const other = page.locator('.edge-hit').last();
     await other.evaluate(n => n.dispatchEvent(new MouseEvent('click', { bubbles: true })));
@@ -133,7 +134,7 @@ test('real particles stay on shared curves through pan/zoom and panel resize; pa
     await page.locator('#playback-speed').selectOption('0.5');
     await page.locator('#run').click();
     await page.waitForFunction(() => { if (!document.querySelector('.flow-particle:not([display="none"])'))
-        return false; (document.querySelector('#pause') as HTMLButtonElement).click(); if (document.querySelector('.flow-particle:not([display="none"])')) return true; (document.querySelector('#resume') as HTMLButtonElement).click(); return false; });
+        return false; (document.querySelector('#playback-action[data-action=pause]') as HTMLButtonElement).click(); if (document.querySelector('.flow-particle:not([display="none"])')) return true; (document.querySelector('#playback-action[data-action=resume]') as HTMLButtonElement).click(); return false; });
     const check = async (): Promise<void> => {
         const distances = await page.locator('.flow-particle:not([display="none"])').evaluateAll(nodes => nodes.map(n => {
             const id = n.getAttribute('data-edge-id');
@@ -160,7 +161,7 @@ test('real particles stay on shared curves through pan/zoom and panel resize; pa
     await page.getByRole('button', { name: 'Collapse Simulation', exact: true }).click();
     await check();
     await expect(page.locator('#flow-replay')).toHaveAttribute('data-presentation-ms', pose!);
-    await page.locator('#resume').click();
+    await page.locator('#playback-action[data-action=resume]').click();
     await page.getByRole('button', { name: 'Fit to view', exact: true }).click();
     await page.locator('#show-results').click();
     const queue = page.locator('.graph-card[data-card-id=order_queue]');

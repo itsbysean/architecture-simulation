@@ -1,0 +1,63 @@
+{
+  "scope": "Normal review HTML plus explicitly test-only probe HTML; never published outputs",
+  "models": [
+    {
+      "name": "prompt-v1",
+      "input": "docs/verification/host-approved/prompt-v1.architecture.json",
+      "bytes": 1198039,
+      "sha256": "29b6fb6c3d52ea050d1d5063ba7e09cba59132dfd0be27205f81886801ba1fbb"
+    },
+    {
+      "name": "repository-v1",
+      "input": "docs/verification/host-approved/repository-v1.architecture.json",
+      "bytes": 1196347,
+      "sha256": "fde7111d3cb066eb40b75c0253d4143e60e9396b88e3bae86e6d58f7ed4e6482"
+    },
+    {
+      "name": "repository-v2",
+      "input": "docs/verification/host-approved/repository-v2.architecture.json",
+      "bytes": 1197091,
+      "sha256": "71d20424057c1c063e35b2d535f8236d6c2e5316c89873ea8fc90b073e9b233b"
+    },
+    {
+      "name": "dense",
+      "input": "artifacts/m9-task06/fixtures/dense.json",
+      "bytes": 1348719,
+      "sha256": "f9f281572804f7648960fb67761c5d822daa7cff07a5e3c0759a5a65267f1f29"
+    },
+    {
+      "name": "all-kinds",
+      "input": "fixtures/valid/all-kinds.json",
+      "bytes": 1198403,
+      "sha256": "b3e02daa1195751a2e9ed9f214ef74099912de445e658f4c8ed79140c7c850c4"
+    },
+    {
+      "name": "branching",
+      "input": "artifacts/m10-task04/fixtures/branching.json",
+      "bytes": 1191703,
+      "sha256": "0257280de3bbbec24df70d064e86c3265de680ce03f895fa1829907ad9a645c9"
+    },
+    {
+      "name": "long-dense",
+      "input": "artifacts/m10-task04/fixtures/long-dense.json",
+      "bytes": 1366039,
+      "sha256": "ffd9c0c779d7f73357f6923f84fe5ea48da92d3e70c6622fd14084a5336194d9"
+    },
+    {
+      "name": "http-e2e-failure",
+      "input": "artifacts/m10-task04/fixtures/http-e2e-failure.json",
+      "bytes": 1191715,
+      "sha256": "576f58c1544785288b7952648ab2b0cb31fb798aa2b05a85947c39c50ff9f618"
+    },
+    {
+      "name": "overflow-unfinished",
+      "input": "artifacts/m10-task04/fixtures/overflow-unfinished.json",
+      "bytes": 1191655,
+      "sha256": "3e56114e45e68957f77c6e2c8e769d296b21572f32b4a8b74767240b8ad909da"
+    }
+  ],
+  "comparison": {
+    "bytes": 1196243,
+    "sha256": "d007621f1d25ece650fb0bd4c7d3adc5a6e09c57a785c3bb0e00dba28ff2cd11"
+  }
+}

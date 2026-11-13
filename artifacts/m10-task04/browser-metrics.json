@@ -1,0 +1,1061 @@
+{
+  "scope": "Task04 serial 1280x720 two-second 4x sample with active Time series + Inspector history; 20 camera/panel/section cycles and structural cleanup; not the full Task06 performance or heap matrix",
+  "reports": [
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "name": "prompt-v1",
+      "readyMs": 109,
+      "errors": [],
+      "external": [],
+      "frameSampleMs": 2000,
+      "callbackP95Ms": 0.5999999940395355,
+      "intervalP95Ms": 16.799999999999955,
+      "intervalMaxMs": 16.800000000000182,
+      "maxPending": 1,
+      "sample": {
+        "state": "playing",
+        "active": 0,
+        "pooled": 1,
+        "pending": true,
+        "duration": 143185,
+        "bytes": 363426,
+        "resultHash": "0854050d4cdf48eaeacb54b6ee1e1601f2ba49a6e55b10db3a2856f80e7653c6",
+        "dataHash": "dd94c5ad0249c642725d6c4f84c5dccf44f2a04edbc3ee2edef85dfefe6b9318"
+      },
+      "interactions": [
+        {
+          "label": "collapse-sidebar",
+          "handlerMs": 1.300000011920929,
+          "afterTwoFramesMs": 27.30000001192093
+        },
+        {
+          "label": "expand-sidebar",
+          "handlerMs": 1.300000011920929,
+          "afterTwoFramesMs": 33.19999998807907
+        },
+        {
+          "label": "collapse-inspector",
+          "handlerMs": 0.30000001192092896,
+          "afterTwoFramesMs": 33.30000001192093
+        },
+        {
+          "label": "expand-inspector",
+          "handlerMs": 1,
+          "afterTwoFramesMs": 33.30000001192093
+        },
+        {
+          "label": "collapse-results",
+          "handlerMs": 0.29999998211860657,
+          "afterTwoFramesMs": 33.5
+        },
+        {
+          "label": "expand-results",
+          "handlerMs": 1,
+          "afterTwoFramesMs": 33.099999994039536
+        }
+      ],
+      "lifecycle": {
+        "cycles": 20,
+        "beforeNodes": 853,
+        "afterNodes": 853,
+        "pausedCursorFrozen": true,
+        "sameInspector": true,
+        "final": {
+          "state": "completed",
+          "active": 0,
+          "pooled": 0,
+          "pending": false,
+          "duration": 143185,
+          "bytes": 363426,
+          "resultHash": "0854050d4cdf48eaeacb54b6ee1e1601f2ba49a6e55b10db3a2856f80e7653c6",
+          "dataHash": "dd94c5ad0249c642725d6c4f84c5dccf44f2a04edbc3ee2edef85dfefe6b9318"
+        }
+      },
+      "cleanup": {
+        "pending": 0,
+        "observers": 0,
+        "particles": 0,
+        "drawer": 0,
+        "chartSvg": 0
+      },
+      "camera": {
+        "cycles": 20,
+        "elapsedMs": 21.400000005960464,
+        "sameSvg": true,
+        "resultUnchanged": true,
+        "dataUnchanged": true
+      },
+      "resizeWarnings": [],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "name": "repository-v1",
+      "readyMs": 81,
+      "errors": [],
+      "external": [],
+      "frameSampleMs": 2000,
+      "callbackP95Ms": 0.699999988079071,
+      "intervalP95Ms": 16.799999999999955,
+      "intervalMaxMs": 16.800000000000182,
+      "maxPending": 1,
+      "sample": {
+        "state": "playing",
+        "active": 0,
+        "pooled": 1,
+        "pending": true,
+        "duration": 182238,
+        "bytes": 613980,
+        "resultHash": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+        "dataHash": "7cebea7aa90dd056b4a9b3f65b00ef1eaceaba4e6debdd147a0b8242bd1093e3"
+      },
+      "interactions": [
+        {
+          "label": "collapse-sidebar",
+          "handlerMs": 0.3999999761581421,
+          "afterTwoFramesMs": 21.5
+        },
+        {
+          "label": "expand-sidebar",
+          "handlerMs": 1.399999976158142,
+          "afterTwoFramesMs": 32.599999994039536
+        },
+        {
+          "label": "collapse-inspector",
+          "handlerMs": 0.29999998211860657,
+          "afterTwoFramesMs": 33.29999998211861
+        },
+        {
+          "label": "expand-inspector",
+          "handlerMs": 1.600000023841858,
+          "afterTwoFramesMs": 33.5
+        },
+        {
+          "label": "collapse-results",
+          "handlerMs": 0.4000000059604645,
+          "afterTwoFramesMs": 33.20000001788139
+        },
+        {
+          "label": "expand-results",
+          "handlerMs": 1.7999999821186066,
+          "afterTwoFramesMs": 33.400000005960464
+        }
+      ],
+      "lifecycle": {
+        "cycles": 20,
+        "beforeNodes": 1120,
+        "afterNodes": 1120,
+        "pausedCursorFrozen": true,
+        "sameInspector": true,
+        "final": {
+          "state": "completed",
+          "active": 0,
+          "pooled": 0,
+          "pending": false,
+          "duration": 182238,
+          "bytes": 613980,
+          "resultHash": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+          "dataHash": "7cebea7aa90dd056b4a9b3f65b00ef1eaceaba4e6debdd147a0b8242bd1093e3"
+        }
+      },
+      "cleanup": {
+        "pending": 0,
+        "observers": 0,
+        "particles": 0,
+        "drawer": 0,
+        "chartSvg": 0
+      },
+      "camera": {
+        "cycles": 20,
+        "elapsedMs": 11.5,
+        "sameSvg": true,
+        "resultUnchanged": true,
+        "dataUnchanged": true
+      },
+      "resizeWarnings": [],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "name": "repository-v2",
+      "readyMs": 78,
+      "errors": [],
+      "external": [],
+      "frameSampleMs": 2000,
+      "callbackP95Ms": 0.699999988079071,
+      "intervalP95Ms": 16.799999999999727,
+      "intervalMaxMs": 16.800000000000182,
+      "maxPending": 1,
+      "sample": {
+        "state": "playing",
+        "active": 0,
+        "pooled": 1,
+        "pending": true,
+        "duration": 169178,
+        "bytes": 590846,
+        "resultHash": "4b5e42ab628366d81bdc10d4383763382f76601f6d520af1718efa40a2743ba3",
+        "dataHash": "94891b545915ec95130ef6ffbfb739cc9b39c4604289e4cd62f1d55cb20ceb0b"
+      },
+      "interactions": [
+        {
+          "label": "collapse-sidebar",
+          "handlerMs": 0.5999999940395355,
+          "afterTwoFramesMs": 24.80000001192093
+        },
+        {
+          "label": "expand-sidebar",
+          "handlerMs": 1.5999999940395355,
+          "afterTwoFramesMs": 32.099999994039536
+        },
+        {
+          "label": "collapse-inspector",
+          "handlerMs": 0.30000001192092896,
+          "afterTwoFramesMs": 34.099999994039536
+        },
+        {
+          "label": "expand-inspector",
+          "handlerMs": 1.7000000178813934,
+          "afterTwoFramesMs": 33.5
+        },
+        {
+          "label": "collapse-results",
+          "handlerMs": 0.4000000059604645,
+          "afterTwoFramesMs": 33.099999994039536
+        },
+        {
+          "label": "expand-results",
+          "handlerMs": 1.7000000178813934,
+          "afterTwoFramesMs": 33.400000005960464
+        }
+      ],
+      "lifecycle": {
+        "cycles": 20,
+        "beforeNodes": 1093,
+        "afterNodes": 1093,
+        "pausedCursorFrozen": true,
+        "sameInspector": true,
+        "final": {
+          "state": "completed",
+          "active": 0,
+          "pooled": 0,
+          "pending": false,
+          "duration": 169178,
+          "bytes": 590846,
+          "resultHash": "4b5e42ab628366d81bdc10d4383763382f76601f6d520af1718efa40a2743ba3",
+          "dataHash": "94891b545915ec95130ef6ffbfb739cc9b39c4604289e4cd62f1d55cb20ceb0b"
+        }
+      },
+      "cleanup": {
+        "pending": 0,
+        "observers": 0,
+        "particles": 0,
+        "drawer": 0,
+        "chartSvg": 0
+      },
+      "camera": {
+        "cycles": 20,
+        "elapsedMs": 12,
+        "sameSvg": true,
+        "resultUnchanged": true,
+        "dataUnchanged": true
+      },
+      "resizeWarnings": [],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.18",
+      "name": "dense",
+      "readyMs": 210,
+      "errors": [],
+      "external": [],
+      "frameSampleMs": 2000,
+      "callbackP95Ms": 3.0999999940395355,
+      "intervalP95Ms": 16.700000000000273,
+      "intervalMaxMs": 33.40000000000009,
+      "maxPending": 1,
+      "sample": {
+        "state": "playing",
+        "active": 1,
+        "pooled": 2,
+        "pending": true,
+        "duration": 15464.995,
+        "bytes": 152110,
+        "resultHash": "0950b7c91a7a199c24bb3ccd5d19e0283c09536dce442ad6f01fa56e81df75ae",
+        "dataHash": "9eaada9c554881b63bfb3dea2c061b4c748bcf7ac51c1a9d917d003b78745ad1"
+      },
+      "interactions": [
+        {
+          "label": "collapse-sidebar",
+          "handlerMs": 0.699999988079071,
+          "afterTwoFramesMs": 19
+        },
+        {
+          "label": "expand-sidebar",
+          "handlerMs": 9.799999982118607,
+          "afterTwoFramesMs": 30.799999982118607
+        },
+        {
+          "label": "collapse-inspector",
+          "handlerMs": 0.800000011920929,
+          "afterTwoFramesMs": 34.10000002384186
+        },
+        {
+          "label": "expand-inspector",
+          "handlerMs": 8,
+          "afterTwoFramesMs": 33.39999997615814
+        },
+        {
+          "label": "collapse-results",
+          "handlerMs": 0.7000000178813934,
+          "afterTwoFramesMs": 33.400000005960464
+        },
+        {
+          "label": "expand-results",
+          "handlerMs": 7.200000017881393,
+          "afterTwoFramesMs": 33.20000001788139
+        }
+      ],
+      "lifecycle": {
+        "cycles": 20,
+        "beforeNodes": 10109,
+        "afterNodes": 10109,
+        "pausedCursorFrozen": true,
+        "sameInspector": true,
+        "final": {
+          "state": "completed",
+          "active": 0,
+          "pooled": 0,
+          "pending": false,
+          "duration": 15464.995,
+          "bytes": 152110,
+          "resultHash": "0950b7c91a7a199c24bb3ccd5d19e0283c09536dce442ad6f01fa56e81df75ae",
+          "dataHash": "9eaada9c554881b63bfb3dea2c061b4c748bcf7ac51c1a9d917d003b78745ad1"
+        }
+      },
+      "cleanup": {
+        "pending": 0,
+        "observers": 0,
+        "particles": 0,
+        "drawer": 0,
+        "chartSvg": 0
+      },
+      "camera": {
+        "cycles": 20,
+        "elapsedMs": 171.30000001192093,
+        "sameSvg": true,
+        "resultUnchanged": true,
+        "dataUnchanged": true
+      },
+      "resizeWarnings": [],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "name": "prompt-v1",
+      "readyMs": 152,
+      "errors": [],
+      "external": [],
+      "frameSampleMs": 2000,
+      "callbackP95Ms": 1,
+      "intervalP95Ms": 17.199999999999818,
+      "intervalMaxMs": 38.020000000000095,
+      "maxPending": 1,
+      "sample": {
+        "state": "playing",
+        "active": 0,
+        "pooled": 1,
+        "pending": true,
+        "duration": 143185,
+        "bytes": 363426,
+        "resultHash": "0854050d4cdf48eaeacb54b6ee1e1601f2ba49a6e55b10db3a2856f80e7653c6",
+        "dataHash": "dd94c5ad0249c642725d6c4f84c5dccf44f2a04edbc3ee2edef85dfefe6b9318"
+      },
+      "interactions": [
+        {
+          "label": "collapse-sidebar",
+          "handlerMs": 1,
+          "afterTwoFramesMs": 21
+        },
+        {
+          "label": "expand-sidebar",
+          "handlerMs": 3,
+          "afterTwoFramesMs": 35
+        },
+        {
+          "label": "collapse-inspector",
+          "handlerMs": 0,
+          "afterTwoFramesMs": 33
+        },
+        {
+          "label": "expand-inspector",
+          "handlerMs": 2,
+          "afterTwoFramesMs": 33
+        },
+        {
+          "label": "collapse-results",
+          "handlerMs": 1,
+          "afterTwoFramesMs": 33
+        },
+        {
+          "label": "expand-results",
+          "handlerMs": 3,
+          "afterTwoFramesMs": 33
+        }
+      ],
+      "lifecycle": {
+        "cycles": 20,
+        "beforeNodes": 853,
+        "afterNodes": 853,
+        "pausedCursorFrozen": true,
+        "sameInspector": true,
+        "final": {
+          "state": "completed",
+          "active": 0,
+          "pooled": 0,
+          "pending": false,
+          "duration": 143185,
+          "bytes": 363426,
+          "resultHash": "0854050d4cdf48eaeacb54b6ee1e1601f2ba49a6e55b10db3a2856f80e7653c6",
+          "dataHash": "dd94c5ad0249c642725d6c4f84c5dccf44f2a04edbc3ee2edef85dfefe6b9318"
+        }
+      },
+      "cleanup": {
+        "pending": 0,
+        "observers": 0,
+        "particles": 0,
+        "drawer": 0,
+        "chartSvg": 0
+      },
+      "camera": {
+        "cycles": 20,
+        "elapsedMs": 25,
+        "sameSvg": true,
+        "resultUnchanged": true,
+        "dataUnchanged": true
+      },
+      "resizeWarnings": [],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "name": "repository-v1",
+      "readyMs": 143,
+      "errors": [],
+      "external": [],
+      "frameSampleMs": 2000,
+      "callbackP95Ms": 1,
+      "intervalP95Ms": 17.539999999999964,
+      "intervalMaxMs": 31.720000000000027,
+      "maxPending": 1,
+      "sample": {
+        "state": "playing",
+        "active": 0,
+        "pooled": 1,
+        "pending": true,
+        "duration": 182238,
+        "bytes": 613980,
+        "resultHash": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+        "dataHash": "7cebea7aa90dd056b4a9b3f65b00ef1eaceaba4e6debdd147a0b8242bd1093e3"
+      },
+      "interactions": [
+        {
+          "label": "collapse-sidebar",
+          "handlerMs": 1,
+          "afterTwoFramesMs": 28
+        },
+        {
+          "label": "expand-sidebar",
+          "handlerMs": 2,
+          "afterTwoFramesMs": 33
+        },
+        {
+          "label": "collapse-inspector",
+          "handlerMs": 1,
+          "afterTwoFramesMs": 33
+        },
+        {
+          "label": "expand-inspector",
+          "handlerMs": 2,
+          "afterTwoFramesMs": 33
+        },
+        {
+          "label": "collapse-results",
+          "handlerMs": 1,
+          "afterTwoFramesMs": 34
+        },
+        {
+          "label": "expand-results",
+          "handlerMs": 1,
+          "afterTwoFramesMs": 33
+        }
+      ],
+      "lifecycle": {
+        "cycles": 20,
+        "beforeNodes": 1120,
+        "afterNodes": 1120,
+        "pausedCursorFrozen": true,
+        "sameInspector": true,
+        "final": {
+          "state": "completed",
+          "active": 0,
+          "pooled": 0,
+          "pending": false,
+          "duration": 182238,
+          "bytes": 613980,
+          "resultHash": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+          "dataHash": "7cebea7aa90dd056b4a9b3f65b00ef1eaceaba4e6debdd147a0b8242bd1093e3"
+        }
+      },
+      "cleanup": {
+        "pending": 0,
+        "observers": 0,
+        "particles": 0,
+        "drawer": 0,
+        "chartSvg": 0
+      },
+      "camera": {
+        "cycles": 20,
+        "elapsedMs": 19,
+        "sameSvg": true,
+        "resultUnchanged": true,
+        "dataUnchanged": true
+      },
+      "resizeWarnings": [],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "name": "repository-v2",
+      "readyMs": 143,
+      "errors": [],
+      "external": [],
+      "frameSampleMs": 2000,
+      "callbackP95Ms": 1,
+      "intervalP95Ms": 17.480000000000018,
+      "intervalMaxMs": 33.07999999999993,
+      "maxPending": 1,
+      "sample": {
+        "state": "playing",
+        "active": 0,
+        "pooled": 1,
+        "pending": true,
+        "duration": 169178,
+        "bytes": 590846,
+        "resultHash": "4b5e42ab628366d81bdc10d4383763382f76601f6d520af1718efa40a2743ba3",
+        "dataHash": "94891b545915ec95130ef6ffbfb739cc9b39c4604289e4cd62f1d55cb20ceb0b"
+      },
+      "interactions": [
+        {
+          "label": "collapse-sidebar",
+          "handlerMs": 0,
+          "afterTwoFramesMs": 32
+        },
+        {
+          "label": "expand-sidebar",
+          "handlerMs": 1,
+          "afterTwoFramesMs": 33
+        },
+        {
+          "label": "collapse-inspector",
+          "handlerMs": 0,
+          "afterTwoFramesMs": 33
+        },
+        {
+          "label": "expand-inspector",
+          "handlerMs": 3,
+          "afterTwoFramesMs": 34
+        },
+        {
+          "label": "collapse-results",
+          "handlerMs": 0,
+          "afterTwoFramesMs": 33
+        },
+        {
+          "label": "expand-results",
+          "handlerMs": 3,
+          "afterTwoFramesMs": 33
+        }
+      ],
+      "lifecycle": {
+        "cycles": 20,
+        "beforeNodes": 1093,
+        "afterNodes": 1093,
+        "pausedCursorFrozen": true,
+        "sameInspector": true,
+        "final": {
+          "state": "completed",
+          "active": 0,
+          "pooled": 0,
+          "pending": false,
+          "duration": 169178,
+          "bytes": 590846,
+          "resultHash": "4b5e42ab628366d81bdc10d4383763382f76601f6d520af1718efa40a2743ba3",
+          "dataHash": "94891b545915ec95130ef6ffbfb739cc9b39c4604289e4cd62f1d55cb20ceb0b"
+        }
+      },
+      "cleanup": {
+        "pending": 0,
+        "observers": 0,
+        "particles": 0,
+        "drawer": 0,
+        "chartSvg": 0
+      },
+      "camera": {
+        "cycles": 20,
+        "elapsedMs": 20,
+        "sameSvg": true,
+        "resultUnchanged": true,
+        "dataUnchanged": true
+      },
+      "resizeWarnings": [],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "name": "dense",
+      "readyMs": 313,
+      "errors": [],
+      "external": [],
+      "frameSampleMs": 2000,
+      "callbackP95Ms": 5,
+      "intervalP95Ms": 17.340000000000146,
+      "intervalMaxMs": 17.679999999999836,
+      "maxPending": 1,
+      "sample": {
+        "state": "playing",
+        "active": 1,
+        "pooled": 2,
+        "pending": true,
+        "duration": 15464.995,
+        "bytes": 152110,
+        "resultHash": "0950b7c91a7a199c24bb3ccd5d19e0283c09536dce442ad6f01fa56e81df75ae",
+        "dataHash": "9eaada9c554881b63bfb3dea2c061b4c748bcf7ac51c1a9d917d003b78745ad1"
+      },
+      "interactions": [
+        {
+          "label": "collapse-sidebar",
+          "handlerMs": 1,
+          "afterTwoFramesMs": 34
+        },
+        {
+          "label": "expand-sidebar",
+          "handlerMs": 11,
+          "afterTwoFramesMs": 27
+        },
+        {
+          "label": "collapse-inspector",
+          "handlerMs": 1,
+          "afterTwoFramesMs": 32
+        },
+        {
+          "label": "expand-inspector",
+          "handlerMs": 11,
+          "afterTwoFramesMs": 34
+        },
+        {
+          "label": "collapse-results",
+          "handlerMs": 0,
+          "afterTwoFramesMs": 31
+        },
+        {
+          "label": "expand-results",
+          "handlerMs": 10,
+          "afterTwoFramesMs": 34
+        }
+      ],
+      "lifecycle": {
+        "cycles": 20,
+        "beforeNodes": 10109,
+        "afterNodes": 10109,
+        "pausedCursorFrozen": true,
+        "sameInspector": true,
+        "final": {
+          "state": "completed",
+          "active": 0,
+          "pooled": 0,
+          "pending": false,
+          "duration": 15464.995,
+          "bytes": 152110,
+          "resultHash": "0950b7c91a7a199c24bb3ccd5d19e0283c09536dce442ad6f01fa56e81df75ae",
+          "dataHash": "9eaada9c554881b63bfb3dea2c061b4c748bcf7ac51c1a9d917d003b78745ad1"
+        }
+      },
+      "cleanup": {
+        "pending": 0,
+        "observers": 0,
+        "particles": 0,
+        "drawer": 0,
+        "chartSvg": 0
+      },
+      "camera": {
+        "cycles": 20,
+        "elapsedMs": 387,
+        "sameSvg": true,
+        "resultUnchanged": true,
+        "dataUnchanged": true
+      },
+      "resizeWarnings": [],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "name": "prompt-v1",
+      "readyMs": 142,
+      "errors": [],
+      "external": [],
+      "frameSampleMs": 2000,
+      "callbackP95Ms": 1,
+      "intervalP95Ms": 18,
+      "intervalMaxMs": 22,
+      "maxPending": 1,
+      "sample": {
+        "state": "playing",
+        "active": 0,
+        "pooled": 1,
+        "pending": true,
+        "duration": 143185,
+        "bytes": 363426,
+        "resultHash": "0854050d4cdf48eaeacb54b6ee1e1601f2ba49a6e55b10db3a2856f80e7653c6",
+        "dataHash": "dd94c5ad0249c642725d6c4f84c5dccf44f2a04edbc3ee2edef85dfefe6b9318"
+      },
+      "interactions": [
+        {
+          "label": "collapse-sidebar",
+          "handlerMs": 1,
+          "afterTwoFramesMs": 22
+        },
+        {
+          "label": "expand-sidebar",
+          "handlerMs": 0,
+          "afterTwoFramesMs": 30
+        },
+        {
+          "label": "collapse-inspector",
+          "handlerMs": 1,
+          "afterTwoFramesMs": 34
+        },
+        {
+          "label": "expand-inspector",
+          "handlerMs": 0,
+          "afterTwoFramesMs": 33
+        },
+        {
+          "label": "collapse-results",
+          "handlerMs": 0,
+          "afterTwoFramesMs": 33
+        },
+        {
+          "label": "expand-results",
+          "handlerMs": 0,
+          "afterTwoFramesMs": 33
+        }
+      ],
+      "lifecycle": {
+        "cycles": 20,
+        "beforeNodes": 853,
+        "afterNodes": 853,
+        "pausedCursorFrozen": true,
+        "sameInspector": true,
+        "final": {
+          "state": "completed",
+          "active": 0,
+          "pooled": 0,
+          "pending": false,
+          "duration": 143185,
+          "bytes": 363426,
+          "resultHash": "0854050d4cdf48eaeacb54b6ee1e1601f2ba49a6e55b10db3a2856f80e7653c6",
+          "dataHash": "dd94c5ad0249c642725d6c4f84c5dccf44f2a04edbc3ee2edef85dfefe6b9318"
+        }
+      },
+      "cleanup": {
+        "pending": 0,
+        "observers": 0,
+        "particles": 0,
+        "drawer": 0,
+        "chartSvg": 0
+      },
+      "camera": {
+        "cycles": 20,
+        "elapsedMs": 25,
+        "sameSvg": true,
+        "resultUnchanged": true,
+        "dataUnchanged": true
+      },
+      "resizeWarnings": [],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "name": "repository-v1",
+      "readyMs": 140,
+      "errors": [],
+      "external": [],
+      "frameSampleMs": 2000,
+      "callbackP95Ms": 2,
+      "intervalP95Ms": 17,
+      "intervalMaxMs": 21,
+      "maxPending": 1,
+      "sample": {
+        "state": "playing",
+        "active": 0,
+        "pooled": 1,
+        "pending": true,
+        "duration": 182238,
+        "bytes": 613980,
+        "resultHash": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+        "dataHash": "7cebea7aa90dd056b4a9b3f65b00ef1eaceaba4e6debdd147a0b8242bd1093e3"
+      },
+      "interactions": [
+        {
+          "label": "collapse-sidebar",
+          "handlerMs": 2,
+          "afterTwoFramesMs": 23
+        },
+        {
+          "label": "expand-sidebar",
+          "handlerMs": 0,
+          "afterTwoFramesMs": 23
+        },
+        {
+          "label": "collapse-inspector",
+          "handlerMs": 1,
+          "afterTwoFramesMs": 34
+        },
+        {
+          "label": "expand-inspector",
+          "handlerMs": 0,
+          "afterTwoFramesMs": 33
+        },
+        {
+          "label": "collapse-results",
+          "handlerMs": 1,
+          "afterTwoFramesMs": 33
+        },
+        {
+          "label": "expand-results",
+          "handlerMs": 1,
+          "afterTwoFramesMs": 34
+        }
+      ],
+      "lifecycle": {
+        "cycles": 20,
+        "beforeNodes": 1120,
+        "afterNodes": 1120,
+        "pausedCursorFrozen": true,
+        "sameInspector": true,
+        "final": {
+          "state": "completed",
+          "active": 0,
+          "pooled": 0,
+          "pending": false,
+          "duration": 182238,
+          "bytes": 613980,
+          "resultHash": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+          "dataHash": "7cebea7aa90dd056b4a9b3f65b00ef1eaceaba4e6debdd147a0b8242bd1093e3"
+        }
+      },
+      "cleanup": {
+        "pending": 0,
+        "observers": 0,
+        "particles": 0,
+        "drawer": 0,
+        "chartSvg": 0
+      },
+      "camera": {
+        "cycles": 20,
+        "elapsedMs": 26,
+        "sameSvg": true,
+        "resultUnchanged": true,
+        "dataUnchanged": true
+      },
+      "resizeWarnings": [],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "name": "repository-v2",
+      "readyMs": 143,
+      "errors": [],
+      "external": [],
+      "frameSampleMs": 2000,
+      "callbackP95Ms": 1,
+      "intervalP95Ms": 18,
+      "intervalMaxMs": 24,
+      "maxPending": 1,
+      "sample": {
+        "state": "playing",
+        "active": 0,
+        "pooled": 1,
+        "pending": true,
+        "duration": 169178,
+        "bytes": 590846,
+        "resultHash": "4b5e42ab628366d81bdc10d4383763382f76601f6d520af1718efa40a2743ba3",
+        "dataHash": "94891b545915ec95130ef6ffbfb739cc9b39c4604289e4cd62f1d55cb20ceb0b"
+      },
+      "interactions": [
+        {
+          "label": "collapse-sidebar",
+          "handlerMs": 1,
+          "afterTwoFramesMs": 29
+        },
+        {
+          "label": "expand-sidebar",
+          "handlerMs": 1,
+          "afterTwoFramesMs": 34
+        },
+        {
+          "label": "collapse-inspector",
+          "handlerMs": 0,
+          "afterTwoFramesMs": 33
+        },
+        {
+          "label": "expand-inspector",
+          "handlerMs": 0,
+          "afterTwoFramesMs": 33
+        },
+        {
+          "label": "collapse-results",
+          "handlerMs": 1,
+          "afterTwoFramesMs": 34
+        },
+        {
+          "label": "expand-results",
+          "handlerMs": 0,
+          "afterTwoFramesMs": 33
+        }
+      ],
+      "lifecycle": {
+        "cycles": 20,
+        "beforeNodes": 1093,
+        "afterNodes": 1093,
+        "pausedCursorFrozen": true,
+        "sameInspector": true,
+        "final": {
+          "state": "completed",
+          "active": 0,
+          "pooled": 0,
+          "pending": false,
+          "duration": 169178,
+          "bytes": 590846,
+          "resultHash": "4b5e42ab628366d81bdc10d4383763382f76601f6d520af1718efa40a2743ba3",
+          "dataHash": "94891b545915ec95130ef6ffbfb739cc9b39c4604289e4cd62f1d55cb20ceb0b"
+        }
+      },
+      "cleanup": {
+        "pending": 0,
+        "observers": 0,
+        "particles": 0,
+        "drawer": 0,
+        "chartSvg": 0
+      },
+      "camera": {
+        "cycles": 20,
+        "elapsedMs": 25,
+        "sameSvg": true,
+        "resultUnchanged": true,
+        "dataUnchanged": true
+      },
+      "resizeWarnings": [],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "name": "dense",
+      "readyMs": 265,
+      "errors": [],
+      "external": [],
+      "frameSampleMs": 2000,
+      "callbackP95Ms": 4,
+      "intervalP95Ms": 17,
+      "intervalMaxMs": 18,
+      "maxPending": 1,
+      "sample": {
+        "state": "playing",
+        "active": 1,
+        "pooled": 2,
+        "pending": true,
+        "duration": 15464.995,
+        "bytes": 152110,
+        "resultHash": "0950b7c91a7a199c24bb3ccd5d19e0283c09536dce442ad6f01fa56e81df75ae",
+        "dataHash": "9eaada9c554881b63bfb3dea2c061b4c748bcf7ac51c1a9d917d003b78745ad1"
+      },
+      "interactions": [
+        {
+          "label": "collapse-sidebar",
+          "handlerMs": 2,
+          "afterTwoFramesMs": 44
+        },
+        {
+          "label": "expand-sidebar",
+          "handlerMs": 1,
+          "afterTwoFramesMs": 39
+        },
+        {
+          "label": "collapse-inspector",
+          "handlerMs": 1,
+          "afterTwoFramesMs": 34
+        },
+        {
+          "label": "expand-inspector",
+          "handlerMs": 0,
+          "afterTwoFramesMs": 33
+        },
+        {
+          "label": "collapse-results",
+          "handlerMs": 1,
+          "afterTwoFramesMs": 34
+        },
+        {
+          "label": "expand-results",
+          "handlerMs": 1,
+          "afterTwoFramesMs": 33
+        }
+      ],
+      "lifecycle": {
+        "cycles": 20,
+        "beforeNodes": 10109,
+        "afterNodes": 10109,
+        "pausedCursorFrozen": true,
+        "sameInspector": true,
+        "final": {
+          "state": "completed",
+          "active": 0,
+          "pooled": 0,
+          "pending": false,
+          "duration": 15464.995,
+          "bytes": 152110,
+          "resultHash": "0950b7c91a7a199c24bb3ccd5d19e0283c09536dce442ad6f01fa56e81df75ae",
+          "dataHash": "9eaada9c554881b63bfb3dea2c061b4c748bcf7ac51c1a9d917d003b78745ad1"
+        }
+      },
+      "cleanup": {
+        "pending": 0,
+        "observers": 0,
+        "particles": 0,
+        "drawer": 0,
+        "chartSvg": 0
+      },
+      "camera": {
+        "cycles": 20,
+        "elapsedMs": 420,
+        "sameSvg": true,
+        "resultUnchanged": true,
+        "dataUnchanged": true
+      },
+      "resizeWarnings": [],
+      "pass": true
+    }
+  ]
+}

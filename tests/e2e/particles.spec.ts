@@ -1,3 +1,4 @@
+import { componentPicker } from '../helpers/studio';
 import { toolbarMenu, clickMore, playbackDetails } from '../helpers/studio';
 import { buildSync } from 'esbuild';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -53,7 +54,7 @@ for (const name of ['prompt-v1', 'repository-v1', 'repository-v2']) test(`standa
   await playbackDetails(page); await expect(page.getByText('Movement is stretched for display, not latency.', { exact: false })).toBeVisible();
   const download = page.waitForEvent('download'); await toolbarMenu(page, 'Export'); await page.getByRole('button', { name: 'Export results JSON', exact: true }).click();
   const result = readFileSync((await (await download).path())!, 'utf8'); expect(result).toBe(canonicalJson(runSimulation(model)));
-  const selected = model.components.at(-1)!; await page.locator('#component-select').selectOption(selected.id); await expect(page.locator('.inspector-panel h3').first()).toContainText(selected.label);
+  const selected = model.components.at(-1)!; await componentPicker(page); await page.locator('#component-select').selectOption(selected.id); await expect(page.locator('.inspector-panel h3').first()).toContainText(selected.label);
   if (testInfo.project.name === 'chromium') {
     const directory = join('artifacts', process.env['PSIM_REVIEW_STAGE'] ?? 'm9-current', 'review', name); mkdirSync(directory, { recursive: true }); writeFileSync(join(directory, 'simulation.html'), html);
     await page.locator('.diagram-panel').screenshot({ path: join(directory, 'chromium.png'), animations: 'allow' });

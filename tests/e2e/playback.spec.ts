@@ -26,13 +26,13 @@ test('prepared playback pauses, changes speed, shows final results and replays w
     const original = Worker.prototype.postMessage; const sent: string[] = []; (globalThis as typeof globalThis & { playbackCommands: string[] }).playbackCommands = sent;
     Worker.prototype.postMessage = function(message: unknown, options?: Transferable[] | StructuredSerializeOptions) { if (sent.length < 100) sent.push((message as { type: string }).type); Reflect.apply(original, this, [message, options ?? []]); };
   });
-  await expect(page.locator('#play')).toBeDisabled(); await expect(page.locator('#show-results')).toBeDisabled();
+  await expect(page.locator('#playback-action[data-action=play]')).toBeDisabled(); await expect(page.locator('#show-results')).toBeDisabled();
   await page.locator('#run').click(); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing');
   await page.waitForFunction(() => document.querySelectorAll('.flow-particle:not([display="none"])').length > 0);
-  await page.locator('#pause').click(); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'paused');
+  await page.locator('#playback-action[data-action=pause]').click(); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'paused');
   const frozen = await pose(page); await page.waitForTimeout(180); expect(await pose(page)).toEqual(frozen);
   await page.getByLabel('Playback speed', { exact: true }).selectOption('4'); expect(await pose(page)).toEqual(frozen);
-  await page.locator('#resume').click(); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing');
+  await page.locator('#playback-action[data-action=resume]').click(); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing');
   await page.waitForFunction(p => Number(document.getElementById('flow-replay')!.dataset['presentationMs']) > Number(p), frozen.p);
   await page.getByLabel('Playback speed', { exact: true }).selectOption('2'); await page.locator('#show-results').click();
   await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'completed'); await expect(page.locator('.flow-particle')).toHaveCount(0);
@@ -47,19 +47,19 @@ test('prepared playback pauses, changes speed, shows final results and replays w
   const sent = await page.evaluate(() => (globalThis as typeof globalThis & { playbackCommands: string[] }).playbackCommands); expect(sent.filter(type => type === 'RUN')).toHaveLength(1);
   const download = page.waitForEvent('download'); await toolbarMenu(page, 'Export'); await page.getByRole('button', { name: 'Export results JSON', exact: true }).click();
   expect(readFileSync((await (await download).path())!, 'utf8')).toBe(canonicalJson(runSimulation(model)));
-  await clickMore(page, '#reset'); await expect(page.locator('#run-state')).toHaveAttribute('data-state', 'ready'); await expect(page.locator('#play')).toBeDisabled();
+  await clickMore(page, '#reset'); await expect(page.locator('#run-state')).toHaveAttribute('data-state', 'ready'); await expect(page.locator('#playback-action[data-action=play]')).toBeDisabled();
   await expect(page.locator('#export-results')).toBeDisabled();
 });
 
 test('OS reduced motion wins over system mode and motion-off changes keep final state without auto-restart', async ({ page }) => {
   await load(page); await page.emulateMedia({ reducedMotion: 'reduce' }); await page.locator('#run').click();
   await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'completed'); await expect(page.locator('.flow-particle')).toHaveCount(0); const final = await pose(page);
-  await clickMore(page, '#reset-playback'); await page.locator('#play').focus(); await page.keyboard.press('Enter'); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'completed'); expect(await pose(page)).toEqual(final);
+  await clickMore(page, '#reset-playback'); await page.locator('#playback-action[data-action=play]').focus(); await page.keyboard.press('Enter'); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'completed'); expect(await pose(page)).toEqual(final);
   await page.emulateMedia({ reducedMotion: 'no-preference' }); await page.waitForTimeout(100); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'completed');
-  await page.locator('#play').click(); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing');
+  await page.locator('#playback-action[data-action=play]').click(); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing');
   await setMotion(page, 'off'); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'completed'); await expect(page.locator('.flow-particle')).toHaveCount(0); expect(await pose(page)).toEqual(final);
   await setMotion(page, 'system'); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'completed');
-  await page.locator('#play').click(); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing');
+  await page.locator('#playback-action[data-action=play]').click(); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing');
   await page.emulateMedia({ reducedMotion: 'reduce' }); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'completed'); await expect(page.locator('.flow-particle')).toHaveCount(0);
 });
 
@@ -67,13 +67,13 @@ test('pause and resume during the bounded package handoff determine autoplay wit
   const model = JSON.parse(readFileSync('docs/verification/host-approved/repository-v2.architecture.json', 'utf8')) as Architecture;
   await load(page, model); await page.locator('#run').click();
   await expect(page.locator('#playback-state')).toHaveAttribute('data-state', 'preparing');
-  await page.locator('#pause').click(); await expect(page.locator('#playback-state')).toContainText('paused by user');
+  await page.locator('#playback-action[data-action=pause]').click(); await expect(page.locator('#playback-state')).toContainText('paused by user');
   await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'paused');
   await expect(page.locator('#flow-replay')).toHaveAttribute('data-presentation-ms', '0'); await expect(page.locator('.flow-particle')).toHaveCount(0);
-  await page.locator('#resume').click(); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing'); await page.locator('#show-results').click();
+  await page.locator('#playback-action[data-action=resume]').click(); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing'); await page.locator('#show-results').click();
   await expect(page.locator('.replay-roots')).toContainText('HTTP: success 180, failure 19, unfinished 0');
   await page.locator('#run').click(); await expect(page.locator('#playback-state')).toHaveAttribute('data-state', 'preparing');
-  await page.evaluate(() => { (document.getElementById('pause') as HTMLButtonElement).click(); (document.getElementById('resume') as HTMLButtonElement).click(); });
+  await page.evaluate(() => { (document.getElementById('playback-action') as HTMLButtonElement).click(); (document.getElementById('playback-action') as HTMLButtonElement).click(); });
   await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing'); await page.locator('#show-results').click();
   await expect(page.locator('.replay-roots')).toContainText('Root E2E: success 180, failure 19, unfinished 0');
 });
@@ -87,7 +87,7 @@ test('visibility pauses the same clock and requires manual resume, with an expli
   await other.close(); await page.bringToFront();
   if (!nativeHidden) await page.evaluate(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'visible' }); document.dispatchEvent(new Event('visibilitychange')); });
   await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'paused'); expect(await pose(page)).toEqual(paused);
-  await page.locator('#resume').click(); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing'); await page.locator('#pause').click();
+  await page.locator('#playback-action[data-action=resume]').click(); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing'); await page.locator('#playback-action[data-action=pause]').click();
   await page.evaluate(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' }); document.dispatchEvent(new Event('visibilitychange')); Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'visible' }); document.dispatchEvent(new Event('visibilitychange')); });
   await expect(page.locator('#flow-replay')).toHaveAttribute('data-pause-reason', 'user'); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'paused');
   writeFileSync(info.outputPath('visibility.json'), JSON.stringify({ browser: info.project.name, method: nativeHidden ? 'native-tab-switch plus synthetic user-pause case' : 'synthetic visibilityState + visibilitychange; native headless tab switch stayed visible', nativeHidden }, null, 2));
@@ -96,13 +96,13 @@ test('visibility pauses the same clock and requires manual resume, with an expli
 
 test('keyboard controls retain names/focus and prepared paused replay passes accessibility smoke', async ({ page }) => {
   await load(page); await page.locator('#run').focus(); await page.keyboard.press('Enter'); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing');
-  await page.locator('#pause').focus(); await page.keyboard.press('Space'); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'paused');
-  await page.locator('#resume').focus(); expect(await page.locator('#resume').evaluate(node => getComputedStyle(node).outlineStyle)).not.toBe('none');
+  await page.locator('#playback-action[data-action=pause]').focus(); await page.keyboard.press('Space'); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'paused');
+  await page.locator('#playback-action[data-action=resume]').focus(); expect(await page.locator('#playback-action[data-action=resume]').evaluate(node => getComputedStyle(node).outlineStyle)).not.toBe('none');
   await expect(page.getByRole('combobox', { name: 'Playback speed', exact: true })).toBeEnabled(); await toolbarMenu(page, 'More'); await expect(page.getByRole('combobox', { name: 'Motion', exact: true })).toBeEnabled(); await page.locator('.toolbar-menu[open] > summary').click();
   const audit = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
   expect(audit.violations.map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) }))).toEqual([]);
-  await page.locator('#resume').focus(); await page.keyboard.press('Enter'); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing');
-  await page.locator('#show-results').focus(); await page.keyboard.press('Enter'); await expect(page.locator('#play')).toHaveAccessibleName('Replay');
+  await page.locator('#playback-action[data-action=resume]').focus(); await page.keyboard.press('Enter'); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing');
+  await page.locator('#show-results').focus(); await page.keyboard.press('Enter'); await expect(page.locator('#playback-action[data-action=play]')).toHaveAccessibleName('Replay');
 });
 
 const workerSource = buildSync({ entryPoints: ['packages/viewer/src/worker.ts'], bundle: true, write: false, format: 'iife', platform: 'browser', target: 'es2023' }).outputFiles[0]!.text;
@@ -129,7 +129,7 @@ test('replacement and disposal release Viewer policy listeners, Worker URLs and 
       const root = document.createElement('div'); root.id = 'disposable'; document.body.append(root); const viewer = api.startViewer(root, model, source);
       await wait(root, '#run-state[data-state="ready"]'); (root.querySelector('#run') as HTMLButtonElement).click(); await wait(root, '#flow-replay[data-state="playing"]');
       maximumListeners = Math.max(maximumListeners, [...live.values()].reduce((n, set) => n + set.size, 0));
-      (root.querySelector('#reset-playback') as HTMLButtonElement).click(); (root.querySelector('#play') as HTMLButtonElement).click();
+      (root.querySelector('#reset-playback') as HTMLButtonElement).click(); (root.querySelector('#playback-action[data-action=play]') as HTMLButtonElement).click();
       viewer.dispose(); expectUnused();
       if (root.querySelector('#flow-replay')?.getAttribute('data-state') !== 'disposed' || root.querySelector('.graph-node[data-observed]:not([data-observed=""])')) throw new Error('Disposed presentation state remained.');
       const before = root.innerHTML;

@@ -1,0 +1,1 @@
+$ tsc --noEmit && tsc -p packages/contract/tsconfig.json && tsc -p packages/engine/tsconfig.json
