@@ -37,7 +37,7 @@
   "limits": {
     "standaloneNativeZoom": "NOT RUN: CUA policy blocks file URL navigation; no alternate surface, re-serving of that HTML, or file-policy bypass used.",
     "firefoxWebkitNativeZoom": "NOT RUN",
-    "screenshot": "Actual200% image displayed in CUA tool output;26 separate final-runtime saved screenshots remain in screenshots/."
+    "screenshot": "Actual200% image displayed in CUA tool output;64 saved images from26 final-runtime scene cases remain in screenshots/."
   },
   "recordedAtUtc": "2026-11-13T23:51:46.007112+00:00"
 }
