@@ -208,7 +208,7 @@ All 594 tracked baseline hashes are recorded. Only the two product fixes, their 
 | UX16 | Automated/visual accessibility | DESIGN §10 | [app.ts](../../packages/viewer/src/app.ts) | Stable full scans, 27 UX rows, computed SVG contrast | PARTIAL | Exact Firefox post-interaction full axe crashes; no screen-reader session. |
 | UX17 | Motion/visibility | Playback contract | [particle-renderer.ts](../../packages/viewer/src/particle-renderer.ts) | Reduced-motion tests and three real Chromium OS actions | PARTIAL | Native Firefox/WebKit OS actions NOT RUN; injected tests separate. |
 | UX18 | Performance budgets | PLAN performance protocol | [app.ts](../../packages/viewer/src/app.ts) | Engine, frame/input, baseline/current diagnostic evidence | PASS WITH LIMITATIONS | Final comparable-host gates pass; loaded-host failures retained and contention limit disclosed. |
-| UX19 | Heap and resource lifecycle | PLAN memory protocol | [controller.ts](../../packages/viewer/src/controller.ts) | 133 phases, 154 cycle rows, 20 native replacements | PASS (measured scope) | Chromium isolate heap only; Firefox/WebKit heap NOT RUN. |
+| UX19 | Heap and resource lifecycle | PLAN memory protocol | [controller.ts](../../packages/viewer/src/controller.ts) | 133 phases, 154 cycle rows, 20 native replacements | PARTIAL (measured paths PASS) | Chromium isolate heap passes; Firefox/WebKit heap and repeated native file-import retention are NOT RUN. |
 | UX20 | Offline/CSP/escaping | HANDOVER §10/11 | [offline.ts](../../packages/viewer/src/offline.ts) | File-only/offline/tamper/import/XSS tests | PASS | No CSP weakening; WebKit screenshot-helper limit is separate. |
 | UX21 | Packaging/reproducibility | HANDOVER §12 | [offline.ts](../../packages/viewer/src/offline.ts) | Fresh offline cached build and official isolated installations | PASS | Developer cache preparation is not a runtime dependency. |
 | UX22 | Canonical/version/history integrity | HANDOVER §8/10 | [controller.ts](../../packages/viewer/src/controller.ts) | 13 exact digest cases, baseline and six publication SHA audit | PASS | Protected history unchanged; M9-Task07 remains DEFERRED. |
@@ -284,3 +284,96 @@ Handoff and remaining work:
 No remote push, Git tag, deployment, public distribution or Release is performed. No M11 work is started. Execution stops after this report and preserves the existing paused goal state.
 
 Independent review closure: [final read-only assessment](../../artifacts/m10-task05/independent-review.md). Both source and final evidence were reviewed; four early verification defects and later evidence-gate findings were corrected without changing production semantics. The reviewer launched no competing browser, test or profiler during the serial measurements.
+
+## Final verification status review — 2026-11-14
+
+Reviewed delivery: `22e3a1e22a5ffe3b9cb6b1017f51b2f7bd0f4b2e` on local `main`, initially clean. This follow-up reads existing reports, raw records, scripts and file hashes only. It adds no product code and runs no simulation, browser suite, profiler, build or performance measurement. The existing paused goal and deferred M9-Task07 remain unchanged.
+
+### Accessibility status
+
+| Check | Status | Actual coverage / remaining gap |
+| --- | --- | --- |
+| Chromium automated accessibility | PASS in tested scope | Existing full scans of tested Studio, kinds, Inspector/Results, drawers and malicious-label states. Zero reported violations is not a complete WCAG or assistive-technology certification. |
+| Firefox stable-state full all-kinds/Inspector/Results scans | PASS in tested scope | Full-rule stable-state audits completed. All 15 fixture nodes across 12 kinds remain present. |
+| Firefox exact post-interaction full all-kinds scan | PARTIAL | The complete interaction/assertion sequence ends in a native Firefox159 page-process signal11 crash. No completed full result exists for that state. |
+| Firefox tool-crash resolution | FAIL — unresolved tool execution | Default, full-rule legacy/direct, trace on/off, single-worker and frame/layout/delay variants did not fix it. The precise native root cause remains unknown; no evidence proves a color-contrast, Engine or concurrency cause. No rule/DOM/CSP workaround is used. |
+| WebKit automated accessibility | PASS in tested scope | Existing full tested-state scans pass. The separate screenshot-helper/CSP limit does not establish a runtime accessibility failure. |
+| Keyboard-only journey | PASS | Actual native-key navigation/editing/selection/playback/Results/export paths in all 3 browsers. macOS WebKit Option+Tab and Firefox reverse traversal are recorded. File contents are supplied by the test file chooser after keyboard activation. |
+| Color contrast, whole Viewer assessment | PARTIAL | Computed card text/icon ratios and tested UI states pass their 4.5:1/3:1 checks. Some axe SVG, overlap, clipping and symbol-name results remain incomplete/manual; no complete manual contrast assessment of every possible state is claimed. |
+| Reduced motion / Motion Off | PASS in tested scope | Browser media-preference emulation and Viewer controls retain exact final state/Metrics and zero particles. This is not a claim that native OS settings were manually changed on every platform. |
+| Real screen reader | NOT RUN | No VoiceOver, NVDA or equivalent user session was performed. |
+
+The Firefox tool failure is an accessibility coverage gap, not proof of a production page crash. It prevents an unqualified full-accessibility PASS. M9-Task07 must keep that gap and the untested screen-reader behavior visible when deciding final MVP acceptance and Release readiness.
+
+### Performance status and measurement limits
+
+- Final comparable-condition grid: **PASS**, 351 exact combinations,297 moving-frame measurements and54 aggregate-only frame subchecks marked NOT RUN. All other declared gates apply to the aggregate-only cases. Earlier full loaded-host grid: **FAIL**, 20 combinations (Chromium 11, Firefox 7, WebKit 2), retained below. The earlier partial45-row attempt is separate evidence and is not added to that20-case total.
+- Observed early host load was120–250 on10 logical CPUs; the saved initial environment sample is172.19/148.97/115.46 (1/5/15-minute averages). Actual later stage receipts differ: Firefox1-minute76.56→56.59, interrupted WebKit56.59→122.55, final loaded WebKit81.90→88.50. Load was not constant and individual old Chromium/Firefox rows lack complete per-run load/probe attestations.
+- Comparable retry stage1-minute load: Chromium4.31→5.50, Firefox5.50→5.13, WebKit5.13→4.68. Across per-row before/after samples, the range is approximately3.43–6.54. These are load averages, not CPU-utilization percentages.
+- Product code, Engine/Worker, model/HTML and numerical thresholds were not changed for the retry. The final25-file runtime snapshot still matches. Verification code did change: case-error retention, load/probe-hash recording and exact-matrix audit gates were strengthened. The234 older missing probe attestations remain missing; they were not backfilled. Thus “no code change” means no production/semantic change, not that every verification-script byte was identical.
+- All fixed preset budgets pass under the final comparable conditions. The evidence does not prove host load was the sole cause of any old failure. The old WebKit unavailable receipt has an unknown exact reason; its canonical result is correct. It did not recur in117 final WebKit rows or18 additional diagnostic controls.
+
+Frame values in the earlier table are maxima of per-run p50/p95 values. The nominal frame-interval p95 limit remains33.4ms, callback p95 remains8ms and input+two-RAF remains250ms. No zero-long-animation-frame threshold was introduced.
+
+| Observer / derived raw statistic | Chromium | Firefox | WebKit |
+| --- | --- | --- | --- |
+| Frame interval max per-run p50 / p95 | 16.70 /16.80ms | 16.66 /18.66ms | 17.00 /26.00ms |
+| Collected long-task entries | 0 in enabled collection windows | NOT RUN — unsupported API | NOT RUN — unsupported API |
+| Collected Long Animation Frame entries | 96, maximum131.9ms | NOT RUN — unsupported API | NOT RUN — unsupported API |
+| Recorded RAF intervals >33.4ms | 0 | 1 | 0 |
+
+Long Animation Frames are distinct from individual JS long tasks and from the sampled RAF intervals. The probe checks whether collection is enabled when observer delivery occurs; it does not filter every entry by its start timestamp. It also disables the steady observer during input phases. These96 entries therefore do not establish96 steady-state stalls or complete interaction coverage, and the0 long-task count does not prove that no long task occurred during the whole run. GPU dropped-frame counts were not measured. The saved LoAF entries remain real observations, not zeros or discarded failures.
+
+Raw performance evidence: [final Chromium](../../artifacts/m10-task05/review/browser-chromium.json), [final Firefox](../../artifacts/m10-task05/review/browser-firefox.json), [final WebKit](../../artifacts/m10-task05/review/browser-webkit.json), [loaded full grid directory](../../artifacts/m10-task05/loaded-host-attempt/full-final), [initial environment](../../artifacts/m10-task05/loaded-host-attempt/environment.json), [loaded stage receipts](../../artifacts/m10-task05/remaining-matrix.json), [final loaded stage receipts](../../artifacts/m10-task05/final-checks.json), [retry receipts](../../artifacts/m10-task05/quiet-checks.json), [six matched controls](../../artifacts/m10-task05/quiet-host-attempt/paired.json).
+
+Failed loaded-host combinations below use zero-based repeat indexes. Multiple failure reasons can apply to one combination.
+
+| Browser | Model | Speed | Repeat | Observed failed gate |
+| --- | --- | --- | ---: | --- |
+| chromium | repository-v2 | 4× | 1 | input+2RAF >250ms |
+| chromium | reference | 4× | 0 | input+2RAF >250ms |
+| chromium | dense | 1× | 0 | input+2RAF >250ms |
+| chromium | dense | 8× | 1 | interval p95 >33.4ms |
+| chromium | backlog | 4× | 2 | input+2RAF >250ms |
+| chromium | late-spike | 4× | 0 | input+2RAF >250ms |
+| chromium | kafka-hot | 4× | 0 | input+2RAF >250ms |
+| chromium | kafka-p-less | 4× | 1 | input+2RAF >250ms |
+| chromium | kafka-p-less | 8× | 1 | input+2RAF >250ms |
+| chromium | kafka-p-more | 8× | 2 | input+2RAF >250ms |
+| chromium | wire-pressure | 1× | 0 | input+2RAF >250ms |
+| firefox | budget-pressure | 1× | 0 | input+2RAF >250ms |
+| firefox | budget-pressure | 4× | 2 | input+2RAF >250ms |
+| firefox | budget-pressure | 8× | 1 | READY >2s |
+| firefox | wire-pressure | 1× | 2 | READY >2s |
+| firefox | wire-pressure | 4× | 2 | READY >2s; input+2RAF >250ms |
+| firefox | wire-pressure | 8× | 1 | input+2RAF >250ms |
+| firefox | wire-pressure | 8× | 2 | READY >2s; input+2RAF >250ms |
+| webkit | repository-v1 | 8× | 2 | visualization preparation did not complete |
+| webkit | wire-pressure | 4× | 1 | READY >2s |
+
+### Memory and lifecycle status
+
+| Check | Status | Evidence / limit |
+| --- | --- | --- |
+| Chromium Main/Worker heap | PASS in measured phases |133 phase records and79 off/on pairings; maximum additional post-GC used+backing1.662/1.837MiB, below16MiB/thread. Allocated/embedder/backing fields remain separate. No continuous peak browser heap/RSS claim. |
+| Firefox/WebKit per-isolate heap | NOT RUN | No equivalent reliable isolate API in this setup; encoded bytes or Chromium values do not substitute. |
+| Long finite playback | PASS | Nine recorded natural completions. The30s virtual late-spike case ends at30,004.5ms virtual time and255,970.6ms actual1× wall playback; full results remain exact. No continuous simulation was tested or added. |
+| Repeated Run/Replay/Reset/replacement/disposal paths | PASS in measured paths |7 labelled scenarios, each2 warmups+20 measured rows:154 total. The model-replace and viewer-dispose labels both call the same replace helper, which disposes the old Viewer and constructs a new one; they are not two independent native import paths. Final disposal/unmount also has separate native ownership evidence. |
+| Repeated native file Import/Restore retained-heap soak | NOT RUN | Functional valid/invalid import/restore is tested in the browser suite; the20-cycle replacement helper is not a20-file-import/restore test. |
+| Run→Stop semantics | PASS in functional tests; cycle evidence limited | Cancellation tests exist separately. The profiling run-stop cycle allows naturally completed or cancelled calculation, so154 cycle rows do not imply20 confirmed cancellations. |
+| Worker / Blob ownership | PASS in measured scope |20 instrumented model replacements with native Worker/Blob inventory;21 Workers created and closed; final Worker targets and owned Blob URLs0. |
+| RAF / particle pool / DOM | PASS in measured scope | One application RAF,128 active/pool limit; nine labelled Renderer stress runs. Final particle paths/pool/pending callback0; disposed Viewer WeakRefs collected and native DOM counts stable. |
+| Event listeners / ResizeObserver | PASS in measured scope | Constant native listener counts across measured cycles; policy-listener disposal tests and observer/pointer cancellation checks pass; final owned observers0. Development warnings0 across3 engines. |
+| Memory leak / retained resources | PARTIAL — no demonstrated leak in measured scope | Largest measured median heap increase498,432B and fitted slope31,290.3B/cycle are positive but below1MiB/64KiB limits. No accumulating owned Viewer/Worker/DOM/listener resource was observed. This finite sample cannot exclude all browser or long-soak leaks. |
+
+### Completion, limitations and next gate
+
+The 22-row M10 traceability matrix above covers Tasks01–05 and keeps partial/native/tool gaps explicit. **Final status remains PASS WITH LIMITATIONS.** No reproducible product blocker is demonstrated in the declared comparable-condition scope. Known coverage limits are not upgraded to PASS and historical failed executions remain failed.
+
+For final MVP/Release readiness: the unresolved Firefox audit crash, untested screen-reader session, pinned native/offline zoom gaps, Firefox/WebKit heap/native OS limits and native file-import retention gap require an explicit coverage/acceptance decision in M9-Task07. Existing budgets do not promise no jank: the96 observed LoAF entries remain relevant UX evidence. Severe-contention timing and the unknown old WebKit unavailable reason also remain limitations, not fixed-cause claims. This review does not grant final MVP acceptance, accessibility certification or public Release.
+
+If further verification is required, proposed scopes are: (1) exact-sequence Firefox/browser/axe compatibility diagnosis with unchanged DOM/rules/CSP; (2) a real screen-reader keyboard/Inspector/chart journey; (3) native supported-browser/offline zoom and repeated native Import/Restore retention; (4) reliable Firefox/WebKit heap-method research or timestamp-qualified LoAF profiling if the acceptance policy requires it. No such check or correction was executed in this status review. Each requires a separate approved work scope.
+
+Existing calculation-model/result/display/timeline matches, all 6 approved SHA-256 values,210 historical entries,25 runtime snapshots and19 normal review HTML hashes were rechecked from files without executing the simulator or tests. Node24/26 records each show427 passed; the full browser record shows174 passed. Offline/CSP, isolated Skill installation and reproducible build retain their existing PASS evidence. Comparison HTML remains1,196,323B; the largest normal review HTML is1,905,627B, below5MiB.
+
+The implementation/verification commit 72b6de5 and metadata commit 22e3a1e were already delivered to local main before this review. This follow-up changes this report only; its final current HEAD and clean-tree receipt are recorded after the documentation commit. The goal stays paused. M9-Task07, remote push, deployment, tags and public Release remain unapproved and unperformed.
