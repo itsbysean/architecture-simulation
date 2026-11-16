@@ -1,0 +1,68 @@
+{
+  "recordedAtUtc": "2026-11-16T09:23:26.613Z",
+  "approvalEvidence": "session/repository-v1-approval.json",
+  "runtimeSha256": "f5bf4a667fe25e82ac33619e9c5d43b2fbebbf8690914f8ee8c7d395b2ee8066",
+  "outputRoot": "/Users/sean/Documents/projects/architecture-simulation/artifacts/m9-task07/published/repository",
+  "modelHash": "ee86740b1f4887499e95d1279299b90ad86bbd18a88f45bdeaa9e5d78c5d09d6",
+  "jsonSha256": "43587fc598ad74b744d3b6ba8c8c7c47696880702401d95d9754400dd09c439d",
+  "htmlSha256": "f252235f6a8f611dda500546a6ec44ab3771c49b542827b6da19c11115d21740",
+  "jsonBytes": 14268,
+  "htmlBytes": 1206847,
+  "rawEmbeddedBytesEqual": true,
+  "allSixCalculationSectionsEqualM8": true,
+  "existingExternalServiceKindPreserved": true,
+  "assetDigests": {
+    "js": "847a44a92b5dddafdde368e09f7128cc501c5231a9d3552bcfffd58a857768d9",
+    "css": "2d93cc1de150d8ac9c681d5631b4bcd709491dccf0003e425b56dc7aab1f7a72",
+    "csp": "default-src 'none'; script-src 'sha256-hHpEqStd3a/d42jgn3EozFAcUjGp01Urz//VioV3aNk='; style-src 'sha256-LZPMHeFQ2KycaB1WMbS81wlJHczwAD5CW1bceqsfenI='; worker-src blob:; connect-src 'none'; img-src data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'"
+  },
+  "assetsEqualApprovedFinalM10Runtime": true,
+  "hardHtmlBudgetBytes": 5242880,
+  "calls": [
+    {
+      "argv": [
+        "--import",
+        "/private/tmp/psim-task07-host-ivEar1/network-denied.mjs",
+        "/private/tmp/psim-task07-host-ivEar1/consumer-project/.agents/skills/architecture-simulation/scripts/psim.mjs",
+        "validate",
+        "--input",
+        "/Users/sean/Documents/projects/architecture-simulation/artifacts/m9-task07/drafts/repository-v1.architecture.json",
+        "--json"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"command\":\"validate\",\"data\":{\"estimate\":{\"arrivalUpperBound\":100,\"configuredCapacity\":300,\"expectedRoots\":100,\"latencySamplesUpperBound\":200,\"pointsPerSnapshot\":5,\"rawSnapshotCount\":31,\"seriesPointsUpperBound\":155,\"snapshotStride\":1,\"snapshotUpperBound\":31,\"totalSlots\":4},\"modelHash\":\"ee86740b1f4887499e95d1279299b90ad86bbd18a88f45bdeaa9e5d78c5d09d6\",\"reviewStatus\":\"draft\",\"valid\":true},\"diagnostics\":[{\"code\":\"model-assumption\",\"message\":\"This claim uses an estimate or assumption.\",\"path\":\"/claims/2\",\"severity\":\"warning\"},{\"code\":\"model-assumption\",\"message\":\"This claim uses an estimate or assumption.\",\"path\":\"/claims/3\",\"severity\":\"warning\"},{\"code\":\"model-assumption\",\"message\":\"This claim uses an estimate or assumption.\",\"path\":\"/claims/10\",\"severity\":\"warning\"},{\"code\":\"unaccepted-assumption\",\"message\":\"This assumption has not been accepted.\",\"path\":\"/assumptions/0/accepted\",\"severity\":\"warning\"},{\"code\":\"unaccepted-assumption\",\"message\":\"This assumption has not been accepted.\",\"path\":\"/assumptions/1/accepted\",\"severity\":\"warning\"},{\"code\":\"unaccepted-assumption\",\"message\":\"This assumption has not been accepted.\",\"path\":\"/assumptions/2/accepted\",\"severity\":\"warning\"},{\"code\":\"unaccepted-assumption\",\"message\":\"This assumption has not been accepted.\",\"path\":\"/assumptions/3/accepted\",\"severity\":\"warning\"},{\"code\":\"unaccepted-assumption\",\"message\":\"This assumption has not been accepted.\",\"path\":\"/assumptions/4/accepted\",\"severity\":\"warning\"},{\"code\":\"unaccepted-assumption\",\"message\":\"This assumption has not been accepted.\",\"path\":\"/assumptions/5/accepted\",\"severity\":\"warning\"},{\"code\":\"unaccepted-assumption\",\"message\":\"This assumption has not been accepted.\",\"path\":\"/assumptions/6/accepted\",\"severity\":\"warning\"},{\"code\":\"unaccepted-assumption\",\"message\":\"This assumption has not been accepted.\",\"path\":\"/assumptions/7/accepted\",\"severity\":\"warning\"},{\"code\":\"unaccepted-assumption\",\"message\":\"This assumption has not been accepted.\",\"path\":\"/assumptions/8/accepted\",\"severity\":\"warning\"},{\"code\":\"unaccepted-assumption\",\"message\":\"This assumption has not been accepted.\",\"path\":\"/assumptions/9/accepted\",\"severity\":\"warning\"}],\"ok\":true}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "--import",
+        "/private/tmp/psim-task07-host-ivEar1/network-denied.mjs",
+        "/private/tmp/psim-task07-host-ivEar1/consumer-project/.agents/skills/architecture-simulation/scripts/psim.mjs",
+        "validate",
+        "--input",
+        "/Users/sean/Documents/projects/architecture-simulation/artifacts/m9-task07/approved/repository-v1.architecture.json",
+        "--json"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"command\":\"validate\",\"data\":{\"estimate\":{\"arrivalUpperBound\":100,\"configuredCapacity\":300,\"expectedRoots\":100,\"latencySamplesUpperBound\":200,\"pointsPerSnapshot\":5,\"rawSnapshotCount\":31,\"seriesPointsUpperBound\":155,\"snapshotStride\":1,\"snapshotUpperBound\":31,\"totalSlots\":4},\"modelHash\":\"ee86740b1f4887499e95d1279299b90ad86bbd18a88f45bdeaa9e5d78c5d09d6\",\"reviewStatus\":\"approved\",\"valid\":true},\"diagnostics\":[{\"code\":\"model-assumption\",\"message\":\"This claim uses an estimate or assumption.\",\"path\":\"/claims/2\",\"severity\":\"warning\"},{\"code\":\"model-assumption\",\"message\":\"This claim uses an estimate or assumption.\",\"path\":\"/claims/3\",\"severity\":\"warning\"},{\"code\":\"model-assumption\",\"message\":\"This claim uses an estimate or assumption.\",\"path\":\"/claims/10\",\"severity\":\"warning\"}],\"ok\":true}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "--import",
+        "/private/tmp/psim-task07-host-ivEar1/network-denied.mjs",
+        "/private/tmp/psim-task07-host-ivEar1/consumer-project/.agents/skills/architecture-simulation/scripts/psim.mjs",
+        "publish",
+        "--input",
+        "/Users/sean/Documents/projects/architecture-simulation/artifacts/m9-task07/approved/repository-v1.architecture.json",
+        "--output-root",
+        "/Users/sean/Documents/projects/architecture-simulation/artifacts/m9-task07/published/repository",
+        "--json"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"command\":\"publish\",\"data\":{\"directory\":\"/Users/sean/Documents/projects/architecture-simulation/artifacts/m9-task07/published/repository/v0001\",\"version\":1},\"diagnostics\":[{\"code\":\"model-assumption\",\"message\":\"This claim uses an estimate or assumption.\",\"path\":\"/claims/2\",\"severity\":\"warning\"},{\"code\":\"model-assumption\",\"message\":\"This claim uses an estimate or assumption.\",\"path\":\"/claims/3\",\"severity\":\"warning\"},{\"code\":\"model-assumption\",\"message\":\"This claim uses an estimate or assumption.\",\"path\":\"/claims/10\",\"severity\":\"warning\"}],\"ok\":true}\n",
+      "stderr": ""
+    }
+  ],
+  "pass": true
+}

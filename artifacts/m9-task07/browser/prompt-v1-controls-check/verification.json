@@ -1,0 +1,525 @@
+{
+  "scope": "Actual approved prompt-v1 shipping HTML copied alone outside repository, file:// and offline. Normal shipping bootstrap/CSP retained. Test-only passive Worker/message/DOM observers do not replace assets or advance playback. No new full performance/accessibility matrix or heap claim.",
+  "inputHtmlSha256": "eff3b62bff667fd83d39a50ebf80fa8239090252b5035700452e4cb4fc66dd46",
+  "approval": "session/prompt-v1-approval.json",
+  "rows": [
+    {
+      "browser": "chromium",
+      "result": "FAIL",
+      "checks": [
+        "Normal bootstrap, approved badge, three actual components/two edges, Explorer and Fit",
+        "Worker data budget/hash; visible particles map to authoritative ordinal/root/timestamp and actual SVG path; Pause freezes position",
+        "Explorer/Node/Edge/Inspector selection, zoom/Fit, Resume, panel collapse/resize, Show results",
+        "HTTP/Root E2E KPI, time-series/copy navigation, exact result/model export, Replay/Reset without DES recalculation"
+      ],
+      "errors": [],
+      "network": [],
+      "cspViolations": [],
+      "version": "158.0.8127.18",
+      "particlePathSamples": [
+        {
+          "edge": "step:http_flow:invoke_processor",
+          "distance": 0.08698901367188228,
+          "matched": true
+        }
+      ],
+      "visualization": {
+        "bytes": 363426,
+        "sha256": "dd94c5ad0249c642725d6c4f84c5dccf44f2a04edbc3ee2edef85dfefe6b9318",
+        "coverage": {
+          "byteLimited": false,
+          "details": "complete",
+          "edgeUpdatesOmitted": 0,
+          "framesOmitted": 0,
+          "observedEvents": 1185,
+          "omittedEvents": 0,
+          "omittedRoots": 0,
+          "retainedEvents": 1185,
+          "roots": [
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:1",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:2",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:3",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:4",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:5",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:6",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:7",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:8",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:9",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:10",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:11",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:12",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:13",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:14",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:15",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:16",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:17",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:18",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:19",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:20",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:21",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:22",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:23",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:24",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:25",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:26",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:27",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:28",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:29",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:30",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:31",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:32",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:33",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:34",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:35",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:36",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:37",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:38",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:39",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:40",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:41",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:42",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:43",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:44",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:45",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:46",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:47",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:48",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:49",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:50",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:51",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:52",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:53",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:54",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:55",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:56",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:57",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:58",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:59",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:60",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:61",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:62",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:63",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:64",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:65",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:66",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:67",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:68",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:69",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:70",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:71",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:72",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:73",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:74",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:75",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:76",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:77",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:78",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 15,
+              "rootId": "requests:79",
+              "terminalRetained": true
+            }
+          ],
+          "selectedRoots": 79
+        }
+      },
+      "runCountBeforeNewSimulation": 1,
+      "failure": "TimeoutError: locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#show-results:not([disabled])') to be visible\u001b[22m\n"
+    }
+  ],
+  "requestedEngines": [
+    "chromium"
+  ],
+  "pass": false
+}

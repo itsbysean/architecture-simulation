@@ -1,0 +1,46 @@
+{
+  "scope": "Exact package.json lint steps via locked installed Node CLIs. pnpm wrapper was blocked before lint while creating private manager install under unwritable user Library; no dependency/global install or product change used as workaround.",
+  "rows": [
+    {
+      "node": "v24.22.1",
+      "argv": [
+        "node_modules/eslint/bin/eslint.js",
+        "."
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "node": "v24.22.1",
+      "argv": [
+        "scripts/generate-types.mjs",
+        "--check"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "node": "v24.22.1",
+      "argv": [
+        "scripts/generate-validators.mjs",
+        "--check"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "node": "v24.22.1",
+      "argv": [
+        "scripts/generate-assets.mjs",
+        "--check"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "pass": true
+}

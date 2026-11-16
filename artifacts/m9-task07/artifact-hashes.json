@@ -1,0 +1,81 @@
+{
+  "recordedAtUtc": "2026-11-16T09:58:56.517Z",
+  "scope": "Six new independently approved Task07 files and six immutable historical M8 approved files; hashes measured from disk.",
+  "task07Approved": [
+    {
+      "model": "prompt-v1",
+      "path": "artifacts/m9-task07/published/prompt/v0001/architecture.json",
+      "bytes": 7396,
+      "sha256": "046414637b8e7e2bfa6ba6cb1b2e39e8b9b884fcc472b35d092b5e530b4da0ef"
+    },
+    {
+      "model": "prompt-v1",
+      "path": "artifacts/m9-task07/published/prompt/v0001/simulation.html",
+      "bytes": 1197687,
+      "sha256": "eff3b62bff667fd83d39a50ebf80fa8239090252b5035700452e4cb4fc66dd46"
+    },
+    {
+      "model": "repository-v1",
+      "path": "artifacts/m9-task07/published/repository/v0001/architecture.json",
+      "bytes": 14268,
+      "sha256": "43587fc598ad74b744d3b6ba8c8c7c47696880702401d95d9754400dd09c439d"
+    },
+    {
+      "model": "repository-v1",
+      "path": "artifacts/m9-task07/published/repository/v0001/simulation.html",
+      "bytes": 1206847,
+      "sha256": "f252235f6a8f611dda500546a6ec44ab3771c49b542827b6da19c11115d21740"
+    },
+    {
+      "model": "repository-v2",
+      "path": "artifacts/m9-task07/published/repository/v0002/architecture.json",
+      "bytes": 15873,
+      "sha256": "5455eb120c004b29276a2f3ac542bbd4d6a0e35b00c1ce1f054d9b0081c375cd"
+    },
+    {
+      "model": "repository-v2",
+      "path": "artifacts/m9-task07/published/repository/v0002/simulation.html",
+      "bytes": 1208987,
+      "sha256": "fb0d1f89a15f9f13bce4f859f1d1ecdce1dd1ce1b21c0c8fb25bb04effeafca9"
+    }
+  ],
+  "historicalM8Approved": [
+    {
+      "path": "artifacts/host-acceptance/published/prompt/v0001/architecture.json",
+      "sha256": "d2677d6597b66639a7501711f742db93ec3fff2ca9018e0a1df7402511192db1",
+      "bytes": 7720,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/published/prompt/v0001/simulation.html",
+      "sha256": "0c768741fe31f2a93f5e0db6a04a7cd56f4303dddf6139865bf44fd45527645d",
+      "bytes": 1073649,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/published/repository/v0001/architecture.json",
+      "sha256": "d67e4939c4129d38bae6b46d49cb51fee77f07d9ad1903d33670073643ae152b",
+      "bytes": 6453,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/published/repository/v0001/simulation.html",
+      "sha256": "b1ee5a33ce9acf07124fa9283fb2d39fa880152327aa0dbebb7566f82977e3b1",
+      "bytes": 1071957,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/published/repository/v0002/architecture.json",
+      "sha256": "934b771172124888e19641f0a94cd46c16d15c12a6c14ce2c0a5586b0f540336",
+      "bytes": 7011,
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/host-acceptance/published/repository/v0002/simulation.html",
+      "sha256": "c7625dd89b4c7f5bf2c0065db6b8fb5280be82d836d276906db73d3d93705121",
+      "bytes": 1072701,
+      "unchanged": true
+    }
+  ],
+  "pass": true
+}

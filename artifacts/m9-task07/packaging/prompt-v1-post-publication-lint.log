@@ -1,0 +1,9 @@
+$ eslint . && node scripts/generate-types.mjs --check && node scripts/generate-validators.mjs --check && node scripts/generate-assets.mjs --check
+
+/Users/sean/Documents/projects/architecture-simulation/scripts/m9-task07-prompt-check.mjs
+  44:15  error  'structuredClone' is not defined  no-undef
+  45:20  error  'structuredClone' is not defined  no-undef
+
+✖ 2 problems (2 errors, 0 warnings)
+
+[ELIFECYCLE] Command failed with exit code 1.

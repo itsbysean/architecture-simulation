@@ -1,0 +1,356 @@
+{
+  "schemaVersion": "1.0.0",
+  "modelId": "repository_acceptance",
+  "modelVersion": 2,
+  "title": "Task07 Order notification v2: increased traffic and consumers",
+  "engine": {
+    "version": "1.0.0",
+    "mathVersion": "1.0.0"
+  },
+  "sources": [
+    {
+      "id": "api_publish_source",
+      "kind": "repository",
+      "repoAlias": "repo_api",
+      "path": "routes.ts",
+      "startLine": 2,
+      "endLine": 4,
+      "revision": null,
+      "contentHash": "6bd1bcac8d38f7ad35aac0cf15883a21ac518d8e0966a377b821c5baf2faf56a"
+    },
+    {
+      "id": "notification_source",
+      "kind": "repository",
+      "repoAlias": "repo_worker",
+      "path": "consumer.ts",
+      "startLine": 3,
+      "endLine": 6,
+      "revision": null,
+      "contentHash": "c29631df1ed650ecf64d8a0541db18dd15bd6f1cbdeb0e6c2e64e0e8e4ab7a8e"
+    },
+    {
+      "id": "original_http_description",
+      "kind": "prompt",
+      "statement": "Original M8 two-repository scenario reused with Task07 permission: HTTP was described as waiting until notification finishes. Source only awaits broker.publish before returning an object with status202; the implementation of that Promise and an actual HTTP route are absent. This conflict is retained rather than treated as proof of either deployment boundary."
+    },
+    {
+      "id": "task07_scenario_selection",
+      "kind": "user-statement",
+      "statement": "Actual current-user Task07 scenario selection, observed2026-11-16T06:29:03Z. Baseline Constant100 requests/s, Consumer replicas1. Draft configuration: API Fixed2ms/replicas1/concurrency1/waiting100; Queue capacity100/Fixed acknowledgement1ms; Consumer Fixed5ms/concurrency1/waiting0; Mail Fixed20ms/concurrency2/waiting100/failureProbability0. Duration1000ms, drain2000ms, sample100ms, seed42, maxEvents5000000/maxActiveRoots200000/maxMessages500000; finite FIFO/reject-new; Consumer waiting in broker. Select shared broker, generic Queue, publish completion at acknowledgement, HTTP after acknowledgement and notification only in Root E2E as explicit draft assumptions. Preserve M8 calculation IDs/labels for comparison. Planned future revision changes only traffic100→200 and Consumer replicas1→2 after v1 publication/verification and separate revision review. This statement supplies scenario values only; it grants no model/publication approval and no v2 approval."
+    },
+    {
+      "id": "task07_v2_draft_request",
+      "kind": "user-statement",
+      "statement": "Actual current-user Task07 Repository v1 approval message requests a v2 draft only after v1 publication and verification. Change /workloads/0/traffic/rps100→200 and /components/2/config/replicas1→2; retain every other calculation setting and IDs/labels. This is a draft request, not v2 model/assumption/output approval. A separate v2 review and actual user reapproval are mandatory. V1 verified completion is recorded in publication/repository-v1-final-audit.json outside this distributed model."
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim_api_publish",
+      "path": "/flows/0/steps/0/kind",
+      "classification": "observed",
+      "sourceIds": [
+        "api_publish_source"
+      ],
+      "note": "createOrder awaits broker.publish with orders.created and then returns status202. HTTP route registration, broker adapter and Promise completion semantics are not shown."
+    },
+    {
+      "id": "claim_consumer_mail",
+      "path": "/flows/1/steps/0/kind",
+      "classification": "observed",
+      "sourceIds": [
+        "notification_source"
+      ],
+      "note": "The registered orders.created handler awaits mailer.send. The injected mailer protocol, deployment and performance are not shown."
+    },
+    {
+      "id": "claim_shared_subscription",
+      "path": "/subscriptions/0",
+      "classification": "assumed",
+      "sourceIds": [
+        "api_publish_source",
+        "notification_source",
+        "task07_scenario_selection"
+      ],
+      "note": "Matching channel names are observed. One shared deployed broker and their cross-repository delivery are selected assumptions, not observed deployment facts."
+    },
+    {
+      "id": "claim_queue_kind",
+      "path": "/components/1/kind",
+      "classification": "assumed",
+      "sourceIds": [
+        "task07_scenario_selection"
+      ],
+      "note": "Represent the unknown broker as generic Queue for this synthetic scenario. No Kafka product or deployment guarantee is inferred."
+    },
+    {
+      "id": "claim_current_configuration_0",
+      "path": "/components/0/config",
+      "classification": "user-provided",
+      "sourceIds": [
+        "task07_scenario_selection"
+      ],
+      "note": "Explicit current Task07 user-selected simulation configuration. These values are not measurements or confirmed production deployment settings; selection is not final model approval."
+    },
+    {
+      "id": "claim_current_configuration_1",
+      "path": "/components/1/config",
+      "classification": "user-provided",
+      "sourceIds": [
+        "task07_scenario_selection"
+      ],
+      "note": "Explicit current Task07 user-selected simulation configuration. These values are not measurements or confirmed production deployment settings; selection is not final model approval."
+    },
+    {
+      "id": "claim_current_configuration_2",
+      "path": "/components/2/config",
+      "classification": "user-provided",
+      "sourceIds": [
+        "task07_scenario_selection",
+        "task07_v2_draft_request"
+      ],
+      "note": "Baseline settings were supplied by the actual Task07 user. This v2 draft changes only requested Consumer replicas1→2 or Constant traffic100→200; all other settings remain. User-provided simulation inputs are not measured deployment facts or v2 approval."
+    },
+    {
+      "id": "claim_current_configuration_3",
+      "path": "/components/3/config",
+      "classification": "user-provided",
+      "sourceIds": [
+        "task07_scenario_selection"
+      ],
+      "note": "Explicit current Task07 user-selected simulation configuration. These values are not measurements or confirmed production deployment settings; selection is not final model approval."
+    },
+    {
+      "id": "claim_current_configuration_4",
+      "path": "/workloads/0/traffic",
+      "classification": "user-provided",
+      "sourceIds": [
+        "task07_scenario_selection",
+        "task07_v2_draft_request"
+      ],
+      "note": "Baseline settings were supplied by the actual Task07 user. This v2 draft changes only requested Consumer replicas1→2 or Constant traffic100→200; all other settings remain. User-provided simulation inputs are not measured deployment facts or v2 approval."
+    },
+    {
+      "id": "claim_current_configuration_5",
+      "path": "/simulation",
+      "classification": "user-provided",
+      "sourceIds": [
+        "task07_scenario_selection"
+      ],
+      "note": "Explicit current Task07 user-selected simulation configuration. These values are not measurements or confirmed production deployment settings; selection is not final model approval."
+    },
+    {
+      "id": "claim_http_boundary",
+      "path": "/flows/0",
+      "classification": "assumed",
+      "sourceIds": [
+        "api_publish_source",
+        "original_http_description",
+        "task07_scenario_selection"
+      ],
+      "note": "Original description waits for notification, whereas source only awaits publish with unspecified Promise semantics. Current user selects the acknowledgement interpretation for this draft; notification completion belongs to Root E2E. No automatic source-conflict resolution or previous approval reuse."
+    },
+    {
+      "id": "claim_v2_traffic",
+      "path": "/workloads/0/traffic/rps",
+      "classification": "user-provided",
+      "sourceIds": [
+        "task07_v2_draft_request"
+      ],
+      "note": "Actual requested revision draft value200/s, not inferred from source and not approved for publication."
+    },
+    {
+      "id": "claim_v2_replicas",
+      "path": "/components/2/config/replicas",
+      "classification": "user-provided",
+      "sourceIds": [
+        "task07_v2_draft_request"
+      ],
+      "note": "Actual requested revision draft Consumer replicas2, not confirmed deployment and not approved for publication."
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "shared_broker",
+      "text": "Assume the two selected repositories use the same logical deployed broker for orders.created; matching names alone do not prove this.",
+      "impact": "This enables the cross-repository subscription. If false, the API and notification consumer cannot be connected by this model.",
+      "accepted": false
+    },
+    {
+      "id": "queue_representation",
+      "text": "Represent the unknown broker as a generic Queue with capacity100 for waiting/reserved copies, separate from consumer in-flight copies.",
+      "impact": "No Kafka/partition/group/replication/commit/redelivery guarantee is claimed. In-flight work does not consume this waiting capacity.",
+      "accepted": true
+    },
+    {
+      "id": "publish_ack_boundary",
+      "text": "Interpret the awaited publish Promise as completing after broker acknowledgement, with Fixed1ms acknowledgement latency.",
+      "impact": "Source does not implement that Promise boundary. Successful API requests finish after Fixed2ms local work plus1ms acknowledgement.",
+      "accepted": true
+    },
+    {
+      "id": "http_root_boundary",
+      "text": "Resolve the original notification-wait description using the current user-selected draft boundary: HTTP ends after acknowledgement; Root E2E also waits for accepted asynchronous notification and mail work.",
+      "impact": "HTTP excludes broker wait and consumer/mail processing. A successful HTTP outcome is not a promise of completed asynchronous work. The original description/code interpretation difference stays visible.",
+      "accepted": true
+    },
+    {
+      "id": "synthetic_configuration",
+      "text": "Treat all selected processing times, replicas, concurrency, waiting capacities and failureProbability0 as synthetic simulation configuration, not measured runtime or verified deployment facts.",
+      "impact": "The results are not production benchmarks, throughput guarantees or SLAs. Provider failures are disabled only in this scenario.",
+      "accepted": true
+    },
+    {
+      "id": "held_slots",
+      "text": "Hold the API slot through publish acknowledgement and the consumer slot through its synchronous mail call. Mail provider is one shared resource with2 slots.",
+      "impact": "API occupancy includes2+1ms; each Consumer delivery occupies5+20ms. Downstream-held slots are not CPU utilization.",
+      "accepted": true
+    },
+    {
+      "id": "arrivals",
+      "text": "Use evenly spaced Constant200/s arrivals with no t=0 arrival and exclude arrivals at or beyond the1000ms horizon.",
+      "impact": "Actual offered count is199, not the integrated intensity200. No unprovided burst or stochastic arrival shape is added.",
+      "accepted": true
+    },
+    {
+      "id": "bounded_admission",
+      "text": "Use finite FIFO waiting and reject-new admission; broker reservations count while awaiting acknowledgement. Consumer waiting capacity is0 because waiting remains in the broker.",
+      "impact": "Full waiting capacity rejects new admission; accepted work and in-flight accounting remain separate. This revised load can fill Queue100. Rejection is an HTTP/Root E2E failure, not a failed accepted message copy; no retry or recovery is invented.",
+      "accepted": true
+    },
+    {
+      "id": "no_extra_overhead",
+      "text": "Use only Fixed2ms API,1ms broker acknowledgement,5ms Consumer and20ms Mail delays, with no additional network/startup/serialization or CPU/RAM contention overhead, timeout or retry.",
+      "impact": "Illustrative latency excludes unmeasured overhead; failureProbability0 does not establish real provider reliability.",
+      "accepted": true
+    },
+    {
+      "id": "finite_run",
+      "text": "Use seed42, arrival duration1000ms, drain2000ms, samples100ms and safety budgets5000000 events/200000 active roots/500000 messages; finish early if work becomes empty.",
+      "impact": "Maximum cutoff remains3000ms; stop earlier if work empties. Actual endpoint is calculated separately. Unfinished work is distinct from failure; display sampling does not change authoritative counters.",
+      "accepted": true
+    }
+  ],
+  "limitations": [
+    "Only the explicitly selected owned synthetic repo_api and repo_worker roots were read; sibling paths, secrets and target execution are excluded. No real HTTP route, deployed broker adapter or cross-repository connection is proven.",
+    "Original natural-language HTTP completion waits for notification. Current Task07 user selects acknowledgement-based HTTP and asynchronous Root E2E as a draft interpretation; the code does not define publish Promise completion semantics.",
+    "Kafka usage, real broker deployment, measured performance, CPU scheduling, retries, timeouts, redelivery and provider internals are not established or modeled.",
+    "Fresh actual Task07 Repository v2 approval independently accepts all ten assumptions and this exact model/output. Neither v1 nor M8 approval is reused. These remain simulation assumptions, not confirmed deployment facts.",
+    "This approved v2 changes only requested traffic200/s and Consumer replicas2. V1 remains immutable; public release or deployment is not authorized."
+  ],
+  "review": {
+    "status": "approved",
+    "approvedModelHash": "12bc56404b8506757ed58692dc8355a21135b41b98c8eef316ec76040e46c5e1",
+    "approvedAt": "2026-11-16T09:48:08Z"
+  },
+  "simulation": {
+    "seed": 42,
+    "durationMs": 1000,
+    "drainMs": 2000,
+    "sampleIntervalMs": 100,
+    "budgets": {
+      "maxEvents": 5000000,
+      "maxActiveRoots": 200000,
+      "maxMessages": 500000
+    }
+  },
+  "components": [
+    {
+      "id": "order_api",
+      "kind": "http-service",
+      "label": "Order API",
+      "config": {
+        "replicas": 1,
+        "concurrency": 1,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 2
+        }
+      }
+    },
+    {
+      "id": "order_queue",
+      "kind": "queue",
+      "label": "orders.created",
+      "config": {
+        "capacity": 100,
+        "publishLatency": {
+          "kind": "fixed",
+          "valueMs": 1
+        }
+      }
+    },
+    {
+      "id": "notification",
+      "kind": "message-consumer",
+      "label": "Notification consumer",
+      "config": {
+        "replicas": 2,
+        "concurrency": 1,
+        "queueCapacity": 0,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 5
+        }
+      }
+    },
+    {
+      "id": "mail_provider",
+      "kind": "external-service",
+      "label": "Mail provider",
+      "config": {
+        "concurrency": 2,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 20
+        },
+        "failureProbability": 0
+      }
+    }
+  ],
+  "flows": [
+    {
+      "id": "order_handler",
+      "entryComponentId": "order_api",
+      "steps": [
+        {
+          "id": "publish_order",
+          "kind": "publish",
+          "targetId": "order_queue"
+        }
+      ]
+    },
+    {
+      "id": "notification_handler",
+      "entryComponentId": "notification",
+      "steps": [
+        {
+          "id": "send_mail",
+          "kind": "call",
+          "targetId": "mail_provider"
+        }
+      ]
+    }
+  ],
+  "subscriptions": [
+    {
+      "id": "order_subscription",
+      "brokerId": "order_queue",
+      "consumerId": "notification",
+      "flowId": "notification_handler",
+      "groupId": null
+    }
+  ],
+  "workloads": [
+    {
+      "id": "incoming_orders",
+      "entryId": "order_api",
+      "traffic": {
+        "kind": "constant",
+        "rps": 200
+      }
+    }
+  ]
+}

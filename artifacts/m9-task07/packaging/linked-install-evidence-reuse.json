@@ -1,0 +1,16 @@
+{
+  "scope": "Reuse accepted M10 linked-install validation on the same unchanged final distribution; fresh Task07 copied installation/actual Main use is separate. No new linked install or native automatic activation claimed.",
+  "historicalEvidence": "artifacts/m10-task05/installation.json",
+  "historicalEvidenceSha256": "1dd17ea0de3977d3570d73c5eeea22f8c3de5362e1892cb753a9e0ae5052e52f",
+  "historicalMode": "symlink",
+  "historicalPaths": {
+    "canonical": ".agents/skills/architecture-simulation",
+    "agent": ".claude/skills/architecture-simulation"
+  },
+  "historicalIsolatedRuntime": "validate/run/build passed without network or node_modules",
+  "officialInstallerSourceHash": "a534e8fe9ef5f258a6af418c5c929bef6d149fea5ebfd56bedc58e1bda483966",
+  "currentCopiedInstallerSourceHash": "a534e8fe9ef5f258a6af418c5c929bef6d149fea5ebfd56bedc58e1bda483966",
+  "allDistributionFilesUnchangedFromM10": true,
+  "currentRuntimeSha256": "f5bf4a667fe25e82ac33619e9c5d43b2fbebbf8690914f8ee8c7d395b2ee8066",
+  "pass": true
+}

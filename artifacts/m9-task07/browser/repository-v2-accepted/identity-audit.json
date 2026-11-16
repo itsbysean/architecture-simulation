@@ -1,0 +1,55 @@
+{
+  "scope": "Read-only identity audit of actual v2 measurements. Original raw scope/log erroneously retained the literal Repository v1 label from copied helper. No measurement or production code changed; original raw report/log retained. Future helper labels corrected.",
+  "recordedRawScope": "Actual approved Repository v1 normal shipping HTML copied alone outside repository, file:// offline. Passive bounded Worker/DOM observers; no replacement assets, clock seeking, CSP weakening, synthetic requests or performance/heap claim.",
+  "actualInputHtmlSha256": "fb0d1f89a15f9f13bce4f859f1d1ecdce1dd1ce1b21c0c8fb25bb04effeafca9",
+  "approvedV2HtmlSha256": "fb0d1f89a15f9f13bce4f859f1d1ecdce1dd1ce1b21c0c8fb25bb04effeafca9",
+  "actualModelVersion": 2,
+  "rows": [
+    {
+      "browser": "chromium",
+      "result": "PASS",
+      "actualModelHash": "12bc56404b8506757ed58692dc8355a21135b41b98c8eef316ec76040e46c5e1",
+      "canonicalSha256": "4b5e42ab628366d81bdc10d4383763382f76601f6d520af1718efa40a2743ba3",
+      "visualizationBytes": 590846,
+      "visualizationSha256": "94891b545915ec95130ef6ffbfb739cc9b39c4604289e4cd62f1d55cb20ceb0b",
+      "rejectionParticleObserved": true,
+      "retainedPublishRejections": 5,
+      "savedBacklog": 100,
+      "savedRejected": 19,
+      "savedConsumerActive": 2,
+      "maxObservedPool": 1,
+      "maxObservedActive": 1
+    },
+    {
+      "browser": "firefox",
+      "result": "PASS",
+      "actualModelHash": "12bc56404b8506757ed58692dc8355a21135b41b98c8eef316ec76040e46c5e1",
+      "canonicalSha256": "4b5e42ab628366d81bdc10d4383763382f76601f6d520af1718efa40a2743ba3",
+      "visualizationBytes": 590846,
+      "visualizationSha256": "94891b545915ec95130ef6ffbfb739cc9b39c4604289e4cd62f1d55cb20ceb0b",
+      "rejectionParticleObserved": true,
+      "retainedPublishRejections": 5,
+      "savedBacklog": 100,
+      "savedRejected": 19,
+      "savedConsumerActive": 2,
+      "maxObservedPool": 1,
+      "maxObservedActive": 1
+    },
+    {
+      "browser": "webkit",
+      "result": "PASS",
+      "actualModelHash": "12bc56404b8506757ed58692dc8355a21135b41b98c8eef316ec76040e46c5e1",
+      "canonicalSha256": "4b5e42ab628366d81bdc10d4383763382f76601f6d520af1718efa40a2743ba3",
+      "visualizationBytes": 590846,
+      "visualizationSha256": "94891b545915ec95130ef6ffbfb739cc9b39c4604289e4cd62f1d55cb20ceb0b",
+      "rejectionParticleObserved": true,
+      "retainedPublishRejections": 5,
+      "savedBacklog": 100,
+      "savedRejected": 19,
+      "savedConsumerActive": 2,
+      "maxObservedPool": 1,
+      "maxObservedActive": 1
+    }
+  ],
+  "pass": true
+}

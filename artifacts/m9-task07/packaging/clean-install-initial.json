@@ -1,0 +1,11 @@
+{
+  "method": "Fresh copied source tree without .git/node_modules/build/artifacts. Cached offline frozen-lockfile development install; no public distribution. Temporary tree removed after checks.",
+  "rows": [
+    {
+      "command": "pnpm install --offline --frozen-lockfile",
+      "exitCode": 1,
+      "stdout": "Scope: all 6 workspace projects\n[WARN] The store at /Users/sean/Library/pnpm/store/v11 is not used because packages cannot be hard linked from it into this project. Using the store at /private/var/folders/tf/g_hb1dxn3qqf7195bhmfmdk80000gn/T/.pnpm-store/v11 instead. Set storeDir to choose the store.\n✓ Lockfile passes supply-chain policies (verified 16h ago)\nLockfile is up to date, resolution step is skipped\n",
+      "stderr": "Error: ERR_PNPM_NO_OFFLINE_TARBALL\n\n  × installing dependencies\n  ╰─▶ Failed to fetch tarball for @humanfs/node@0.16.8 from https://\n      registry.npmjs.org/@humanfs/node/-/node-0.16.8.tgz in offline mode:\n      snapshot not present in local store\n  help: Drop `--offline` (or `offline=true` in pnpm-workspace.yaml) or run an\n        online install first to populate the store.\n\n"
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "schemaVersion": "1.0.0",
+  "modelId": "prompt_acceptance",
+  "modelVersion": 1,
+  "title": "Task07 synchronous HTTP to Processor to DB",
+  "engine": {
+    "version": "1.0.0",
+    "mathVersion": "1.0.0"
+  },
+  "sources": [
+    {
+      "id": "reused_prompt",
+      "kind": "prompt",
+      "statement": "Reused complete M8 scenario, permitted by the Task07 request; the numbers below come from that scenario, not a fresh user response. Use Architecture Simulation to compare a synchronous HTTP → Processor → DB request at 80 requests/s for one second. Use fixed processing times of 2ms, 3ms, and 5ms, one replica and concurrency one, waiting capacity 100 for each, drain one second, sample interval 100ms, seed42, and standard engine budgets. No repositories are selected. Keep the model draft until actual user review. Show HTTP latency and unfinished work. Use modelId prompt_acceptance, modelVersion1. Recommended reversible drafting choices are authorized; label all supplied numbers user-provided and runtime simplifications assumed."
+    }
+  ],
+  "claims": [
+    {
+      "id": "supplied_0",
+      "path": "/simulation",
+      "classification": "user-provided",
+      "sourceIds": [
+        "reused_prompt"
+      ],
+      "note": "Supplied by the reused fixture input, not a new Task07 response. Scenario supplies seed42, duration/drain1000ms and sample100ms. Budget interpretation is a separate assumption."
+    },
+    {
+      "id": "supplied_1",
+      "path": "/components/0/config",
+      "classification": "user-provided",
+      "sourceIds": [
+        "reused_prompt"
+      ],
+      "note": "Supplied by the reused fixture input, not a new Task07 response. Scenario supplies HTTP fixed2ms, one replica/slot and waiting100."
+    },
+    {
+      "id": "supplied_2",
+      "path": "/components/1/config",
+      "classification": "user-provided",
+      "sourceIds": [
+        "reused_prompt"
+      ],
+      "note": "Supplied by the reused fixture input, not a new Task07 response. Scenario supplies Processor fixed3ms, one replica/slot and waiting100."
+    },
+    {
+      "id": "supplied_3",
+      "path": "/components/2/config",
+      "classification": "user-provided",
+      "sourceIds": [
+        "reused_prompt"
+      ],
+      "note": "Supplied by the reused fixture input, not a new Task07 response. Scenario supplies DB fixed5ms, one shared slot and waiting100; DB replication is not modeled."
+    },
+    {
+      "id": "supplied_4",
+      "path": "/flows",
+      "classification": "user-provided",
+      "sourceIds": [
+        "reused_prompt"
+      ],
+      "note": "Supplied by the reused fixture input, not a new Task07 response. Scenario supplies ordered synchronous HTTP→Processor→DB."
+    },
+    {
+      "id": "supplied_5",
+      "path": "/workloads/0/traffic/rps",
+      "classification": "user-provided",
+      "sourceIds": [
+        "reused_prompt"
+      ],
+      "note": "Supplied by the reused fixture input, not a new Task07 response. Scenario supplies80 requests/s."
+    },
+    {
+      "id": "assumed_budgets",
+      "path": "/simulation/budgets",
+      "classification": "assumed",
+      "sourceIds": [],
+      "note": "The phrase standard budgets has no numeric definition; propose the same documented safety maxima as M8, pending new approval."
+    },
+    {
+      "id": "assumed_arrivals",
+      "path": "/workloads/0/traffic/kind",
+      "classification": "assumed",
+      "sourceIds": [],
+      "note": "Evenly spaced constant arrivals are an explicit model assumption."
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "arrivals",
+      "text": "Use evenly spaced constant arrivals; no t=0 arrival and the horizon arrival is excluded.",
+      "impact": "79 executed offers, not validation intensity80; no random/burst traffic.",
+      "accepted": false
+    },
+    {
+      "id": "held_slots",
+      "text": "Hold HTTP/Processor slots while synchronous child work runs.",
+      "impact": "Occupancy includes downstream time and is not CPU utilization.",
+      "accepted": true
+    },
+    {
+      "id": "bounded_queues",
+      "text": "Use finite FIFO waiting queues, excluding active slots, and reject new arrivals when full.",
+      "impact": "No retry, redelivery or timeout recovery.",
+      "accepted": true
+    },
+    {
+      "id": "overhead",
+      "text": "Only fixed2/3/5ms processing contributes latency; no separate network/serialization/startup/failure delay.",
+      "impact": "Illustrative10ms total model latency, not production timing.",
+      "accepted": true
+    },
+    {
+      "id": "db_resource",
+      "text": "Represent the single DB as one shared resource with concurrency1.",
+      "impact": "No DB replica routing or internal replication semantics.",
+      "accepted": true
+    },
+    {
+      "id": "budgets",
+      "text": "Interpret standard budgets as maxEvents5000000/maxActiveRoots200000/maxMessages500000.",
+      "impact": "Declared safety limits may terminate larger workloads; these are explicit draft assumptions.",
+      "accepted": true
+    }
+  ],
+  "limitations": [
+    "Owned synthetic natural-language input reused from M8. No repository or deployment analysis is used for this case.",
+    "Results are model calculations, not measurements or capacity guarantees.",
+    "No network overhead, database replication, parallel processing, retries or timeout behavior is modeled.",
+    "HTTP and Root E2E coincide because this architecture has no asynchronous descendants.",
+    "Task07 model/output approval is recorded separately from historical M8 approval."
+  ],
+  "review": {
+    "status": "approved",
+    "approvedModelHash": "8539a10e817242346fb3e88e4ffc838288310c051e541d78878e6f30b0040aee",
+    "approvedAt": "2026-11-15T04:17:33Z"
+  },
+  "simulation": {
+    "seed": 42,
+    "durationMs": 1000,
+    "drainMs": 1000,
+    "sampleIntervalMs": 100,
+    "budgets": {
+      "maxEvents": 5000000,
+      "maxActiveRoots": 200000,
+      "maxMessages": 500000
+    }
+  },
+  "components": [
+    {
+      "id": "http",
+      "kind": "http-service",
+      "label": "HTTP",
+      "config": {
+        "replicas": 1,
+        "concurrency": 1,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 2
+        }
+      }
+    },
+    {
+      "id": "processor",
+      "kind": "processor",
+      "label": "Processor",
+      "config": {
+        "replicas": 1,
+        "concurrency": 1,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 3
+        }
+      }
+    },
+    {
+      "id": "database",
+      "kind": "db",
+      "label": "DB",
+      "config": {
+        "concurrency": 1,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 5
+        }
+      }
+    }
+  ],
+  "flows": [
+    {
+      "id": "http_flow",
+      "entryComponentId": "http",
+      "steps": [
+        {
+          "id": "invoke_processor",
+          "kind": "invoke",
+          "targetId": "processor"
+        }
+      ]
+    },
+    {
+      "id": "processor_flow",
+      "entryComponentId": "processor",
+      "steps": [
+        {
+          "id": "access_database",
+          "kind": "access",
+          "targetId": "database"
+        }
+      ]
+    }
+  ],
+  "subscriptions": [],
+  "workloads": [
+    {
+      "id": "requests",
+      "entryId": "http",
+      "traffic": {
+        "kind": "constant",
+        "rps": 80
+      }
+    }
+  ]
+}

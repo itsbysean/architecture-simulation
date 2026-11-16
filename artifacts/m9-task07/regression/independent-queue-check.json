@@ -1,0 +1,59 @@
+{
+  "recordedAtUtc": "2026-11-14T10:30:27.254629+00:00",
+  "purpose": "Fresh installed-runtime regression; not new Task07 model approval.",
+  "oracle": "tests/oracles/host_queue.py",
+  "oracleSha256": "fceca01b206d6a3edc8a26430b7e70b0040c391b29042a5748f4f057aebe0f79",
+  "method": "Import calculate() only; historical main writer not executed.",
+  "scope": "Fixed API2ms+ack1ms, Queue100, Consumer5ms+Mailer20ms, drain2000ms; (100/s,1 consumer) and (200/s,2 consumers) only.",
+  "comparisons": [
+    {
+      "scenario": "repository-v1",
+      "inputResult": "artifacts/m9-task07/regression/repository-v1.node24.0.results.json",
+      "independentExpected": {
+        "offered": 99,
+        "httpSucceeded": 99,
+        "failed": 0,
+        "e2eSucceeded": 99,
+        "e2eUnfinished": 0,
+        "queuedCopies": 0,
+        "inFlightCopies": 0,
+        "maxBacklog": 59,
+        "backlogAreaUs": "72864000",
+        "inFlightAreaUs": "2475000",
+        "simulatedUntilUs": 2488000,
+        "e2eSuccessLatency": {
+          "p50Us": 763000,
+          "p95Us": 1438000,
+          "p99Us": 1498000,
+          "maxUs": 1498000
+        }
+      },
+      "pass": true
+    },
+    {
+      "scenario": "repository-v2",
+      "inputResult": "artifacts/m9-task07/regression/repository-v2.node24.0.results.json",
+      "independentExpected": {
+        "offered": 199,
+        "httpSucceeded": 180,
+        "failed": 19,
+        "e2eSucceeded": 180,
+        "e2eUnfinished": 0,
+        "queuedCopies": 0,
+        "inFlightCopies": 0,
+        "maxBacklog": 100,
+        "backlogAreaUs": "119700000",
+        "inFlightAreaUs": "4500000",
+        "simulatedUntilUs": 2263000,
+        "e2eSuccessLatency": {
+          "p50Us": 688000,
+          "p95Us": 1273000,
+          "p99Us": 1273000,
+          "maxUs": 1273000
+        }
+      },
+      "pass": true
+    }
+  ],
+  "pass": true
+}

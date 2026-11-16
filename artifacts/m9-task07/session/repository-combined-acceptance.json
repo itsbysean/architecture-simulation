@@ -1,0 +1,25 @@
+{
+  "host": "Current actual Codex Main conversation explicitly applying retained external installed final Skill; not native automatic catalog selection or another host.",
+  "sameActualSession": true,
+  "selectedScope": [
+    "repo_api: fixtures/host/api",
+    "repo_worker: fixtures/host/worker"
+  ],
+  "facts": "session/repository-source-coverage-2026-11-16.json",
+  "currentUserScenario": "session/repository-scenario-input.md",
+  "actualInterviewAndResponse": "session/repository-interview.json",
+  "assumptions": "published/repository/v0001/architecture.json",
+  "actualModelApproval": "session/repository-v1-approval.md",
+  "structuredApproval": "session/repository-v1-approval.json",
+  "publication": "publication/repository-v1.json",
+  "verification": "publication/repository-v1-final-audit.json",
+  "repositoryAcceptance": "PASS — explicit selected synthetic roots/current host scope",
+  "combinedInputAcceptance": "PASS — source facts and actual current user configuration combined in the same model/session with independent actual approval and final artifact checks",
+  "limitations": [
+    "No production/deployment facts inferred from scenario assumptions",
+    "No native automatic host activation or other-host compatibility claim",
+    "M10 declared accessibility/heap/native verification gaps remain",
+    "V2 draft is not approved; final Task07 acceptance/readiness remains pending"
+  ],
+  "pass": true
+}

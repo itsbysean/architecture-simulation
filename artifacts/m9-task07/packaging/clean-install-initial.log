@@ -1,0 +1,17 @@
+file:///Users/sean/Documents/projects/architecture-simulation/scripts/m9-task07-clean.mjs:14
+ for(const args of commands){const r=spawnSync(pnpm,args,{cwd:target,encoding:'utf8',timeout:180000,env:{...process.env,NPM_CONFIG_CACHE:'/tmp/psim-npm-cache',CI:'1'}});rows.push({command:['pnpm',...args].join(' '),exitCode:r.status,stdout:r.stdout,stderr:r.stderr});await writeFile('artifacts/m9-task07/packaging/clean-install.json',JSON.stringify({method:'Fresh copied source tree without .git/node_modules/build/artifacts. Cached offline frozen-lockfile development install; no public distribution. Temporary tree removed after checks.',rows},null,2)+'\n');if(r.status!==0)throw new Error(`${args.join(' ')}: ${r.stderr||r.stdout}`);}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^
+
+Error: install --offline --frozen-lockfile: Error: ERR_PNPM_NO_OFFLINE_TARBALL
+
+  × installing dependencies
+  ╰─▶ Failed to fetch tarball for @humanfs/node@0.16.8 from https://
+      registry.npmjs.org/@humanfs/node/-/node-0.16.8.tgz in offline mode:
+      snapshot not present in local store
+  help: Drop `--offline` (or `offline=true` in pnpm-workspace.yaml) or run an
+        online install first to populate the store.
+
+
+    at file:///Users/sean/Documents/projects/architecture-simulation/scripts/m9-task07-clean.mjs:14:583
+
+Node.js v24.22.1

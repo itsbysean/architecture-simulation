@@ -1,0 +1,70 @@
+{
+  "recordedAtUtc": "2026-11-15T04:34:44.958Z",
+  "scope": "Approved Task07 natural-language v1 only; repository/revision unapproved and absent.",
+  "approval": "session/prompt-v1-approval.json",
+  "receiptObservedUtc": "2026-11-15T04:17:33Z",
+  "modelHash": "8539a10e817242346fb3e88e4ffc838288310c051e541d78878e6f30b0040aee",
+  "files": {
+    "architecture.json": {
+      "bytes": 7396,
+      "sha256": "046414637b8e7e2bfa6ba6cb1b2e39e8b9b884fcc472b35d092b5e530b4da0ef"
+    },
+    "simulation.html": {
+      "bytes": 1197687,
+      "sha256": "eff3b62bff667fd83d39a50ebf80fa8239090252b5035700452e4cb4fc66dd46"
+    }
+  },
+  "finalValidation": {
+    "exitCode": 0,
+    "argv": [
+      "--import",
+      "/private/tmp/psim-task07-host-ivEar1/network-denied.mjs",
+      "/private/tmp/psim-task07-host-ivEar1/consumer-project/.agents/skills/architecture-simulation/scripts/psim.mjs",
+      "validate",
+      "--input",
+      "/Users/sean/Documents/projects/architecture-simulation/artifacts/m9-task07/published/prompt/v0001/architecture.json",
+      "--json"
+    ],
+    "envelope": {
+      "command": "validate",
+      "data": {
+        "estimate": {
+          "arrivalUpperBound": 80,
+          "configuredCapacity": 300,
+          "expectedRoots": 80,
+          "latencySamplesUpperBound": 160,
+          "pointsPerSnapshot": 4,
+          "rawSnapshotCount": 21,
+          "seriesPointsUpperBound": 84,
+          "snapshotStride": 1,
+          "snapshotUpperBound": 21,
+          "totalSlots": 3
+        },
+        "modelHash": "8539a10e817242346fb3e88e4ffc838288310c051e541d78878e6f30b0040aee",
+        "reviewStatus": "approved",
+        "valid": true
+      },
+      "diagnostics": [
+        {
+          "code": "model-assumption",
+          "message": "This claim uses an estimate or assumption.",
+          "path": "/claims/6",
+          "severity": "warning"
+        },
+        {
+          "code": "model-assumption",
+          "message": "This claim uses an estimate or assumption.",
+          "path": "/claims/7",
+          "severity": "warning"
+        }
+      ],
+      "ok": true
+    }
+  },
+  "browserResult": "browser/prompt-v1-accepted/verification.json",
+  "threeBrowserCanonicalAndVisualizationEqualHistorical": true,
+  "negativeReasonsMatch": true,
+  "oldArtifactsAndEvidencePreserved": true,
+  "exactOnlyPublishedVersion": "prompt/v0001",
+  "pass": true
+}

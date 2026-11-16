@@ -1,0 +1,264 @@
+{
+  "recordedAtUtc": "2026-11-16T09:58:56.518Z",
+  "scope": "Final actual-host approved-model/integrity/canonical/three-browser/old-artifact audit; not public release authorization.",
+  "runtimeSha256": "f5bf4a667fe25e82ac33619e9c5d43b2fbebbf8690914f8ee8c7d395b2ee8066",
+  "models": [
+    {
+      "name": "prompt-v1",
+      "modelId": "prompt_acceptance",
+      "modelVersion": 1,
+      "calculationModelHash": "8539a10e817242346fb3e88e4ffc838288310c051e541d78878e6f30b0040aee",
+      "canonicalResultSha256": "0854050d4cdf48eaeacb54b6ee1e1601f2ba49a6e55b10db3a2856f80e7653c6",
+      "actualApprovalEvidence": "session/prompt-v1-approval.json",
+      "approvedAtObservedUtc": "2026-11-15T04:17:33Z",
+      "assumptionsAccepted": 6,
+      "validation": {
+        "exitCode": 0,
+        "argv": [
+          "--import",
+          "/private/tmp/psim-task07-host-ivEar1/network-denied.mjs",
+          "/private/tmp/psim-task07-host-ivEar1/consumer-project/.agents/skills/architecture-simulation/scripts/psim.mjs",
+          "validate",
+          "--input",
+          "/Users/sean/Documents/projects/architecture-simulation/artifacts/m9-task07/published/prompt/v0001/architecture.json",
+          "--json"
+        ],
+        "envelope": {
+          "command": "validate",
+          "data": {
+            "estimate": {
+              "arrivalUpperBound": 80,
+              "configuredCapacity": 300,
+              "expectedRoots": 80,
+              "latencySamplesUpperBound": 160,
+              "pointsPerSnapshot": 4,
+              "rawSnapshotCount": 21,
+              "seriesPointsUpperBound": 84,
+              "snapshotStride": 1,
+              "snapshotUpperBound": 21,
+              "totalSlots": 3
+            },
+            "modelHash": "8539a10e817242346fb3e88e4ffc838288310c051e541d78878e6f30b0040aee",
+            "reviewStatus": "approved",
+            "valid": true
+          },
+          "diagnostics": [
+            {
+              "code": "model-assumption",
+              "message": "This claim uses an estimate or assumption.",
+              "path": "/claims/6",
+              "severity": "warning"
+            },
+            {
+              "code": "model-assumption",
+              "message": "This claim uses an estimate or assumption.",
+              "path": "/claims/7",
+              "severity": "warning"
+            }
+          ],
+          "ok": true
+        }
+      },
+      "approvedCanonicalRuns": 4,
+      "node26DeterministicHtml": true,
+      "threeBrowserEvidence": "browser/prompt-v1-accepted/verification.json",
+      "threeBrowsers": [
+        {
+          "browser": "chromium",
+          "result": "PASS",
+          "visualizationBytes": 363426
+        },
+        {
+          "browser": "firefox",
+          "result": "PASS",
+          "visualizationBytes": 363426
+        },
+        {
+          "browser": "webkit",
+          "result": "PASS",
+          "visualizationBytes": 363426
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "repository-v1",
+      "modelId": "repository_acceptance",
+      "modelVersion": 1,
+      "calculationModelHash": "ee86740b1f4887499e95d1279299b90ad86bbd18a88f45bdeaa9e5d78c5d09d6",
+      "canonicalResultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "actualApprovalEvidence": "session/repository-v1-approval.json",
+      "approvedAtObservedUtc": "2026-11-16T09:20:20Z",
+      "assumptionsAccepted": 10,
+      "validation": {
+        "exitCode": 0,
+        "argv": [
+          "--import",
+          "/private/tmp/psim-task07-host-ivEar1/network-denied.mjs",
+          "/private/tmp/psim-task07-host-ivEar1/consumer-project/.agents/skills/architecture-simulation/scripts/psim.mjs",
+          "validate",
+          "--input",
+          "/Users/sean/Documents/projects/architecture-simulation/artifacts/m9-task07/published/repository/v0001/architecture.json",
+          "--json"
+        ],
+        "envelope": {
+          "command": "validate",
+          "data": {
+            "estimate": {
+              "arrivalUpperBound": 100,
+              "configuredCapacity": 300,
+              "expectedRoots": 100,
+              "latencySamplesUpperBound": 200,
+              "pointsPerSnapshot": 5,
+              "rawSnapshotCount": 31,
+              "seriesPointsUpperBound": 155,
+              "snapshotStride": 1,
+              "snapshotUpperBound": 31,
+              "totalSlots": 4
+            },
+            "modelHash": "ee86740b1f4887499e95d1279299b90ad86bbd18a88f45bdeaa9e5d78c5d09d6",
+            "reviewStatus": "approved",
+            "valid": true
+          },
+          "diagnostics": [
+            {
+              "code": "model-assumption",
+              "message": "This claim uses an estimate or assumption.",
+              "path": "/claims/2",
+              "severity": "warning"
+            },
+            {
+              "code": "model-assumption",
+              "message": "This claim uses an estimate or assumption.",
+              "path": "/claims/3",
+              "severity": "warning"
+            },
+            {
+              "code": "model-assumption",
+              "message": "This claim uses an estimate or assumption.",
+              "path": "/claims/10",
+              "severity": "warning"
+            }
+          ],
+          "ok": true
+        }
+      },
+      "approvedCanonicalRuns": 4,
+      "node26DeterministicHtml": true,
+      "threeBrowserEvidence": "browser/repository-v1-accepted-final/verification.json",
+      "threeBrowsers": [
+        {
+          "browser": "chromium",
+          "result": "PASS",
+          "visualizationBytes": 613980
+        },
+        {
+          "browser": "firefox",
+          "result": "PASS",
+          "visualizationBytes": 613980
+        },
+        {
+          "browser": "webkit",
+          "result": "PASS",
+          "visualizationBytes": 613980
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "repository-v2",
+      "modelId": "repository_acceptance",
+      "modelVersion": 2,
+      "calculationModelHash": "12bc56404b8506757ed58692dc8355a21135b41b98c8eef316ec76040e46c5e1",
+      "canonicalResultSha256": "4b5e42ab628366d81bdc10d4383763382f76601f6d520af1718efa40a2743ba3",
+      "actualApprovalEvidence": "session/repository-v2-approval.json",
+      "approvedAtObservedUtc": "2026-11-16T09:48:08Z",
+      "assumptionsAccepted": 10,
+      "validation": {
+        "exitCode": 0,
+        "argv": [
+          "--import",
+          "/private/tmp/psim-task07-host-ivEar1/network-denied.mjs",
+          "/private/tmp/psim-task07-host-ivEar1/consumer-project/.agents/skills/architecture-simulation/scripts/psim.mjs",
+          "validate",
+          "--input",
+          "/Users/sean/Documents/projects/architecture-simulation/artifacts/m9-task07/published/repository/v0002/architecture.json",
+          "--json"
+        ],
+        "envelope": {
+          "command": "validate",
+          "data": {
+            "estimate": {
+              "arrivalUpperBound": 200,
+              "configuredCapacity": 300,
+              "expectedRoots": 200,
+              "latencySamplesUpperBound": 400,
+              "pointsPerSnapshot": 5,
+              "rawSnapshotCount": 31,
+              "seriesPointsUpperBound": 155,
+              "snapshotStride": 1,
+              "snapshotUpperBound": 31,
+              "totalSlots": 5
+            },
+            "modelHash": "12bc56404b8506757ed58692dc8355a21135b41b98c8eef316ec76040e46c5e1",
+            "reviewStatus": "approved",
+            "valid": true
+          },
+          "diagnostics": [
+            {
+              "code": "model-assumption",
+              "message": "This claim uses an estimate or assumption.",
+              "path": "/claims/2",
+              "severity": "warning"
+            },
+            {
+              "code": "model-assumption",
+              "message": "This claim uses an estimate or assumption.",
+              "path": "/claims/3",
+              "severity": "warning"
+            },
+            {
+              "code": "model-assumption",
+              "message": "This claim uses an estimate or assumption.",
+              "path": "/claims/10",
+              "severity": "warning"
+            }
+          ],
+          "ok": true
+        }
+      },
+      "approvedCanonicalRuns": 4,
+      "node26DeterministicHtml": true,
+      "threeBrowserEvidence": "browser/repository-v2-accepted/verification.json",
+      "threeBrowsers": [
+        {
+          "browser": "chromium",
+          "result": "PASS",
+          "visualizationBytes": 590846
+        },
+        {
+          "browser": "firefox",
+          "result": "PASS",
+          "visualizationBytes": 590846
+        },
+        {
+          "browser": "webkit",
+          "result": "PASS",
+          "visualizationBytes": 590846
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "artifactHashLedger": "artifact-hashes.json",
+  "oldSixUnchanged": true,
+  "old210And658ProtectedPreserved": true,
+  "sourceRuntimeUnchanged": true,
+  "versionedRepositoryPairs": [
+    "v0001",
+    "v0002"
+  ],
+  "repositoryV2IdentityErratum": "browser/repository-v2-accepted/identity-audit.json",
+  "remainingLimits": "Declared M10 and host-activation/platform verification coverage limits; not relabeled PASS.",
+  "pass": true
+}

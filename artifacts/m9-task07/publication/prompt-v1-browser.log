@@ -1,0 +1,77 @@
+chromium: Error: browserType.launch: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /tmp/psim-browsers/chromium_headless_shell-1254/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/tf/g_hb1dxn3qqf7195bhmfmdk80000gn/T/playwright_chromiumdev_profile-fFS2FY --remote-debugging-pipe --no-startup-window
+<launched> pid=82309
+[pid=82309][err] [1115/172414.403789:ERROR:base/power_monitor/thermal_state_observer_mac.mm:122] ThermalStateObserverMac unable to register to power notifications. Result: 9
+[pid=82309][err] [1115/172414.420081:ERROR:net/dns/dns_config_service_posix.cc:139] DNS config watch failed to start.
+[pid=82309][err] [1115/172414.429328:FATAL:base/apple/mach_port_rendezvous_mac.cc:159] Check failed: kr == KERN_SUCCESS. bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.82309: Permission denied (1100)
+Call log:
+[2m  - <launching> /tmp/psim-browsers/chromium_headless_shell-1254/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/tf/g_hb1dxn3qqf7195bhmfmdk80000gn/T/playwright_chromiumdev_profile-fFS2FY --remote-debugging-pipe --no-startup-window[22m
+[2m  - <launched> pid=82309[22m
+[2m  - [pid=82309][err] [1115/172414.403789:ERROR:base/power_monitor/thermal_state_observer_mac.mm:122] ThermalStateObserverMac unable to register to power notifications. Result: 9[22m
+[2m  - [pid=82309][err] [1115/172414.420081:ERROR:net/dns/dns_config_service_posix.cc:139] DNS config watch failed to start.[22m
+[2m  - [pid=82309][err] [1115/172414.429328:FATAL:base/apple/mach_port_rendezvous_mac.cc:159] Check failed: kr == KERN_SUCCESS. bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.82309: Permission denied (1100)[22m
+[2m  - [pid=82309] <gracefully close start>[22m
+[2m  - [pid=82309] <kill>[22m
+[2m  - [pid=82309] <will force kill>[22m
+[2m  - [pid=82309] exception while trying to kill process: Error: kill EPERM[22m
+[2m  - [pid=82309] <process did exit: exitCode=null, signal=SIGTRAP>[22m
+[2m  - [pid=82309] starting temporary directories cleanup[22m
+[2m  - [pid=82309] finished temporary directories cleanup[22m
+[2m  - [pid=82309] <gracefully close end>[22m
+
+firefox: Error: browserType.launch: Failed to launch the browser process.
+Browser logs:
+
+<launching> /tmp/psim-browsers/firefox-1572/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/tf/g_hb1dxn3qqf7195bhmfmdk80000gn/T/playwright_firefoxdev_profile-OHwrzo -juggler-pipe -silent
+<launched> pid=82311
+[pid=82311][err] *** You are running in headless mode.
+[pid=82311] <process did exit: exitCode=null, signal=SIGABRT>
+[pid=82311] starting temporary directories cleanup
+Call log:
+[2m  - <launching> /tmp/psim-browsers/firefox-1572/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/tf/g_hb1dxn3qqf7195bhmfmdk80000gn/T/playwright_firefoxdev_profile-OHwrzo -juggler-pipe -silent[22m
+[2m  - <launched> pid=82311[22m
+[2m  - [pid=82311][err] *** You are running in headless mode.[22m
+[2m  - [pid=82311] <process did exit: exitCode=null, signal=SIGABRT>[22m
+[2m  - [pid=82311] starting temporary directories cleanup[22m
+[2m  - [pid=82311] <gracefully close start>[22m
+[2m  - [pid=82311] <kill>[22m
+[2m  - [pid=82311] <skipped force kill spawnedProcess.killed=false processClosed=true>[22m
+[2m  - [pid=82311] finished temporary directories cleanup[22m
+[2m  - [pid=82311] <gracefully close end>[22m
+
+webkit: Error: browserType.launch: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /tmp/psim-browsers/webkit-2388/pw_run.sh --inspector-pipe --headless --no-startup-window
+<launched> pid=82325
+[pid=82325][err] /tmp/psim-browsers/webkit-2388/pw_run.sh: line 7: 82332 Abort trap: 6           DYLD_FRAMEWORK_PATH="$DYLIB_PATH" DYLD_LIBRARY_PATH="$DYLIB_PATH" "$PLAYWRIGHT" "$@"
+Call log:
+[2m  - <launching> /tmp/psim-browsers/webkit-2388/pw_run.sh --inspector-pipe --headless --no-startup-window[22m
+[2m  - <launched> pid=82325[22m
+[2m  - [pid=82325][err] /tmp/psim-browsers/webkit-2388/pw_run.sh: line 7: 82332 Abort trap: 6           DYLD_FRAMEWORK_PATH="$DYLIB_PATH" DYLD_LIBRARY_PATH="$DYLIB_PATH" "$PLAYWRIGHT" "$@"[22m
+[2m  - [pid=82325] <gracefully close start>[22m
+[2m  - [pid=82325] <kill>[22m
+[2m  - [pid=82325] <will force kill>[22m
+[2m  - [pid=82325] exception while trying to kill process: Error: kill EPERM[22m
+[2m  - [pid=82325] <process did exit: exitCode=134, signal=null>[22m
+[2m  - [pid=82325] starting temporary directories cleanup[22m
+[2m  - [pid=82325] finished temporary directories cleanup[22m
+[2m  - [pid=82325] <gracefully close end>[22m
+
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: A final-artifact browser journey failed; inspect raw evidence.
+    at file:///Users/sean/Documents/projects/architecture-simulation/scripts/m9-task07-prompt-browser.mjs:183:8 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.1

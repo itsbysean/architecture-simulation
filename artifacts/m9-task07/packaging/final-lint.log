@@ -1,0 +1,8 @@
+$ eslint . && node scripts/generate-types.mjs --check && node scripts/generate-validators.mjs --check && node scripts/generate-assets.mjs --check
+
+/Users/sean/Documents/projects/architecture-simulation/scripts/m9-task07-install.mjs
+  4:10  error  'cp' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (1 error, 0 warnings)
+
+[ELIFECYCLE] Command failed with exit code 1.

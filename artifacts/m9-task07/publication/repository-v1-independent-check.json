@@ -1,0 +1,28 @@
+{
+  "recordedAtUtc": "2026-11-16T09:27:00.814845+00:00",
+  "scope": "Actual approved Task07 Repository v1, not merely draft or historical fixture execution.",
+  "oracle": "tests/oracles/host_queue.py",
+  "oracleSha256": "fceca01b206d6a3edc8a26430b7e70b0040c391b29042a5748f4f057aebe0f79",
+  "method": "Import calculate() only; historical main writer not executed.",
+  "approvedResult": "publication/repository-v1-checks/node24.0.results.json",
+  "independentExpected": {
+    "offered": 99,
+    "httpSucceeded": 99,
+    "failed": 0,
+    "e2eSucceeded": 99,
+    "e2eUnfinished": 0,
+    "queuedCopies": 0,
+    "inFlightCopies": 0,
+    "maxBacklog": 59,
+    "backlogAreaUs": "72864000",
+    "inFlightAreaUs": "2475000",
+    "simulatedUntilUs": 2488000,
+    "e2eSuccessLatency": {
+      "p50Us": 763000,
+      "p95Us": 1438000,
+      "p99Us": 1498000,
+      "maxUs": 1498000
+    }
+  },
+  "pass": true
+}

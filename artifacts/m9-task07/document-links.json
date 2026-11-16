@@ -1,0 +1,11 @@
+{
+  "scope": [
+    "README.md",
+    "docs/m9/TASK07.md",
+    "docs/verification/M9-TASK07.md",
+    "docs/release/MVP-RELEASE-CHECKLIST.md"
+  ],
+  "method": "Resolve each ordinary local Markdown link and check path existence only. Not visual rendering or runtime verification.",
+  "missing": [],
+  "pass": true
+}

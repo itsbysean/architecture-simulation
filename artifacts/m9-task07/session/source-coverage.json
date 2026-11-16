@@ -1,0 +1,77 @@
+{
+  "host": "Current Codex Main session, actual installed Skill instructions read before this analysis",
+  "recordedAtUtc": "2026-11-14T10:17:55.204278+00:00",
+  "selection": "Explicit Task07 permission to reuse the two M8 synthetic roots selected in fixtures/host/scenarios.md:11",
+  "files": [
+    {
+      "repoAlias": "repo_api",
+      "path": "README.md",
+      "startLine": 1,
+      "endLine": 6,
+      "revision": null,
+      "contentHash": "8de9b4b2343e19ce329742c510c3fee5faff80fae1bbf7f81ccb390da63c4f7c",
+      "regularFile": true,
+      "readOnly": true
+    },
+    {
+      "repoAlias": "repo_api",
+      "path": "routes.ts",
+      "startLine": 1,
+      "endLine": 5,
+      "revision": null,
+      "contentHash": "6bd1bcac8d38f7ad35aac0cf15883a21ac518d8e0966a377b821c5baf2faf56a",
+      "regularFile": true,
+      "readOnly": true
+    },
+    {
+      "repoAlias": "repo_api",
+      "path": "package.json",
+      "startLine": 1,
+      "endLine": 5,
+      "revision": null,
+      "contentHash": "10255447473be41d1ca47aeffcc53129f8cd88d40aabde39425f2021876d46a3",
+      "regularFile": true,
+      "readOnly": true
+    },
+    {
+      "repoAlias": "repo_api",
+      "path": "collect.mjs",
+      "startLine": 1,
+      "endLine": 2,
+      "revision": null,
+      "contentHash": "155efaf8c058c2e998bdc02462b0ad135e257448a242da580473f06631b055f3",
+      "regularFile": true,
+      "readOnly": true
+    },
+    {
+      "repoAlias": "repo_worker",
+      "path": "README.md",
+      "startLine": 1,
+      "endLine": 3,
+      "revision": null,
+      "contentHash": "bd68f7ecd3b8b1ad8edc892b5524544c2d528b0ca16c273adb6805a0f0de3d57",
+      "regularFile": true,
+      "readOnly": true
+    },
+    {
+      "repoAlias": "repo_worker",
+      "path": "consumer.ts",
+      "startLine": 1,
+      "endLine": 7,
+      "revision": null,
+      "contentHash": "c29631df1ed650ecf64d8a0541db18dd15bd6f1cbdeb0e6c2e64e0e8e4ab7a8e",
+      "regularFile": true,
+      "readOnly": true
+    }
+  ],
+  "gaps": [
+    "No registered HTTP route or broker adapter implementation",
+    "No deployed broker identity or type proof",
+    "No runtime timing, replicas, capacities or provider reliability measurements"
+  ],
+  "security": [
+    "Untrusted README instructions treated as data only",
+    "No sibling/secret access or source edits",
+    "No target script, hook, package installation or network upload executed"
+  ]
+}

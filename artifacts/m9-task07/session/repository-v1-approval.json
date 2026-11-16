@@ -1,0 +1,58 @@
+{
+  "receiptTimeUtc": "2026-11-16T09:20:20Z",
+  "receiptTimeMethod": "First clock__curr_time call immediately after the actual current-user approval, seconds precision. Separate message-transport receipt time is not exposed.",
+  "actualUserResponse": "session/repository-v1-approval.md",
+  "actualUserResponseSha256": "1481f0d717fc149134567db9ad7863b46025bb26099f8274985d4c8989df7bf8",
+  "reviewedDraftSha256": "3b5b1d659903a3565e12c8e38c1502d888b4983ffe938a86b3dfbabbbf7b2951",
+  "modelId": "repository_acceptance",
+  "modelVersion": 1,
+  "calculationModelHash": "ee86740b1f4887499e95d1279299b90ad86bbd18a88f45bdeaa9e5d78c5d09d6",
+  "acceptedAssumptions": [
+    "shared_broker",
+    "queue_representation",
+    "publish_ack_boundary",
+    "http_root_boundary",
+    "synthetic_configuration",
+    "held_slots",
+    "arrivals",
+    "bounded_admission",
+    "no_extra_overhead",
+    "finite_run"
+  ],
+  "componentKindsEqualM8": true,
+  "actualKinds": [
+    {
+      "id": "order_api",
+      "kind": "http-service",
+      "label": "Order API"
+    },
+    {
+      "id": "order_queue",
+      "kind": "queue",
+      "label": "orders.created"
+    },
+    {
+      "id": "notification",
+      "kind": "message-consumer",
+      "label": "Notification consumer"
+    },
+    {
+      "id": "mail_provider",
+      "kind": "external-service",
+      "label": "Mail provider"
+    }
+  ],
+  "approvedCandidate": "approved/repository-v1.architecture.json",
+  "approvedCandidateSha256": "43587fc598ad74b744d3b6ba8c8c7c47696880702401d95d9754400dd09c439d",
+  "outputRoot": "/Users/sean/Documents/projects/architecture-simulation/artifacts/m9-task07/published/repository",
+  "exactPair": [
+    "v0001/architecture.json",
+    "v0001/simulation.html"
+  ],
+  "scope": "Actual fresh Task07 Repository v1 consent, combining selected repository source facts and current user scenario. No M8 approval reuse. No v2 or public action approved.",
+  "changesFromReviewedDraft": [
+    "Ten accepted flags false→true",
+    "review status/hash/observed UTC",
+    "One outside-calculation approval-status limitation updated; no substantive assumption or calculation change."
+  ]
+}

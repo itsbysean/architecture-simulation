@@ -1,0 +1,27 @@
+chromium: TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#playback-action[data-action=replay]')[22m
+
+firefox: TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#playback-action[data-action=replay]')[22m
+
+webkit: TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#playback-action[data-action=replay]')[22m
+
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: A final-artifact browser journey failed; inspect raw evidence.
+    at file:///Users/sean/Documents/projects/architecture-simulation/scripts/m9-task07-prompt-browser.mjs:189:8 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.1

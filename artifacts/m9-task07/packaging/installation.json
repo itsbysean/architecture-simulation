@@ -1,0 +1,86 @@
+{
+  "recordedAtUtc": "2026-11-14T10:16:10.765Z",
+  "installerVersion": "1.8.1",
+  "discovery": {
+    "count": 1,
+    "output": "\n│\n●   codex  Agent detected — installing non-interactively\n│\n◇  Source: /Users/sean/Documents/projects/architecture-simulation\n│\n◇  Local path validated\n│\n◇  Found 1 skill\n\n│\n◇  Available Skills\n│\n│    architecture-simulation\n│\n│      Build reviewed architecture simulation models from natural language and explicitly selected repositories, then generate a standalone offline simulator with deterministic request-level metrics.\n\n│\n└  Use --skill <name> to install specific skills\n\n"
+  },
+  "installation": [
+    {
+      "name": "architecture-simulation",
+      "status": "installed",
+      "source": "/Users/sean/Documents/projects/architecture-simulation",
+      "ref": null,
+      "hash": "a534e8fe9ef5f258a6af418c5c929bef6d149fea5ebfd56bedc58e1bda483966",
+      "path": "/private/tmp/psim-task07-host-ivEar1/consumer-project/.agents/skills/architecture-simulation",
+      "scope": "project",
+      "agents": [
+        "Codex",
+        "Claude Code"
+      ],
+      "mode": "copy",
+      "security": null
+    }
+  ],
+  "externalRoot": "/private/tmp/psim-task07-host-ivEar1",
+  "consumerProject": "/private/tmp/psim-task07-host-ivEar1/consumer-project",
+  "installedSkill": "/private/tmp/psim-task07-host-ivEar1/consumer-project/.agents/skills/architecture-simulation",
+  "executable": "/private/tmp/psim-task07-host-ivEar1/consumer-project/.agents/skills/architecture-simulation/scripts/psim.mjs",
+  "installedVersion": "pSim 0.1.0",
+  "inventory": [
+    {
+      "path": "SKILL.md",
+      "bytes": 2799,
+      "sha256": "728ed7bcfade42c0c00470633a70470389b24f8c8c5287061a65ac4b0c6d8560"
+    },
+    {
+      "path": "references/assumptions.md",
+      "bytes": 1096,
+      "sha256": "b33e0eeb218eb53b1373dab3d393cb49bb0e0cc73f640781aaa031a93b203c10"
+    },
+    {
+      "path": "references/contract.md",
+      "bytes": 4421,
+      "sha256": "ed2310e98fd3747f2c060f24cffb50a38043320d466569320d4842d899f39869"
+    },
+    {
+      "path": "references/interview.md",
+      "bytes": 1886,
+      "sha256": "77e344d91abe12fdc51345093c6f5bd1788c99221ace4d6a2aa8dcac0fce0313"
+    },
+    {
+      "path": "references/modeling.md",
+      "bytes": 2783,
+      "sha256": "ae7db7341410eb5888c8f19ec77ffc9c9f1b153e21e4213f225c28a1555328e4"
+    },
+    {
+      "path": "references/runtime.md",
+      "bytes": 3436,
+      "sha256": "3a7dd6ff9da4dd06775aa53d05782410756bee42ee01d42caf3c7fed883d7fdf"
+    },
+    {
+      "path": "references/security.md",
+      "bytes": 1862,
+      "sha256": "79543fad8525db5b288f10bcbdb4adf6f4cab7bb2cda22480997b1ac4dda4068"
+    },
+    {
+      "path": "references/third-party-notices.md",
+      "bytes": 13934,
+      "sha256": "4742d64a2e4a0321fd19190e1aedb75508011ee3c6fa0545b8882d14a2e2e8b4"
+    },
+    {
+      "path": "references/workflow.md",
+      "bytes": 3010,
+      "sha256": "e505b4a6840bcb203b436044f3af3fcf09028ad5613553068055675e3f01a23e"
+    },
+    {
+      "path": "scripts/psim.mjs",
+      "bytes": 1748706,
+      "sha256": "f5bf4a667fe25e82ac33619e9c5d43b2fbebbf8690914f8ee8c7d395b2ee8066"
+    }
+  ],
+  "method": "Official local skills1.8.1 discovery and copied installation into external owned consumer project. Network denied via preload; telemetry disabled. Package retained intact for actual Main-host use. No analyzed target scripts run.",
+  "hostBoundary": "Codex actual explicit reading/use of this external package is a later recorded step. Installer file discovery does not prove native auto-selection, a Claude host session or another product host.",
+  "sourceFree": true,
+  "runtimeNodeModules": false
+}

@@ -1,0 +1,41 @@
+{
+  "command": "validate",
+  "data": {
+    "estimate": {
+      "arrivalUpperBound": 200,
+      "configuredCapacity": 300,
+      "expectedRoots": 200,
+      "latencySamplesUpperBound": 400,
+      "pointsPerSnapshot": 5,
+      "rawSnapshotCount": 31,
+      "seriesPointsUpperBound": 155,
+      "snapshotStride": 1,
+      "snapshotUpperBound": 31,
+      "totalSlots": 5
+    },
+    "modelHash": "12bc56404b8506757ed58692dc8355a21135b41b98c8eef316ec76040e46c5e1",
+    "reviewStatus": "approved",
+    "valid": true
+  },
+  "diagnostics": [
+    {
+      "code": "model-assumption",
+      "message": "This claim uses an estimate or assumption.",
+      "path": "/claims/2",
+      "severity": "warning"
+    },
+    {
+      "code": "model-assumption",
+      "message": "This claim uses an estimate or assumption.",
+      "path": "/claims/3",
+      "severity": "warning"
+    },
+    {
+      "code": "model-assumption",
+      "message": "This claim uses an estimate or assumption.",
+      "path": "/claims/10",
+      "severity": "warning"
+    }
+  ],
+  "ok": true
+}

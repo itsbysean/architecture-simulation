@@ -1,0 +1,13 @@
+{
+  "method": "Independent integer arithmetic, no Engine import: arrivals at n*12500us for n=1..79;12500us spacing exceeds10000us serial service, so no queue waiting. All roots finish, including last987500+10000=997500us.",
+  "expected": {
+    "offered": 79,
+    "httpSucceeded": 79,
+    "e2eSucceeded": 79,
+    "failed": 0,
+    "unfinished": 0,
+    "latencyUs": 10000,
+    "lastCompletionUs": 997500
+  },
+  "pass": true
+}

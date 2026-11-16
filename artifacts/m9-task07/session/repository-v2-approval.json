@@ -1,0 +1,69 @@
+{
+  "receiptTimeUtc": "2026-11-16T09:48:08Z",
+  "receiptTimeMethod": "First clock__curr_time observation after receipt of the latest explicit attached user request, seconds precision. Separate transport timestamp unavailable.",
+  "actualUserResponse": "session/repository-v2-approval.md",
+  "actualUserResponseSha256": "ae1ab53d17ad2f9f954d70d6bce5d7b8003cea3c0d531dcd5b3130a78abb46de",
+  "reviewedDraftSha256": "62ef23d30abcbd8286e194cad6c1ab618dc825e94c4589288e0bb51820be2325",
+  "modelId": "repository_acceptance",
+  "modelVersion": 2,
+  "calculationModelHash": "12bc56404b8506757ed58692dc8355a21135b41b98c8eef316ec76040e46c5e1",
+  "exactCalculationChangesFromV1": [
+    {
+      "path": "/components/2/config/replicas",
+      "before": 1,
+      "after": 2
+    },
+    {
+      "path": "/workloads/0/traffic/rps",
+      "before": 100,
+      "after": 200
+    }
+  ],
+  "acceptedAssumptions": [
+    "shared_broker",
+    "queue_representation",
+    "publish_ack_boundary",
+    "http_root_boundary",
+    "synthetic_configuration",
+    "held_slots",
+    "arrivals",
+    "bounded_admission",
+    "no_extra_overhead",
+    "finite_run"
+  ],
+  "actualKinds": [
+    {
+      "id": "order_api",
+      "kind": "http-service"
+    },
+    {
+      "id": "order_queue",
+      "kind": "queue"
+    },
+    {
+      "id": "notification",
+      "kind": "message-consumer"
+    },
+    {
+      "id": "mail_provider",
+      "kind": "external-service"
+    }
+  ],
+  "approvedCandidate": "approved/repository-v2.architecture.json",
+  "approvedCandidateSha256": "5455eb120c004b29276a2f3ac542bbd4d6a0e35b00c1ce1f054d9b0081c375cd",
+  "outputRoot": "/Users/sean/Documents/projects/architecture-simulation/artifacts/m9-task07/published/repository",
+  "exactPair": [
+    "v0002/architecture.json",
+    "v0002/simulation.html"
+  ],
+  "scope": "Fresh actual v2-only model/assumptions/output approval, with final Task07 acceptance and conditional local-main delivery authorized separately. No public action.",
+  "v1Before": {
+    "architecture.json": "43587fc598ad74b744d3b6ba8c8c7c47696880702401d95d9754400dd09c439d",
+    "simulation.html": "f252235f6a8f611dda500546a6ec44ab3771c49b542827b6da19c11115d21740"
+  },
+  "changesFromReviewedDraft": [
+    "Ten accepted flags",
+    "Fresh review metadata",
+    "Two outside-calculation approval-status limitations; no calculation or assumption meaning changes"
+  ]
+}

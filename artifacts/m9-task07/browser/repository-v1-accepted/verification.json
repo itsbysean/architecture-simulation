@@ -1,0 +1,117 @@
+{
+  "scope": "Actual approved Repository v1 normal shipping HTML copied alone outside repository, file:// offline. Passive bounded Worker/DOM observers; no replacement assets, clock seeking, CSP weakening, synthetic requests or performance/heap claim.",
+  "htmlSha256": "f252235f6a8f611dda500546a6ec44ab3771c49b542827b6da19c11115d21740",
+  "rows": [
+    {
+      "browser": "chromium",
+      "result": "FAIL",
+      "checks": [],
+      "errors": [],
+      "network": [],
+      "version": "158.0.8127.18",
+      "savedState": {
+        "timeUs": 100000,
+        "ordinal": 125,
+        "queue": {
+          "acceptedCopies": 9,
+          "completedCopies": 3,
+          "componentId": "order_queue",
+          "failedCopies": 0,
+          "inFlightCopies": 1,
+          "publishAttempts": 9,
+          "queuedCopies": 5,
+          "rejectedPublishes": 0
+        },
+        "consumer": {
+          "active": 1,
+          "arrivals": 4,
+          "componentId": "notification",
+          "failed": 0,
+          "processing": 0,
+          "queued": 0,
+          "rejected": 0,
+          "succeeded": 3
+        },
+        "local": 0,
+        "downstreamBlocked": 1
+      },
+      "failure": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator:  locator('.graph-node[data-component-id=order_queue]')\nExpected: \"0\"\nReceived: \"unavailable\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" locator('.graph-node[data-component-id=order_queue]') with timeout 5000ms\n  - waiting for locator('.graph-node[data-component-id=order_queue]')\n    14 × locator resolved to <g tabindex=\"0\" role=\"button\" class=\"graph-node\" aria-pressed=\"true\" data-state=\"neutral\" data-as-of-us=\"2488000\" data-blocked=\"unavailable\" data-waiting=\"unavailable\" data-processing=\"unavailable\" data-component-id=\"order_queue\" data-observed=\"✓ message copy complete\" aria-label=\"Queue: orders.created (Queue)\" aria-describedby=\"psim-graph-1-order_queue-description\">…</g>\n       - unexpected value \"unavailable\"\n"
+    },
+    {
+      "browser": "firefox",
+      "result": "FAIL",
+      "checks": [],
+      "errors": [],
+      "network": [],
+      "version": "159.0",
+      "savedState": {
+        "timeUs": 100000,
+        "ordinal": 125,
+        "queue": {
+          "acceptedCopies": 9,
+          "completedCopies": 3,
+          "componentId": "order_queue",
+          "failedCopies": 0,
+          "inFlightCopies": 1,
+          "publishAttempts": 9,
+          "queuedCopies": 5,
+          "rejectedPublishes": 0
+        },
+        "consumer": {
+          "active": 1,
+          "arrivals": 4,
+          "componentId": "notification",
+          "failed": 0,
+          "processing": 0,
+          "queued": 0,
+          "rejected": 0,
+          "succeeded": 3
+        },
+        "local": 0,
+        "downstreamBlocked": 1
+      },
+      "failure": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator:  locator('.graph-node[data-component-id=order_queue]')\nExpected: \"0\"\nReceived: \"unavailable\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" locator('.graph-node[data-component-id=order_queue]') with timeout 5000ms\n  - waiting for locator('.graph-node[data-component-id=order_queue]')\n    14 × locator resolved to <g tabindex=\"0\" role=\"button\" class=\"graph-node\" aria-pressed=\"true\" data-state=\"neutral\" data-as-of-us=\"2488000\" data-blocked=\"unavailable\" data-waiting=\"unavailable\" data-processing=\"unavailable\" data-component-id=\"order_queue\" data-observed=\"✓ message copy complete\" aria-label=\"Queue: orders.created (Queue)\" aria-describedby=\"psim-graph-1-order_queue-description\">…</g>\n       - unexpected value \"unavailable\"\n"
+    },
+    {
+      "browser": "webkit",
+      "result": "FAIL",
+      "checks": [],
+      "errors": [],
+      "network": [],
+      "version": "27.2",
+      "savedState": {
+        "timeUs": 100000,
+        "ordinal": 125,
+        "queue": {
+          "acceptedCopies": 9,
+          "completedCopies": 3,
+          "componentId": "order_queue",
+          "failedCopies": 0,
+          "inFlightCopies": 1,
+          "publishAttempts": 9,
+          "queuedCopies": 5,
+          "rejectedPublishes": 0
+        },
+        "consumer": {
+          "active": 1,
+          "arrivals": 4,
+          "componentId": "notification",
+          "failed": 0,
+          "processing": 0,
+          "queued": 0,
+          "rejected": 0,
+          "succeeded": 3
+        },
+        "local": 0,
+        "downstreamBlocked": 1
+      },
+      "failure": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator:  locator('.graph-node[data-component-id=order_queue]')\nExpected: \"0\"\nReceived: \"unavailable\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" locator('.graph-node[data-component-id=order_queue]') with timeout 5000ms\n  - waiting for locator('.graph-node[data-component-id=order_queue]')\n    14 × locator resolved to <g tabindex=\"0\" role=\"button\" class=\"graph-node\" aria-pressed=\"true\" data-state=\"neutral\" data-as-of-us=\"2488000\" data-blocked=\"unavailable\" data-waiting=\"unavailable\" data-processing=\"unavailable\" data-component-id=\"order_queue\" data-observed=\"✓ message copy complete\" aria-label=\"Queue: orders.created (Queue)\" aria-describedby=\"psim-graph-1-order_queue-description\">…</g>\n       - unexpected value \"unavailable\"\n"
+    }
+  ],
+  "requestedEngines": [
+    "chromium",
+    "firefox",
+    "webkit"
+  ],
+  "pass": false
+}

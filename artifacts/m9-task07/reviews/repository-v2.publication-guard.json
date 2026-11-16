@@ -1,0 +1,35 @@
+{
+  "v1AndNaturalApprovedFiles": [
+    {
+      "path": "artifacts/m9-task07/published/repository/v0001/architecture.json",
+      "sha256": "43587fc598ad74b744d3b6ba8c8c7c47696880702401d95d9754400dd09c439d",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/m9-task07/published/repository/v0001/simulation.html",
+      "sha256": "f252235f6a8f611dda500546a6ec44ab3771c49b542827b6da19c11115d21740",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/m9-task07/published/prompt/v0001/architecture.json",
+      "sha256": "046414637b8e7e2bfa6ba6cb1b2e39e8b9b884fcc472b35d092b5e530b4da0ef",
+      "unchanged": true
+    },
+    {
+      "path": "artifacts/m9-task07/published/prompt/v0001/simulation.html",
+      "sha256": "eff3b62bff667fd83d39a50ebf80fa8239090252b5035700452e4cb4fc66dd46",
+      "unchanged": true
+    }
+  ],
+  "existingPublishedRepositoryVersions": [
+    "v0001"
+  ],
+  "v2PublicationAbsent": true,
+  "assumptionsUnaccepted": 10,
+  "review": {
+    "status": "draft",
+    "approvedModelHash": null,
+    "approvedAt": null
+  },
+  "pass": true
+}

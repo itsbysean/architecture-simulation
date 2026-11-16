@@ -1,0 +1,69 @@
+{
+  "method": "Fresh copied-source cached-offline frozen install, Node24 build/tests and Node26 typecheck/tests; no old evidence writes.",
+  "rows": [
+    {
+      "phase": "Development cache bootstrap; network allowed only here",
+      "exitCode": 0,
+      "stdout": "Scope: all 6 workspace projects\n✓ Lockfile passes supply-chain policies (verified 16h ago)\nLockfile is up to date, resolution step is skipped\nPackages are cloned from the content-addressable store to the virtual store.\n  Content-addressable store is at: /var/folders/tf/g_hb1dxn3qqf7195bhmfmdk80000gn/T/psim-task07-store-B7Kc44/v11\n  Virtual store is at:             node_modules/.pnpm\nDownloading @rolldown/binding-darwin-arm64@1.2.18: 0.00 B/8.02 MB\nPackages: +162\n++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\nProgress: resolved 162, reused 0, downloaded 162, added 162, done\n.../esbuild@0.28.2/node_modules/esbuild postinstall$ node install.js\n.../esbuild@0.28.2/node_modules/esbuild postinstall: Done\n\ndevDependencies:\n+ @axe-core/playwright 4.14.0\n+ @eslint/js 10.0.1\n+ @playwright/test 1.65.0\n+ @psim/contract <- packages/contract\n+ @types/node 24.19.2\n+ esbuild 0.28.2\n+ eslint 10.14.0\n+ json-schema-to-typescript 16.0.0\n+ skills 1.8.1\n+ typescript 6.0.3\n+ typescript-eslint 8.72.2\n+ vite 8.3.8\n+ vitest 5.1.0\n\nDone in 1.7s using pnpm v12.18.0\n",
+      "stderr": ""
+    },
+    {
+      "command": "pnpm install --offline --frozen-lockfile",
+      "exitCode": 0,
+      "stdout": "Scope: all 6 workspace projects\n✓ Lockfile passes supply-chain policies (verified 16h ago)\nLockfile is up to date, resolution step is skipped\nPackages are cloned from the content-addressable store to the virtual store.\n  Content-addressable store is at: /var/folders/tf/g_hb1dxn3qqf7195bhmfmdk80000gn/T/psim-task07-store-B7Kc44/v11\n  Virtual store is at:             node_modules/.pnpm\nPackages: +162\n++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\nProgress: resolved 162, reused 162, downloaded 0, added 162, done\n\ndevDependencies:\n+ @axe-core/playwright 4.14.0\n+ @eslint/js 10.0.1\n+ @playwright/test 1.65.0\n+ @psim/contract <- packages/contract\n+ @types/node 24.19.2\n+ esbuild 0.28.2\n+ eslint 10.14.0\n+ json-schema-to-typescript 16.0.0\n+ skills 1.8.1\n+ typescript 6.0.3\n+ typescript-eslint 8.72.2\n+ vite 8.3.8\n+ vitest 5.1.0\n\nDone in 169ms using pnpm v12.18.0\n",
+      "stderr": ""
+    },
+    {
+      "command": "pnpm typecheck",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "$ tsc --noEmit && tsc -p packages/contract/tsconfig.json && tsc -p packages/engine/tsconfig.json\n"
+    },
+    {
+      "command": "pnpm exec vitest run --project unit --project integration",
+      "exitCode": 0,
+      "stdout": "\n RUN  v5.1.0 /private/var/folders/tf/g_hb1dxn3qqf7195bhmfmdk80000gn/T/psim-task07-clean-HKZUdX\n\n\n Test Files  28 passed (28)\n      Tests  427 passed (427)\n   Start at  23:18:57\n   Duration  2.61s (tests 59%, transform 24%, import 16%, worker 1%)\n\n",
+      "stderr": ""
+    },
+    {
+      "command": "pnpm build",
+      "exitCode": 0,
+      "stdout": "vite v8.3.8 building client environment for production...\ntransforming...\n✓ 45 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/viewer/index.html                     0.54 kB │ gzip:   0.36 kB\ndist/viewer/assets/index-DhdYBwL9.css     21.59 kB │ gzip:   5.28 kB\ndist/viewer/assets/index-BLCZyeM3.js   1,389.52 kB │ gzip: 139.56 kB\n\n✓ built in 280ms\nBuilt contract, engine, offline-capable CLI, and development viewer.\n",
+      "stderr": "$ node scripts/build.mjs\n[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n"
+    },
+    {
+      "command": "pnpm verify:skill",
+      "exitCode": 0,
+      "stdout": "Two clean builds and committed distribution are byte-identical.\n",
+      "stderr": "$ node scripts/skill-package.mjs verify\n"
+    },
+    {
+      "command": "Node26 node_modules/typescript/bin/tsc --noEmit",
+      "node": "v26.13.0",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "Node26 node_modules/typescript/bin/tsc -p packages/contract/tsconfig.json",
+      "node": "v26.13.0",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "Node26 node_modules/typescript/bin/tsc -p packages/engine/tsconfig.json",
+      "node": "v26.13.0",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "Node26 node_modules/vitest/vitest.mjs run --project unit --project integration",
+      "node": "v26.13.0",
+      "exitCode": 0,
+      "stdout": "\n RUN  v5.1.0 /private/var/folders/tf/g_hb1dxn3qqf7195bhmfmdk80000gn/T/psim-task07-clean-HKZUdX\n\n\n Test Files  28 passed (28)\n      Tests  427 passed (427)\n   Start at  23:19:03\n   Duration  2.36s (tests 61%, transform 23%, import 16%, worker 1%)\n\n",
+      "stderr": ""
+    }
+  ]
+}

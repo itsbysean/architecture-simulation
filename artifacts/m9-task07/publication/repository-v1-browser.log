@@ -1,0 +1,54 @@
+chromium: Error: expect(locator).toHaveAttribute(expected) failed
+
+Locator:  locator('.graph-node[data-component-id=order_queue]')
+Expected: "0"
+Received: "unavailable"
+Timeout:  5000ms
+
+Call log:
+  - Expect "toHaveAttribute" locator('.graph-node[data-component-id=order_queue]') with timeout 5000ms
+  - waiting for locator('.graph-node[data-component-id=order_queue]')
+    14 × locator resolved to <g tabindex="0" role="button" class="graph-node" aria-pressed="true" data-state="neutral" data-as-of-us="2488000" data-blocked="unavailable" data-waiting="unavailable" data-processing="unavailable" data-component-id="order_queue" data-observed="✓ message copy complete" aria-label="Queue: orders.created (Queue)" aria-describedby="psim-graph-1-order_queue-description">…</g>
+       - unexpected value "unavailable"
+
+firefox: Error: expect(locator).toHaveAttribute(expected) failed
+
+Locator:  locator('.graph-node[data-component-id=order_queue]')
+Expected: "0"
+Received: "unavailable"
+Timeout:  5000ms
+
+Call log:
+  - Expect "toHaveAttribute" locator('.graph-node[data-component-id=order_queue]') with timeout 5000ms
+  - waiting for locator('.graph-node[data-component-id=order_queue]')
+    14 × locator resolved to <g tabindex="0" role="button" class="graph-node" aria-pressed="true" data-state="neutral" data-as-of-us="2488000" data-blocked="unavailable" data-waiting="unavailable" data-processing="unavailable" data-component-id="order_queue" data-observed="✓ message copy complete" aria-label="Queue: orders.created (Queue)" aria-describedby="psim-graph-1-order_queue-description">…</g>
+       - unexpected value "unavailable"
+
+webkit: Error: expect(locator).toHaveAttribute(expected) failed
+
+Locator:  locator('.graph-node[data-component-id=order_queue]')
+Expected: "0"
+Received: "unavailable"
+Timeout:  5000ms
+
+Call log:
+  - Expect "toHaveAttribute" locator('.graph-node[data-component-id=order_queue]') with timeout 5000ms
+  - waiting for locator('.graph-node[data-component-id=order_queue]')
+    14 × locator resolved to <g tabindex="0" role="button" class="graph-node" aria-pressed="true" data-state="neutral" data-as-of-us="2488000" data-blocked="unavailable" data-waiting="unavailable" data-processing="unavailable" data-component-id="order_queue" data-observed="✓ message copy complete" aria-label="Queue: orders.created (Queue)" aria-describedby="psim-graph-1-order_queue-description">…</g>
+       - unexpected value "unavailable"
+
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Read the preserved browser evidence.
+    at file:///Users/sean/Documents/projects/architecture-simulation/artifacts/m9-task07/publication/repository-v1.browser.mjs:117:8 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.1

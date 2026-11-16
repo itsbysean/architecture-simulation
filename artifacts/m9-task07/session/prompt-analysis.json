@@ -1,0 +1,20 @@
+{
+  "host": "Current Codex Main session",
+  "method": "Actual installed Skill instructions read, complete raw scenario analyzed, declarative draft reconstructed from listed input facts. Old candidate JSON was Research context, not an approval source.",
+  "recordedAtUtc": "2026-11-14T10:21:10.847991+00:00",
+  "input": {
+    "origin": "fixtures/host/scenarios.md:7",
+    "sha256": "21dafcae21114c34fd7a8a0eeafa02aab86201dc59d84f8b7fe4b05f9ae350fb",
+    "reusedFixture": true,
+    "freshUserNumericInput": false
+  },
+  "repositoriesReadForPromptCase": [],
+  "interview": {
+    "questions": 0,
+    "reason": "Complete numeric/flow input; no fabricated missing-field interview."
+  },
+  "draft": "artifacts/m9-task07/drafts/prompt-v1.architecture.json",
+  "reviewStatus": "draft",
+  "actualUserApproval": false,
+  "publicationPerformed": false
+}

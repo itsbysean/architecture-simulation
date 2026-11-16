@@ -1,8 +1,12 @@
 # Implementation progress
 
-Date: 2026-11-14. Scope: MVP milestones M1–M10; §15 Future phases are excluded. M1–M8 technical verification is accepted. M9-Task01–06 are complete; M9-Task07 final product acceptance is deferred for M10 Viewer design refinement. Product acceptance/Release remains on hold. Completed work is merged into local `main` before starting the next feature branch.
+Date: 2026-11-16. Scope: MVP milestones M1–M10; §15 Future phases are excluded. M1–M8 technical verification and M9-Task01–06 are complete. The user accepted M10 as PASS WITH LIMITATIONS and authorized M9-Task07 final acceptance from `742762d7ca5b375ae9aa379b4ce3d8a41aed2cdc`. Product acceptance is not yet complete; no public Release is authorized.
 
-## Current stage — M10
+## Current stage — M9-Task07
+
+[Research/execution plan](m9/TASK07.md), [final acceptance](verification/M9-TASK07.md), [release checklist](release/MVP-RELEASE-CHECKLIST.md). Three models have fresh actual user approvals, immutable publication, Node24/26/oracle/full M8 equality and nine three-browser offline shipping-HTML journeys. Actual repository+combined-input use and two-path v1→v2 reapproval/version preservation pass. M8 R-01/R-02 are resolved by M9 particles and final M10 Studio. Final readiness is READY WITH LIMITATIONS from the whole workflow; final independent review PASS permits authorized local-main delivery. M10 accessibility/heap/native/loaded-host evidence remains scoped and unchanged. No public action or M11 work is authorized.
+
+## Completed stage — M10
 
 M10-Task01 design specification is complete: [DESIGN](m10/DESIGN.md), [PLAN](m10/PLAN.md), [official reference](m10/reference/README.md), [static preview](m10/prototype/studio.html) and [verification](verification/M10-TASK01.md). Task01 was documentation/design work. All existing Viewer functionality has a Studio placement. Task02 implements the Workspace shell; Task03 refines cards/edges and view-only camera interactions; Task04 refines Inspector, contextual playback and Results. Engine/Worker and playback contracts remain intact. Six approved outputs and historical M8/M9/M10 records are preserved.
 
@@ -13,13 +17,13 @@ M10-Task01 design specification is complete: [DESIGN](m10/DESIGN.md), [PLAN](m10
 | M10-Task03 | Complete | [Research/plan](m10/TASK03.md), [verification](verification/M10-TASK03.md); twelve-kind cards, exact saved state, shared curves, camera, selection and ResizeObserver fix |
 | M10-Task04 | Complete | [Research/plan](m10/TASK04.md), [verification](verification/M10-TASK04.md); kind-specific Inspector, exact saved/current vs final data, contextual playback, Results KPI/navigation and truthful charts |
 | M10-Task05 | Complete — PASS WITH LIMITATIONS | [Plan](m10/TASK05.md), [evidence](verification/M10-TASK05.md); 351 comparable-host performance runs and174 browser cases pass; declared tool/platform limits remain |
-| M9-Task07 | Deferred | Final product acceptance; user decides after M10 |
+| M9-Task07 | Complete — READY WITH LIMITATIONS | Actual three approvals/artifacts and final independent review PASS; local-only delivery |
 
-Task04 is complete on local main. The user separately authorized Task05 verification, scoped corrections and conditional local-main merge. Task05 final comparable-host gates pass, with earlier contention failures preserved. Its verification is complete with disclosed limitations; independent review supports its local-main delivery. M9-Task07, M11, remote push, Git tags, deployment and public Release are excluded. Task01 design/verification and historical M8/M9/M10 records remain unchanged.
+M10 is complete on local main. Task05 final comparable-host gates pass, with earlier contention failures preserved; the user has accepted its disclosed limitations. Task07 now has separate authorization. M11, remote push, Git tags, deployment and public Release remain excluded. Task01 design/verification and historical M8/M9/M10 records remain unchanged.
 
 ## Planned milestone — M11
 
-The user assigned framework-independent Scheduled Job support to **M11**. [Milestone note](m11/README.md) records the direction and topics for later research: triggers, overlap/concurrency, multiple instances, job metrics and contract compatibility. M11 is **not started**; policies, task scope and implementation still require a separate instruction. M10 scope, the deferred M9-Task07 gate and the paused execution state remain unchanged.
+The user assigned framework-independent Scheduled Job support to **M11**. [Milestone note](m11/README.md) records the direction and topics for later research: triggers, overlap/concurrency, multiple instances, job metrics and contract compatibility. M11 is **not started**; policies, task scope and implementation still require a separate instruction. Task07 authorization does not include M11.
 
 ## Completed technical stage — M9
 
@@ -33,9 +37,9 @@ The current user instruction resolves the scope recorded in the historical M8 en
 | M9-Task04 | Complete | [Research/plan](m9/TASK04.md), [verification](verification/M9-TASK04.md); lifecycle cues, exact saved frame/counters and bounded sampled Inspector |
 | M9-Task05 | Complete | [Research/plan](m9/TASK05.md), [playback contract](contracts/playback.md), [verification](verification/M9-TASK05.md); one clock/lifecycle, speed, Show results, reduced motion and manual visibility resume |
 | M9-Task06 | Complete | [Plan](m9/TASK06.md), [reproduction](m9/TASK06-REPRODUCE.md), [verification](verification/M9-TASK06.md); measured Engine/collector/transport/frame/heap budgets, spread sampling, native visibility, offline three-browser E2E and reproducible packaging |
-| M9-Task07 | Deferred | Final MVP acceptance and Release-readiness report after the design gate |
+| M9-Task07 | Complete | Three model approvals/final integrations/independent review pass; readiness READY WITH LIMITATIONS |
 
-Task01 changed documents only. Task02 adds the display contract/collector/transport and refreshes local embedded assets/Skill packaging. Task03 adds bounded existing-edge particles, shared geometry, Stop/reduced-motion safety guards and cleanup. Task04 adds lifecycle cues, exact saved counters and sampled Inspector records. Task05 integrates playback/accessibility with the same Renderer clock. Task06 measures performance/memory and fixes temporal sampling bias and duplicate finalization work; all declared measured budgets pass. Task07 requires separate approval and was not executed. Approved models/published HTML and historical M8 records remain intact. The entries below retain their original stage context. See the current [HANDOVER](../HANDOVER.md) for requirements.
+Task01 changed documents only. Task02 adds the display contract/collector/transport and refreshes local embedded assets/Skill packaging. Task03 adds bounded existing-edge particles, shared geometry, Stop/reduced-motion safety guards and cleanup. Task04 adds lifecycle cues, exact saved counters and sampled Inspector records. Task05 integrates playback/accessibility with the same Renderer clock. Task06 measures performance/memory and fixes temporal sampling bias and duplicate finalization work; all declared measured budgets pass. Task07 final-runtime gates and independent review pass with final READY WITH LIMITATIONS. Public Release remains unapproved. Approved models/published HTML and historical M8 records remain intact. The entries below retain their original stage context. See the current [HANDOVER](../HANDOVER.md) for requirements.
 
 ## M1–M8 historical progress
 

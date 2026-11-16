@@ -1,0 +1,15 @@
+{
+  "scope": "Prepared for direct actual-user v2 review only; no approval inferred.",
+  "draftSha256": "62ef23d30abcbd8286e194cad6c1ab618dc825e94c4589288e0bb51820be2325",
+  "calculationModelHash": "12bc56404b8506757ed58692dc8355a21135b41b98c8eef316ec76040e46c5e1",
+  "v1VerificationCompletedAt": "2026-11-16T09:29:46.069Z",
+  "v2PreparedAt": "2026-11-16T09:30:59.446Z",
+  "v1VerificationPrecedesV2": true,
+  "allLocalLinksExist": true,
+  "v1AndNaturalFilesUnchanged": true,
+  "onlyPublishedRepositoryVersion": "v0001",
+  "v2Approved": false,
+  "v2Published": false,
+  "independentReview": "independent-review-repository-v1-and-v2-draft.md",
+  "pass": true
+}

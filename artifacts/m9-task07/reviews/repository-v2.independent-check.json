@@ -1,0 +1,72 @@
+{
+  "recordedAtUtc": "2026-11-16T09:31:31.769278+00:00",
+  "scope": "Task07 Repository v2 draft only; no approval or publication.",
+  "oracle": "tests/oracles/host_queue.py",
+  "oracleSha256": "fceca01b206d6a3edc8a26430b7e70b0040c391b29042a5748f4f057aebe0f79",
+  "method": "Import calculate() only; historical writer not executed.",
+  "independentExpected": {
+    "offered": 199,
+    "httpSucceeded": 180,
+    "failed": 19,
+    "e2eSucceeded": 180,
+    "e2eUnfinished": 0,
+    "queuedCopies": 0,
+    "inFlightCopies": 0,
+    "maxBacklog": 100,
+    "backlogAreaUs": "119700000",
+    "inFlightAreaUs": "4500000",
+    "simulatedUntilUs": 2263000,
+    "e2eSuccessLatency": {
+      "p50Us": 688000,
+      "p95Us": 1273000,
+      "p99Us": 1273000,
+      "maxUs": 1273000
+    }
+  },
+  "conservation": {
+    "offered": 199,
+    "succeeded": 180,
+    "failed": 19,
+    "unfinished": 0,
+    "acceptedCopies": 180,
+    "completedCopies": 180,
+    "failedCopies": 0,
+    "queuedCopies": 0,
+    "inFlightCopies": 0
+  },
+  "snapshotAtArrivalHorizon": {
+    "atUs": 1000000,
+    "components": [
+      {
+        "active": 2,
+        "componentId": "mail_provider",
+        "queued": 0
+      },
+      {
+        "active": 2,
+        "componentId": "notification",
+        "queued": 0
+      },
+      {
+        "active": 0,
+        "componentId": "order_api",
+        "queued": 0
+      },
+      {
+        "active": 2,
+        "componentId": "order_queue",
+        "queued": 100
+      }
+    ],
+    "e2eSucceeded": 78,
+    "httpSucceeded": 180,
+    "inFlightCopies": 2,
+    "queuedCopies": 100
+  },
+  "heldAreaChecksUs": {
+    "api": 578000,
+    "consumer": 4500000,
+    "mail": 3600000
+  },
+  "pass": true
+}

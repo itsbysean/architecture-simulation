@@ -1,0 +1,25 @@
+{
+  "promptPair": [
+    {
+      "path": "artifacts/m9-task07/published/prompt/v0001/architecture.json",
+      "expected": "046414637b8e7e2bfa6ba6cb1b2e39e8b9b884fcc472b35d092b5e530b4da0ef",
+      "actual": "046414637b8e7e2bfa6ba6cb1b2e39e8b9b884fcc472b35d092b5e530b4da0ef",
+      "pass": true
+    },
+    {
+      "path": "artifacts/m9-task07/published/prompt/v0001/simulation.html",
+      "expected": "eff3b62bff667fd83d39a50ebf80fa8239090252b5035700452e4cb4fc66dd46",
+      "actual": "eff3b62bff667fd83d39a50ebf80fa8239090252b5035700452e4cb4fc66dd46",
+      "pass": true
+    }
+  ],
+  "repositoryPublicationAbsent": true,
+  "onlyPublishedRoot": "prompt",
+  "assumptionsUnaccepted": 10,
+  "review": {
+    "status": "draft",
+    "approvedModelHash": null,
+    "approvedAt": null
+  },
+  "pass": true
+}

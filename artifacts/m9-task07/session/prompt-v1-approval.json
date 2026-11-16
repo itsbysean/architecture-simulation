@@ -1,0 +1,36 @@
+{
+  "receiptTimeUtc": "2026-11-15T04:17:33Z",
+  "receiptTimeMethod": "First clock__curr_time call immediately after receiving the actual current-user approval, seconds precision. Separate transport timestamp is not exposed.",
+  "actualUserResponse": "session/prompt-v1-approval.md",
+  "actualUserResponseSha256": "4e0beb72a29552b67a18b5bfde38058f068d4983409239fb3689578f54f6d773",
+  "modelId": "prompt_acceptance",
+  "modelVersion": 1,
+  "reviewedDraftSha256": "8594de96f02831c0abb4e88693f91a26fd0724b1bfe0597a26a19188b5c9c578",
+  "calculationModelHash": "8539a10e817242346fb3e88e4ffc838288310c051e541d78878e6f30b0040aee",
+  "acceptedAssumptions": [
+    "arrivals",
+    "held_slots",
+    "bounded_queues",
+    "overhead",
+    "db_resource",
+    "budgets"
+  ],
+  "approvedSafetyBudgets": {
+    "maxEvents": 5000000,
+    "maxActiveRoots": 200000,
+    "maxMessages": 500000
+  },
+  "approvedCandidate": "approved/prompt-v1.architecture.json",
+  "approvedCandidateSha256": "046414637b8e7e2bfa6ba6cb1b2e39e8b9b884fcc472b35d092b5e530b4da0ef",
+  "outputRoot": "/Users/sean/Documents/projects/architecture-simulation/artifacts/m9-task07/published/prompt",
+  "exactPair": [
+    "v0001/architecture.json",
+    "v0001/simulation.html"
+  ],
+  "approvalScope": "Fresh Task07 prompt-v1 local publication only. No repository or revision approval. No remote/public action.",
+  "changesFromReviewedDraft": [
+    "Six accepted flags false→true",
+    "review status/hash/actual observed UTC",
+    "One outside-calculation status-only limitation changed from pending to independently recorded approval; all simulation/model configuration and substantive assumptions unchanged."
+  ]
+}

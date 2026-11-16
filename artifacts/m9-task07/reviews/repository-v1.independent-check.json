@@ -1,0 +1,41 @@
+{
+  "recordedAtUtc": "2026-11-16T06:33:40.772916+00:00",
+  "scope": "Current Task07 Repository v1 draft only; no publication/approval. Independent existing integer Queue oracle plus separate closed-form arithmetic.",
+  "oracle": "tests/oracles/host_queue.py",
+  "oracleSha256": "fceca01b206d6a3edc8a26430b7e70b0040c391b29042a5748f4f057aebe0f79",
+  "method": "Import calculate() only; no historical main writer or target code executed.",
+  "independentExpected": {
+    "offered": 99,
+    "httpSucceeded": 99,
+    "failed": 0,
+    "e2eSucceeded": 99,
+    "e2eUnfinished": 0,
+    "queuedCopies": 0,
+    "inFlightCopies": 0,
+    "maxBacklog": 59,
+    "backlogAreaUs": "72864000",
+    "inFlightAreaUs": "2475000",
+    "simulatedUntilUs": 2488000,
+    "e2eSuccessLatency": {
+      "p50Us": 763000,
+      "p95Us": 1438000,
+      "p99Us": 1498000,
+      "maxUs": 1498000
+    }
+  },
+  "closedForm": {
+    "offered": 99,
+    "httpLatencyUs": 3000,
+    "httpLatencySumUs": "297000",
+    "e2eLatencyP50Us": 763000,
+    "e2eLatencyP95Us": 1438000,
+    "e2eLatencyP99Us": 1498000,
+    "e2eLatencySumUs": "75537000",
+    "lastCompletionUs": 2488000,
+    "maxBacklog": 59,
+    "backlogAreaUs": "72864000",
+    "inFlightAreaUs": "2475000"
+  },
+  "formula": "For request i=1..99: arrival=10000*i us; HTTP latency=3000 us; consumer completion=13000+25000*i us; E2E latency=13000+15000*i us.",
+  "pass": true
+}

@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { createRequire } from 'node:module';
+import { lstat,mkdir,mkdtemp,readFile,readdir,realpath,writeFile } from 'node:fs/promises';
+import { resolve,join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { stripVTControlCharacters } from 'node:util';
+import { checkSkill } from './skill-package.mjs';
+const root=resolve('.'),out=join(root,'artifacts/m9-task07/packaging'),require=createRequire(import.meta.url);
+const installer=require.resolve('skills/bin/cli.mjs'),guard=join(root,'tests/helpers/network-denied.mjs');
+const external=await mkdtemp('/private/tmp/psim-task07-host-'),project=join(external,'consumer-project');await mkdir(project);await mkdir(join(project,'.claude'));await writeFile(join(project,'package.json'),'{"private":true}\n');
+const env={...process.env,DISABLE_TELEMETRY:'1',DO_NOT_TRACK:'1',NODE_PATH:'',CI:'1'};
+const run=(file,args,cwd=project)=>{const r=spawnSync(process.execPath,['--import',guard,file,...args],{cwd,env,encoding:'utf8',maxBuffer:20*1024*1024,timeout:60000});assert.equal(r.status,0,r.stderr||r.stdout);assert.ok(!r.stderr.includes('PSIM_TEST_NETWORK_DENIED'));return r.stdout;};
+const version=run(installer,['--version']).trim();assert.equal(version,'1.8.1');
+const listing=stripVTControlCharacters(run(installer,['add',root,'--list','--full-depth']));assert.equal(Number(/Found (\d+) skill/.exec(listing)?.[1]),1);
+const result=JSON.parse(run(installer,['add',root,'--skill','architecture-simulation','--agent','codex','claude-code','--yes','--copy','--json']));
+const skill=join(project,'.agents/skills/architecture-simulation'),agent=join(project,'.claude/skills/architecture-simulation');assert.equal((await lstat(agent)).isSymbolicLink(),false);
+const inventory=await checkSkill(skill);await checkSkill(agent);assert.equal(await realpath(skill),skill);
+const files=[];for(const file of inventory){const bytes=await readFile(join(skill,file)),expected=await readFile(join(root,'skills/architecture-simulation',file));assert.ok(bytes.equals(expected),file);files.push({path:file,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')});}
+assert.equal((await readdir(skill)).includes('node_modules'),false);
+const installedVersion=run(join(skill,'scripts/psim.mjs'),['--version'],external).trim();const schema=run(join(skill,'scripts/psim.mjs'),['schema'],external);JSON.parse(schema);await writeFile(join(out,'embedded-schema.json'),schema);
+const report={recordedAtUtc:new Date().toISOString(),installerVersion:version,discovery:{count:1,output:listing},installation:result,externalRoot:external,consumerProject:project,installedSkill:skill,executable:join(skill,'scripts/psim.mjs'),installedVersion,inventory:files,method:'Official local skills1.8.1 discovery and copied installation into external owned consumer project. Network denied via preload; telemetry disabled. Package retained intact for actual Main-host use. No analyzed target scripts run.',hostBoundary:'Codex actual explicit reading/use of this external package is a later recorded step. Installer file discovery does not prove native auto-selection, a Claude host session or another product host.',sourceFree:true,runtimeNodeModules:false};
+await writeFile(join(out,'installation.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({externalRoot:external,installedSkill:skill,files:files.length,discovered:1}));

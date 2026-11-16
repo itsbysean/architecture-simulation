@@ -1,0 +1,116 @@
+{
+  "host": "Current Codex Main session",
+  "activation": "Explicitly read and applied the actual external copied SKILL and seven modeling/workflow/security/runtime references. Not native automatic Skill catalog selection; not a Claude host session.",
+  "installedSkill": "/private/tmp/psim-task07-host-ivEar1/consumer-project/.agents/skills/architecture-simulation",
+  "runtimeSha256": "f5bf4a667fe25e82ac33619e9c5d43b2fbebbf8690914f8ee8c7d395b2ee8066",
+  "prompt": {
+    "input": "fixtures/host/scenarios.md:7 reused",
+    "draft": "drafts/prompt-v1.architecture.json",
+    "review": "reviews/PROMPT-V1-REVIEW.md",
+    "calculationHash": "8539a10e817242346fb3e88e4ffc838288310c051e541d78878e6f30b0040aee",
+    "modelApproval": "PASS — actual current-user approval of prompt-v1 received; no M8 reuse",
+    "approvalEvidence": "session/prompt-v1-approval.json",
+    "approvedAtUtc": "2026-11-15T04:17:33Z",
+    "publication": "published/prompt/v0001",
+    "publicationEvidence": "publication/prompt-v1.json",
+    "canonicalApprovedReplay": "publication/prompt-v1-checks.json",
+    "browserAcceptance": {
+      "status": "PASS — natural-only focused Chromium/Firefox/WebKit",
+      "evidence": "browser/prompt-v1-accepted/verification.json"
+    },
+    "finalAudit": "publication/prompt-v1-final-audit.json",
+    "independentReview": "independent-review-prompt-v1.md"
+  },
+  "repositoryAndCombined": {
+    "scope": [
+      "repo_api: fixtures/host/api",
+      "repo_worker: fixtures/host/worker"
+    ],
+    "sourceCoverage": "session/repository-source-coverage-2026-11-16.json",
+    "currentUserScenarioAnswer": "Actual current-user option1 received2026-11-16; scope/configuration draft input only.",
+    "proposedHistoricalDefaults": "Baseline values were explicitly selected by the current user as scenario inputs. Shared broker/Queue/ack assumptions were unaccepted in the retained draft and independently accepted later for approved v1/v2; they remain assumptions, not observed deployment facts. No M8 consent was reused.",
+    "modelApproval": "PASS — fresh actual Task07 v1 user approval; no M8 reuse",
+    "currentUserInput": "session/repository-scenario-input.md",
+    "interview": "session/repository-interview.json",
+    "provenance": "Observed source facts, current user-selected synthetic configuration, model assumptions (unaccepted in retained drafts, accepted separately for approved v1/v2) and actual fresh approval records remain distinct.",
+    "draft": "drafts/repository-v1.architecture.json",
+    "review": "reviews/REPOSITORY-V1-REVIEW.md",
+    "calculationHash": "ee86740b1f4887499e95d1279299b90ad86bbd18a88f45bdeaa9e5d78c5d09d6",
+    "draftJsonSha256": "3b5b1d659903a3565e12c8e38c1502d888b4983ffe938a86b3dfbabbbf7b2951",
+    "actualModelApproval": "session/repository-v1-approval.json",
+    "publication": "published/repository/v0001",
+    "browserAcceptance": "browser/repository-v1-accepted-final/verification.json",
+    "finalAudit": "publication/repository-v1-final-audit.json",
+    "acceptance": "session/repository-combined-acceptance.json"
+  },
+  "revision": {
+    "currentChangeRequest": "Applied actual two-path draft request only after v1 verification PASS.",
+    "newApprovalRequired": "Satisfied independently for this exact v2; any further calculation change requires new approval.",
+    "draft": "drafts/repository-v2.architecture.json",
+    "review": "reviews/REPOSITORY-V2-REVIEW.md",
+    "modelHash": "12bc56404b8506757ed58692dc8355a21135b41b98c8eef316ec76040e46c5e1",
+    "draftJsonSha256": "62ef23d30abcbd8286e194cad6c1ab618dc825e94c4589288e0bb51820be2325",
+    "modelApproval": "PASS — actual independent user response in latest attachment, not v1/M8 reuse.",
+    "publication": "PASS — published/repository/v0002",
+    "actualModelApproval": "session/repository-v2-approval.json",
+    "verification": "FINAL-AUDIT.json",
+    "browserAcceptance": "browser/repository-v2-accepted/verification.json",
+    "browserIdentityAudit": "browser/repository-v2-accepted/identity-audit.json"
+  },
+  "actualApprovals": [
+    {
+      "modelId": "prompt_acceptance",
+      "modelVersion": 1,
+      "calculationModelHash": "8539a10e817242346fb3e88e4ffc838288310c051e541d78878e6f30b0040aee",
+      "receiptObservedUtc": "2026-11-15T04:17:33Z",
+      "evidence": "session/prompt-v1-approval.json",
+      "scope": "Natural-language v1 only; repository and revision not approved."
+    },
+    {
+      "modelId": "repository_acceptance",
+      "modelVersion": 1,
+      "calculationModelHash": "ee86740b1f4887499e95d1279299b90ad86bbd18a88f45bdeaa9e5d78c5d09d6",
+      "receiptObservedUtc": "2026-11-16T09:20:20Z",
+      "evidence": "session/repository-v1-approval.json",
+      "scope": "Repository v1 only; no v2 or public action approval."
+    },
+    {
+      "modelId": "repository_acceptance",
+      "modelVersion": 2,
+      "calculationModelHash": "12bc56404b8506757ed58692dc8355a21135b41b98c8eef316ec76040e46c5e1",
+      "receiptObservedUtc": "2026-11-16T09:48:08Z",
+      "evidence": "session/repository-v2-approval.json",
+      "scope": "Fresh v2-only model/assumptions/local output approval; final Task07 acceptance/conditional local-main delivery authorized; no public action."
+    }
+  ],
+  "publishedPairs": [
+    {
+      "modelId": "prompt_acceptance",
+      "modelVersion": 1,
+      "root": "published/prompt/v0001",
+      "evidence": "publication/prompt-v1.json"
+    },
+    {
+      "modelId": "repository_acceptance",
+      "modelVersion": 1,
+      "root": "published/repository/v0001",
+      "evidence": "publication/repository-v1.json"
+    },
+    {
+      "modelId": "repository_acceptance",
+      "modelVersion": 2,
+      "root": "published/repository/v0002",
+      "evidence": "publication/repository-v2.json"
+    }
+  ],
+  "finalAcceptance": {
+    "readiness": "READY WITH LIMITATIONS",
+    "evidence": "FINAL-AUDIT.json",
+    "approvedModelCount": 3,
+    "approvedPairs": 3,
+    "focusedBrowserJourneys": 9,
+    "finalReview": "PASS — independent-review-final.md",
+    "localMainDelivery": "Authorized after final review PASS; actual post-merge receipt records exact SHA/clean status.",
+    "publicActions": "Not authorized or performed"
+  }
+}

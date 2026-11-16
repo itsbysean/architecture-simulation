@@ -1,0 +1,1869 @@
+{
+  "scope": "Actual approved Repository v1 normal shipping HTML copied alone outside repository, file:// offline. Passive bounded Worker/DOM observers; no replacement assets, clock seeking, CSP weakening, synthetic requests or performance/heap claim.",
+  "htmlSha256": "f252235f6a8f611dda500546a6ec44ab3771c49b542827b6da19c11115d21740",
+  "rows": [
+    {
+      "browser": "chromium",
+      "result": "PASS",
+      "checks": [
+        "Normal final shipping HTML/Worker offline bootstrap and existing external-service kind",
+        "Authoritative publish/ack/async delivery/mail request/response particles on all three paths",
+        "Exact saved Queue backlog and Consumer local/downstream-held occupancy, pause/resume/panels",
+        "Final drain0 backlog/inflight and no active/waiting; distinct HTTP3ms vs E2E1438ms p95",
+        "Canonical export and data hash equal Node/M8, charts/copies, Replay/Reset without RUN, reduced-motion final state"
+      ],
+      "errors": [],
+      "network": [],
+      "version": "158.0.8127.18",
+      "savedState": {
+        "timeUs": 100000,
+        "ordinal": 125,
+        "queue": {
+          "acceptedCopies": 9,
+          "completedCopies": 3,
+          "componentId": "order_queue",
+          "failedCopies": 0,
+          "inFlightCopies": 1,
+          "publishAttempts": 9,
+          "queuedCopies": 5,
+          "rejectedPublishes": 0
+        },
+        "consumer": {
+          "active": 1,
+          "arrivals": 4,
+          "componentId": "notification",
+          "failed": 0,
+          "processing": 0,
+          "queued": 0,
+          "rejected": 0,
+          "succeeded": 3
+        },
+        "local": 0,
+        "downstreamBlocked": 1
+      },
+      "particleSamples": {
+        "step:order_handler:publish_order:1": {
+          "edge": "step:order_handler:publish_order",
+          "direction": 1,
+          "ordinal": 6,
+          "root": "incoming_orders:1",
+          "timeUs": 12000,
+          "kind": "flow-particle flow-publish",
+          "firstTransform": "translate(254.875,100.000)",
+          "lastTransform": "translate(330.672,100.000)",
+          "pathDistance": 0.05499267578125
+        },
+        "step:order_handler:publish_order:-1": {
+          "edge": "step:order_handler:publish_order",
+          "direction": -1,
+          "ordinal": 8,
+          "root": "incoming_orders:1",
+          "timeUs": 13000,
+          "kind": "flow-particle flow-acknowledgement flow-return",
+          "firstTransform": "translate(328.487,100.000)",
+          "lastTransform": "translate(252.667,100.000)",
+          "pathDistance": 0.03298901367185181
+        },
+        "subscription:order_subscription:1": {
+          "edge": "subscription:order_subscription",
+          "direction": 1,
+          "ordinal": 11,
+          "root": "incoming_orders:1",
+          "timeUs": 13000,
+          "kind": "flow-particle flow-delivery",
+          "firstTransform": "translate(557.881,100.000)",
+          "lastTransform": "translate(633.620,100.000)",
+          "pathDistance": 0.059002441406278194
+        },
+        "step:notification_handler:send_mail:1": {
+          "edge": "step:notification_handler:send_mail",
+          "direction": 1,
+          "ordinal": 15,
+          "root": "incoming_orders:1",
+          "timeUs": 18000,
+          "kind": "flow-particle flow-request",
+          "firstTransform": "translate(860.154,100.000)",
+          "lastTransform": "translate(936.002,100.000)",
+          "pathDistance": 0.025992675781253638
+        },
+        "step:notification_handler:send_mail:-1": {
+          "edge": "step:notification_handler:send_mail",
+          "direction": -1,
+          "ordinal": 36,
+          "root": "incoming_orders:1",
+          "timeUs": 38000,
+          "kind": "flow-particle flow-response flow-return",
+          "firstTransform": "translate(938.269,100.000)",
+          "lastTransform": "translate(903.561,100.000)",
+          "pathDistance": 0.011029296874994543
+        }
+      },
+      "observed": {
+        "workers": 1,
+        "terminated": 1,
+        "commands": [
+          "INIT",
+          "RUN",
+          "VISUALIZATION_ACK",
+          "VISUALIZATION_ACK",
+          "VISUALIZATION_ACK",
+          "VISUALIZATION_ACK",
+          "VISUALIZATION_ACK",
+          "VISUALIZATION_ACK",
+          "VISUALIZATION_ACK",
+          "VISUALIZATION_ACK",
+          "VISUALIZATION_ACK",
+          "VISUALIZATION_ACK"
+        ],
+        "maxActive": 1,
+        "maxPool": 1,
+        "csp": []
+      },
+      "visualization": {
+        "bytes": 613980,
+        "sha256": "7cebea7aa90dd056b4a9b3f65b00ef1eaceaba4e6debdd147a0b8242bd1093e3",
+        "coverage": {
+          "byteLimited": false,
+          "details": "complete",
+          "edgeUpdatesOmitted": 0,
+          "framesOmitted": 0,
+          "observedEvents": 1980,
+          "omittedEvents": 380,
+          "omittedRoots": 19,
+          "retainedEvents": 1600,
+          "roots": [
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:1",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:2",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:3",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:4",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:5",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:6",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:7",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:8",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:10",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:11",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:12",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:13",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:14",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:15",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:16",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:17",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:20",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:21",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:22",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:23",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:24",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:25",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:26",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:27",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:30",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:31",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:32",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:33",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:34",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:35",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:36",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:37",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:40",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:41",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:42",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:43",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:44",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:45",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:46",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:47",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:50",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:51",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:52",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:53",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:54",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:55",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:56",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:57",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:60",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:61",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:62",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:63",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:64",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:65",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:66",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:67",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:70",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:71",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:72",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:73",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:74",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:75",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:76",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:77",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:80",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:81",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:82",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:83",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:84",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:85",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:86",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:87",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:90",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:91",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:92",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:93",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:94",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:95",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:96",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:97",
+              "terminalRetained": true
+            }
+          ],
+          "selectedRoots": 80
+        }
+      },
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "screenshots": [
+        "chromium.queue-consumer.png",
+        "chromium.final-studio.png"
+      ]
+    },
+    {
+      "browser": "firefox",
+      "result": "PASS",
+      "checks": [
+        "Normal final shipping HTML/Worker offline bootstrap and existing external-service kind",
+        "Authoritative publish/ack/async delivery/mail request/response particles on all three paths",
+        "Exact saved Queue backlog and Consumer local/downstream-held occupancy, pause/resume/panels",
+        "Final drain0 backlog/inflight and no active/waiting; distinct HTTP3ms vs E2E1438ms p95",
+        "Canonical export and data hash equal Node/M8, charts/copies, Replay/Reset without RUN, reduced-motion final state"
+      ],
+      "errors": [],
+      "network": [],
+      "version": "159.0",
+      "savedState": {
+        "timeUs": 100000,
+        "ordinal": 125,
+        "queue": {
+          "acceptedCopies": 9,
+          "completedCopies": 3,
+          "componentId": "order_queue",
+          "failedCopies": 0,
+          "inFlightCopies": 1,
+          "publishAttempts": 9,
+          "queuedCopies": 5,
+          "rejectedPublishes": 0
+        },
+        "consumer": {
+          "active": 1,
+          "arrivals": 4,
+          "componentId": "notification",
+          "failed": 0,
+          "processing": 0,
+          "queued": 0,
+          "rejected": 0,
+          "succeeded": 3
+        },
+        "local": 0,
+        "downstreamBlocked": 1
+      },
+      "particleSamples": {
+        "step:order_handler:publish_order:1": {
+          "edge": "step:order_handler:publish_order",
+          "direction": 1,
+          "ordinal": 6,
+          "root": "incoming_orders:1",
+          "timeUs": 12000,
+          "kind": "flow-particle flow-publish",
+          "firstTransform": "translate(254.351,100.000)",
+          "lastTransform": "translate(327.377,100.000)",
+          "pathDistance": 0.02900488281250091
+        },
+        "step:order_handler:publish_order:-1": {
+          "edge": "step:order_handler:publish_order",
+          "direction": -1,
+          "ordinal": 8,
+          "root": "incoming_orders:1",
+          "timeUs": 13000,
+          "kind": "flow-particle flow-acknowledgement flow-return",
+          "firstTransform": "translate(328.987,100.000)",
+          "lastTransform": "translate(328.987,100.000)",
+          "pathDistance": 0.027008544921898192
+        },
+        "subscription:order_subscription:1": {
+          "edge": "subscription:order_subscription",
+          "direction": 1,
+          "ordinal": 11,
+          "root": "incoming_orders:1",
+          "timeUs": 13000,
+          "kind": "flow-particle flow-delivery",
+          "firstTransform": "translate(556.851,100.000)",
+          "lastTransform": "translate(625.451,100.000)",
+          "pathDistance": 0.01097314453124909
+        },
+        "step:notification_handler:send_mail:1": {
+          "edge": "step:notification_handler:send_mail",
+          "direction": 1,
+          "ordinal": 15,
+          "root": "incoming_orders:1",
+          "timeUs": 18000,
+          "kind": "flow-particle flow-request",
+          "firstTransform": "translate(859.511,100.000)",
+          "lastTransform": "translate(935.511,100.000)",
+          "pathDistance": 0.009019531250032742
+        },
+        "step:notification_handler:send_mail:-1": {
+          "edge": "step:notification_handler:send_mail",
+          "direction": -1,
+          "ordinal": 36,
+          "root": "incoming_orders:1",
+          "timeUs": 38000,
+          "kind": "flow-particle flow-response flow-return",
+          "firstTransform": "translate(938.632,100.000)",
+          "lastTransform": "translate(892.369,100.000)",
+          "pathDistance": 0.08797070312505184
+        }
+      },
+      "observed": {
+        "workers": 1,
+        "terminated": 1,
+        "commands": [
+          "INIT",
+          "RUN",
+          "VISUALIZATION_ACK",
+          "VISUALIZATION_ACK",
+          "VISUALIZATION_ACK",
+          "VISUALIZATION_ACK",
+          "VISUALIZATION_ACK",
+          "VISUALIZATION_ACK",
+          "VISUALIZATION_ACK",
+          "VISUALIZATION_ACK",
+          "VISUALIZATION_ACK",
+          "VISUALIZATION_ACK"
+        ],
+        "maxActive": 1,
+        "maxPool": 1,
+        "csp": []
+      },
+      "visualization": {
+        "bytes": 613980,
+        "sha256": "7cebea7aa90dd056b4a9b3f65b00ef1eaceaba4e6debdd147a0b8242bd1093e3",
+        "coverage": {
+          "byteLimited": false,
+          "details": "complete",
+          "edgeUpdatesOmitted": 0,
+          "framesOmitted": 0,
+          "observedEvents": 1980,
+          "omittedEvents": 380,
+          "omittedRoots": 19,
+          "retainedEvents": 1600,
+          "roots": [
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:1",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:2",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:3",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:4",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:5",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:6",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:7",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:8",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:10",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:11",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:12",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:13",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:14",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:15",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:16",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:17",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:20",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:21",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:22",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:23",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:24",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:25",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:26",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:27",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:30",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:31",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:32",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:33",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:34",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:35",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:36",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:37",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:40",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:41",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:42",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:43",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:44",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:45",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:46",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:47",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:50",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:51",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:52",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:53",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:54",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:55",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:56",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:57",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:60",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:61",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:62",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:63",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:64",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:65",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:66",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:67",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:70",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:71",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:72",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:73",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:74",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:75",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:76",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:77",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:80",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:81",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:82",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:83",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:84",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:85",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:86",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:87",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:90",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:91",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:92",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:93",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:94",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:95",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:96",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:97",
+              "terminalRetained": true
+            }
+          ],
+          "selectedRoots": 80
+        }
+      },
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "screenshots": [
+        "firefox.queue-consumer.png",
+        "firefox.final-studio.png"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "result": "PASS",
+      "checks": [
+        "Normal final shipping HTML/Worker offline bootstrap and existing external-service kind",
+        "Authoritative publish/ack/async delivery/mail request/response particles on all three paths",
+        "Exact saved Queue backlog and Consumer local/downstream-held occupancy, pause/resume/panels",
+        "Final drain0 backlog/inflight and no active/waiting; distinct HTTP3ms vs E2E1438ms p95",
+        "Canonical export and data hash equal Node/M8, charts/copies, Replay/Reset without RUN, reduced-motion final state"
+      ],
+      "errors": [],
+      "network": [],
+      "version": "27.2",
+      "savedState": {
+        "timeUs": 100000,
+        "ordinal": 125,
+        "queue": {
+          "acceptedCopies": 9,
+          "completedCopies": 3,
+          "componentId": "order_queue",
+          "failedCopies": 0,
+          "inFlightCopies": 1,
+          "publishAttempts": 9,
+          "queuedCopies": 5,
+          "rejectedPublishes": 0
+        },
+        "consumer": {
+          "active": 1,
+          "arrivals": 4,
+          "componentId": "notification",
+          "failed": 0,
+          "processing": 0,
+          "queued": 0,
+          "rejected": 0,
+          "succeeded": 3
+        },
+        "local": 0,
+        "downstreamBlocked": 1
+      },
+      "particleSamples": {
+        "step:order_handler:publish_order:1": {
+          "edge": "step:order_handler:publish_order",
+          "direction": 1,
+          "ordinal": 6,
+          "root": "incoming_orders:1",
+          "timeUs": 12000,
+          "kind": "flow-particle flow-publish",
+          "firstTransform": "translate(254.281,100.000)",
+          "lastTransform": "translate(329.719,100.000)",
+          "pathDistance": 0.09900488281249409
+        },
+        "step:order_handler:publish_order:-1": {
+          "edge": "step:order_handler:publish_order",
+          "direction": -1,
+          "ordinal": 8,
+          "root": "incoming_orders:1",
+          "timeUs": 13000,
+          "kind": "flow-particle flow-acknowledgement flow-return",
+          "firstTransform": "translate(329.223,100.000)",
+          "lastTransform": "translate(253.277,100.000)",
+          "pathDistance": 0.04300732421876319
+        },
+        "subscription:order_subscription:1": {
+          "edge": "subscription:order_subscription",
+          "direction": 1,
+          "ordinal": 11,
+          "root": "incoming_orders:1",
+          "timeUs": 13000,
+          "kind": "flow-particle flow-delivery",
+          "firstTransform": "translate(556.769,100.000)",
+          "lastTransform": "translate(632.732,100.000)",
+          "pathDistance": 0.07096582031249454
+        },
+        "step:notification_handler:send_mail:1": {
+          "edge": "step:notification_handler:send_mail",
+          "direction": 1,
+          "ordinal": 15,
+          "root": "incoming_orders:1",
+          "timeUs": 18000,
+          "kind": "flow-particle flow-request",
+          "firstTransform": "translate(859.219,100.000)",
+          "lastTransform": "translate(943.452,100.000)",
+          "pathDistance": 0.08098779296869907
+        },
+        "step:notification_handler:send_mail:-1": {
+          "edge": "step:notification_handler:send_mail",
+          "direction": -1,
+          "ordinal": 36,
+          "root": "incoming_orders:1",
+          "timeUs": 38000,
+          "kind": "flow-particle flow-response flow-return",
+          "firstTransform": "translate(938.723,100.000)",
+          "lastTransform": "translate(878.197,100.000)",
+          "pathDistance": 0.0030292968749563443
+        }
+      },
+      "observed": {
+        "workers": 1,
+        "terminated": 1,
+        "commands": [
+          "INIT",
+          "RUN",
+          "VISUALIZATION_ACK",
+          "VISUALIZATION_ACK",
+          "VISUALIZATION_ACK",
+          "VISUALIZATION_ACK",
+          "VISUALIZATION_ACK",
+          "VISUALIZATION_ACK",
+          "VISUALIZATION_ACK",
+          "VISUALIZATION_ACK",
+          "VISUALIZATION_ACK",
+          "VISUALIZATION_ACK"
+        ],
+        "maxActive": 1,
+        "maxPool": 1,
+        "csp": []
+      },
+      "visualization": {
+        "bytes": 613980,
+        "sha256": "7cebea7aa90dd056b4a9b3f65b00ef1eaceaba4e6debdd147a0b8242bd1093e3",
+        "coverage": {
+          "byteLimited": false,
+          "details": "complete",
+          "edgeUpdatesOmitted": 0,
+          "framesOmitted": 0,
+          "observedEvents": 1980,
+          "omittedEvents": 380,
+          "omittedRoots": 19,
+          "retainedEvents": 1600,
+          "roots": [
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:1",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:2",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:3",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:4",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:5",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:6",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:7",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:8",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:10",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:11",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:12",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:13",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:14",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:15",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:16",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:17",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:20",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:21",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:22",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:23",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:24",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:25",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:26",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:27",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:30",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:31",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:32",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:33",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:34",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:35",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:36",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:37",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:40",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:41",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:42",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:43",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:44",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:45",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:46",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:47",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:50",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:51",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:52",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:53",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:54",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:55",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:56",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:57",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:60",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:61",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:62",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:63",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:64",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:65",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:66",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:67",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:70",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:71",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:72",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:73",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:74",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:75",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:76",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:77",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:80",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:81",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:82",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:83",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:84",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:85",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:86",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:87",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:90",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:91",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:92",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:93",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:94",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:95",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:96",
+              "terminalRetained": true
+            },
+            {
+              "omittedEvents": 0,
+              "retainedEvents": 20,
+              "rootId": "incoming_orders:97",
+              "terminalRetained": true
+            }
+          ],
+          "selectedRoots": 80
+        }
+      },
+      "resultSha256": "3e48605722fadcef6e5104e8e16569778a1420dfce0f8ef4d3147fd1d0a5c98f",
+      "screenshots": "NOT RUN — retain strict-CSP screenshot-helper limit"
+    }
+  ],
+  "requestedEngines": [
+    "chromium",
+    "firefox",
+    "webkit"
+  ],
+  "pass": true
+}

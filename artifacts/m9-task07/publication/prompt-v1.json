@@ -1,0 +1,54 @@
+{
+  "recordedAtUtc": "2026-11-15T04:19:45.463Z",
+  "approvalEvidence": "session/prompt-v1-approval.json",
+  "runtimeSha256": "f5bf4a667fe25e82ac33619e9c5d43b2fbebbf8690914f8ee8c7d395b2ee8066",
+  "outputRoot": "/Users/sean/Documents/projects/architecture-simulation/artifacts/m9-task07/published/prompt",
+  "modelHash": "8539a10e817242346fb3e88e4ffc838288310c051e541d78878e6f30b0040aee",
+  "jsonSha256": "046414637b8e7e2bfa6ba6cb1b2e39e8b9b884fcc472b35d092b5e530b4da0ef",
+  "htmlSha256": "eff3b62bff667fd83d39a50ebf80fa8239090252b5035700452e4cb4fc66dd46",
+  "jsonBytes": 7396,
+  "htmlBytes": 1197687,
+  "embeddedFileHash": "046414637b8e7e2bfa6ba6cb1b2e39e8b9b884fcc472b35d092b5e530b4da0ef",
+  "embeddedModelHash": "8539a10e817242346fb3e88e4ffc838288310c051e541d78878e6f30b0040aee",
+  "approvedJsonAndEmbeddedBytesEqual": true,
+  "assetDigests": {
+    "js": "847a44a92b5dddafdde368e09f7128cc501c5231a9d3552bcfffd58a857768d9",
+    "css": "2d93cc1de150d8ac9c681d5631b4bcd709491dccf0003e425b56dc7aab1f7a72",
+    "csp": "default-src 'none'; script-src 'sha256-hHpEqStd3a/d42jgn3EozFAcUjGp01Urz//VioV3aNk='; style-src 'sha256-LZPMHeFQ2KycaB1WMbS81wlJHczwAD5CW1bceqsfenI='; worker-src blob:; connect-src 'none'; img-src data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'"
+  },
+  "assetsEqualReviewedFinalRuntime": true,
+  "hardHtmlBudgetBytes": 5242880,
+  "calls": [
+    {
+      "argv": [
+        "--import",
+        "/private/tmp/psim-task07-host-ivEar1/network-denied.mjs",
+        "/private/tmp/psim-task07-host-ivEar1/consumer-project/.agents/skills/architecture-simulation/scripts/psim.mjs",
+        "validate",
+        "--input",
+        "/Users/sean/Documents/projects/architecture-simulation/artifacts/m9-task07/approved/prompt-v1.architecture.json",
+        "--json"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"command\":\"validate\",\"data\":{\"estimate\":{\"arrivalUpperBound\":80,\"configuredCapacity\":300,\"expectedRoots\":80,\"latencySamplesUpperBound\":160,\"pointsPerSnapshot\":4,\"rawSnapshotCount\":21,\"seriesPointsUpperBound\":84,\"snapshotStride\":1,\"snapshotUpperBound\":21,\"totalSlots\":3},\"modelHash\":\"8539a10e817242346fb3e88e4ffc838288310c051e541d78878e6f30b0040aee\",\"reviewStatus\":\"approved\",\"valid\":true},\"diagnostics\":[{\"code\":\"model-assumption\",\"message\":\"This claim uses an estimate or assumption.\",\"path\":\"/claims/6\",\"severity\":\"warning\"},{\"code\":\"model-assumption\",\"message\":\"This claim uses an estimate or assumption.\",\"path\":\"/claims/7\",\"severity\":\"warning\"}],\"ok\":true}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "--import",
+        "/private/tmp/psim-task07-host-ivEar1/network-denied.mjs",
+        "/private/tmp/psim-task07-host-ivEar1/consumer-project/.agents/skills/architecture-simulation/scripts/psim.mjs",
+        "publish",
+        "--input",
+        "/Users/sean/Documents/projects/architecture-simulation/artifacts/m9-task07/approved/prompt-v1.architecture.json",
+        "--output-root",
+        "/Users/sean/Documents/projects/architecture-simulation/artifacts/m9-task07/published/prompt",
+        "--json"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"command\":\"publish\",\"data\":{\"directory\":\"/Users/sean/Documents/projects/architecture-simulation/artifacts/m9-task07/published/prompt/v0001\",\"version\":1},\"diagnostics\":[{\"code\":\"model-assumption\",\"message\":\"This claim uses an estimate or assumption.\",\"path\":\"/claims/6\",\"severity\":\"warning\"},{\"code\":\"model-assumption\",\"message\":\"This claim uses an estimate or assumption.\",\"path\":\"/claims/7\",\"severity\":\"warning\"}],\"ok\":true}\n",
+      "stderr": ""
+    }
+  ],
+  "pass": true
+}

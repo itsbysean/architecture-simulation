@@ -1,0 +1,7 @@
+Error: ERR_PNPM_PRIVATE_INSTALL_CREATE
+
+  × create the private package manager install directory
+  ╰─▶ Failed to create the private install at "/Users/sean/Library/pnpm/
+      package-manager-store/v11/tmp/private/pnpm-12.18.0-23820-
+      1794823594175558000": Operation not permitted (os error 1)
+
