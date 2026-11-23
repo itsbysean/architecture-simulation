@@ -2,8 +2,8 @@ import { componentPicker, inspectorSection } from '../helpers/studio';
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { canonicalJson } from '@psim/contract';
-import type { Architecture } from '@psim/contract';
+import { canonicalJson } from '@architecture-simulation/contract';
+import type { Architecture } from '@architecture-simulation/contract';
 import { runSimulation } from '../../packages/engine/src/index';
 import { clickMore, studioSection, toolbarMenu } from '../helpers/studio';
 

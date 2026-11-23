@@ -8,11 +8,11 @@ export default defineConfig({
   build: { outDir: '../../dist/viewer', emptyOutDir: true },
   server: { host: '127.0.0.1' },
   plugins: [{
-    name: 'psim-development-assets',
-    resolveId(id) { if (id === 'virtual:psim-worker' || id === 'virtual:psim-model') return `\0${id}`; },
+    name: 'architecture-simulation-development-assets',
+    resolveId(id) { if (id === 'virtual:architecture-simulation-worker' || id === 'virtual:architecture-simulation-model') return `\0${id}`; },
     load(id) {
-      if (id === '\0virtual:psim-model') return `export default ${readFileSync(fileURLToPath(new URL('../../fixtures/valid/order-demo.json', import.meta.url)), 'utf8')}`;
-      if (id === '\0virtual:psim-worker') {
+      if (id === '\0virtual:architecture-simulation-model') return `export default ${readFileSync(fileURLToPath(new URL('../../fixtures/valid/order-demo.json', import.meta.url)), 'utf8')}`;
+      if (id === '\0virtual:architecture-simulation-worker') {
         const source = buildSync({ entryPoints: [fileURLToPath(new URL('./src/worker.ts', import.meta.url))], bundle: true, write: false, format: 'iife', platform: 'browser', target: 'es2023' }).outputFiles[0]!.text;
         return `export default ${JSON.stringify(source)}`;
       }

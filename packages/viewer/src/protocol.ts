@@ -1,4 +1,4 @@
-import type { Architecture, Diagnostic, SimulationResult, SimulationSnapshot, VisualizationManifest } from '@psim/contract';
+import type { Architecture, Diagnostic, SimulationResult, SimulationSnapshot, VisualizationManifest } from '@architecture-simulation/contract';
 import type { VisualizationChunk } from './visualization-transport';
 
 export const PROTOCOL_VERSION = '1.0.0' as const;

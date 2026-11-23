@@ -1,4 +1,4 @@
-export type { SimulationResult } from '@psim/contract';
+export type { SimulationResult } from '@architecture-simulation/contract';
 export { EventHeap, compareEvents, safeInteger } from './heap';
 export { EventKernel } from './kernel';
 export { StateBudgets } from './budgets';

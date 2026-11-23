@@ -7,24 +7,24 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { expect, test } from '@playwright/test';
-import { canonicalJson, modelHash } from '@psim/contract';
-import type { Architecture } from '@psim/contract';
+import { canonicalJson, modelHash } from '@architecture-simulation/contract';
+import type { Architecture } from '@architecture-simulation/contract';
 
 const require = createRequire(import.meta.url);
 const fixture = (name: string): Architecture => JSON.parse(readFileSync(`fixtures/valid/${name}.json`, 'utf8')) as Architecture;
 const guard = resolve('tests/helpers/network-denied.mjs');
 function cli(executable: string, args: string[], cwd: string): string {
   const result = spawnSync(process.execPath, ['--import', guard, executable, ...args], { cwd, env: { ...process.env, NODE_PATH: '', DO_NOT_TRACK: '1', DISABLE_TELEMETRY: '1' }, encoding: 'utf8', maxBuffer: 20 * 1024 * 1024, timeout: 30000 });
-  expect(result.status, result.stderr || result.stdout).toBe(0); expect(result.stderr).not.toContain('PSIM_TEST_NETWORK_DENIED'); return result.stdout;
+  expect(result.status, result.stderr || result.stdout).toBe(0); expect(result.stderr).not.toContain('ARCHITECTURE_SIMULATION_TEST_NETWORK_DENIED'); return result.stdout;
 }
 
 test('installs the Skill, publishes verified pairs, deletes installation, and replays every seed offline', async ({ page, context }) => {
-  const directory = mkdtempSync(join(realpathSync(tmpdir()), 'psim-installed-')); const opened = mkdtempSync(join(realpathSync(tmpdir()), 'psim-alone-'));
+  const directory = mkdtempSync(join(realpathSync(tmpdir()), 'architecture-simulation-installed-')); const opened = mkdtempSync(join(realpathSync(tmpdir()), 'architecture-simulation-alone-'));
   try {
     writeFileSync(join(directory, 'package.json'), '{"private":true}');
     cli(require.resolve('skills/bin/cli.mjs'), ['add', resolve('.'), '--skill', 'architecture-simulation', '--agent', 'codex', '--copy', '--yes', '--json'], directory);
     const isolated = join(directory, 'standalone-skill'); cpSync(join(directory, '.agents/skills/architecture-simulation'), isolated, { recursive: true });
-    rmSync(join(directory, '.agents'), { recursive: true }); const executable = join(isolated, 'scripts/psim.mjs');
+    rmSync(join(directory, '.agents'), { recursive: true }); const executable = join(isolated, 'scripts/architecture-simulation.mjs');
     const cases: { html: string; expected: string; model: Architecture }[] = [];
     for (const [index, seed] of [0, 1, 42, 4294967295].entries()) {
       const model = fixture('all-kinds'); model.simulation.seed = seed; model.simulation.durationMs = 100; model.simulation.drainMs = index === 3 ? 0 : 1000;
@@ -61,10 +61,10 @@ test('installs the Skill, publishes verified pairs, deletes installation, and re
 });
 
 test('resets before partition-owner edits and rebuilds unreviewed JSON through the copied CLI', async ({ page, context }) => {
-  const directory = mkdtempSync(join(realpathSync(tmpdir()), 'psim-edit-build-'));
+  const directory = mkdtempSync(join(realpathSync(tmpdir()), 'architecture-simulation-edit-build-'));
   try {
     const installed = join(directory, 'skill'); cpSync(resolve('skills/architecture-simulation'), installed, { recursive: true });
-    const executable = join(installed, 'scripts/psim.mjs'); const model = fixture('all-kinds'); model.simulation.durationMs = 100;
+    const executable = join(installed, 'scripts/architecture-simulation.mjs'); const model = fixture('all-kinds'); model.simulation.durationMs = 100;
     model.workloads[0]!.traffic = { kind: 'constant', rps: 1000 };
     const stream = model.components.find(component => component.kind === 'event-stream')!;
     if (stream.kind === 'event-stream') { stream.config.partitions = 2; stream.config.partitioning = 'key-hash'; }

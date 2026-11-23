@@ -1,7 +1,7 @@
 {
-  "name": "@psim/viewer",
+  "name": "@architecture-simulation/viewer",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "dependencies": { "@psim/contract": "workspace:*", "@psim/engine": "workspace:*" }
+  "dependencies": { "@architecture-simulation/contract": "workspace:*", "@architecture-simulation/engine": "workspace:*" }
 }

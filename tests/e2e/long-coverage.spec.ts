@@ -3,7 +3,7 @@ import { toolbarMenu } from '../helpers/studio';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { expect, test } from '@playwright/test';
-import { canonicalJson } from '@psim/contract';
+import { canonicalJson } from '@architecture-simulation/contract';
 import { buildHtml } from '../../packages/builder/src/index';
 import { runSimulation } from '../../packages/engine/src/index';
 import { fixture, visualize } from '../helpers/visualization';

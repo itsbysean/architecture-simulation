@@ -5,12 +5,12 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { expect, test } from '@playwright/test';
 import { buildHtml } from '../../packages/builder/src/index';
-import { canonicalJson } from '@psim/contract';
-import type { Architecture } from '@psim/contract';
+import { canonicalJson } from '@architecture-simulation/contract';
+import type { Architecture } from '@architecture-simulation/contract';
 import { runSimulation } from '../../packages/engine/src/index';
 
 test('moves HTML alone and runs/imports/exports offline under strict CSP', async ({ page, context }, testInfo) => {
-  const directory = mkdtempSync(join(tmpdir(), 'psim-offline-')); const copied = mkdtempSync(join(tmpdir(), 'psim-moved-'));
+  const directory = mkdtempSync(join(tmpdir(), 'architecture-simulation-offline-')); const copied = mkdtempSync(join(tmpdir(), 'architecture-simulation-moved-'));
   try {
     const model = JSON.parse(readFileSync('fixtures/valid/async-fixed.json', 'utf8')) as Architecture;
     model.title = '</script><img src="https://attacker.invalid/x" onerror="globalThis.pwned=1">\u2028\u2029';
@@ -40,7 +40,7 @@ test('moves HTML alone and runs/imports/exports offline under strict CSP', async
 });
 
 test('blocks a tampered embedded payload before creating a Worker', async ({ page }) => {
-  const directory = mkdtempSync(join(tmpdir(), 'psim-tamper-'));
+  const directory = mkdtempSync(join(tmpdir(), 'architecture-simulation-tamper-'));
   try {
     const text = readFileSync('fixtures/valid/http-fixed.json', 'utf8');
     const html = buildHtml(text).replace(/data-file-hash="[a-f0-9]{64}"/, `data-file-hash="${'0'.repeat(64)}"`);

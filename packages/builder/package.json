@@ -1,8 +1,8 @@
 {
-  "name": "@psim/builder",
+  "name": "@architecture-simulation/builder",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "exports": { ".": "./src/index.ts" },
-  "dependencies": { "@psim/contract": "workspace:*", "@psim/engine": "workspace:*" }
+  "dependencies": { "@architecture-simulation/contract": "workspace:*", "@architecture-simulation/engine": "workspace:*" }
 }

@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { expect, test, type Page, type Locator } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { canonicalJson, modelHash, type Architecture } from '@psim/contract';
+import { canonicalJson, modelHash, type Architecture } from '@architecture-simulation/contract';
 import { buildHtml } from '../../packages/builder/src/index';
 import { runSimulation } from '../../packages/engine/src/index';
 import { clickMore, resultsSection, studioSection, toolbarMenu } from '../helpers/studio';

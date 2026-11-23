@@ -1,4 +1,4 @@
-import type { CompletionMetrics, IntervalThroughput, LatencySummary } from '@psim/contract';
+import type { CompletionMetrics, IntervalThroughput, LatencySummary } from '@architecture-simulation/contract';
 
 export function latencySummary(samples: number[]): LatencySummary {
   const sorted = [...samples].sort((a, b) => a - b);

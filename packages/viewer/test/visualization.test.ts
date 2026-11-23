@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { canonicalJson, encodeVisualization, isVisualizationData, isVisualizationEvent, modelHash, VISUALIZATION_LIMITS, visualizationBytes, visualizationMatchesResult } from '@psim/contract';
-import type { Component, SimulationObservation } from '@psim/contract';
-import { runSimulation, Simulation } from '@psim/engine';
+import { canonicalJson, encodeVisualization, isVisualizationData, isVisualizationEvent, modelHash, VISUALIZATION_LIMITS, visualizationBytes, visualizationMatchesResult } from '@architecture-simulation/contract';
+import type { Component, SimulationObservation } from '@architecture-simulation/contract';
+import { runSimulation, Simulation } from '@architecture-simulation/engine';
 import { fixture, single, visualize } from '../../../tests/helpers/visualization';
 import { VisualizationCollector } from '../src/visualization-collector';
 

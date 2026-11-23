@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { expect, test } from '@playwright/test';
-import { canonicalJson } from '@psim/contract';
+import { canonicalJson } from '@architecture-simulation/contract';
 import { buildHtml } from '../../packages/builder/src/index';
 import { runSimulation } from '../../packages/engine/src/index';
 import { single } from '../helpers/visualization';
@@ -47,7 +47,7 @@ test('offline lifecycle replay separates HTTP, copy and E2E failure and exposes 
   const download = page.waitForEvent('download'); await toolbarMenu(page, 'Export'); await page.getByRole('button', { name: 'Export results JSON', exact: true }).click();
   expect(readFileSync((await (await download).path())!, 'utf8')).toBe(canonicalJson(runSimulation(model)));
   if (info.project.name === 'chromium') {
-    const directory = join('artifacts', process.env['PSIM_REVIEW_STAGE'] ?? 'm9-current', 'review', 'async-failure'); mkdirSync(directory, { recursive: true }); writeFileSync(join(directory, 'simulation.html'), html);
+    const directory = join('artifacts', process.env['ARCHITECTURE_SIMULATION_REVIEW_STAGE'] ?? 'm9-current', 'review', 'async-failure'); mkdirSync(directory, { recursive: true }); writeFileSync(join(directory, 'simulation.html'), html);
     await page.locator('.diagram-panel').screenshot({ path: join(directory, 'chromium.png') });
   }
   expect(requests).toEqual([]); expect(errors).toEqual([]);

@@ -9,12 +9,12 @@ export async function viewerAssets() {
   const worker = await build({ entryPoints: ['packages/viewer/src/worker.ts'], bundle: true, write: false, format: 'iife', platform: 'browser', target: 'es2023', minify: true, legalComments: 'none', metafile: true });
   const viewer = await build({ entryPoints: ['packages/viewer/src/offline.ts'], bundle: true, write: false, format: 'iife', platform: 'browser', target: 'es2023', minify: true, legalComments: 'none', metafile: true, plugins: [{
     name: 'embedded-worker', setup(builder) {
-      builder.onResolve({ filter: /^virtual:psim-worker$/ }, () => ({ path: 'worker', namespace: 'psim' }));
-      builder.onLoad({ filter: /.*/, namespace: 'psim' }, () => ({ contents: `export default ${JSON.stringify(worker.outputFiles[0].text)}` }));
+      builder.onResolve({ filter: /^virtual:architecture-simulation-worker$/ }, () => ({ path: 'worker', namespace: 'architecture-simulation' }));
+      builder.onLoad({ filter: /.*/, namespace: 'architecture-simulation' }, () => ({ contents: `export default ${JSON.stringify(worker.outputFiles[0].text)}` }));
     }
   }] });
   for (const result of [worker, viewer]) for (const output of Object.values(result.metafile.outputs)) for (const dependency of output.imports) if (dependency.external && !isBuiltin(dependency.path)) throw new Error(`External browser import: ${dependency.path}`);
-  const notices = `pSim is distributed under Apache-2.0.\n\n${await readFile('LICENSE', 'utf8')}\n\nAJV 8.20.0 — generated validator/runtime helper\n${await license('ajv', 'LICENSE')}\n\n@noble/hashes 2.4.0 — SHA-256\n${await license('@noble/hashes', 'LICENSE')}\n\nxoshiro128** reference by David Blackman and Sebastiano Vigna is public domain (CC0).\nSource: https://prng.di.unimi.it/xoshiro128starstar.c\npSim uses its own TypeScript implementation and portable numeric routines.\n`;
+  const notices = `Architecture Simulation is distributed under Apache-2.0.\n\n${await readFile('LICENSE', 'utf8')}\n\nAJV 8.20.0 — generated validator/runtime helper\n${await license('ajv', 'LICENSE')}\n\n@noble/hashes 2.4.0 — SHA-256\n${await license('@noble/hashes', 'LICENSE')}\n\nxoshiro128** reference by David Blackman and Sebastiano Vigna is public domain (CC0).\nSource: https://prng.di.unimi.it/xoshiro128starstar.c\nArchitecture Simulation uses its own TypeScript implementation and portable numeric routines.\n`;
   return { js: viewer.outputFiles[0].text, css: await readFile('packages/viewer/src/style.css', 'utf8'), notices };
 }
 if (process.argv[1] && resolve(process.argv[1]) === new URL(import.meta.url).pathname) {

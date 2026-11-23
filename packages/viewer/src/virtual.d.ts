@@ -1,2 +1,2 @@
-declare module 'virtual:psim-worker' { const source: string; export default source; }
-declare module 'virtual:psim-model' { const model: unknown; export default model; }
+declare module 'virtual:architecture-simulation-worker' { const source: string; export default source; }
+declare module 'virtual:architecture-simulation-model' { const model: unknown; export default model; }

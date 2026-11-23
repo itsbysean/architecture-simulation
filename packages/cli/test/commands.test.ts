@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-vi.mock('@psim/engine', () => ({ Simulation: class { constructor() { throw new Error('INTERNAL_DETAILS_MUST_NOT_LEAK'); } } }));
+vi.mock('@architecture-simulation/engine', () => ({ Simulation: class { constructor() { throw new Error('INTERNAL_DETAILS_MUST_NOT_LEAK'); } } }));
 const { main } = await import('../src/commands');
 
 describe('CLI internal error boundary', () => {

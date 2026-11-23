@@ -1,5 +1,5 @@
-import { VISUALIZATION_LIMITS } from '@psim/contract';
-import type { VisualizationData, VisualizationEvent } from '@psim/contract';
+import { VISUALIZATION_LIMITS } from '@architecture-simulation/contract';
+import type { VisualizationData, VisualizationEvent } from '@architecture-simulation/contract';
 
 export const FLOW_MOVE_MS = 120;
 export interface FlowPoint { x: number; y: number }

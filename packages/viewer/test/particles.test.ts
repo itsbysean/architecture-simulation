@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { canonicalJson } from '@psim/contract';
+import { canonicalJson } from '@architecture-simulation/contract';
 import { FlowTimeline, FLOW_MOVE_MS } from '../src/flow-timeline';
 import { SvgParticleRenderer } from '../src/particle-renderer';
 import { connections, connectionGeometry } from '../src/graph';

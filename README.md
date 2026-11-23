@@ -1,6 +1,6 @@
-# Architecture Simulation — pSim
+# Architecture Simulation
 
-pSim turns reviewed architecture descriptions into offline architecture simulations. Its AI Skill can use natural language and explicitly selected repositories. Results describe model assumptions, not measurements or performance guarantees.
+Architecture Simulation turns reviewed architecture descriptions into offline architecture simulations. Its AI Skill can use natural language and explicitly selected repositories. Results describe model assumptions, not measurements or performance guarantees.
 
 The deterministic twelve-kind engine, CLI, embedded Worker, standalone HTML, versioned publication and installable Skill are implemented. M8 technical verification and M9-Task01–06 are complete. The user accepted M10 Studio verification as **PASS WITH LIMITATIONS**. **M9-Task07 final MVP acceptance is complete: READY WITH LIMITATIONS, with final independent review PASS. No public Release is authorized.** See the [current acceptance report](docs/verification/M9-TASK07.md), [release checklist](docs/release/MVP-RELEASE-CHECKLIST.md), [progress](docs/PROGRESS.md) and [HANDOVER](HANDOVER.md).
 
@@ -56,11 +56,11 @@ The development viewer supports validated parameter edits, import/export, origin
 
 `pnpm build:skill` creates validated staging output. `pnpm publish:skill` updates the generated distribution in this checkout only. `pnpm verify:skill` compares two clean builds and the committed distribution. `pnpm test:install` checks official skills CLI discovery, copied/linked installation, and isolated offline execution. None of these commands publishes remotely.
 
-After building, use `node dist/cli/psim.mjs --help`, `schema`, `validate`, `run`, `build`, or `publish`. Add `--json` for a structured response. See the [CLI contract](docs/contracts/cli.md).
+After building, use `node dist/cli/architecture-simulation.mjs --help`, `schema`, `validate`, `run`, `build`, or `publish`. Add `--json` for a structured response. See the [CLI contract](docs/contracts/cli.md).
 
 ## Local Skill installation
 
-The generated [Skill](skills/architecture-simulation/SKILL.md) requires only Node.js 24+. Install from your local clone with `npx skills@1.8.1 add '/physical/path/to/architecture-simulation' --skill architecture-simulation --agent codex`. Resolve its installed directory before invoking `scripts/psim.mjs`. Current Codex project installation uses `.agents/skills/architecture-simulation/`. Official CLI discovery and explicit use of that installed path are verified; native automatic host selection and other-host sessions are not claimed.
+The generated [Skill](skills/architecture-simulation/SKILL.md) requires only Node.js 24+. Install from your local clone with `npx skills@1.8.1 add '/physical/path/to/architecture-simulation' --skill architecture-simulation --agent codex`. Resolve its installed directory before invoking `scripts/architecture-simulation.mjs`. Current Codex project installation uses `.agents/skills/architecture-simulation/`. Official CLI discovery and explicit use of that installed path are verified; native automatic host selection and other-host sessions are not claimed.
 
 The source entry is `SKILL.template.md` so recursive discovery finds only the distribution entry. The copied distribution works without this checkout or node_modules. Browser use needs only the generated HTML. GitHub/skills.sh publication has not been requested or performed. See [packaging and recovery](docs/contracts/distribution.md).
 
@@ -69,7 +69,7 @@ The source entry is `SKILL.template.md` so recursive discovery finds only the di
 The [Draft 2020-12 schema](packages/contract/schema/architecture.schema.json) is the source for [generated TypeScript types](packages/contract/src/generated/architecture.ts) and precompiled validators. After schema edits run `pnpm generate:types`, `pnpm generate:validators`, and `node scripts/generate-assets.mjs`. Lint checks generated freshness. Runtime validation does not use eval or compile schemas.
 
 ```ts
-import { parseArchitecture, modelHash } from '@psim/contract';
+import { parseArchitecture, modelHash } from '@architecture-simulation/contract';
 
 const result = parseArchitecture(jsonText); // string or UTF-8 Uint8Array
 if (result.ok) {

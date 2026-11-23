@@ -3,8 +3,8 @@ import { lstat, mkdir, mkdtemp, open, readdir, readFile, realpath, rename, rmdir
 import type { Stats } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { buildHtml, verifyHtml } from '@psim/builder';
-import { canonicalJson, parseArchitecture } from '@psim/contract';
+import { buildHtml, verifyHtml } from '@architecture-simulation/builder';
+import { canonicalJson, parseArchitecture } from '@architecture-simulation/contract';
 import { assertDirectoryPath, assertNotInstalledSkill, FileConflictError, writeNewFile } from './files';
 
 export class PublicationInputError extends Error {}

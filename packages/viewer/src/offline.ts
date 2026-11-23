@@ -1,10 +1,10 @@
-import { parseArchitecture } from '@psim/contract';
-import workerSource from 'virtual:psim-worker';
+import { parseArchitecture } from '@architecture-simulation/contract';
+import workerSource from 'virtual:architecture-simulation-worker';
 import { startViewer } from './app';
 
 const root = document.getElementById('app')!;
 try {
-  const payload = document.getElementById('psim-model')!;
+  const payload = document.getElementById('architecture-simulation-model')!;
   const bytes = Uint8Array.from(atob(payload.textContent ?? ''), character => character.charCodeAt(0));
   const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
   const parsed = parseArchitecture(text);

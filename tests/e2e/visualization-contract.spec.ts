@@ -1,14 +1,14 @@
 import { buildSync } from 'esbuild';
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { canonicalJson, encodeVisualization } from '@psim/contract';
-import type { Architecture } from '@psim/contract';
+import { canonicalJson, encodeVisualization } from '@architecture-simulation/contract';
+import type { Architecture } from '@architecture-simulation/contract';
 import type { WorkerController } from '../../packages/viewer/src/controller';
 import type { VisualizationReceipt } from '../../packages/viewer/src/visualization-transport';
 import { visualize } from '../helpers/visualization';
 
 const workerSource = buildSync({ entryPoints: ['packages/viewer/src/worker.ts'], bundle: true, write: false, platform: 'browser', format: 'iife', target: 'es2023' }).outputFiles[0]!.text;
-const harness = buildSync({ stdin: { contents: "export { WorkerController } from './packages/viewer/src/controller'; export { canonicalJson, fileHash } from '@psim/contract';", resolveDir: process.cwd() }, bundle: true, write: false, platform: 'browser', format: 'iife', globalName: 'PsimVisualization', target: 'es2023' }).outputFiles[0]!.text;
+const harness = buildSync({ stdin: { contents: "export { WorkerController } from './packages/viewer/src/controller'; export { canonicalJson, fileHash } from '@architecture-simulation/contract';", resolveDir: process.cwd() }, bundle: true, write: false, platform: 'browser', format: 'iife', globalName: 'ArchitectureSimulationVisualization', target: 'es2023' }).outputFiles[0]!.text;
 
 test('native Blob Worker display data matches Node for the three approved models', async ({ page }) => {
   const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
@@ -17,7 +17,7 @@ test('native Blob Worker display data matches Node for the three approved models
     const model = JSON.parse(readFileSync(`docs/verification/host-approved/${name}.architecture.json`, 'utf8')) as Architecture;
     const expected = visualize(model); const encoded = encodeVisualization(expected.data);
     const actual = await page.evaluate(({ model, source }) => new Promise<{ result: string; displayHash: string; retainedEvents: number }>((resolve, reject) => {
-      const api = (globalThis as typeof globalThis & { PsimVisualization: { WorkerController: typeof WorkerController; canonicalJson: typeof canonicalJson; fileHash: (text: string) => string } }).PsimVisualization;
+      const api = (globalThis as typeof globalThis & { ArchitectureSimulationVisualization: { WorkerController: typeof WorkerController; canonicalJson: typeof canonicalJson; fileHash: (text: string) => string } }).ArchitectureSimulationVisualization;
       let result = ''; const timer = setTimeout(() => { controller.dispose(); reject(new Error('Display handoff timed out.')); }, 8000);
       const controller = new api.WorkerController(source, (state, message) => {
         if (state === 'error') { clearTimeout(timer); controller.dispose(); reject(new Error('Worker error.')); }

@@ -1,4 +1,4 @@
-import type { Distribution, RoutingDistribution } from '@psim/contract';
+import type { Distribution, RoutingDistribution } from '@architecture-simulation/contract';
 import { portableCos, portableExp, portableLog, portableLog1p, portableSqrt, TAU } from './math';
 import type { RandomStream } from './random';
 

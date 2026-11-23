@@ -4,10 +4,10 @@ import ts from 'typescript';
 
 const allowed: Record<string, string[]> = {
   contract: ['ajv', '@noble/hashes'],
-  engine: ['@psim/contract'],
-  viewer: ['@psim/contract', '@psim/engine'],
-  builder: ['@psim/contract', '@psim/engine', '@psim/viewer'],
-  cli: ['@psim/contract', '@psim/engine', '@psim/builder']
+  engine: ['@architecture-simulation/contract'],
+  viewer: ['@architecture-simulation/contract', '@architecture-simulation/engine'],
+  builder: ['@architecture-simulation/contract', '@architecture-simulation/engine', '@architecture-simulation/viewer'],
+  cli: ['@architecture-simulation/contract', '@architecture-simulation/engine', '@architecture-simulation/builder']
 };
 const forbiddenGlobals = new Set(['window', 'document', 'HTMLElement', 'Worker', 'fetch', 'XMLHttpRequest', 'WebSocket', 'Date', 'performance', 'process', 'Buffer', 'setTimeout', 'setInterval', 'globalThis', 'require']);
 
@@ -18,10 +18,10 @@ export function violations(source: string, file: string, module: string, package
   const checkImport = (specifier: string): void => {
     if (module === 'viewer' && specifier.startsWith('virtual:')) {
       const fileName = basename(file);
-      if ((specifier === 'virtual:psim-model' && fileName === 'main.ts') || (specifier === 'virtual:psim-worker' && ['main.ts', 'offline.ts'].includes(fileName))) return;
+      if ((specifier === 'virtual:architecture-simulation-model' && fileName === 'main.ts') || (specifier === 'virtual:architecture-simulation-worker' && ['main.ts', 'offline.ts'].includes(fileName))) return;
       failures.push(`forbidden virtual asset in viewer: ${specifier}`); return;
     }
-    if (module === 'viewer' && specifier === '@psim/engine' && basename(file) !== 'worker.ts') { failures.push('Engine execution must stay in the Worker entry.'); return; }
+    if (module === 'viewer' && specifier === '@architecture-simulation/engine' && basename(file) !== 'worker.ts') { failures.push('Engine execution must stay in the Worker entry.'); return; }
     if (specifier.startsWith('.')) {
       const target = relative(packageRoot, resolve(dirname(file), specifier));
       if (target === '..' || target.startsWith(`..${sep}`)) failures.push(`relative import escapes ${module}: ${specifier}`);

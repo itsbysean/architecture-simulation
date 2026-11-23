@@ -1,15 +1,15 @@
 # Headless CLI
 
-Build with `pnpm build`, then run `node dist/cli/psim.mjs --help`. The installable Skill has the same CLI in its single `scripts/psim.mjs`.
+Build with `pnpm build`, then run `node dist/cli/architecture-simulation.mjs --help`. The installable Skill has the same CLI in its single `scripts/architecture-simulation.mjs`.
 
 ```sh
-node dist/cli/psim.mjs --version
-node dist/cli/psim.mjs schema
-node dist/cli/psim.mjs validate --input fixtures/valid/async-fixed.json --json
-node dist/cli/psim.mjs run --input fixtures/valid/async-fixed.json
-node dist/cli/psim.mjs run --input fixtures/valid/async-fixed.json --output /selected/physical-directory/results.json
-node dist/cli/psim.mjs build --input fixtures/valid/async-fixed.json --output /selected/physical-directory/preview.html
-node dist/cli/psim.mjs publish --input /selected/approved.json --output-root /selected/dedicated-output
+node dist/cli/architecture-simulation.mjs --version
+node dist/cli/architecture-simulation.mjs schema
+node dist/cli/architecture-simulation.mjs validate --input fixtures/valid/async-fixed.json --json
+node dist/cli/architecture-simulation.mjs run --input fixtures/valid/async-fixed.json
+node dist/cli/architecture-simulation.mjs run --input fixtures/valid/async-fixed.json --output /selected/physical-directory/results.json
+node dist/cli/architecture-simulation.mjs build --input fixtures/valid/async-fixed.json --output /selected/physical-directory/preview.html
+node dist/cli/architecture-simulation.mjs publish --input /selected/approved.json --output-root /selected/dedicated-output
 ```
 
 Run without `--output` writes canonical results to stdout. With `--output`, it also creates that file exclusively. Parent directories must exist and contain no symlinks. On macOS, resolve OS aliases such as `/tmp` to their physical path if using them as output parents. No command overwrites an existing file; identical input/output paths are rejected. A final input symlink is rejected too.

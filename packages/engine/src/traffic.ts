@@ -1,4 +1,4 @@
-import type { Traffic, Workload } from '@psim/contract';
+import type { Traffic, Workload } from '@architecture-simulation/contract';
 import { portableSqrt } from './math';
 import { safeInteger } from './heap';
 

@@ -1,5 +1,5 @@
-import { modelHash, validateArchitecture, VISUALIZATION_LIMITS } from '@psim/contract';
-import { ModelValidationError, Simulation } from '@psim/engine';
+import { modelHash, validateArchitecture, VISUALIZATION_LIMITS } from '@architecture-simulation/contract';
+import { ModelValidationError, Simulation } from '@architecture-simulation/engine';
 import { isEnvelope, PROTOCOL_VERSION } from './protocol';
 import type { WorkerCommand, WorkerResponse } from './protocol';
 import { VisualizationCollector } from './visualization-collector';

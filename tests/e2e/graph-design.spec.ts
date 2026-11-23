@@ -2,7 +2,7 @@ import { inspectorSection } from '../helpers/studio';
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import type { Architecture } from '@psim/contract';
+import type { Architecture } from '@architecture-simulation/contract';
 import { clickMore, toolbarMenu } from '../helpers/studio';
 const load = async (page: import('@playwright/test').Page, model: Architecture): Promise<void> => {
     await toolbarMenu(page, 'More');

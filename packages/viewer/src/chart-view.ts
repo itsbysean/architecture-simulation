@@ -17,7 +17,7 @@ export class StepChart {
   readonly node = element('figure', undefined, 'compact-chart');
   private readonly cursor: SVGLineElement;
   constructor(title: string, series: ChartSeries[], private readonly endUs: number, source: string) {
-    const uid = `psim-chart-${++chartId}`;
+    const uid = `architecture-simulation-chart-${++chartId}`;
     const plot = svg('svg', { viewBox: '0 0 300 150', role: 'img', 'aria-labelledby': `${uid}-title`, 'aria-describedby': `${uid}-caption` });
     plot.append(svg('title', { id: `${uid}-title` }, title));
     const all = series.flatMap(s => s.values.filter(p => p.value !== null).map(p => p.value!)); const maximum = Math.max(1, ...all);
@@ -43,13 +43,13 @@ export class StepChart {
 }
 
 /** The same saved broker series serves Inspector and Results. No inferred history. */
-export function brokerHistory(data: import('@psim/contract').VisualizationData | undefined, id: string): ChartSeries[] {
+export function brokerHistory(data: import('@architecture-simulation/contract').VisualizationData | undefined, id: string): ChartSeries[] {
   if (!data) return [];
   const frames = [...data.frames]; const last = frames.at(-1);
   if (!last || last.timeUs !== data.final.timeUs || last.ordinal !== data.final.ordinal) frames.push(data.final);
   return [ ['Backlog / reserved copies', 'queuedCopies'], ['In-flight copies', 'inFlightCopies'] ].map(([label, key]) => ({ label: label!, values: frames.map(frame => ({ timeUs: frame.timeUs, value: frame.counters.brokers.find(b => b.componentId === id)?.[key as 'queuedCopies' | 'inFlightCopies'] ?? null })) }));
 }
-export function componentHistory(result: import('@psim/contract').SimulationResult | undefined, id: string): ChartSeries[] {
+export function componentHistory(result: import('@architecture-simulation/contract').SimulationResult | undefined, id: string): ChartSeries[] {
   if (!result) return [];
   return [ ['Held slots', 'active'], ['Component waiting', 'queued'] ].map(([label, key]) => ({ label: label!, values: result.snapshots.map(frame => ({ timeUs: frame.atUs, value: frame.components.find(c => c.componentId === id)?.[key as 'active' | 'queued'] ?? null })) }));
 }

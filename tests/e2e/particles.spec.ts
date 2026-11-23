@@ -6,8 +6,8 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import type { Architecture } from '@psim/contract';
-import { canonicalJson, fileHash } from '@psim/contract';
+import type { Architecture } from '@architecture-simulation/contract';
+import { canonicalJson, fileHash } from '@architecture-simulation/contract';
 import { buildHtml } from '../../packages/builder/src/index';
 import { runSimulation } from '../../packages/engine/src/index';
 import type { GraphView } from '../../packages/viewer/src/graph';
@@ -56,7 +56,7 @@ for (const name of ['prompt-v1', 'repository-v1', 'repository-v2']) test(`standa
   const result = readFileSync((await (await download).path())!, 'utf8'); expect(result).toBe(canonicalJson(runSimulation(model)));
   const selected = model.components.at(-1)!; await componentPicker(page); await page.locator('#component-select').selectOption(selected.id); await expect(page.locator('.inspector-panel h3').first()).toContainText(selected.label);
   if (testInfo.project.name === 'chromium') {
-    const directory = join('artifacts', process.env['PSIM_REVIEW_STAGE'] ?? 'm9-current', 'review', name); mkdirSync(directory, { recursive: true }); writeFileSync(join(directory, 'simulation.html'), html);
+    const directory = join('artifacts', process.env['ARCHITECTURE_SIMULATION_REVIEW_STAGE'] ?? 'm9-current', 'review', name); mkdirSync(directory, { recursive: true }); writeFileSync(join(directory, 'simulation.html'), html);
     await page.locator('.diagram-panel').screenshot({ path: join(directory, 'chromium.png'), animations: 'allow' });
     writeFileSync(join(directory, 'browser.json'), JSON.stringify({ browser: testInfo.project.name, version: context.browser()!.version(), modelHash: model.review.approvedModelHash, htmlSha256: fileHash(html), resultSha256: fileHash(result), offline: true, probe }, null, 2) + '\n');
   }

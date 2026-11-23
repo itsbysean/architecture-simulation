@@ -1,4 +1,4 @@
-import type { Architecture, SimulationResult, VisualizationData } from '@psim/contract';
+import type { Architecture, SimulationResult, VisualizationData } from '@architecture-simulation/contract';
 import { element } from './dom';
 import type { Connection } from './graph';
 import { nodePresentation, componentCapacity } from './node-presentation';
@@ -52,7 +52,7 @@ export class InspectorView {
       const count = frame?.counters.edges.find(e => e.edgeId === this.edge!.visualizationId);
       set(this.status, count ? state!.edgeCountersComplete ? 'Exact saved edge counters' : 'Partial edge updates · exact global totals in Details' : 'Edge counts unavailable; this does not mean zero calls.');
       put('Entered', count?.entered); put('Succeeded', count?.completed); put('Failed (includes rejection)', count?.failed); put('Rejected (subset)', count?.rejected);
-      const matches = (e: import('@psim/contract').VisualizationEvent): boolean => 'edgeId' in e ? e.edgeId === this.edge!.visualizationId : e.type === 'message' && `subscription:${e.subscriptionId}` === this.edge!.visualizationId;
+      const matches = (e: import('@architecture-simulation/contract').VisualizationEvent): boolean => 'edgeId' in e ? e.edgeId === this.edge!.visualizationId : e.type === 'message' && `subscription:${e.subscriptionId}` === this.edge!.visualizationId;
       const retained = this.data?.events.filter(e => matches(e) && (!state?.cursor || e.timeUs <= state.cursor.timeUs && e.ordinal <= state.cursor.ordinal)) ?? [];
       const e = [...retained, ...(state?.cursor?.observations.filter(matches) ?? [])].at(-1);
       set(this.observation, e ? `Last sampled/staged transition: ${eventLabel(e)} · ${(e.timeUs / 1000).toFixed(3)} ms / ordinal ${e.ordinal}. ${eventIdentity(e)}. Sampled cue, not an aggregate counter.` : 'No retained transition at this cursor. Missing samples do not mean no traffic.');

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { canonicalJson, encodeVisualization, isVisualizationData, visualizationMatchesResult } from '@psim/contract';
+import { canonicalJson, encodeVisualization, isVisualizationData, visualizationMatchesResult } from '@architecture-simulation/contract';
 import { runSimulation } from '../../packages/engine/src/index';
 import { fixture, visualize } from '../helpers/visualization';
 

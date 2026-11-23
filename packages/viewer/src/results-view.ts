@@ -1,4 +1,4 @@
-import type { CompletionMetrics, SimulationResult, VisualizationData } from '@psim/contract';
+import type { CompletionMetrics, SimulationResult, VisualizationData } from '@architecture-simulation/contract';
 import { button, element } from './dom';
 import { kindLabels } from './graph';
 import { formatMetric as number, metricGrid as summary, metricTable as table, disclosure as details } from './metric-ui';

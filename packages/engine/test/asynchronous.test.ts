@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { canonicalJson } from '@psim/contract';
-import type { Architecture, Component, MessageMetrics } from '@psim/contract';
+import { canonicalJson } from '@architecture-simulation/contract';
+import type { Architecture, Component, MessageMetrics } from '@architecture-simulation/contract';
 import { runSimulation, Simulation } from '../src/index';
 import type { SimulationOptions } from '../src/index';
 

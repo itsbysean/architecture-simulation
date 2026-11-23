@@ -175,7 +175,7 @@ importers:
       '@playwright/test':
         specifier: 1.65.0
         version: 1.65.0
-      '@psim/contract':
+      '@architecture-simulation/contract':
         specifier: workspace:*
         version: link:packages/contract
       '@types/node':
@@ -208,22 +208,22 @@ importers:
 
   packages/builder:
     dependencies:
-      '@psim/contract':
+      '@architecture-simulation/contract':
         specifier: workspace:*
         version: link:../contract
-      '@psim/engine':
+      '@architecture-simulation/engine':
         specifier: workspace:*
         version: link:../engine
 
   packages/cli:
     dependencies:
-      '@psim/builder':
+      '@architecture-simulation/builder':
         specifier: workspace:*
         version: link:../builder
-      '@psim/contract':
+      '@architecture-simulation/contract':
         specifier: workspace:*
         version: link:../contract
-      '@psim/engine':
+      '@architecture-simulation/engine':
         specifier: workspace:*
         version: link:../engine
 
@@ -238,16 +238,16 @@ importers:
 
   packages/engine:
     dependencies:
-      '@psim/contract':
+      '@architecture-simulation/contract':
         specifier: workspace:*
         version: link:../contract
 
   packages/viewer:
     dependencies:
-      '@psim/contract':
+      '@architecture-simulation/contract':
         specifier: workspace:*
         version: link:../contract
-      '@psim/engine':
+      '@architecture-simulation/engine':
         specifier: workspace:*
         version: link:../engine
 

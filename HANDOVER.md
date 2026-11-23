@@ -4,18 +4,18 @@ Date: 2026-11-16 · Document version: 1.3.3 · Status: M1–M8, M9 visualization
 
 ## 1. Purpose and decision precedence
 
-Architecture Simulation is an AI Skill that builds an architecture model from natural language and explicitly selected repositories. It confirms assumptions, then generates a standalone offline simulator. Its brand is **pSim**.
+Architecture Simulation is an AI Skill that builds an architecture model from natural language and explicitly selected repositories. It confirms assumptions, then generates a standalone offline simulator. Its brand is **Architecture Simulation**.
 
 Users compare throughput, latency, queues, resource saturation, and asynchronous backlog. Results simulate the supplied assumptions. Do not present them as measurements of a real system or performance guarantees.
 
 | Item | Confirmed value |
 | --- | --- |
 | Official name | Architecture Simulation |
-| Brand | pSim |
+| Brand | Architecture Simulation |
 | GitHub repository name | `architecture-simulation` |
 | Skill ID | `architecture-simulation` |
 | Distribution path | `skills/architecture-simulation/` |
-| Installed executable bundle | `scripts/psim.mjs` |
+| Installed executable bundle | `scripts/architecture-simulation.mjs` |
 | Required outputs for each version | `architecture.json`, `simulation.html` |
 | Development stack | TypeScript, pnpm monorepo, Vite, Vitest, Node.js 24+, esbuild |
 
@@ -81,7 +81,7 @@ Natural language + explicit repository roots
   → User experiments and exports in the HTML
 ```
 
-The AI host interprets descriptions, reads code, asks questions, and obtains approval. `psim.mjs` validates JSON, runs the deterministic engine, generates HTML, and publishes versions. Do not bundle an LLM, API keys, or a remote analysis service. The CLI does not independently decide that approval has been granted.
+The AI host interprets descriptions, reads code, asks questions, and obtains approval. `architecture-simulation.mjs` validates JSON, runs the deterministic engine, generates HTML, and publishes versions. Do not bundle an LLM, API keys, or a remote analysis service. The CLI does not independently decide that approval has been granted.
 
 ### 3.1 Input and multiple-repository policy
 
@@ -164,7 +164,7 @@ architecture-simulation/
   skills/architecture-simulation/       # Generated distribution committed to Git
     SKILL.md
     references/*.md
-    scripts/psim.mjs
+    scripts/architecture-simulation.mjs
   fixtures/                           # Valid, failure, security, and performance models
   tests/e2e/
   docs/contracts/  docs/decisions/
@@ -530,7 +530,7 @@ Show virtual simulation time separately from display playback time. Any stretche
 
 | Area | Content |
 | --- | --- |
-| Top | pSim / Architecture Simulation, modelVersion, approval status, seed, Run/Play, Pause/Resume, Reset, Stop, display-only Speed |
+| Top | Architecture Simulation / Architecture Simulation, modelVersion, approval status, seed, Run/Play, Pause/Resume, Reset, Stop, display-only Speed |
 | Left or collapsible area | Workload selection, traffic, duration/drain, displayed flow |
 | Central SVG | Components, solid sync/dashed async edges, bounded request particles, waiting/processing/rejection state, exact counters and sample/time legend |
 | Right inspector | Selected node kind, configuration, evidence, assumptions, numeric editing, constraints |
@@ -611,19 +611,19 @@ Run and export must work after moving HTML/JSON, copying HTML alone, deleting th
 The following commands are **planned implementation contracts**. They are not a report that the commands currently exist or pass.
 
 ```sh
-node /installed/architecture-simulation/scripts/psim.mjs --help
-node /installed/architecture-simulation/scripts/psim.mjs --version
-node /installed/architecture-simulation/scripts/psim.mjs schema
-node /installed/architecture-simulation/scripts/psim.mjs validate --input /models/candidate.json
-node /installed/architecture-simulation/scripts/psim.mjs run --input /models/candidate.json --output /results/results.json
-node /installed/architecture-simulation/scripts/psim.mjs build --input /models/candidate.json --output /previews/simulation.html
-node /installed/architecture-simulation/scripts/psim.mjs publish --input /models/approved.json --output-root /models/order-simulation
+node /installed/architecture-simulation/scripts/architecture-simulation.mjs --help
+node /installed/architecture-simulation/scripts/architecture-simulation.mjs --version
+node /installed/architecture-simulation/scripts/architecture-simulation.mjs schema
+node /installed/architecture-simulation/scripts/architecture-simulation.mjs validate --input /models/candidate.json
+node /installed/architecture-simulation/scripts/architecture-simulation.mjs run --input /models/candidate.json --output /results/results.json
+node /installed/architecture-simulation/scripts/architecture-simulation.mjs build --input /models/candidate.json --output /previews/simulation.html
+node /installed/architecture-simulation/scripts/architecture-simulation.mjs publish --input /models/approved.json --output-root /models/order-simulation
 ```
 
 - Validate and schema do not write files. Run performs headless calculation, build generates one HTML file, and publish creates a new version pair.
 - Run/build allow drafts and retain unreviewed status. Publish requires approved status, a matching hash, and accepted assumptions.
 - Identical input/output paths, existing outputs, and protected-path collisions are errors. The MVP has no destructive `--force` option.
-- Do not execute shell strings inside the CLI. The AI host resolves the actual installation path and uses argument arrays or safe path quoting. Never run a same-named psim.mjs from a target repository.
+- Do not execute shell strings inside the CLI. The AI host resolves the actual installation path and uses argument arrays or safe path quoting. Never run a same-named architecture-simulation.mjs from a target repository.
 - Exit codes are 0 success, 2 input/contract error, 3 IO/output conflict, 4 execution limit, and 1 unexpected internal error. Send diagnostics to stderr and results to stdout. `--json` emits `{ok,command,data,diagnostics}`.
 - Errors include a code, JSON Pointer or safe target path, and a short cause. Do not print secrets, file contents, or stack traces by default.
 
@@ -702,7 +702,7 @@ skills/architecture-simulation/
     security.md
     third-party-notices.md
   scripts/
-    psim.mjs
+    architecture-simulation.mjs
 ```
 
 The only executable is the single mjs file. References contain Markdown only. Embed the schema in mjs and expose it through `schema`. Do not distribute node_modules, a separate worker.js, source maps, additional CLIs, symlinks, ZIP files, or unnecessary binaries.
@@ -798,7 +798,7 @@ Before implementation, inspect the target checkout and AGENTS.md, then create a 
 | M7-Task01 | M6-Task05 | Inline HTML, safe payload/CSP, build | XSS corpus, remaining asset references, file:// Worker | All functions in one HTML; zero HTTP/WS communication |
 | M7-Task02 | M7-Task01, M1-Task04 | Publish, approval hash, lock/staging/version pair | Concurrent publish, symlinks, IO failure, crash staging | Existing versions stay unchanged; validate both files before publication |
 | M7-Task03 | M7-Task02 | Skill analysis/interview/approval references | Prompt only, two repositories, conflicts, unselected repositories | Do not invent values; resolve omissions before approval |
-| M7-Task04 | M7-Task03 | esbuild mjs, assets/licenses, reference rewriting | External imports, extra files, broken links | No runtime file other than psim.mjs |
+| M7-Task04 | M7-Task03 | esbuild mjs, assets/licenses, reference rewriting | External imports, extra files, broken links | No runtime file other than architecture-simulation.mjs |
 | M7-Task05 | M7-Task04 | build/publish/verify:skill, reproducibility | Two clean builds, stale distribution, copied installation | Byte comparison passes; no development absolute paths |
 | M7-Task06 | M7-Task05 | Local skills CLI installation/discovery | Name, duplicate candidates, actual installed paths | Discover one Skill; validate/build/run with Node alone |
 

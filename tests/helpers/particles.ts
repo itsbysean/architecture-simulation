@@ -1,4 +1,4 @@
-import type { Architecture, VisualizationData, VisualizationEvent } from '@psim/contract';
+import type { Architecture, VisualizationData, VisualizationEvent } from '@architecture-simulation/contract';
 import { connections, connectionGeometry, layout } from '../../packages/viewer/src/graph';
 import type { FlowEdge } from '../../packages/viewer/src/flow-timeline';
 import type { ParticleEnvironment } from '../../packages/viewer/src/particle-renderer';

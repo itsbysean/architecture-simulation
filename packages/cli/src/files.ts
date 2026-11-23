@@ -7,7 +7,7 @@ export class FileConflictError extends Error {}
 
 export function assertNotInstalledSkill(path: string): void {
   const ownFile = fileURLToPath(import.meta.url);
-  if (!ownFile.endsWith(`${sep}scripts${sep}psim.mjs`)) return;
+  if (!ownFile.endsWith(`${sep}scripts${sep}architecture-simulation.mjs`)) return;
   const skillRoot = dirname(dirname(ownFile)); const target = relative(skillRoot, resolve(path));
   if (target === '' || (!target.startsWith(`..${sep}`) && target !== '..')) throw new FileConflictError('Output cannot be inside the installed Skill.');
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { canonicalJson } from '@psim/contract';
-import type { VisualizationData } from '@psim/contract';
+import { canonicalJson } from '@architecture-simulation/contract';
+import type { VisualizationData } from '@architecture-simulation/contract';
 import type { FlowFrame } from '../src/flow-timeline';
 import { FlowTimeline } from '../src/flow-timeline';
 import { eventIdentity, eventLabel, replayState } from '../src/replay-state';

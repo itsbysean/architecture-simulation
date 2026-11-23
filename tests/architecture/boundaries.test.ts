@@ -19,19 +19,19 @@ describe('module boundaries', () => {
     });
   }
   it.each([
-    "import fs from 'node:fs';", "export * from '@psim/viewer';", "await import('fs/promises');",
-    "type T = import('@psim/cli').T;", "import '../../viewer/src/main';",
+    "import fs from 'node:fs';", "export * from '@architecture-simulation/viewer';", "await import('fs/promises');",
+    "type T = import('@architecture-simulation/cli').T;", "import '../../viewer/src/main';",
     'Math.random();', "Math['random']();", 'Math.sqrt(2);', 'Math.log(10);', 'Math.cos(1);', 'Date.now();', 'document.title;', 'globalThis.fetch();'
   ])('rejects a forbidden core dependency or API: %s', source => {
     expect(violations(source, '/packages/engine/src/index.ts', 'engine', '/packages/engine')).not.toEqual([]);
   });
   it('accepts a pure engine dependency on the public contract', () => {
-    expect(violations("import type { SimulationResult } from '@psim/contract';", '/packages/engine/src/index.ts', 'engine', '/packages/engine')).toEqual([]);
+    expect(violations("import type { SimulationResult } from '@architecture-simulation/contract';", '/packages/engine/src/index.ts', 'engine', '/packages/engine')).toEqual([]);
   });
   it('keeps execution out of main-thread viewer modules and limits virtual assets', () => {
-    expect(violations("import { Simulation } from '@psim/engine';", '/packages/viewer/src/app.ts', 'viewer', '/packages/viewer')).not.toEqual([]);
-    expect(violations("import { Simulation } from '@psim/engine';", '/packages/viewer/src/worker.ts', 'viewer', '/packages/viewer')).toEqual([]);
+    expect(violations("import { Simulation } from '@architecture-simulation/engine';", '/packages/viewer/src/app.ts', 'viewer', '/packages/viewer')).not.toEqual([]);
+    expect(violations("import { Simulation } from '@architecture-simulation/engine';", '/packages/viewer/src/worker.ts', 'viewer', '/packages/viewer')).toEqual([]);
     expect(violations("import asset from 'virtual:unknown';", '/packages/viewer/src/main.ts', 'viewer', '/packages/viewer')).not.toEqual([]);
-    expect(violations("import asset from 'virtual:psim-worker';", '/packages/viewer/src/main.ts', 'viewer', '/packages/viewer')).toEqual([]);
+    expect(violations("import asset from 'virtual:architecture-simulation-worker';", '/packages/viewer/src/main.ts', 'viewer', '/packages/viewer')).toEqual([]);
   });
 });

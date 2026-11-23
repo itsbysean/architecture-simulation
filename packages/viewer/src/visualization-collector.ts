@@ -1,5 +1,5 @@
-import { canonicalJson, VISUALIZATION_LIMITS, VISUALIZATION_VERSION, visualizationBytes } from '@psim/contract';
-import type { Architecture, ComponentCounters, CopyCounters, EdgeCounters, RootCoverage, SimulationObservation, SimulationResult, VisualizationCounters, VisualizationData, VisualizationEvent, VisualizationFrame, VisualizationPolicy } from '@psim/contract';
+import { canonicalJson, VISUALIZATION_LIMITS, VISUALIZATION_VERSION, visualizationBytes } from '@architecture-simulation/contract';
+import type { Architecture, ComponentCounters, CopyCounters, EdgeCounters, RootCoverage, SimulationObservation, SimulationResult, VisualizationCounters, VisualizationData, VisualizationEvent, VisualizationFrame, VisualizationPolicy } from '@architecture-simulation/contract';
 
 const copyCounters = (): CopyCounters => ({ publishAttempts: 0, acceptedCopies: 0, rejectedPublishes: 0, queuedCopies: 0, inFlightCopies: 0, completedCopies: 0, failedCopies: 0 });
 const edgeCounters = (): Omit<EdgeCounters, 'edgeId'> => ({ entered: 0, completed: 0, failed: 0, rejected: 0 });

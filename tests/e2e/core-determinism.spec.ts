@@ -2,9 +2,9 @@ import { buildSync } from 'esbuild';
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import * as Engine from '../../packages/engine/src/index';
-import type { Architecture } from '@psim/contract';
+import type { Architecture } from '@architecture-simulation/contract';
 
-const source = buildSync({ entryPoints: ['packages/engine/src/index.ts'], bundle: true, write: false, format: 'iife', platform: 'browser', globalName: 'PsimCore', target: 'es2023' }).outputFiles[0]!.text;
+const source = buildSync({ entryPoints: ['packages/engine/src/index.ts'], bundle: true, write: false, format: 'iife', platform: 'browser', globalName: 'ArchitectureSimulationCore', target: 'es2023' }).outputFiles[0]!.text;
 
 function collect(core: typeof Engine): unknown {
   const seeds = [0, 1, 42, 4294967295];
@@ -26,7 +26,7 @@ function collect(core: typeof Engine): unknown {
 test('matches Node PRNG, portable math, microsecond samples, and ramp arrivals', async ({ page }) => {
   await page.goto('/');
   await page.addScriptTag({ content: source });
-  const actual = await page.evaluate(`JSON.stringify((${collect.toString()})(PsimCore))`);
+  const actual = await page.evaluate(`JSON.stringify((${collect.toString()})(ArchitectureSimulationCore))`);
   expect(actual).toBe(JSON.stringify(collect(Engine)));
 });
 
@@ -43,7 +43,7 @@ test('matches Node synchronous component results across seeds, batches, and paus
     model.simulation.seed = seed;
     const expected = JSON.stringify(Engine.runSimulation(model));
     const actual = await page.evaluate(input => {
-      const core = (globalThis as typeof globalThis & { PsimCore: typeof Engine }).PsimCore;
+      const core = (globalThis as typeof globalThis & { ArchitectureSimulationCore: typeof Engine }).ArchitectureSimulationCore;
       const simulation = new core.Simulation(input);
       while (!simulation.terminal) { simulation.batch(17); simulation.pause(); simulation.resume(); }
       return JSON.stringify(simulation.result());
@@ -60,7 +60,7 @@ test('matches complete twelve-kind asynchronous results and message conservation
     model.simulation.seed = seed;
     const expected = JSON.stringify(Engine.runSimulation(model));
     const actual = await page.evaluate(input => {
-      const core = (globalThis as typeof globalThis & { PsimCore: typeof Engine }).PsimCore;
+      const core = (globalThis as typeof globalThis & { ArchitectureSimulationCore: typeof Engine }).ArchitectureSimulationCore;
       const simulation = new core.Simulation(input);
       while (!simulation.terminal) { simulation.batch(11); simulation.pause(); simulation.resume(); }
       const result = simulation.result(); const metrics = result.messages;

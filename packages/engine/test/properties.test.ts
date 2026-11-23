@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { canonicalJson, validateArchitecture, validateSimulationResult } from '@psim/contract';
-import type { Architecture } from '@psim/contract';
+import { canonicalJson, validateArchitecture, validateSimulationResult } from '@architecture-simulation/contract';
+import type { Architecture } from '@architecture-simulation/contract';
 import { Simulation, runSimulation } from '../src/index';
 
 describe('bounded twelve-kind replay properties', () => {

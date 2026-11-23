@@ -1,5 +1,5 @@
-import { effectiveSlots, ENGINE_VERSION, LIMITS, MATH_VERSION, modelHash, SCHEMA_VERSION, validateArchitecture } from '@psim/contract';
-import type { Architecture, BrokerMetrics, Component, ComponentMetrics, CutoffReason, Diagnostic, Flow, MessageMetrics, ObservationInput, RequestObservation, SimulationObservation, SimulationResult, SimulationSnapshot, Step, Subscription } from '@psim/contract';
+import { effectiveSlots, ENGINE_VERSION, LIMITS, MATH_VERSION, modelHash, SCHEMA_VERSION, validateArchitecture } from '@architecture-simulation/contract';
+import type { Architecture, BrokerMetrics, Component, ComponentMetrics, CutoffReason, Diagnostic, Flow, MessageMetrics, ObservationInput, RequestObservation, SimulationObservation, SimulationResult, SimulationSnapshot, Step, Subscription } from '@architecture-simulation/contract';
 import { StateBudgets } from './budgets';
 import { compileDistribution } from './distribution';
 import type { DurationSampler } from './distribution';

@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
-const directory = await mkdtemp(join(tmpdir(), 'psim-performance-'));
+const directory = await mkdtemp(join(tmpdir(), 'architecture-simulation-performance-'));
 try {
   const engine = join(directory, 'engine.mjs');
   await build({ entryPoints: ['packages/engine/src/index.ts'], outfile: engine, bundle: true, format: 'esm', platform: 'neutral', target: 'es2023' });

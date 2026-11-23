@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { modelHash } from '@psim/contract';
-import type { Architecture } from '@psim/contract';
-import { runSimulation } from '@psim/engine';
+import { modelHash } from '@architecture-simulation/contract';
+import type { Architecture } from '@architecture-simulation/contract';
+import { runSimulation } from '@architecture-simulation/engine';
 import { WorkerController } from '../src/controller';
 import type { WorkerCommand, WorkerResponse } from '../src/protocol';
 

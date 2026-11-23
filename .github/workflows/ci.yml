@@ -1,4 +1,4 @@
-name: pSim checks
+name: Architecture Simulation checks
 on:
   push:
   pull_request:

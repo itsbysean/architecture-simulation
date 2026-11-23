@@ -1,0 +1,28 @@
+Scope: all 6 workspace projects
+? Verifying lockfile against supply-chain policies (211 entries)...
+Downloading @rolldown/binding-darwin-arm64@1.2.18: 0.00 B/8.02 MB
+✓ Lockfile passes supply-chain policies (211 entries in 1.8s)
+Lockfile is up to date, resolution step is skipped
+Packages: +162
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 162, reused 0, downloaded 162, added 162, done
+.../esbuild@0.28.2/node_modules/esbuild postinstall$ node install.js
+.../esbuild@0.28.2/node_modules/esbuild postinstall: Done
+
+devDependencies:
++ @architecture-simulation/contract <- packages/contract
++ @axe-core/playwright 4.14.0
++ @eslint/js 10.0.1
++ @playwright/test 1.65.0
+- @psim/contract link:packages/contract
++ @types/node 24.19.2
++ esbuild 0.28.2
++ eslint 10.14.0
++ json-schema-to-typescript 16.0.0
++ skills 1.8.1
++ typescript 6.0.3
++ typescript-eslint 8.72.2
++ vite 8.3.8
++ vitest 5.1.0
+
+Done in 3.6s using pnpm v12.18.0

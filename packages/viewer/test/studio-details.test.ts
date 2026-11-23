@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { playbackAction } from '../src/playback-presentation';
 import { stepPath, componentHistory, brokerHistory } from '../src/chart-view';
 import { visualize, single, fixture } from '../../../tests/helpers/visualization';
-import { canonicalJson, modelHash } from '@psim/contract';
+import { canonicalJson, modelHash } from '@architecture-simulation/contract';
 
 describe('contextual action is a view of existing lifecycle states', () => {
   it('distinguishes calculation, preparation, playback and replay without transitions', () => {

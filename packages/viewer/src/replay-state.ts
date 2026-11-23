@@ -1,4 +1,4 @@
-import type { VisualizationData, VisualizationEvent, VisualizationFrame } from '@psim/contract';
+import type { VisualizationData, VisualizationEvent, VisualizationFrame } from '@architecture-simulation/contract';
 import type { FlowFrame } from './flow-timeline';
 
 export interface ReplayState {

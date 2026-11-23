@@ -1,4 +1,4 @@
-import type { Architecture } from '@psim/contract';
+import type { Architecture } from '@architecture-simulation/contract';
 import type { ReplayState } from './replay-state';
 export type Component = Architecture['components'][number];
 export interface NodePresentation {

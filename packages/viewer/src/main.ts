@@ -1,5 +1,5 @@
-import model from 'virtual:psim-model';
-import workerSource from 'virtual:psim-worker';
+import model from 'virtual:architecture-simulation-model';
+import workerSource from 'virtual:architecture-simulation-worker';
 import { startViewer } from './app';
 import './style.css';
 

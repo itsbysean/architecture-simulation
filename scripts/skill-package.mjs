@@ -23,8 +23,8 @@ async function inventory(directory) {
 }
 export async function checkSkill(directory) {
   const files = await inventory(directory);
-  if (!files.includes('SKILL.md') || files.filter(file => file.endsWith('/SKILL.md')).length || files.filter(file => file.startsWith('scripts/')).join() !== 'scripts/psim.mjs') throw new Error('Skill must have one entrypoint and one executable.');
-  for (const file of files) if (file !== 'SKILL.md' && file !== 'scripts/psim.mjs' && !/^references\/[^/]+\.md$/.test(file)) throw new Error(`Unexpected packaged file: ${file}`);
+  if (!files.includes('SKILL.md') || files.filter(file => file.endsWith('/SKILL.md')).length || files.filter(file => file.startsWith('scripts/')).join() !== 'scripts/architecture-simulation.mjs') throw new Error('Skill must have one entrypoint and one executable.');
+  for (const file of files) if (file !== 'SKILL.md' && file !== 'scripts/architecture-simulation.mjs' && !/^references\/[^/]+\.md$/.test(file)) throw new Error(`Unexpected packaged file: ${file}`);
   const entry = await readFile(join(directory, 'SKILL.md'), 'utf8');
   if (!/^---\nname: architecture-simulation\ndescription: .+\n---\n/.test(entry)) throw new Error('Invalid Skill frontmatter.');
   for (const file of files.filter(file => file.endsWith('.md'))) {
@@ -35,7 +35,7 @@ export async function checkSkill(directory) {
       if (relative(directory, target).startsWith('..') || !(await lstat(target)).isFile()) throw new Error(`Broken packaged reference: ${file}`);
     }
   }
-  const executable = join(directory, 'scripts/psim.mjs'); const code = await readFile(executable, 'utf8');
+  const executable = join(directory, 'scripts/architecture-simulation.mjs'); const code = await readFile(executable, 'utf8');
   if (code.includes(root) || /(?:\/\/[#@]\s*sourceMappingURL=|\/\*[#@]\s*sourceMappingURL=)|__require\(|Dynamic require of /.test(code) || Buffer.byteLength(code) > 5 * 1024 * 1024) throw new Error('Bundle path, dynamic require, source map, or size violation.');
   execFileSync(process.execPath, [executable, '--version'], { cwd: directory, env: { ...process.env, NODE_PATH: '' }, stdio: 'pipe' });
   return files;
@@ -47,7 +47,7 @@ export async function buildSkill(target) {
   await cp(join(source, 'references'), join(target, 'references'), { recursive: true });
   await cp(join(source, 'SKILL.template.md'), join(target, 'SKILL.md'));
   const { notices } = await viewerAssets(); await writeFile(join(target, 'references/third-party-notices.md'), `# Licenses and third-party notices\n\n${notices}`);
-  const result = await build({ absWorkingDir: root, entryPoints: ['packages/cli/src/main.ts'], outfile: join(target, 'scripts/psim.mjs'), bundle: true, splitting: false, format: 'esm', platform: 'node', target: 'node24', minify: true, legalComments: 'none', metafile: true, banner: { js: `/*! ${notices.replaceAll('*/', '* /')} */` } });
+  const result = await build({ absWorkingDir: root, entryPoints: ['packages/cli/src/main.ts'], outfile: join(target, 'scripts/architecture-simulation.mjs'), bundle: true, splitting: false, format: 'esm', platform: 'node', target: 'node24', minify: true, legalComments: 'none', metafile: true, banner: { js: `/*! ${notices.replaceAll('*/', '* /')} */` } });
   for (const output of Object.values(result.metafile.outputs)) for (const dependency of output.imports) if (dependency.external && !isBuiltin(dependency.path)) throw new Error(`External runtime import: ${dependency.path}`);
   return checkSkill(target);
 }
@@ -57,7 +57,7 @@ async function equalDirectories(a, b) {
   for (const name of names) if (!(await readFile(join(a, name))).equals(await readFile(join(b, name)))) throw new Error(`Distribution is stale: ${name}`);
 }
 async function main(mode) {
-  const temporary = await mkdtemp(join(tmpdir(), 'psim-skill-'));
+  const temporary = await mkdtemp(join(tmpdir(), 'architecture-simulation-skill-'));
   try {
     const first = join(temporary, 'first'); await buildSkill(first);
     if (mode === 'verify') {

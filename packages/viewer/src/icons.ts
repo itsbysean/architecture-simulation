@@ -1,4 +1,4 @@
-import type { Architecture } from '@psim/contract';
+import type { Architecture } from '@architecture-simulation/contract';
 import { svg } from './dom';
 
 // Trusted local design paths; no fetched assets or model text is parsed as markup.

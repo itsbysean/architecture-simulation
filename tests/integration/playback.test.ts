@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { canonicalJson, fileHash, modelHash } from '@psim/contract';
-import type { Architecture } from '@psim/contract';
+import { canonicalJson, fileHash, modelHash } from '@architecture-simulation/contract';
+import type { Architecture } from '@architecture-simulation/contract';
 import { runSimulation } from '../../packages/engine/src/index';
 import { SvgParticleRenderer, PLAYBACK_SPEEDS } from '../../packages/viewer/src/particle-renderer';
 import { replayState } from '../../packages/viewer/src/replay-state';

@@ -3,14 +3,14 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { expect, test } from '@playwright/test';
-import { canonicalJson, fileHash } from '@psim/contract';
-import type { Architecture } from '@psim/contract';
+import { canonicalJson, fileHash } from '@architecture-simulation/contract';
+import type { Architecture } from '@architecture-simulation/contract';
 import { buildHtml } from '../../packages/builder/src/index';
 import { runSimulation } from '../../packages/engine/src/index';
 
 // Explicit opt-in: these measure real wall playback, including 143–182s at 1×.
 // Normal functional suites neither skip cases nor spend minutes on duration measurement.
-if (process.env['PSIM_MEASURE_PLAYBACK'] === '1') {
+if (process.env['ARCHITECTURE_SIMULATION_MEASURE_PLAYBACK'] === '1') {
   test.use({ reducedMotion: 'no-preference', viewport: { width: 1920, height: 1200 } });
   for (const name of ['prompt-v1', 'repository-v1', 'repository-v2']) for (const speed of [1, 2, 4, 8]) test(`${name} real wall playback at ${speed}x`, async ({ page, context }, info) => {
     test.setTimeout(240000);

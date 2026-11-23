@@ -1,5 +1,5 @@
-import type { VisualizationData } from '@psim/contract';
-import { VISUALIZATION_LIMITS } from '@psim/contract';
+import type { VisualizationData } from '@architecture-simulation/contract';
+import { VISUALIZATION_LIMITS } from '@architecture-simulation/contract';
 import { svg } from './dom';
 import { FlowTimeline } from './flow-timeline';
 import type { FlowEdge, FlowFrame, FlowTransition } from './flow-timeline';

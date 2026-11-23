@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { architectureSchema, COMPONENT_KINDS, expectedArrivals, parseArchitecture } from '@psim/contract';
+import { architectureSchema, COMPONENT_KINDS, expectedArrivals, parseArchitecture } from '@architecture-simulation/contract';
 
 const root = fileURLToPath(new URL('../../fixtures/', import.meta.url));
 const manifest = JSON.parse(readFileSync(join(root, 'manifest.json'), 'utf8')) as Record<string, { valid: boolean; code?: string; oracle?: string }>;

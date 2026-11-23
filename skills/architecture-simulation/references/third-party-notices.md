@@ -1,6 +1,6 @@
 # Licenses and third-party notices
 
-pSim is distributed under Apache-2.0.
+Architecture Simulation is distributed under Apache-2.0.
 
                                  Apache License
                            Version 2.0, January 2004
@@ -255,4 +255,4 @@ THE SOFTWARE.
 
 xoshiro128** reference by David Blackman and Sebastiano Vigna is public domain (CC0).
 Source: https://prng.di.unimi.it/xoshiro128starstar.c
-pSim uses its own TypeScript implementation and portable numeric routines.
+Architecture Simulation uses its own TypeScript implementation and portable numeric routines.

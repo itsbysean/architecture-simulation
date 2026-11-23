@@ -1,0 +1,49 @@
+{
+  "recordedAtUtc": "2026-11-23T09:36:22.721Z",
+  "scope": "User-requested commit and local-main merge of paused, incomplete M11 work. This is not final M11 acceptance.",
+  "node": "v26.13.1",
+  "checks": {
+    "eslint": "PASS",
+    "typecheck": "PASS:root/contract/engine",
+    "generatedTypes": "PASS",
+    "generatedValidators": "PASS",
+    "generatedViewerAssets": "PASS",
+    "unitAndIntegration": {
+      "result": "PASS",
+      "files": 28,
+      "tests": 427
+    },
+    "skillReproducibility": "PASS:two clean builds and current distribution byte-identical",
+    "officialIsolatedInstallation": "PASS:skills1.8.1 discovery/copy/link and Node-only validate/run/build; installation.json",
+    "javascriptSyntax": "PASS:site generator and content modules",
+    "gitWhitespace": "PASS for source/docs and other staged files. Original raw build-initial.log trailing space and node-tests-initial.log blank EOF are preserved and excluded from whitespace style checks only.",
+    "protectedFiles": {
+      "result": "PASS",
+      "count": 927,
+      "mismatches": []
+    },
+    "node26Fresh": {
+      "result": "PASS",
+      "node": "v26.13.1",
+      "method": "Default node command runs v26.13.1;427 tests, typechecks, lint, reproducibility and installation completed with that runtime."
+    },
+    "previousTemporaryNode26Path": {
+      "result": "NOT RUN",
+      "reason": "A separate attempt at the prior /tmp/node-v26.13.0-darwin-arm64/bin/node path ended with shell exit127. This missing older path does not invalidate the successful default-Node26.13.1 run."
+    },
+    "node24Fresh": {
+      "result": "NOT RUN",
+      "reason": "Not rerun for this checkpoint-only delivery. Prior initial verification log is retained separately."
+    }
+  },
+  "remaining": [
+    "Real Studio screenshots",
+    "Full website build (required WebP assets absent)",
+    "Pages workflow and integration",
+    "Full three-browser/website/accessibility/offline/resource checks",
+    "Fresh Node24 verification",
+    "Full canonical calculation verification",
+    "Final independent review and M11 acceptance report"
+  ],
+  "publicActionsPerformed": false
+}

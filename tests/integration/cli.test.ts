@@ -4,12 +4,12 @@ import { mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSy
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { architectureSchema, canonicalJson, modelHash } from '@psim/contract';
-import type { Architecture } from '@psim/contract';
+import { architectureSchema, canonicalJson, modelHash } from '@architecture-simulation/contract';
+import type { Architecture } from '@architecture-simulation/contract';
 import { runSimulation } from '../../packages/engine/src/index';
 
-const directory = mkdtempSync(join(realpathSync(tmpdir()), 'psim cli test '));
-const executable = join(directory, 'psim.mjs');
+const directory = mkdtempSync(join(realpathSync(tmpdir()), 'architecture-simulation cli test '));
+const executable = join(directory, 'architecture-simulation.mjs');
 const input = resolve('fixtures/valid/http-fixed.json');
 const execute = (...args: string[]) => spawnSync(process.execPath, [executable, ...args], { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 });
 beforeAll(() => { buildSync({ entryPoints: ['packages/cli/src/main.ts'], outfile: executable, bundle: true, format: 'esm', platform: 'node', target: 'node24' }); });
@@ -17,7 +17,7 @@ afterAll(() => rmSync(directory, { recursive: true, force: true }));
 
 describe('headless CLI', () => {
   it('shows brand, versions, and safe help', () => {
-    expect(execute('--help').stdout).toContain('pSim — Architecture Simulation');
+    expect(execute('--help').stdout).toContain('Architecture Simulation');
     const version = execute('--version', '--json'); expect(version.status).toBe(0);
     const data = JSON.parse(version.stdout) as { data: { version: string; engineVersion: string } };
     expect(data.data.version).toBe((JSON.parse(readFileSync('package.json', 'utf8')) as { version: string }).version);

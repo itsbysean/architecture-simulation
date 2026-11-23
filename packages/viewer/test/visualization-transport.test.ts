@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { canonicalJson, fileHash, isVisualizationManifest, modelHash, VISUALIZATION_LIMITS } from '@psim/contract';
+import { canonicalJson, fileHash, isVisualizationManifest, modelHash, VISUALIZATION_LIMITS } from '@architecture-simulation/contract';
 import { fixture, single, visualize } from '../../../tests/helpers/visualization';
 import { WorkerController } from '../src/controller';
 import type { WorkerCommand, WorkerResponse } from '../src/protocol';

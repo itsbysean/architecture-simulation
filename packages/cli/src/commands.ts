@@ -1,9 +1,9 @@
 import { resolve } from 'node:path';
 import { setImmediate } from 'node:timers/promises';
-import { architectureSchema, canonicalJson, ENGINE_VERSION, LIMITS, MATH_VERSION, modelHash, parseArchitecture, SCHEMA_VERSION, validateSimulationResult } from '@psim/contract';
-import type { Diagnostic } from '@psim/contract';
-import { Simulation } from '@psim/engine';
-import { buildHtml } from '@psim/builder';
+import { architectureSchema, canonicalJson, ENGINE_VERSION, LIMITS, MATH_VERSION, modelHash, parseArchitecture, SCHEMA_VERSION, validateSimulationResult } from '@architecture-simulation/contract';
+import type { Diagnostic } from '@architecture-simulation/contract';
+import { Simulation } from '@architecture-simulation/engine';
+import { buildHtml } from '@architecture-simulation/builder';
 import { FileConflictError, InputSizeError, readModelBytes, writeNewFile } from './files';
 import { PublicationInputError, publish } from './publish';
 
@@ -14,9 +14,9 @@ class CommandError extends Error {
   constructor(readonly exitCode: number, readonly diagnostics: Diagnostic[]) { super('Command failed.'); }
 }
 const diagnostic = (code: string, path: string, message: string, severity: Diagnostic['severity'] = 'error'): Diagnostic => ({ code, path, message, severity });
-const help = `pSim — Architecture Simulation ${CLI_VERSION}
+const help = `Architecture Simulation ${CLI_VERSION}
 
-Usage: node psim.mjs <command> [options]
+Usage: node architecture-simulation.mjs <command> [options]
 
 Commands:
   schema                         Print the architecture JSON Schema
@@ -75,7 +75,7 @@ export async function main(argv: string[], io: CommandIO = { stdout: text => pro
     if (Number(process.versions.node.split('.')[0]) < 24) throw new CommandError(2, [diagnostic('node-version', '', 'Node.js 24 or newer is required.')]);
     args = argumentsFrom(argv);
     if (args.command === 'help') { emit(true, { help }, [], help); return 0; }
-    if (args.command === 'version') { emit(true, { version: CLI_VERSION, schemaVersion: SCHEMA_VERSION, engineVersion: ENGINE_VERSION, mathVersion: MATH_VERSION }, [], `pSim ${CLI_VERSION}\n`); return 0; }
+    if (args.command === 'version') { emit(true, { version: CLI_VERSION, schemaVersion: SCHEMA_VERSION, engineVersion: ENGINE_VERSION, mathVersion: MATH_VERSION }, [], `Architecture Simulation ${CLI_VERSION}\n`); return 0; }
     if (args.command === 'schema') { emit(true, architectureSchema, [], canonicalJson(architectureSchema)); return 0; }
     let bytes: Uint8Array;
     try { bytes = await readModelBytes(args.input!, LIMITS.inputBytes); }

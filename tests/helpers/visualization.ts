@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
-import { modelHash } from '@psim/contract';
-import type { Architecture, SimulationObservation, VisualizationPolicy } from '@psim/contract';
+import { modelHash } from '@architecture-simulation/contract';
+import type { Architecture, SimulationObservation, VisualizationPolicy } from '@architecture-simulation/contract';
 import { Simulation } from '../../packages/engine/src/index';
 import { VisualizationCollector } from '../../packages/viewer/src/visualization-collector';
 

@@ -1,4 +1,4 @@
-import type { Distribution, Traffic } from '@psim/contract';
+import type { Distribution, Traffic } from '@architecture-simulation/contract';
 import { button, element } from './dom';
 import { distributionAs, trafficAs } from './model';
 

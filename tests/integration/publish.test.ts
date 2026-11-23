@@ -2,13 +2,13 @@ import { mkdtemp, readFile, readdir, mkdir, writeFile, realpath, rm, symlink, re
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { canonicalJson, modelHash } from '@psim/contract';
-import type { Architecture } from '@psim/contract';
+import { canonicalJson, modelHash } from '@architecture-simulation/contract';
+import type { Architecture } from '@architecture-simulation/contract';
 import { buildHtml, verifyHtml } from '../../packages/builder/src/index';
 import { publish } from '../../packages/cli/src/publish';
 
 const directories: string[] = [];
-async function workspace(): Promise<string> { const path = await mkdtemp(join(await realpath(tmpdir()), 'psim-publish-')); directories.push(path); return path; }
+async function workspace(): Promise<string> { const path = await mkdtemp(join(await realpath(tmpdir()), 'architecture-simulation-publish-')); directories.push(path); return path; }
 async function approved(version = 1): Promise<string> {
   const model = JSON.parse(await readFile('fixtures/valid/http-fixed.json', 'utf8')) as Architecture;
   model.modelVersion = version; model.assumptions.forEach(assumption => { assumption.accepted = true; });

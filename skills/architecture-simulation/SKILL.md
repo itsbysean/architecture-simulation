@@ -3,11 +3,11 @@ name: architecture-simulation
 description: Build reviewed architecture simulation models from natural language and explicitly selected repositories, then generate a standalone offline simulator with deterministic request-level metrics.
 ---
 
-# Architecture Simulation — pSim
+# Architecture Simulation
 
 Use this Skill to compare architecture assumptions: throughput, HTTP latency, asynchronous root E2E, finite queues, and held resource slots. Results are model calculations, not production measurements or capacity guarantees.
 
-The AI host performs analysis, questions, and approval. The installed `scripts/psim.mjs` performs validation, simulation, HTML generation, and immutable local publication. It has no LLM, repository scanner, or network service. Node.js 24+ is its only runtime dependency; HTML needs only a browser.
+The AI host performs analysis, questions, and approval. The installed `scripts/architecture-simulation.mjs` performs validation, simulation, HTML generation, and immutable local publication. It has no LLM, repository scanner, or network service. Node.js 24+ is its only runtime dependency; HTML needs only a browser.
 
 1. Confirm the flow, question, and input scope. Natural language alone is supported. Read repositories only when the user explicitly selects their roots. Follow [workflow](references/workflow.md) and [security](references/security.md) for repository evidence and scope.
 2. Draft the calculation with [modeling](references/modeling.md) and [contract](references/contract.md). Read the embedded schema with the installed CLI when exact field definitions are needed. Keep unknown runtime values explicit in [assumptions](references/assumptions.md).

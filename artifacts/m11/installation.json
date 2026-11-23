@@ -1,0 +1,55 @@
+{
+  "skillsCliVersion": "1.8.1",
+  "discovery": {
+    "count": 1,
+    "text": "\n│\n●   codex  Agent detected — installing non-interactively\n│\n◇  Source: <development-repository>\n│\n◇  Local path validated\n│\n◇  Found 1 skill\n\n│\n◇  Available Skills\n│\n│    architecture-simulation\n│\n│      Build reviewed architecture simulation models from natural language and explicitly selected repositories, then generate a standalone offline simulator with deterministic request-level metrics.\n\n│\n└  Use --skill <name> to install specific skills\n\n"
+  },
+  "installs": [
+    {
+      "mode": "symlink",
+      "canonical": ".agents/skills/architecture-simulation",
+      "agent": ".claude/skills/architecture-simulation",
+      "isolatedRuntime": "validate/run/build passed without network or node_modules",
+      "installer": [
+        {
+          "name": "architecture-simulation",
+          "status": "installed",
+          "source": "<development-repository>",
+          "ref": null,
+          "hash": "36add6ebc7e73c0a97a7dd23c0b1ea613f671161735f145f34e58f0cc78ae648",
+          "path": "<temporary>/linked/.agents/skills/architecture-simulation",
+          "scope": "project",
+          "agents": [
+            "Codex",
+            "Claude Code"
+          ],
+          "mode": "symlink",
+          "security": null
+        }
+      ]
+    },
+    {
+      "mode": "copy",
+      "canonical": ".agents/skills/architecture-simulation",
+      "agent": ".claude/skills/architecture-simulation",
+      "isolatedRuntime": "validate/run/build passed without network or node_modules",
+      "installer": [
+        {
+          "name": "architecture-simulation",
+          "status": "installed",
+          "source": "<development-repository>",
+          "ref": null,
+          "hash": "36add6ebc7e73c0a97a7dd23c0b1ea613f671161735f145f34e58f0cc78ae648",
+          "path": "<temporary>/copied/.agents/skills/architecture-simulation",
+          "scope": "project",
+          "agents": [
+            "Codex",
+            "Claude Code"
+          ],
+          "mode": "copy",
+          "security": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { canonicalJson } from '@psim/contract';
+import { canonicalJson } from '@architecture-simulation/contract';
 import { SvgParticleRenderer } from '../src/particle-renderer';
 import { replayState } from '../src/replay-state';
 import { single, visualize } from '../../../tests/helpers/visualization';

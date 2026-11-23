@@ -3,12 +3,12 @@
 Resolve `<skill-dir>` from this Skill's actual installed location. Pass paths as separate arguments. No development checkout, pnpm, node_modules, API key, or browser installation is required for the CLI.
 
 ```sh
-node '<skill-dir>/scripts/psim.mjs' --help
-node '<skill-dir>/scripts/psim.mjs' schema
-node '<skill-dir>/scripts/psim.mjs' validate --input '/selected/candidate.json' --json
-node '<skill-dir>/scripts/psim.mjs' run --input '/selected/candidate.json' --output '/selected/new-results.json'
-node '<skill-dir>/scripts/psim.mjs' build --input '/selected/candidate.json' --output '/selected/new-preview.html'
-node '<skill-dir>/scripts/psim.mjs' publish --input '/selected/approved.json' --output-root '/selected/dedicated-output'
+node '<skill-dir>/scripts/architecture-simulation.mjs' --help
+node '<skill-dir>/scripts/architecture-simulation.mjs' schema
+node '<skill-dir>/scripts/architecture-simulation.mjs' validate --input '/selected/candidate.json' --json
+node '<skill-dir>/scripts/architecture-simulation.mjs' run --input '/selected/candidate.json' --output '/selected/new-results.json'
+node '<skill-dir>/scripts/architecture-simulation.mjs' build --input '/selected/candidate.json' --output '/selected/new-preview.html'
+node '<skill-dir>/scripts/architecture-simulation.mjs' publish --input '/selected/approved.json' --output-root '/selected/dedicated-output'
 ```
 
 Validate/schema do not write. Run prints canonical results and can also create a result file. Build creates one self-contained draft or reviewed HTML. Publish requires approved hash and accepted assumptions, then creates `v0001/architecture.json` and `v0001/simulation.html` (or the next number). It retains the exact input UTF-8 bytes and verifies the embedded raw-file and calculation hashes.

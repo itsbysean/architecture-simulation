@@ -1,5 +1,5 @@
-import { encodeVisualization, fileHash, isVisualizationData, isVisualizationManifest, VISUALIZATION_LIMITS, visualizationMatchesResult } from '@psim/contract';
-import type { SimulationResult, VisualizationData, VisualizationManifest } from '@psim/contract';
+import { encodeVisualization, fileHash, isVisualizationData, isVisualizationManifest, VISUALIZATION_LIMITS, visualizationMatchesResult } from '@architecture-simulation/contract';
+import type { SimulationResult, VisualizationData, VisualizationManifest } from '@architecture-simulation/contract';
 
 export interface VisualizationChunk { index: number; data: Uint8Array }
 export type VisualizationReceipt = { status: 'none' | 'receiving' } | { status: 'ready'; data: VisualizationData } | { status: 'unavailable'; reason: 'collector-error' | 'transport-error' | 'timeout' | 'aborted' };

@@ -1,5 +1,5 @@
-import { canonicalJson, modelHash, parseArchitecture, validateArchitecture } from '@psim/contract';
-import type { Architecture, Diagnostic, Distribution, Traffic } from '@psim/contract';
+import { canonicalJson, modelHash, parseArchitecture, validateArchitecture } from '@architecture-simulation/contract';
+import type { Architecture, Diagnostic, Distribution, Traffic } from '@architecture-simulation/contract';
 
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
 export type EditResult = { ok: true; model: Architecture; changed: boolean } | { ok: false; diagnostics: Diagnostic[] };

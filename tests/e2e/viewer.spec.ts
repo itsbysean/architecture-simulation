@@ -3,8 +3,8 @@ import { toolbarMenu, clickMore, studioSection } from '../helpers/studio';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { canonicalJson, modelHash } from '@psim/contract';
-import type { Architecture } from '@psim/contract';
+import { canonicalJson, modelHash } from '@architecture-simulation/contract';
+import type { Architecture } from '@architecture-simulation/contract';
 import { runSimulation } from '../../packages/engine/src/index';
 import AxeBuilder from '@axe-core/playwright';
 

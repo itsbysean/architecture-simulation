@@ -1,5 +1,5 @@
-import { canonicalJson, fileHash, LIMITS, modelHash, parseArchitecture } from '@psim/contract';
-import type { Diagnostic, Distribution, SimulationResult, Step } from '@psim/contract';
+import { canonicalJson, fileHash, LIMITS, modelHash, parseArchitecture } from '@architecture-simulation/contract';
+import type { Diagnostic, Distribution, SimulationResult, Step } from '@architecture-simulation/contract';
 import { WorkerController } from './controller';
 import { button, download, element } from './dom';
 import { ParameterForm } from './forms';
@@ -142,7 +142,7 @@ export class Viewer {
     if (this.root.tagName !== 'MAIN') this.root.setAttribute('role', 'main');
     const skip = element('a', 'Skip to Architecture', 'skip-link'); skip.href = '#diagram-title';
     const header = this.workspace.toolbar; header.setAttribute('role', 'group'); header.setAttribute('aria-label', 'Simulation toolbar');
-    const brand = element('h1', '◇ pSim', 'product-brand');
+    const brand = element('h1', 'Architecture Simulation Studio', 'product-brand');
     this.title.id = 'model-title'; this.title.tabIndex = -1;
     const modelHeading = element('div', undefined, 'model-heading'); modelHeading.append(this.title, this.version);
     const controls = element('div', undefined, 'run-controls');
@@ -168,7 +168,7 @@ export class Viewer {
     this.motionSelect.addEventListener('change', () => this.graph.particles.setMotionOff(this.motionSelect.value === 'off'), { signal: this.interactions.signal });
     if (licenses) moreBody.append(licenses);
     const motionHelp = element('p', 'OS reduced motion always takes priority. Off also disables movement. Turning motion back on requires explicit Replay.', 'hint'); motionHelp.id = 'motion-help'; this.motionSelect.setAttribute('aria-describedby', motionHelp.id);
-    moreBody.append(this.stop, this.resetPlayback, reset, restore, importLabel, this.importInput, motionLabel, this.motionSelect, motionHelp, element('p', 'pSim uses deterministic model assumptions. No target-system traffic is generated.', 'hint'));
+    moreBody.append(this.stop, this.resetPlayback, reset, restore, importLabel, this.importInput, motionLabel, this.motionSelect, motionHelp, element('p', 'Architecture Simulation uses deterministic model assumptions. No target-system traffic is generated.', 'hint'));
     // Native disclosures retain all controls without adding a menu framework or another state store.
     for (const menu of [exports, more, this.results.sectionMenu]) menu.addEventListener('toggle', () => { if (menu.open) for (const other of [exports, more, this.results.sectionMenu]) if (other !== menu) other.open = false; }, { signal: this.interactions.signal });
     this.root.addEventListener('click', event => {
@@ -294,7 +294,7 @@ export class Viewer {
   }
   private renderMetadata(): void {
     const model = this.draft.model; this.title.textContent = model.title; this.modelName.textContent = model.title;
-    document.title = `${model.title} | pSim`;
+    document.title = `${model.title} | Architecture Simulation Studio`;
     this.metadata.textContent = `Model v${model.modelVersion} · Seed ${model.simulation.seed} · Duration ${model.simulation.durationMs} ms`;
     this.metadata.dataset['review'] = model.review.status;
     this.approval.textContent = model.review.status === 'approved' ? '✓ Approved model' : '○ Draft · UNREVIEWED';
@@ -512,5 +512,5 @@ export class Viewer {
 
 export function startViewer(root: HTMLElement, model: unknown, workerSource: string, integrity?: Integrity): { dispose: () => void } {
   try { return new Viewer(root, model, workerSource, integrity); }
-  catch { root.replaceChildren(element('h1', 'pSim'), element('p', 'The embedded model is invalid or its integrity check failed. Simulation is blocked.')); return { dispose() {} }; }
+  catch { root.replaceChildren(element('h1', 'Architecture Simulation'), element('p', 'The embedded model is invalid or its integrity check failed. Simulation is blocked.')); return { dispose() {} }; }
 }

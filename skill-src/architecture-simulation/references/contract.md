@@ -1,6 +1,6 @@
 # JSON contract 1.0.0
 
-Use `node '<skill-dir>/scripts/psim.mjs' schema` for the complete embedded Draft 2020-12 schema. No external schema file is needed. Objects reject unknown fields. Validate drafts before review and after every revision. No coercion, automatic defaults, or auto-repair occurs.
+Use `node '<skill-dir>/scripts/architecture-simulation.mjs' schema` for the complete embedded Draft 2020-12 schema. No external schema file is needed. Objects reject unknown fields. Validate drafts before review and after every revision. No coercion, automatic defaults, or auto-repair occurs.
 
 Top level: `schemaVersion`, stable `modelId`, positive `modelVersion`, plain-text `title`, `engine:{version,mathVersion}`, `sources`, `claims`, `assumptions`, `limitations`, `review`, `simulation`, `components`, `flows`, `subscriptions`, `workloads`, optional `view:{positions}`. Supported schema/engine/math versions are all 1.0.0. IDs match `^[a-z][a-z0-9_-]{0,63}$` and are globally unique. Labels/title have at most 120 characters; descriptions at most 4000.
 

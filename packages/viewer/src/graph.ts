@@ -1,4 +1,4 @@
-import type { Architecture, SimulationSnapshot, Step } from '@psim/contract';
+import type { Architecture, SimulationSnapshot, Step } from '@architecture-simulation/contract';
 import { svg } from './dom';
 import { SvgParticleRenderer } from './particle-renderer';
 import type { ParticleStatus } from './particle-renderer';
@@ -130,7 +130,7 @@ export class GraphView {
         }
         this.bounds = boundsOf([...all.flatMap(p => [p, { x: p.x + NODE_WIDTH, y: p.y + NODE_HEIGHT }]), ...[...this.geometry.values()].flatMap(g => [{ x: g.bounds.x, y: g.bounds.y }, { x: g.bounds.x + g.bounds.width, y: g.bounds.y + g.bounds.height }])], 24);
         this.overlaps = all.some((p, i) => all.some((q, j) => j > i && Math.abs(p.x - q.x) < NODE_WIDTH && Math.abs(p.y - q.y) < NODE_HEIGHT));
-        const uid = `psim-graph-${++graphId}`;
+        const uid = `architecture-simulation-graph-${++graphId}`;
         this.node = svg('svg', { class: 'architecture-graph', role: 'group', 'aria-label': 'Architecture components; Tab selects a node, Enter or Space inspects it', viewBox: `${this.bounds.x} ${this.bounds.y} ${this.bounds.width} ${this.bounds.height}`, width: this.bounds.width, height: this.bounds.height });
         this.node.append(svg('title', {}, 'Architecture diagram'), svg('desc', {}, this.overlaps ? 'Supplied positions overlap larger cards. Use Explorer and Inspector for full details; positions are preserved.' : 'Use Canvas tools to pan, zoom or fit. Alt+wheel zooms; ordinary wheel scrolls.'));
         this.node.dataset['overlaps'] = String(this.overlaps);

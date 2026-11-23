@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { ArrivalSchedule, arrivalTimeUs, compileDistribution, EventHeap, EventKernel, fnv1a, portableCos, portableExp, portableLog, portableLog1p, portableSqrt, RandomStream, RandomStreams, StateBudgets } from '../src/index';
 import type { TraceEvent } from '../src/index';
-import type { Traffic, Workload } from '@psim/contract';
+import type { Traffic, Workload } from '@architecture-simulation/contract';
 
 const oracle = JSON.parse(readFileSync(new URL('../../../tests/oracles/core-v1.json', import.meta.url), 'utf8')) as {
   random: { seed: number; uint32: number[] }[];
