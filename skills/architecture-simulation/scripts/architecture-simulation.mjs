@@ -352,13 +352,13 @@ legend { font-weight: 600; padding: 0; margin-block-end: 8px; }
 .zoom-level { min-inline-size: 48px; text-align: center; font-size: .857143rem; font-variant-numeric: tabular-nums; }
 .camera-help { font-size: .857143rem; color: var(--architecture-simulation-secondary); }
 .graph-node { cursor: pointer; }
-.graph-card { --architecture-simulation-text: #100b1b; }
+.graph-card { --architecture-simulation-text: #122e2d; }
 .node-backing { fill: var(--kind-accent); filter: drop-shadow(1px 3px 3px #58381530); }
 .node-crease { fill: var(--kind-accent); }
 .node-fold { fill: color-mix(in srgb, var(--kind-surface) 45%, white); }
 .graph-node .node-surface { fill: var(--kind-surface); stroke: var(--kind-accent); stroke-width: 1.5; }
-.graph-node .node-icon-tile { fill: var(--kind-accent); stroke: none; }
-.graph-node .kind-icon { color: #fff; background: none; padding: 0; inline-size: 24px; block-size: 24px; }
+.graph-node .node-icon-tile { fill: #fffaf0; stroke: none; }
+.graph-node .kind-icon { color: var(--kind-accent); background: none; padding: 0; inline-size: 24px; block-size: 24px; }
 .graph-node[aria-pressed=true] .node-surface { stroke: var(--architecture-simulation-primary); stroke-opacity: 1; stroke-width: 2.5; }
 .graph-node:focus-visible { outline: none; }
 .graph-node:focus-visible .node-surface { stroke: #100439; stroke-width: 4; stroke-opacity: 1; }
@@ -372,7 +372,7 @@ legend { font-weight: 600; padding: 0; margin-block-end: 8px; }
 .node-fill { fill: var(--kind-accent); }
 .node-state, .node-secondary { font-size: 12px; fill: var(--architecture-simulation-text); }
 .node-state { font-weight: 600; }
-.graph-node[data-state=warning] + .node-body .node-state { fill: #41091b; }
+.graph-node[data-state=warning] + .node-body .node-state { fill: #591e12; }
 .graph-node[data-state=unavailable] + .node-body .node-state { fill: var(--architecture-simulation-text); }
 .capacity-unavailable + .node-body .node-track { visibility: hidden; }
 .connection-port { fill: white; stroke: var(--architecture-simulation-edge); stroke-width: 1.5; }
@@ -427,18 +427,18 @@ figure { margin: 1rem 0; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
 @media (forced-colors: active) { .studio-panel, .panel-rail { border-color: CanvasText; box-shadow: none; } .diagram-scroll { background: Canvas; } .graph-node:focus-visible rect, .graph-node[aria-pressed=true] rect { stroke: Highlight; } .panel-resizer::after { background: ButtonText; } .explorer-item[aria-pressed=true] { outline: 2px solid Highlight; } .kind-icon { color: CanvasText; background: Canvas; } }
 [hidden] { display: none !important; }
-.kind-http-service { --kind-accent: #321678; --kind-surface: #a586ff; }
-.kind-processor { --kind-accent: #662508; --kind-surface: #ff873c; }
-.kind-message-consumer { --kind-accent: #700e46; --kind-surface: #ff72b8; }
-.kind-db { --kind-accent: #00463d; --kind-surface: #24d5a3; }
-.kind-nosql { --kind-accent: #104a28; --kind-surface: #76dd68; }
-.kind-cache { --kind-accent: #004552; --kind-surface: #30d9f5; }
-.kind-queue { --kind-accent: #633500; --kind-surface: #ffcf24; }
-.kind-event-stream { --kind-accent: #72162a; --kind-surface: #ff7065; }
-.kind-pubsub { --kind-accent: #541069; --kind-surface: #e683ff; }
-.kind-object-storage { --kind-accent: #133772; --kind-surface: #61baff; }
-.kind-external-service { --kind-accent: #661934; --kind-surface: #ff807d; }
-.kind-load-balancer { --kind-accent: #414800; --kind-surface: #c3e735; }
+.kind-http-service { --kind-accent: #49336f; --kind-surface: #b8a4ed; }
+.kind-processor { --kind-accent: #573b86; --kind-surface: #cabaf4; }
+.kind-message-consumer { --kind-accent: #783354; --kind-surface: #ff9bbf; }
+.kind-db { --kind-accent: #22564e; --kind-surface: #a4d4c5; }
+.kind-nosql { --kind-accent: #275b53; --kind-surface: #b7dfcc; }
+.kind-cache { --kind-accent: #22564e; --kind-surface: #96d6d2; }
+.kind-queue { --kind-accent: #804611; --kind-surface: #ffcf64; }
+.kind-event-stream { --kind-accent: #73381c; --kind-surface: #ffb084; }
+.kind-pubsub { --kind-accent: #822f50; --kind-surface: #ffabc9; }
+.kind-object-storage { --kind-accent: #22564e; --kind-surface: #b2dcd6; }
+.kind-external-service { --kind-accent: #73381c; --kind-surface: #ffbf9c; }
+.kind-load-balancer { --kind-accent: #624619; --kind-surface: #edd59d; }
 
 @media (forced-colors: active) {
   .graph-node .node-icon-tile { fill: Canvas; }
