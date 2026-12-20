@@ -62,8 +62,10 @@ test('all twelve card kinds reuse icons and exact saved data; keyboard nodes and
         const ratio = (a: string, b: string): number => { const x = luminance(a), y = luminance(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
         return cards.flatMap(card => {
             const background = getComputedStyle(card.querySelector('.node-surface')!).fill;
+            const border = getComputedStyle(card.querySelector('.node-surface')!).stroke;
             const rows = [...card.querySelectorAll('.node-kind,.node-label,.node-metric-label,.node-metric-value,.node-state,.node-secondary')].map(n => ({ text: n.textContent, ratio: ratio(getComputedStyle(n).fill, background), minimum: 4.5 }));
             const icon = card.querySelector('.kind-icon')!, tile = card.querySelector('.node-icon-tile')!;
+            rows.push({ text: 'card outline', ratio: ratio(border, background), minimum: 3 });
             rows.push({ text: 'kind icon', ratio: ratio(getComputedStyle(icon).color, getComputedStyle(tile).fill), minimum: 3 }); return rows;
         });
     });
