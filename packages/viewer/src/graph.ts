@@ -188,7 +188,13 @@ export class GraphView {
             const id = `${uid}-${component.id}`;
             const shell = svg('g', { transform: `translate(${p.x},${p.y})`, class: `graph-card kind-${component.kind}`, 'data-card-id': component.id });
             const group = svg('g', { class: 'graph-node', role: 'button', tabindex: index === 0 ? 0 : -1, 'aria-label': `${projection.kind}: ${accessibleName} (${kindLabels[component.kind]})`, 'aria-describedby': `${id}-description`, 'aria-pressed': 'false', 'data-component-id': component.id });
-            group.append(svg('rect', { class: 'node-surface', width: NODE_WIDTH, height: NODE_HEIGHT, rx: 12 }), svg('rect', { class: 'node-icon-tile', x: 16, y: 16, width: 32, height: 32, rx: 8 }));
+            group.append(
+                svg('rect', { class: 'node-backing', y: 2, width: NODE_WIDTH, height: NODE_HEIGHT, rx: 12, 'pointer-events': 'none' }),
+                svg('rect', { class: 'node-surface', width: NODE_WIDTH, height: NODE_HEIGHT, rx: 12 }),
+                svg('path', { class: 'node-crease', d: 'M200 136L216 120V124Q216 136 204 136Z' }),
+                svg('path', { class: 'node-fold', d: 'M200 136V120H216Z' }),
+                svg('rect', { class: 'node-icon-tile', x: 16, y: 16, width: 32, height: 32, rx: 8 })
+            );
             const icon = componentIcon(component.kind);
             icon.setAttribute('x', '20');
             icon.setAttribute('y', '20');

@@ -15,7 +15,7 @@ const defaultEnvironment = (): ParticleEnvironment => {
   const preference = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : undefined;
   return { request: callback => requestAnimationFrame(callback), cancel: id => cancelAnimationFrame(id), create: () => svg('path', { class: 'flow-particle', 'aria-hidden': 'true', display: 'none' }), motionAllowed: () => !preference?.matches, now: () => performance.now(), hidden: () => document.visibilityState === 'hidden' };
 };
-const circle = 'M-3.5,0a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0';
+const arrow = 'M8 0L-6 -6L-3 0L-6 6Z';
 
 /** Owns one RAF loop and one capped, reusable SVG overlay. It never executes the engine. */
 export class SvgParticleRenderer {
@@ -142,7 +142,7 @@ export class SvgParticleRenderer {
   }
   private bind(node: SVGPathElement, transition: FlowTransition): void {
     const response = transition.direction === -1;
-    node.setAttribute('d', transition.outcome === 'failure' ? 'M-3.5,-3.5L3.5,3.5M-3.5,3.5L3.5,-3.5' : transition.kind === 'delivery' ? 'M0,-4.5L4.5,0L0,4.5L-4.5,0Z' : circle);
+    node.setAttribute('d', transition.outcome === 'failure' ? 'M-3.5,-3.5L3.5,3.5M-3.5,3.5L3.5,-3.5' : transition.kind === 'delivery' ? 'M0,-6L7,0L0,6L-7,0Z' : arrow);
     node.setAttribute('class', `flow-particle flow-${transition.kind}${response ? ' flow-return' : ''}${transition.outcome === 'failure' ? ' flow-failure' : ''}`);
     node.setAttribute('data-edge-id', transition.edge.id); node.setAttribute('data-root-id', transition.event.rootId);
     node.setAttribute('data-event-ordinal', String(transition.event.ordinal)); node.setAttribute('data-virtual-us', String(transition.event.timeUs)); node.setAttribute('data-direction', String(transition.direction));
@@ -152,12 +152,24 @@ export class SvgParticleRenderer {
     for (const item of frame.active) {
       if (this.active >= Math.min(this.maximum, VISUALIZATION_LIMITS.maxParticles) || this.badRoots.has(item.transition.event.rootId)) continue;
       try {
-        const point = item.transition.edge.pointAt(item.transition.direction === 1 ? item.progress : 1 - item.progress);
+        const { edge, direction, kind, outcome } = item.transition;
+        const progress = direction === 1 ? item.progress : 1 - item.progress;
+        const point = edge.pointAt(progress);
+        let rotation = '';
+        if (kind !== 'delivery' && outcome !== 'failure') {
+          // Sample the route itself so the arrow follows bends even after a seek.
+          const step = progress < 0.5 ? 0.001 : -0.001;
+          const nearby = edge.pointAt(progress + step);
+          const sign = Math.sign(step) * direction;
+          const angle = Math.atan2((nearby.y - point.y) * sign, (nearby.x - point.x) * sign);
+          if (!Number.isFinite(angle)) throw new Error('Invalid particle direction.');
+          rotation = ` rotate(${(angle * 180 / Math.PI).toFixed(2)})`;
+        }
         if (!Number.isFinite(point.x) || !Number.isFinite(point.y)) throw new Error('Invalid particle geometry.');
         let sprite = this.pool[this.active];
         if (!sprite) { sprite = { node: this.environment.create(), ordinal: undefined }; this.pool.push(sprite); this.layer.append(sprite.node); }
         if (sprite.ordinal !== item.transition.event.ordinal) { this.bind(sprite.node, item.transition); sprite.ordinal = item.transition.event.ordinal; }
-        sprite.node.setAttribute('transform', `translate(${point.x.toFixed(3)},${point.y.toFixed(3)})`); sprite.node.removeAttribute('display'); this.active++;
+        sprite.node.setAttribute('transform', `translate(${point.x.toFixed(3)},${point.y.toFixed(3)})${rotation}`); sprite.node.removeAttribute('display'); this.active++;
       } catch { this.badRoots.add(item.transition.event.rootId); }
     }
     for (let index = this.active; index < this.pool.length; index++) { this.pool[index]!.node.setAttribute('display', 'none'); this.pool[index]!.ordinal = undefined; }

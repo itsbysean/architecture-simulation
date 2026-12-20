@@ -73,12 +73,30 @@ describe('authoritative edge timeline', () => {
 describe('single-loop bounded SVG lifecycle', () => {
   it('paints start/middle, hides completion, and reuses the same sprite for the next transition', () => {
     const { data, clock, layer, renderer } = setup(); renderer.load(data); expect(clock.pending.size).toBe(1);
-    clock.tick(0); const waves = renderer.status.timeline!.waves.filter(w => w.transitions.length); const start = waves[0]!.startMs; clock.tick(start); const first = layer.children[0]!; expect(first.getAttribute('transform')).toBe('translate(248.000,100.000)');
-    clock.tick(start + 60); expect(first.getAttribute('transform')).toBe('translate(292.000,100.000)');
+    clock.tick(0); const waves = renderer.status.timeline!.waves.filter(w => w.transitions.length); const start = waves[0]!.startMs; clock.tick(start); const first = layer.children[0]!; expect(first.getAttribute('transform')).toBe('translate(248.000,100.000) rotate(0.00)');
+    clock.tick(start + 60); expect(first.getAttribute('transform')).toBe('translate(292.000,100.000) rotate(0.00)');
     clock.tick(waves[0]!.endMs); expect(first.getAttribute('display')).toBe('none'); expect(renderer.status.active).toBe(0);
     clock.tick(waves[1]!.startMs); expect(layer.children[0]).toBe(first); expect(clock.created).toBe(1); expect(renderer.status.active).toBe(1);
+    clock.tick(waves[2]!.startMs + 60);
+    expect(first.getAttribute('transform')).toMatch(/rotate\(-?180\.00\)$/);
     clock.tick(renderer.status.timeline!.durationMs); expect(renderer.status.state).toBe('completed'); expect(renderer.status.active).toBe(0); expect(clock.pending.size).toBe(0);
     renderer.dispose(); expect(layer.children).toEqual([]); expect(layer.isConnected).toBe(false);
+  });
+  it('turns with a curved route and reverses on the same tangent', () => {
+    const { data, edges, clock, layer, renderer } = setup();
+    const id = 'step:http_flow:step_logic';
+    edges.set(id, { ...edges.get(id)!, pointAt: t => ({ x: t * 100, y: t * t * 100 }) });
+    renderer.load(data);
+    const waves = renderer.status.timeline!.waves.filter(w => w.transitions.length);
+    clock.tick(0);
+    const angleAt = (index: number, progress: number): number => {
+      clock.tick(waves[index]!.startMs + FLOW_MOVE_MS * progress);
+      return Number(layer.children[0]!.getAttribute('transform')!.match(/rotate\(([^)]+)\)/)![1]);
+    };
+    expect(angleAt(0, 0.25)).toBeCloseTo(26.6, 1);
+    expect(angleAt(0, 0.5)).toBeCloseTo(45, 1);
+    expect(angleAt(3, 0.5)).toBeCloseTo(-135, 1);
+    renderer.dispose();
   });
   it('keeps pause positions fixed and resumes without including the paused wall interval', () => {
     const { data, clock, layer, renderer } = setup(); renderer.load(data); clock.tick(0); const start = renderer.status.timeline!.waves.find(w => w.transitions.length)!.startMs; clock.tick(start + 60); renderer.pause();
