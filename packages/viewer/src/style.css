@@ -1,4 +1,4 @@
-:root { --architecture-simulation-background: #fffaf0; --architecture-simulation-surface: #ffffff; --architecture-simulation-surface-alt: #faf5e8; --architecture-simulation-border: #dddcd2; --architecture-simulation-control-border: #696379; --architecture-simulation-text: #14121f; --architecture-simulation-secondary: #393648; --architecture-simulation-muted: #514c5b; --architecture-simulation-primary: #171223; --architecture-simulation-primary-soft: #ffe167; --architecture-simulation-focus: #362397; --architecture-simulation-success: #006443; --architecture-simulation-warning: #804611; --architecture-simulation-failure: #b11830; --architecture-simulation-edge: #393648; --architecture-simulation-grid: #dfdace; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 87.5%; color: var(--architecture-simulation-text); background: var(--architecture-simulation-background); line-height: 1.45; color-scheme: light; }
+:root { --architecture-simulation-background: #fffaf0; --architecture-simulation-surface: #ffffff; --architecture-simulation-surface-alt: #faf5e8; --architecture-simulation-border: #dddcd2; --architecture-simulation-control-border: #696379; --architecture-simulation-text: #122e2d; --architecture-simulation-secondary: #405755; --architecture-simulation-muted: #514c5b; --architecture-simulation-primary: #173c39; --architecture-simulation-primary-soft: #e0f1eb; --architecture-simulation-focus: #22564e; --architecture-simulation-success: #006443; --architecture-simulation-warning: #804611; --architecture-simulation-failure: #b11830; --architecture-simulation-edge: #405755; --architecture-simulation-grid: #dfdace; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 87.5%; color: var(--architecture-simulation-text); background: var(--architecture-simulation-background); line-height: 1.45; color-scheme: light; }
 * { box-sizing: border-box; }
 body { margin: 0; }
 button, input, select { font: inherit; color: inherit; min-block-size: 36px; border: 1px solid var(--architecture-simulation-control-border); border-radius: 8px; background: var(--architecture-simulation-surface); padding: 6px 10px; }
@@ -29,7 +29,7 @@ code { display: block; white-space: pre-wrap; overflow-wrap: anywhere; font-size
 .toolbar-menu, .canvas-disclosure { margin: 0; position: relative; }
 summary { cursor: pointer; min-block-size: 36px; padding: 7px 10px; border-radius: 8px; }
 .toolbar-menu > summary, .canvas-disclosure > summary { border: 1px solid var(--architecture-simulation-control-border); background: white; white-space: nowrap; }
-.menu-body { position: absolute; z-index: 20; inset-block-start: calc(100% + 6px); inset-inline-end: 0; inline-size: min(360px,calc(100vw - 32px)); max-block-size: min(70vh,600px); max-block-size: min(70dvh,600px); overflow: auto; overscroll-behavior: contain; padding: 12px; border: 1px solid var(--architecture-simulation-control-border); border-radius: 12px; background: var(--architecture-simulation-surface); box-shadow: 0 4px 12px #14121f18; }
+.menu-body { position: absolute; z-index: 20; inset-block-start: calc(100% + 6px); inset-inline-end: 0; inline-size: min(360px,calc(100vw - 32px)); max-block-size: min(70vh,600px); max-block-size: min(70dvh,600px); overflow: auto; overscroll-behavior: contain; padding: 12px; border: 1px solid var(--architecture-simulation-control-border); border-radius: 12px; background: var(--architecture-simulation-surface); box-shadow: 0 4px 12px #122e2d18; }
 .toolbar-menu .menu-body > button { display: block; inline-size: 100%; text-align: start; margin-block-end: 8px; }
 .panel-launchers { display: flex; gap: 6px; }
 .notice { flex-basis: 100%; color: var(--architecture-simulation-warning); font-size: 0.928571rem; margin: 0; }
@@ -77,7 +77,7 @@ legend { font-weight: 600; padding: 0; margin-block-end: 8px; }
 .canvas-disclosure { margin-inline-start: auto; } .canvas-disclosure + .canvas-disclosure { margin-inline-start: 0; }
 .canvas-disclosure > summary { min-block-size: 28px; padding: 4px 6px; }
 .diagram-panel { position: relative; }
-.diagram-scroll { overflow: auto; flex: 1; min-block-size: 0; min-inline-size: 0; border-block-start: 1px solid var(--architecture-simulation-border); border-radius: 0 0 12px 12px; background: radial-gradient(var(--architecture-simulation-grid) .8px,transparent .8px) 0 0/20px 20px var(--architecture-simulation-background); overscroll-behavior: contain; }
+.diagram-scroll { overflow: auto; flex: 1; min-block-size: 0; min-inline-size: 0; border-block-start: 1px solid var(--architecture-simulation-border); border-radius: 0 0 12px 12px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88 .6' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.065'/%3E%3C/svg%3E"), radial-gradient(var(--architecture-simulation-grid) .8px,transparent .8px) 0 0/20px 20px var(--architecture-simulation-background); overscroll-behavior: contain; }
 .architecture-graph { display: block; overflow: visible; margin: auto; flex: none; }
 .diagram-scroll { display: flex; touch-action: pinch-zoom; cursor: grab; }
 .diagram-scroll[data-panning=true] { cursor: grabbing; -webkit-user-select: none; user-select: none; }
@@ -87,11 +87,11 @@ legend { font-weight: 600; padding: 0; margin-block-end: 8px; }
 .camera-help { font-size: .857143rem; color: var(--architecture-simulation-secondary); }
 .graph-node { cursor: pointer; }
 .graph-card { --architecture-simulation-text: #122e2d; }
-.node-backing { fill: var(--kind-accent); filter: drop-shadow(1px 3px 3px #58381530); }
+.node-backing { fill: var(--kind-accent); filter: drop-shadow(1px 2px 1px #633c2038) drop-shadow(3px 6px 5px #633c2024); }
 .node-crease { fill: var(--kind-accent); }
-.node-fold { fill: color-mix(in srgb, var(--kind-surface) 45%, white); }
+.node-fold { filter: drop-shadow(-1px -1px 1px #633c2033); fill: color-mix(in srgb, var(--kind-surface) 45%, white); }
 .graph-node .node-surface { fill: var(--kind-surface); stroke: var(--kind-accent); stroke-width: 1.5; }
-.graph-node .node-icon-tile { fill: #fffaf0; stroke: none; }
+.graph-node .node-icon-tile { fill: #fffaf0; stroke: none; filter: drop-shadow(1px 2px 1px #673d2a52); }
 .graph-node .kind-icon { color: var(--kind-accent); background: none; padding: 0; inline-size: 24px; block-size: 24px; }
 .graph-node[aria-pressed=true] .node-surface { stroke: var(--architecture-simulation-primary); stroke-opacity: 1; stroke-width: 2.5; }
 .graph-node:focus-visible { outline: none; }
@@ -148,7 +148,7 @@ figure { margin: 1rem 0; }
 .playback-options, .playback-time { min-inline-size: 0; }
 .studio-drawer { padding: 0; border: 1px solid var(--architecture-simulation-border); border-radius: 12px; inline-size: min(400px,calc(100% - 24px)); max-inline-size: calc(100% - 24px); block-size: min(90vh,850px); block-size: min(90dvh,850px); max-block-size: calc(100dvh - 24px); }
 .studio-drawer[open] { display: block; } .studio-drawer:modal { overscroll-behavior: contain; }
-.studio-drawer::backdrop { background: #14121f66; overflow: hidden; overscroll-behavior: contain; }
+.studio-drawer::backdrop { background: #122e2d66; overflow: hidden; overscroll-behavior: contain; }
 .studio-workspace[data-flow=true] { block-size: auto; min-block-size: 100dvh; grid-template-rows: auto minmax(620px,1fr); }
 .studio-workspace[data-mode=narrow] { grid-template-columns: minmax(0,1fr); grid-template-areas: 'toolbar' 'center'; }
 .studio-workspace[data-mode=narrow] > .studio-slot { display: none; }
@@ -175,7 +175,7 @@ figure { margin: 1rem 0; }
 .kind-load-balancer { --kind-accent: #624619; --kind-surface: #edd59d; }
 
 @media (forced-colors: active) {
-  .graph-node .node-icon-tile { fill: Canvas; }
+  .graph-node .node-icon-tile { fill: Canvas; filter: none; }
   .graph-node .kind-icon { color: CanvasText; }
   .flow-particle { fill: CanvasText; stroke: Canvas; }
   .flow-return { fill: Canvas; stroke: CanvasText; }
