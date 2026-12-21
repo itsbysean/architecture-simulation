@@ -51,7 +51,8 @@ for (const name of ['prompt-v1', 'repository-v1', 'repository-v2']) test(`standa
   }, neededEdges(name), { timeout: 15000 });
   const probe = await page.evaluate(() => (globalThis as typeof globalThis & { particleProbe: Probe }).particleProbe);
   expect(probe.maxPooled).toBeLessThanOrEqual(128); expect(probe.maxActive).toBeLessThanOrEqual(128); expect(probe.maxActive).toBeGreaterThan(0);
-  await playbackDetails(page); await expect(page.getByText('Movement is stretched for display, not latency.', { exact: false })).toBeVisible();
+  await playbackDetails(page); await page.getByText('How to read playback', { exact: true }).click();
+  await expect(page.getByText('Movement is stretched for display, not latency.', { exact: false })).toBeVisible();
   const download = page.waitForEvent('download'); await toolbarMenu(page, 'Export'); await page.getByRole('button', { name: 'Export results JSON', exact: true }).click();
   const result = readFileSync((await (await download).path())!, 'utf8'); expect(result).toBe(canonicalJson(runSimulation(model)));
   const selected = model.components.at(-1)!; await componentPicker(page); await page.locator('#component-select').selectOption(selected.id); await expect(page.locator('.inspector-panel h3').first()).toContainText(selected.label);
@@ -82,7 +83,7 @@ test('new run and model replacement clear old particles; reduced motion keeps fi
   await page.locator('#run').click(); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing');
   await toolbarMenu(page, 'More'); await page.getByRole('button', { name: 'Restore Original Model', exact: true }).click(); await expect(page.locator('.flow-particle')).toHaveCount(0);
   await load(); await page.emulateMedia({ reducedMotion: 'reduce' }); await page.locator('#run').click();
-  await playbackDetails(page); await expect(page.getByText('Motion reduced. Final Metrics remain available.', { exact: true })).toBeVisible(); await expect(page.locator('.flow-particle')).toHaveCount(0);
+  await playbackDetails(page); await expect(page.getByText('Motion reduced. Final metrics remain available.', { exact: true })).toBeVisible(); await expect(page.locator('.flow-particle')).toHaveCount(0);
   await expect(page.locator('#export-results')).toBeEnabled();
 });
 

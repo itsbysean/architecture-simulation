@@ -34,6 +34,8 @@ After explicit model approval, the installed CLI validates and publishes an immu
 
 In the increased-traffic notification sample, start at 200 requests/s. The queue rejects 19 publishes. Select the warning to inspect the queue. Reset and lower traffic to compare runs.
 
+Open **Playback details** to compare **Virtual time** with **Saved state**. Virtual time follows the replay. The counters change only at saved frames. Labels stay on the left and values stay on the right as the numbers grow. **Playback duration** shows the time at 1×. Expand **Sampling and limits** or **How to read playback** for more information.
+
 To follow one connection in the Clay paper diagram, set **Speed** to **0.5×** before you select **Run**. Filled arrows show requests and publishes. Hollow arrows show responses and acknowledgements. Purple diamonds show asynchronous delivery. A red cross marks a failed return. Playback uses sampled events. Travel time on screen does not measure latency.
 
 The HTML supports scenario and component edits, local architecture import/export and results export. Edits become unreviewed experiments and do not create a new approved disk version. To publish a revision, ask the Skill to change named values in an existing model. It shows the exact changes and obtains separate approval before creating `v0002`; it preserves `v0001`. Replay and layout controls do not alter calculation results or grant approval.

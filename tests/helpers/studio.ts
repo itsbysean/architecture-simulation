@@ -20,7 +20,7 @@ export async function studioSection(page: Page, name: string): Promise<void> {
 }
 export async function playbackDetails(page: Page): Promise<void> {
   const details = page.locator('.canvas-disclosure').filter({ has: page.getByText('Playback details', { exact: true }) });
-  if (!await details.evaluate(node => (node as HTMLDetailsElement).open)) await details.locator('summary').click();
+  if (!await details.evaluate(node => (node as HTMLDetailsElement).open)) await details.locator(':scope > summary').click();
 }
 
 export async function inspectorSection(page: Page, name = 'Configuration'): Promise<void> {

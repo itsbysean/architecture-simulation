@@ -39,7 +39,9 @@ test('prepared playback pauses, changes speed, shows final results and replays w
   await page.waitForFunction(p => Number(document.getElementById('flow-replay')!.dataset['presentationMs']) > Number(p), frozen.p);
   await page.getByLabel('Playback speed', { exact: true }).selectOption('2'); await page.locator('#show-results').click();
   await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'completed'); await expect(page.locator('.flow-particle')).toHaveCount(0);
-  await expect(page.locator('.replay-summary')).toHaveAttribute('data-basis', 'final'); await expect(page.locator('.replay-roots')).toContainText('Root E2E: success 1, failure 0, unfinished 0');
+  await expect(page.locator('.replay-summary')).toHaveAttribute('data-basis', 'final'); await expect(page.locator('.replay-summary [data-counter="e2eSucceeded"] dd')).toHaveText('1');
+  await expect(page.locator('.replay-summary [data-counter="e2eFailed"] dd')).toHaveText('0');
+  await expect(page.locator('.replay-summary [data-counter="e2eUnfinished"] dd')).toHaveText('0');
   const finalPose = await pose(page);
   await clickMore(page, '#reset-playback'); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'ready');
   await expect(page.locator('#flow-replay')).toHaveAttribute('data-presentation-ms', '0'); await expect(page.locator('.flow-particle')).toHaveCount(0);
@@ -74,11 +76,15 @@ test('pause and resume during the bounded package handoff determine autoplay wit
   await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'paused');
   await expect(page.locator('#flow-replay')).toHaveAttribute('data-presentation-ms', '0'); await expect(page.locator('.flow-particle')).toHaveCount(0);
   await page.locator('#playback-action[data-action=resume]').click(); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing'); await page.locator('#show-results').click();
-  await expect(page.locator('.replay-roots')).toContainText('HTTP: success 180, failure 19, unfinished 0');
+  await expect(page.locator('.replay-summary [data-counter="httpSucceeded"] dd')).toHaveText('180');
+  await expect(page.locator('.replay-summary [data-counter="httpFailed"] dd')).toHaveText('19');
+  await expect(page.locator('.replay-summary [data-counter="httpUnfinished"] dd')).toHaveText('0');
   await page.locator('#run').click(); await expect(page.locator('#playback-state')).toHaveAttribute('data-state', 'preparing');
   await page.evaluate(() => { (document.getElementById('playback-action') as HTMLButtonElement).click(); (document.getElementById('playback-action') as HTMLButtonElement).click(); });
   await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing'); await page.locator('#show-results').click();
-  await expect(page.locator('.replay-roots')).toContainText('Root E2E: success 180, failure 19, unfinished 0');
+  await expect(page.locator('.replay-summary [data-counter="e2eSucceeded"] dd')).toHaveText('180');
+  await expect(page.locator('.replay-summary [data-counter="e2eFailed"] dd')).toHaveText('19');
+  await expect(page.locator('.replay-summary [data-counter="e2eUnfinished"] dd')).toHaveText('0');
 });
 
 test('visibility pauses the same clock and requires manual resume, with an explicit headless fallback', async ({ page, context }, info) => {
@@ -147,4 +153,32 @@ test('replacement and disposal release Viewer policy listeners, Worker URLs and 
     return { listeners: live.size, urls: urls.size, maximumListeners };
   }, { model: single('async-fixed'), source: workerSource });
   expect(result).toEqual({ listeners: 0, urls: 0, maximumListeners: 2 });
+});
+
+test('playback details keep stable rows as digits change and selects reserve arrow space', async ({ page }) => {
+  const model = JSON.parse(readFileSync('docs/verification/host-approved/repository-v2.architecture.json', 'utf8')) as Architecture;
+  await load(page, model);
+  const speed = page.locator('#playback-speed');
+  await speed.selectOption('8');
+  await page.getByText('Playback details', { exact: true }).click();
+  await page.locator('#run').click();
+  const panel = page.locator('.playback-details');
+  if (!await panel.isVisible()) await page.getByText('Playback details', { exact: true }).click();
+  await expect(panel.locator('.replay-summary')).toBeVisible();
+  const layout = () => panel.locator('.live-metrics > div').evaluateAll(rows => rows.map(row => {
+    const label = row.querySelector('dt')!.getBoundingClientRect();
+    const value = row.querySelector('dd')!.getBoundingClientRect();
+    return [label.left, label.top, value.right, value.height];
+  }));
+  const before = await layout();
+  const elapsed = panel.locator('[data-counter=elapsed] dd');
+  const first = parseFloat(await elapsed.innerText());
+  await expect.poll(async () => parseFloat(await elapsed.innerText())).toBeGreaterThan(Math.max(first, 10));
+  expect(await layout()).toEqual(before);
+  await page.setViewportSize({width: 390, height: 844});
+  expect(await panel.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+  await expect(speed).toHaveCSS('padding-right', '36px');
+  expect(await speed.evaluate(node => getComputedStyle(node).backgroundPosition)).toContain('12px');
+  await page.emulateMedia({ forcedColors: 'active' });
+  await expect(speed).not.toHaveCSS('appearance', 'none');
 });

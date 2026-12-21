@@ -1,5 +1,6 @@
 import type { VisualizationData, VisualizationFrame } from '@architecture-simulation/contract';
 import type { FlowFrame } from './flow-timeline';
+import { liveMetrics } from './metric-ui';
 import { element } from './dom';
 import { eventIdentity, eventLabel, replayState } from './replay-state';
 import type { ReplayState } from './replay-state';
@@ -13,9 +14,19 @@ export class ReplayView {
   readonly summary = element('section', undefined, 'replay-summary');
   readonly inspector = element('section', undefined, 'replay-inspector');
   private readonly asOf = element('p', '', 'replay-asof');
-  private readonly roots = element('p', '', 'replay-roots');
-  private readonly copies = element('p', '', 'replay-copies');
-  private readonly edges = element('p', '', 'replay-edges');
+  private readonly roots = liveMetrics({
+    offered: 'Roots offered', admitted: 'Budget admitted', admissionDenied: 'Budget denied',
+    httpSucceeded: 'HTTP succeeded', httpFailed: 'HTTP failed', httpUnfinished: 'HTTP unfinished',
+    e2eSucceeded: 'Root E2E succeeded', e2eFailed: 'Root E2E failed', e2eUnfinished: 'Root E2E unfinished'
+  }, 'replay-roots');
+  private readonly copies = liveMetrics({
+    publishAttempts: 'Publish attempts', rejectedPublishes: 'Capacity rejections',
+    acceptedCopies: 'Accepted copies', queuedCopies: 'Queued or reserved', inFlightCopies: 'In flight',
+    completedCopies: 'Completed copies', failedCopies: 'Failed copies'
+  }, 'replay-copies');
+  private readonly edges = liveMetrics({
+    entered: 'Entered', completed: 'Succeeded', failed: 'Failed', rejected: 'Of those, rejected'
+  }, 'replay-edges');
   private readonly coverage = element('p', '', 'replay-coverage');
   private readonly component = element('p', '', 'replay-component');
   private readonly edgeDetail = element('p', '', 'replay-edge-detail');
@@ -29,8 +40,12 @@ export class ReplayView {
   private selectedEdge = '';
   inspectEdge(id: string): void { this.selectedEdge = id; if ([...this.edgeSelect.options].some(option => option.value === id)) this.edgeSelect.value = id; this.renderEdge(); }
   private currentState: ReplayState | undefined;
+  get aggregate(): VisualizationFrame | undefined { return this.currentState?.aggregate; }
   constructor(private readonly selected?: (id: string) => boolean) {
-    this.summary.append(element('h3', 'Exact aggregate counters'), this.asOf, this.roots, this.copies, this.edges, this.coverage);
+    const sampling = element('details');
+    sampling.append(element('summary', 'Sampling and limits'), this.coverage);
+    this.summary.append(element('h3', 'Exact aggregate counters'), this.asOf, this.roots.node,
+      element('h3', 'Message copies'), this.copies.node, element('h3', 'Edge totals'), this.edges.node, sampling);
     const label = element('label', 'Sampled root to inspect'); label.htmlFor = 'replay-root'; this.rootSelect.id = label.htmlFor;
     const table = element('table'); table.append(element('caption', 'Retained observations — whole run, including events after the replay cursor'));
     const head = element('thead'); const row = element('tr');
@@ -44,11 +59,12 @@ export class ReplayView {
   }
   dispose(): void { this.interactions.abort(); this.clear(); }
   clear(): void {
+    this.roots.update(); this.copies.update(); this.edges.update();
     this.data = undefined; this.summary.hidden = true; this.inspector.hidden = true;
     this.rootSelect.replaceChildren(); this.eventRows.replaceChildren();
     this.edgeSelect.replaceChildren(); this.edgeOwner = ''; this.selectedEdge = ''; this.currentState = undefined;
     for (const key of ['basis', 'asOfUs', 'ordinal']) delete this.summary.dataset[key];
-    for (const node of [this.asOf, this.roots, this.copies, this.edges, this.coverage, this.component, this.edgeDetail, this.edgeCounts, this.rootCoverage]) set(node, '');
+    for (const node of [this.asOf, this.coverage, this.component, this.edgeDetail, this.edgeCounts, this.rootCoverage]) set(node, '');
   }
   setData(data: VisualizationData): void {
     if (this.data === data) return;
@@ -72,17 +88,19 @@ export class ReplayView {
     }
     this.renderEdge();
     this.summary.dataset['basis'] = state.basis;
-    set(this.asOf, frame ? `${state.basis === 'final' ? 'Final' : 'Saved'} aggregate at ${at(frame)}. ${state.basis === 'saved' ? 'Values held until the next retained frame; no interpolation.' : `Calculation ${data.status}: ${data.cutoffReason}.`}` : 'No saved aggregate frame at or before the replay cursor. Final Metrics remain available.');
+    this.roots.update(frame?.counters.roots);
+    this.copies.update(frame?.counters.messages);
+    this.edges.update(frame?.counters.edgeTotals);
+    set(this.asOf, !frame ? 'No saved frame at this point. Final metrics remain available.'
+      : state.basis === 'final' ? `Calculation ${data.status}: ${data.cutoffReason}.`
+      : 'Values stay fixed until the next saved frame.');
     if (!frame) {
       delete this.summary.dataset['asOfUs']; delete this.summary.dataset['ordinal'];
-      for (const node of [this.roots, this.copies, this.edges, this.component, this.edgeDetail]) set(node, 'Saved values unavailable at this cursor.');
+      for (const node of [this.component, this.edgeDetail]) set(node, 'Saved values unavailable at this cursor.');
       return state;
     }
     this.summary.dataset['asOfUs'] = String(frame.timeUs); this.summary.dataset['ordinal'] = String(frame.ordinal);
-    const c = frame.counters; const r = c.roots; const m = c.messages; const e = c.edgeTotals;
-    set(this.roots, `Roots offered ${r.offered}; budget admitted ${r.admitted}, denied ${r.admissionDenied}. HTTP: success ${r.httpSucceeded}, failure ${r.httpFailed}, unfinished ${r.httpUnfinished}. Root E2E: success ${r.e2eSucceeded}, failure ${r.e2eFailed}, unfinished ${r.e2eUnfinished}.`);
-    set(this.copies, `Message copies: accepted ${m.acceptedCopies} = queued ${m.queuedCopies} + in flight ${m.inFlightCopies} + completed ${m.completedCopies} + failed ${m.failedCopies}. Publish attempts ${m.publishAttempts}; capacity rejections ${m.rejectedPublishes}. Queued includes pre-ack reservations.`);
-    set(this.edges, `Edges: entered ${e.entered}; success ${e.completed}; failure ${e.failed} (including ${e.rejected} rejections).`);
+    const c = frame.counters;
     const component = c.components.find(item => item.componentId === selected); const broker = c.brokers.find(item => item.componentId === selected);
     set(this.component, `${selected} — ${at(frame)}. ${component ? `Active ${component.active}: local processing ${component.processing}, child-blocked ${component.active - component.processing}; component waiting ${component.queued}; success ${component.succeeded}, failure ${component.failed} (including ${component.rejected} rejections).` : 'Component details unavailable.'}${broker ? ` Broker copies: queued/reserved ${broker.queuedCopies}, in flight ${broker.inFlightCopies}, completed ${broker.completedCopies}, failed ${broker.failedCopies}; rejected publishes ${broker.rejectedPublishes}.` : ''}`);
     const observed = state.observed.get(selected);

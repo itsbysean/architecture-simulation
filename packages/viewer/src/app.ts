@@ -17,7 +17,7 @@ import { firstSignal } from './run-summary';
 import { StudioWorkspace } from './workspace';
 import { componentIcon } from './icons';
 import { InspectorView } from './inspector-view';
-import { disclosure } from './metric-ui';
+import { disclosure, liveMetrics } from './metric-ui';
 import { playbackAction } from './playback-presentation';
 
 export interface Integrity { text: string; fileHash: string; modelHash: string }
@@ -29,8 +29,11 @@ export class Viewer {
   private readonly explorer = element('ul', undefined, 'component-explorer');
   private readonly approval = element('span', '', 'approval-badge');
   private readonly version = element('span', '', 'toolbar-version');
-  private readonly savedClock = element('span', 'Saved state unavailable', 'saved-clock');
-  private readonly virtualClock = element('span', '', 'virtual-clock');
+  private readonly clocks = liveMetrics({
+    virtual: 'Virtual time', saved: 'Saved state', ordinal: 'Saved event ordinal',
+    elapsed: 'Playback elapsed', total: 'Playback duration', speed: 'Speed', active: 'Active particles'
+  }, 'playback-time');
+  private readonly timeRange = element('p', '', 'hint');
   private readonly playbackBadge = element('span', 'Replay not prepared', 'playback-badge');
   private readonly assumptionsNotes = element('ul');
   private readonly workloadRow = element('div');
@@ -72,7 +75,6 @@ export class Viewer {
   private readonly diagram = element('div', undefined, 'diagram-scroll');
   private readonly flowNote = element('p', 'Edge replay starts after calculation.', 'flow-note');
   private readonly playbackState = element('p', 'Replay not prepared.', 'playback-state');
-  private readonly playbackTime = element('p', '', 'playback-time');
   private readonly playbackProgress = element('progress', undefined, 'playback-progress');
   private readonly quickTraffic = element('div', undefined, 'quick-traffic');
   private readonly rate = element('input');
@@ -133,7 +135,7 @@ export class Viewer {
     this.graph.dispose(); this.controller.dispose(); this.replay.dispose(); this.inspectorView.dispose(); this.results.dispose();
     for (const key of Object.keys(this.flowNote.dataset)) delete this.flowNote.dataset[key];
     this.flowNote.dataset['state'] = 'disposed'; this.flowNote.textContent = 'Replay ended.';
-    this.playbackState.dataset['state'] = 'disposed'; this.playbackState.textContent = 'Playback disposed.'; this.playbackProgress.value = 0; this.playbackTime.textContent = '';
+    this.playbackState.dataset['state'] = 'disposed'; this.playbackState.textContent = 'Playback disposed.'; this.playbackProgress.value = 0; this.clocks.update();
     this.root.querySelectorAll<HTMLButtonElement | HTMLInputElement | HTMLSelectElement>('button,input,select').forEach(control => { control.disabled = true; });
   }
   private pending(): boolean { return Boolean(this.parameterForm?.dirty || this.componentForm?.dirty); }
@@ -231,13 +233,16 @@ export class Viewer {
     this.flowSelect.addEventListener('change', () => this.graph.displayFlow(this.flowSelect.value), { signal: this.interactions.signal });
     toolBody.append(zoom, flowLabel, this.flowSelect, element('p', 'Solid: synchronous call or publish acknowledgement. Dashed: asynchronous delivery. Edge × N total: saved cumulative failures. Select a node with click, Enter, or Space.', 'diagram-legend')); tools.append(toolBody);
     const details = element('details', undefined, 'canvas-disclosure'); details.append(element('summary', 'Playback details'));
-    const detailBody = element('div', undefined, 'menu-body');
+    const detailBody = element('div', undefined, 'menu-body playback-details');
     const help = element('p', 'Run calculates. Play/Replay and Reset playback reuse the prepared data. Final Metrics are ready after calculation; Show results completes only the replay and shows final component state. Fast playback can pass cues between frames. No sampled movement does not mean idle.', 'hint'); help.id = 'playback-help';
     for (const control of [this.contextual, this.resetPlayback, this.showResults, this.speedSelect]) control.setAttribute('aria-describedby', help.id);
     this.playbackState.id = 'playback-state'; this.playbackBadge.setAttribute('role', 'status');
-    this.playbackTime.id = 'playback-time'; this.playbackProgress.id = 'playback-progress'; this.playbackProgress.max = 1; this.playbackProgress.value = 0; this.playbackProgress.setAttribute('aria-label', 'Playback progress');
+    this.clocks.node.id = 'playback-time'; this.playbackProgress.id = 'playback-progress'; this.playbackProgress.max = 1; this.playbackProgress.value = 0; this.playbackProgress.setAttribute('aria-label', 'Playback progress');
     this.flowNote.id = 'flow-replay';
-    detailBody.append(this.playbackState, this.playbackProgress, this.playbackTime, help, element('p', 'Filled arrows show requests and publishes. Hollow arrows show responses and acknowledgements. Diamonds: async delivery. X: failed return. Movement is stretched for display, not latency. Node counts use the saved aggregate time below. Node cards show exact saved state; cumulative outcomes are labelled separately. Metrics remain final calculation values. Stop ends the preview.', 'diagram-legend'), this.flowNote, this.replay.summary); details.append(detailBody);
+    const guide = element('details');
+    guide.append(element('summary', 'How to read playback'), this.timeRange, help, element('p', 'Filled arrows show requests and publishes. Hollow arrows show responses and acknowledgements. Diamonds: async delivery. X: failed return. Movement is stretched for display, not latency. Node counts use the saved aggregate time above. Node cards show exact saved state; cumulative outcomes are labelled separately. Metrics remain final calculation values. Stop ends the preview.', 'diagram-legend'));
+    detailBody.append(this.playbackState, this.playbackProgress, this.clocks.node, this.flowNote, this.replay.summary, guide);
+    details.append(detailBody);
     const camera = element('div', undefined, 'canvas-camera');
     this.zoomLevel.setAttribute('aria-label', 'Canvas zoom');
     camera.append(this.control('Fit', () => this.graph.fit()), this.control('−', () => this.graph.zoom(.8)), this.zoomLevel, this.control('+', () => this.graph.zoom(1.25)), this.control('100%', () => this.graph.actualSize()));
@@ -251,7 +256,6 @@ export class Viewer {
     this.quickTraffic.append(this.rateLabel, this.rate, this.rateValue);
     this.signal.hidden = true;
     canvasHeading.append(this.quickTraffic, camera);
-    detailBody.prepend(this.virtualClock, this.savedClock);
     canvasBar.append(this.playbackBadge, this.signal, tools, details);
     this.diagram.setAttribute('aria-labelledby', diagramTitle.id); this.diagram.tabIndex = 0; this.diagram.setAttribute('role', 'group');
     central.append(canvasHeading, canvasBar, this.diagram);
@@ -519,12 +523,15 @@ export class Viewer {
     if (receipt.status === 'ready') {
       try {
         if (receipt.data.modelHash !== this.draft.hash) throw new Error('Stale replay model.');
+        const simulation = this.draft.model.simulation;
+        this.timeRange.textContent = `Virtual range ends at ${(receipt.data.final.timeUs / 1000).toFixed(3)} ms. Arrivals last ${simulation.durationMs} ms, with ${simulation.drainMs} ms allowed for draining. Playback duration is shown at 1×.`;
         this.graph.particles.load(receipt.data, false);
         if (this.replayIntent === 'play') this.graph.particles.play();
         else if (this.replayIntent === 'pause') this.graph.particles.pause();
         else if (this.replayIntent === 'stop') this.graph.particles.stop();
       } catch { this.graph.particles.reset(); this.flowNote.textContent = 'Edge replay unavailable. Final Metrics remain available.'; }
     } else {
+      this.timeRange.textContent = '';
       this.graph.particles.reset();
       if (receipt.status === 'receiving') this.flowNote.textContent = 'Preparing sampled edge replay. Final Metrics are ready.';
       if (receipt.status === 'unavailable') { this.flowNote.textContent = 'Edge replay unavailable. Final Metrics remain available.'; if (this.result) this.graph.snapshot(this.result.snapshots.at(-1)!); }
@@ -538,8 +545,8 @@ export class Viewer {
       this.replay.setData(status.timeline.data); this.inspectorView.setData(status.timeline.data); this.results.setVisualization(status.timeline.data); this.results.setCursor(status.frame?.timeUs);
       if (this.graph.selectedEdgeId) this.replay.inspectEdge(this.graph.selectedEdgeId);
       const state = this.replay.update(status.frame, this.selected, this.graph.connectedEdges(this.selected));
-      if (state) { this.graph.replay(state); this.inspectorView.update(state); this.savedClock.textContent = state.aggregate ? `${state.basis === 'final' ? 'Final state' : 'Saved state'} ${(state.aggregate.timeUs / 1000).toFixed(3)} ms` : 'Saved state unavailable'; }
-    } else { this.replay.clear(); this.graph?.clearReplay(); this.inspectorView.setData(undefined); this.inspectorView.update(undefined); this.results.setCursor(undefined); this.savedClock.textContent = 'Saved state unavailable'; }
+      if (state) { this.graph.replay(state); this.inspectorView.update(state); }
+    } else { this.replay.clear(); this.graph?.clearReplay(); this.inspectorView.setData(undefined); this.inspectorView.update(undefined); this.results.setCursor(undefined); }
     const coverage = status.timeline?.coverage;
     const omitted = coverage ? coverage.gappedCues + coverage.capOmissions + coverage.invalidCues : 0;
     const partial = Boolean(coverage && (coverage.sourceOmittedEvents || omitted || coverage.invalidRoots || status.geometryFaults));
@@ -547,7 +554,9 @@ export class Viewer {
     this.flowNote.dataset['virtualUs'] = String(status.frame?.timeUs ?? 0); this.flowNote.dataset['presentationMs'] = String(status.frame?.presentationMs ?? 0);
     this.flowNote.dataset['omittedCues'] = String(omitted);
     this.flowNote.dataset['speed'] = String(status.speed); this.flowNote.dataset['pauseReason'] = status.pauseReason ?? ''; this.flowNote.dataset['completionReason'] = status.completionReason ?? ''; this.flowNote.dataset['durationMs'] = String(status.timeline?.durationMs ?? 0);
-    this.flowNote.textContent = status.reducedMotion ? 'Motion reduced. Final Metrics remain available.' : status.motionOff ? 'Motion off. Final Metrics remain available.' : status.timeline ? `Edge replay ${status.state} · virtual ${((status.frame?.timeUs ?? 0) / 1000).toFixed(1)} ms · ${status.active} active ${status.active === 1 ? 'particle' : 'particles'}. ${partial ? 'Partial display coverage; Metrics include all work.' : 'Observed, sampled event cues.'}` : 'Edge replay starts after calculation.';
+    const note = status.reducedMotion ? 'Motion reduced. Final metrics remain available.' : status.motionOff ? 'Motion off. Final metrics remain available.'
+      : status.timeline ? (partial ? 'Partial display coverage; Metrics include all work.' : 'Observed, sampled event cues.') : 'Edge replay starts after calculation.';
+    if (this.flowNote.textContent !== note) this.flowNote.textContent = note;
     this.updatePlaybackState(status);
     this.updateControls();
   }
@@ -563,10 +572,19 @@ export class Viewer {
       : status.state === 'paused' && status.pauseReason === 'visibility' ? 'Paused · tab hidden; Resume manually'
       : data ? `Playback ${status.state}` : this.controller.visualization.status === 'receiving' ? 'Preparing replay' : 'Replay not prepared';
     if (this.playbackBadge.textContent !== badge) this.playbackBadge.textContent = badge;
-    this.virtualClock.textContent = data ? `Virtual ${((status.frame?.timeUs ?? 0) / 1000).toFixed(3)} / ${(data.final.timeUs / 1000).toFixed(3)} ms` : 'Virtual time unavailable';
+    this.clocks.node.hidden = !data;
+    if (data && status.timeline) {
+      const saved = this.replay.aggregate;
+      this.clocks.update({
+        virtual: `${((status.frame?.timeUs ?? 0) / 1000).toFixed(3)} ms`,
+        saved: saved ? `${(saved.timeUs / 1000).toFixed(3)} ms` : '—',
+        ordinal: saved?.ordinal ?? '—', active: status.active, speed: `${status.speed}×`,
+        elapsed: `${((status.frame?.presentationMs ?? 0) / 1000).toFixed(2)} s`,
+        total: `${(status.timeline.durationMs / 1000).toFixed(2)} s`
+      });
+    }
     this.playbackState.dataset['state'] = data ? status.state : this.controller.visualization.status === 'receiving' ? 'preparing' : 'empty';
     this.playbackProgress.value = status.state === 'completed' && data ? 1 : status.timeline?.durationMs ? (status.frame?.presentationMs ?? 0) / status.timeline.durationMs : 0;
-    this.playbackTime.textContent = data ? `Virtual ${((status.frame?.timeUs ?? 0) / 1000).toFixed(3)} / ${(data.final.timeUs / 1000).toFixed(3)} ms computed range (arrivals ${this.draft.model.simulation.durationMs} ms; drain allowance ${this.draft.model.simulation.drainMs} ms). Presentation ${((status.frame?.presentationMs ?? 0) / 1000).toFixed(2)} / ${(status.timeline!.durationMs / 1000).toFixed(2)} s at ${status.speed}×. Staging time is not request latency.` : '';
   }
   private diagnostics(items: Diagnostic[]): string { return items.slice(0, 3).map(item => `${item.path || '/'}: ${item.message}`).join(' '); }
   private async importModel(): Promise<void> {

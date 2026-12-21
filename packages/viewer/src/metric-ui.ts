@@ -24,3 +24,26 @@ export function metricTable<T>(title: string, headings: string[], rows: readonly
   draw(); return wrapper;
 }
 export function disclosure(label: string, ...children: Node[]): HTMLDetailsElement { const node = element('details'); node.append(element('summary', label), ...children); return node; }
+
+/** Mount labeled rows once. A replay tick only changes the values that moved. */
+export function liveMetrics<K extends string>(labels: Record<K, string>, className: string) {
+  const node = element('dl', undefined, 'live-metrics ' + className);
+  const fields = new Map<K, HTMLElement>();
+  for (const key of Object.keys(labels) as K[]) {
+    const row = element('div');
+    const value = element('dd', '—');
+    row.dataset['counter'] = key;
+    row.append(element('dt', labels[key]), value);
+    node.append(row);
+    fields.set(key, value);
+  }
+  return {
+    node,
+    update(values?: Record<K, string | number>): void {
+      for (const [key, field] of fields) {
+        const text = String(values?.[key] ?? '—');
+        if (field.textContent !== text) field.textContent = text;
+      }
+    }
+  };
+}
