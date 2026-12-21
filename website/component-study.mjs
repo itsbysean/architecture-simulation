@@ -24,16 +24,19 @@ const processor = path('M70 19H130L162 73L130 128H70L38 73Z','#6b588e') +
   path('M70 13H130L162 67L130 122H70L38 67Z','#cabaf4') +
   path('M75 23H125L151 67L125 112H75L49 67Z','#937bc1') +
   line('M40 65L71 14H129','#f2eaff',2) + gear;
-const consumer = path('M36 44L48 28H152L164 44V55H36Z','#ffb8d0') +
-  path('M46 45L53 35H147L154 45Z','#763854') +
-  layer('translate(0 0)',rect(69,13,16,16,3,'#ef9e57') + rect(93,7,16,16,3,'#90cabb') +
-    rect(117,17,16,16,3,'#aa91dc'),'working receive') +
-  path('M38 47H162L126 91V126H74V91Z','#9c466a') +
-  path('M38 45H162L124 88V121H76V88Z','#f799b8') +
-  path('M147 49H162L124 88V121H112V88Z','#d06b94') +
-  rect(34,44,132,12,3,'#ffbed3') + line('M37 45H163','#fff0e5',2) +
-  line('M89 65L100 74L111 65',paper,5) +
-  layer('translate(64 76) scale(.36)',gear);
+const message = (x,y,color,state) => layer(`translate(${x} ${y})`,
+  rect(0,3,102,32,7,'#ad5375') + rect(0,0,102,32,7,color) +
+  line('M7 1H95','#ffe4eb',2) + disc(16,16,7,paper) +
+  line('M31 12H86M31 21H65','#87435e',3),state);
+const consumer = message(49,7,'#e58aab','extra lift') +
+  message(45,25,'#f49dbd','working lift receive') +
+  message(41,51,'#ffbed2','working lift') +
+  layer('translate(37 78)',
+    path('M0 7Q0 0 7 0H105Q112 0 112 7V33Q112 40 105 40H27L11 51V40H7Q0 40 0 33Z','#aa5174') +
+    path('M0 5Q0 -3 7 -3H105Q112 -3 112 5V29Q112 36 105 36H27L11 47V36H7Q0 36 0 29Z','#ffdae3') +
+    disc(18,16,9,'#d67296') + line('M36 11H87M36 22H70','#87435e',4),'lift') +
+  layer('translate(143 105)',disc(0,3,20,'#307569') + disc(0,0,20,'#53a994') +
+    line('M-10 0L-3 7L10 -8',paper,5),'working lift acknowledge');
 const database = repeat(3,i => layer(`translate(0 ${-i*29})`,
   path('M46 89V110C46 136 154 136 154 110V89Z','#417971') +
   path('M46 84V106C46 132 154 132 154 106V84Z',mint) +

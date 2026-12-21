@@ -61,9 +61,8 @@
 @media (prefers-reduced-motion:no-preference) {
   .paper-sheet .turn { animation:paper-turn 8s linear infinite; }
   .paper-sheet .blink { animation:paper-blink 2.6s ease-in-out infinite; }
-  .paper-sheet .receive rect { animation:paper-deliver 3s ease-in-out infinite; }
-  .paper-sheet .receive rect:nth-child(2) { animation-delay:-1s; }
-  .paper-sheet .receive rect:nth-child(3) { animation-delay:-2s; }
+  .paper-sheet .receive { animation:paper-deliver 3s ease-out infinite; }
+  .paper-sheet .acknowledge { animation:paper-confirm 3s ease-out infinite; }
   .paper-sheet .bob, .paper-sheet .first-letter { animation:paper-lift 3s ease-in-out infinite; }
   .paper-sheet .outbound { animation:paper-out 2.8s ease-in-out infinite; }
   .paper-sheet .route { animation:paper-route 4s ease-in-out infinite; }
@@ -71,7 +70,8 @@
 }
 @keyframes paper-turn { to { transform:rotate(360deg); } }
 @keyframes paper-blink { 50% { opacity:.35; } }
-@keyframes paper-deliver { 0% { opacity:0; transform:translateY(-6px); } 20%,70% { opacity:1; } 95%,100% { opacity:0; transform:translateY(32px); } }
+@keyframes paper-deliver { 0% { opacity:0; translate:0 -15px; } 24%,90% { opacity:1; translate:0 0; } 100% { opacity:0; translate:0 12px; } }
+@keyframes paper-confirm { 0%,25%,100% { opacity:0; translate:0 5px; } 38%,88% { opacity:1; translate:0 0; } }
 @keyframes paper-lift { 50% { translate:0 -7px; } }
 @keyframes paper-out { 0%,100% { opacity:0; } 15%,75% { opacity:1; } 90%,100% { transform:translate(39px,-35px); } }
 @keyframes paper-route { 0%,50%,100% { transform:translate(0); } 25% { transform:translate(-23px,-23px); } 75% { transform:translate(23px,-23px); } }

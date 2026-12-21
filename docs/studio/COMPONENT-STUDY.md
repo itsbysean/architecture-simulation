@@ -13,3 +13,10 @@ Branch `feat/refine-paper-components`
 - Stack documents for NoSQL. Print `nosql` on the front sheet. Use a memory module for Cache and an intake mechanism for the consumer.
 - Reuse the queue tray for Queue, Topic (Pub/Sub) and Event Stream. Keep their metric labels distinct.
 - Check the three loads, motion controls and narrow layout. Refresh the README and homepage. Keep the live simulator unchanged.
+
+## Consumer review
+
+Branch `feat/consumer-message-stack`
+
+- Replace the funnel and gear with vertical paper messages. Mark the lowest message as processed.
+- Check the load states, pause control and reduced motion. Update the homepage and README with the preview.
