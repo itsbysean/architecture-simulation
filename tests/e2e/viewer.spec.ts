@@ -27,11 +27,11 @@ test('runs in the Worker and exports exact headless results with separate HTTP/E
   const result = await exportJson(page, 'Export results JSON'); expect(result).toBe(canonicalJson(runSimulation(model)));
   await page.getByRole('button', { name: 'Expand Results' }).click();
   await expect(page.getByRole('radio', { name: 'HTTP', exact: true })).toBeChecked();
-  await page.getByRole('radio', { name: 'Root E2E', exact: true }).check();
-  await expect(page.getByText('Root E2E waits for HTTP and every asynchronous descendant.', { exact: false })).toBeVisible();
-  await studioSection(page, 'Configuration'); await expect(page.getByLabel('Duration (ms)', { exact: true })).toBeDisabled();
+  await page.getByRole('radio', { name: 'End to end', exact: true }).check();
+  await expect(page.getByText('Includes the HTTP response and all related background tasks.', { exact: false })).toBeVisible();
+  await studioSection(page, 'Configuration'); await expect(page.getByLabel('Traffic duration (ms)', { exact: true })).toBeDisabled();
   if (testInfo.project.name === 'chromium') await page.screenshot({ path: testInfo.outputPath('viewer.png'), fullPage: true });
-  await clickMore(page, '#reset'); await expect(page.getByLabel('Duration (ms)', { exact: true })).toBeEnabled();
+  await clickMore(page, '#reset'); await expect(page.getByLabel('Traffic duration (ms)', { exact: true })).toBeEnabled();
 });
 
 test('keeps invalid values out, clears approval after edits, and restores the embedded original', async ({ page }) => {
@@ -39,13 +39,13 @@ test('keeps invalid values out, clears approval after edits, and restores the em
   model.review = { status: 'approved', approvedModelHash: modelHash(model), approvedAt: '2026-11-12T00:00:00Z' };
   await load(page, model);
   await inspectorSection(page); const form = page.getByRole('form', { name: 'Component parameters' });
-  await form.getByLabel('Replicas', { exact: true }).fill('0'); await expect(page.locator('#run')).toBeDisabled();
+  await form.getByLabel('Instances', { exact: true }).fill('0'); await expect(page.locator('#run')).toBeDisabled();
   await form.getByRole('button', { name: 'Apply changes', exact: true }).click();
   await expect(form.getByText('Changes were not applied', { exact: false })).toBeVisible();
-  await expect(form.getByLabel('Replicas', { exact: true })).toHaveAttribute('aria-invalid', 'true');
+  await expect(form.getByLabel('Instances', { exact: true })).toHaveAttribute('aria-invalid', 'true');
   await form.getByRole('button', { name: 'Discard changes', exact: true }).click();
   expect(JSON.parse(await exportJson(page, 'Export architecture JSON'))).toEqual(model);
-  await form.getByLabel('Concurrency', { exact: true }).fill('2'); await form.getByRole('button', { name: 'Apply changes', exact: true }).click();
+  await form.getByLabel('Max concurrent requests per instance', { exact: true }).fill('2'); await form.getByRole('button', { name: 'Apply changes', exact: true }).click();
   await expect(page.locator('#run')).toBeEnabled();
   const modified = JSON.parse(await exportJson(page, 'Export architecture JSON')) as Architecture;
   expect(modified.review).toEqual({ status: 'draft', approvedModelHash: null, approvedAt: null }); expect(modelHash(modified)).not.toBe(modelHash(model));
@@ -60,11 +60,11 @@ test('supports distribution/traffic changes and keyboard inspection of all twelv
   await componentPicker(page); await page.locator('#component-select').selectOption('lookup');
   await inspectorSection(page); await expect(page.getByText('Hit ratio is fixed and independent for every lookup.', { exact: false })).toBeVisible();
   await inspectorSection(page); const form = page.getByRole('form', { name: 'Component parameters' });
-  await form.getByRole('radio', { name: 'uniform', exact: true }).check();
+  await form.getByRole('radio', { name: 'Uniform range', exact: true }).check();
   await form.getByLabel('Minimum time (ms)', { exact: true }).fill('1'); await form.getByLabel('Maximum time (ms)', { exact: true }).fill('2');
   await form.getByRole('button', { name: 'Apply changes', exact: true }).click(); await expect(page.locator('#run')).toBeEnabled();
   await studioSection(page, 'Traffic & Workload'); const parameters = page.getByRole('form', { name: 'Simulation parameters' });
-  await parameters.getByRole('radio', { name: 'ramp', exact: true }).check();
+  await parameters.getByRole('radio', { name: 'Gradual change', exact: true }).check();
   await parameters.getByRole('button', { name: 'Apply changes', exact: true }).click(); await expect(page.locator('#run')).toBeEnabled();
   const exported = JSON.parse(await exportJson(page, 'Export architecture JSON')) as Architecture;
   expect(exported.components.find(component => component.id === 'lookup')?.config).toMatchObject({ processing: { kind: 'uniform', minMs: 1, maxMs: 2 } });
@@ -97,7 +97,7 @@ test('shows partial and unfinished work and rejects unsafe imports as plain data
   const model = fixture('async-fixed'); model.simulation.durationMs = 5; model.simulation.drainMs = 0; model.workloads[0].traffic = { kind: 'constant', rps: 1000 };
   await load(page, model); await page.locator('#run').click(); await expect(page.locator('#export-results')).toBeEnabled();
   await page.getByRole('button', { name: 'Expand Results' }).click();
-  await expect(page.getByText('Drain ended with unfinished work', { exact: true })).toBeVisible();
+  await expect(page.locator('.result-status')).toHaveText('Time limit reached with unfinished work');
   await clickMore(page, '#reset'); await expect(page.locator('#import-model')).toBeEnabled();
   await page.locator('#import-model').setInputFiles({ name: 'invalid.json', mimeType: 'application/json', buffer: Buffer.from('{"__proto__":{}}') });
   await expect(page.getByText('Import rejected.', { exact: false })).toBeVisible();
@@ -139,4 +139,24 @@ test('passes accessibility smoke checks and returns explicit cancelled results w
   expect(cancelled).toMatchObject({ status: 'cancelled', cutoffReason: 'cancelled' });
   await page.getByRole('button', { name: 'Expand Results' }).click();
   await expect(page.getByText('Partial results — cancelled: cancelled', { exact: true })).toBeVisible();
+});
+
+test('advanced options keep their model values and role-specific fields follow the language', async ({ page }) => {
+  await page.goto('/');
+  const model = fixture('async-fixed');
+  await load(page, model);
+  await studioSection(page, 'Configuration');
+  const seed = page.locator('input[name="/simulation/seed"]');
+  await expect(seed).toBeHidden();
+  await page.getByText('Advanced settings', { exact: true }).click();
+  await expect(seed).toHaveValue(String(model.simulation.seed));
+  await expect(page.getByLabel('Chart recording interval (ms)', { exact: true })).toHaveValue(String(model.simulation.sampleIntervalMs));
+  await componentPicker(page);
+  await page.locator('#component-select').selectOption('worker');
+  await inspectorSection(page);
+  await expect(page.getByLabel('Max concurrent messages per instance')).toBeVisible();
+  await page.selectOption('.language-picker', 'ko');
+  await expect(page.getByLabel('인스턴스당 동시 처리할 최대 메시지 수')).toBeVisible();
+  await expect(seed).toHaveAccessibleName('난수 초기값');
+  await expect(page.locator('[data-card-id="worker"] .node-metric-label')).toHaveText('처리 중인 메시지');
 });

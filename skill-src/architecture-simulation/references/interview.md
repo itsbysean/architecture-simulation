@@ -14,3 +14,7 @@ Ask only for missing decisions that affect this model. Each question includes th
 | Full queue | May new work be rejected when full? The MVP supports reject-new; retries, timeouts, and redelivery are unsupported. |
 
 When the user authorizes recommended defaults, choose bounded values, mark them assumed, explain their effects in review, and continue. If essential semantics remain unresolved, keep a draft and ask. Do not mark incomplete interviews approved. A preview is useful for review but cannot substitute for acceptance.
+
+## Developer-facing terms
+
+Ask how many requests each server handles at once, how many messages each consumer processes in parallel and how many queries the database can run concurrently. State whether a limit applies to each instance or to the whole resource. Avoid asking for slots. Database query concurrency does not establish connection pool size. Describe traffic as requests per second and give durations in clear units. Keep the random seed and recording interval in advanced settings. Include their values in model review, using only authorized defaults.

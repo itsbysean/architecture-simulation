@@ -34,7 +34,7 @@ test('keeps a viewport Studio at desktop sizes and all panels reachable through 
       expect(canvas.width).toBeGreaterThanOrEqual(560); expect((await page.locator('.diagram-scroll').boundingBox())!.height).toBeGreaterThanOrEqual(359);
       expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(height);
     } else {
-      await studioSection(page, 'Configuration'); await expect(page.getByLabel('Duration (ms)', { exact: true })).toBeVisible();
+      await studioSection(page, 'Configuration'); await expect(page.getByLabel('Traffic duration (ms)', { exact: true })).toBeVisible();
       if (expectedMode === 'narrow') await page.getByRole('button', { name: 'Close Simulation', exact: true }).click();
       await page.locator('.panel-launchers').getByRole('button', { name: 'Inspector', exact: true }).click();
       await expect(page.getByRole('dialog', { name: 'Inspector', exact: true })).toBeVisible(); await componentPicker(page); await expect(page.locator('#component-select')).toBeVisible();
@@ -92,7 +92,7 @@ test('cleans pointer capture on cancel and supports repeat drags without documen
 
 test('navigation, collapse and Explorer retain draft form values, selection and validation guards', async ({ page }) => {
   await inspectorSection(page); const component = page.getByRole('form', { name: 'Component parameters', exact: true });
-  const replicas = component.getByLabel('Replicas', { exact: true }); await replicas.fill('3');
+  const replicas = component.getByLabel('Instances', { exact: true }); await replicas.fill('3');
   const selected = await page.locator('#component-select').inputValue();
   await page.getByRole('button', { name: 'Collapse Inspector', exact: true }).click(); await page.getByRole('button', { name: 'Expand Inspector', exact: true }).click();
   await expect(replicas).toHaveValue('3'); await page.locator('.component-explorer button').last().click();
@@ -101,18 +101,18 @@ test('navigation, collapse and Explorer retain draft form values, selection and 
   const last = page.locator('.component-explorer button').last(); const id = await last.getAttribute('data-explorer-id'); await last.click();
   await expect(last).toHaveAttribute('aria-pressed', 'true'); await expect(page.locator('#component-select')).toHaveValue(id!);
   await expect(page.locator(`.graph-node[data-component-id="${id}"]`)).toHaveAttribute('aria-pressed', 'true');
-  await studioSection(page, 'Traffic & Workload'); const rate = page.getByRole('form', { name: 'Simulation parameters' }).getByLabel('Rate (requests/s)', { exact: true }); await rate.fill('42');
-  await studioSection(page, 'Configuration'); await page.getByLabel('Duration (ms)', { exact: true }).fill('2000');
+  await studioSection(page, 'Traffic & Workload'); const rate = page.getByRole('form', { name: 'Simulation parameters' }).getByLabel('Requests per second', { exact: true }); await rate.fill('42');
+  await studioSection(page, 'Configuration'); await page.getByLabel('Traffic duration (ms)', { exact: true }).fill('2000');
   await studioSection(page, 'Overview'); await page.getByRole('button', { name: 'Collapse Simulation', exact: true }).click(); await page.getByRole('button', { name: 'Expand Simulation', exact: true }).click();
   await studioSection(page, 'Traffic & Workload'); await expect(rate).toHaveValue('42');
   await page.getByRole('form', { name: 'Simulation parameters' }).getByRole('button', { name: 'Apply changes', exact: true }).click();
   await expect(page.locator('#run')).toBeEnabled(); await expect(page.locator('.approval-badge')).toContainText('UNREVIEWED');
-  await studioSection(page, 'Configuration'); await expect(page.getByLabel('Duration (ms)', { exact: true })).toHaveValue('2000');
+  await studioSection(page, 'Configuration'); await expect(page.getByLabel('Traffic duration (ms)', { exact: true })).toHaveValue('2000');
 });
 
 test('small-screen modal transitions retain dirty input and restore panes without losing controls', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 }); await expect(page.locator('.studio-workspace')).toHaveAttribute('data-mode', 'narrow'); await studioSection(page, 'Configuration');
-  const duration = page.getByLabel('Duration (ms)', { exact: true }); await duration.fill('2345'); await page.keyboard.press('Escape');
+  const duration = page.getByLabel('Traffic duration (ms)', { exact: true }); await duration.fill('2345'); await page.keyboard.press('Escape');
   await expect(page.locator('.panel-launchers').getByRole('button', { name: 'Simulation', exact: true })).toBeFocused();
   await studioSection(page, 'Configuration'); await expect(duration).toHaveValue('2345');
   await page.setViewportSize({ width: 1440, height: 900 }); await expect(page.locator('.studio-workspace')).toHaveAttribute('data-mode', 'desktop');
@@ -192,7 +192,7 @@ test('long names and 200% text keep every navigation section reachable in a 200-
   await page.evaluate(() => { document.documentElement.style.fontSize = '28px'; });
   await expect(page.locator('.studio-workspace')).toHaveAttribute('data-flow', 'true');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await studioSection(page, 'Configuration'); await expect(page.getByLabel('Duration (ms)', { exact: true })).toBeVisible();
+  await studioSection(page, 'Configuration'); await expect(page.getByLabel('Traffic duration (ms)', { exact: true })).toBeVisible();
   await studioSection(page, 'Assumptions'); await expect(page.getByText('Sources and model limitations', { exact: true })).toBeVisible();
   await studioSection(page, 'Overview'); await page.locator('.component-explorer button').last().click();
   await expect(page.locator('#component-select')).toHaveValue('wide_99');

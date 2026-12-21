@@ -3,7 +3,7 @@ import { canonicalJson, fileHash, LIMITS, modelHash, parseArchitecture } from '@
 import type { Diagnostic, Distribution, SimulationResult, Step } from '@architecture-simulation/contract';
 import { WorkerController } from './controller';
 import { button, download, element } from './dom';
-import { ParameterForm } from './forms';
+import { componentField, ParameterForm } from './forms';
 import type { Change } from './forms';
 import { GraphView, kindLabels, connections } from './graph';
 import { DraftModel, valueAt } from './model';
@@ -218,7 +218,7 @@ export class Viewer {
       navigation.append(navButton); this.navButtons.set(name, navButton); this.navViews.set(name, view);
     }
     overview.id = 'simulation-overview'; assumptions.id = 'simulation-assumptions'; this.parameters.id = 'simulation-parameters';
-    const workloadLabel = element('label', 'Workload to edit'); this.workloadSelect.id = 'workload-select'; workloadLabel.htmlFor = this.workloadSelect.id;
+    const workloadLabel = element('label', 'Request flow'); this.workloadSelect.id = 'workload-select'; workloadLabel.htmlFor = this.workloadSelect.id;
     this.workloadSelect.addEventListener('change', () => {
       if (this.parameterForm?.dirty) { this.workloadSelect.value = String(this.workload); this.announce('Apply or discard traffic changes before switching workloads.'); return; }
       this.workload = Number(this.workloadSelect.value); this.renderParameters();
@@ -324,7 +324,7 @@ export class Viewer {
   private renderMetadata(): void {
     const model = this.draft.model; this.title.textContent = model.title; this.modelName.textContent = model.title;
     document.title = `${model.title} | Architecture Simulation Studio`;
-    this.metadata.textContent = `Model v${model.modelVersion} · Seed ${model.simulation.seed} · Duration ${model.simulation.durationMs} ms`;
+    this.metadata.textContent = `Model v${model.modelVersion} · Traffic ${model.simulation.durationMs} ms`;
     this.metadata.dataset['review'] = model.review.status;
     this.approval.textContent = model.review.status === 'approved' ? '✓ Approved model' : '○ Draft · UNREVIEWED';
     this.approval.dataset['review'] = model.review.status; this.version.textContent = `v${model.modelVersion}`;
@@ -378,10 +378,17 @@ export class Viewer {
     const model = this.draft.model;
     this.syncRate();
     const form = new ParameterForm('Simulation parameters', changes => this.apply(changes), () => { this.renderParameters(); this.dirtyChanged(); }, () => this.dirtyChanged(), path => valueAt(this.draft.original, path));
-    for (const key of ['seed', 'durationMs', 'drainMs', 'sampleIntervalMs'] as const) form.numeric(`/simulation/${key}`, model.simulation[key]).closest('.parameter')!.setAttribute('data-parameter-group', 'configuration');
+    for (const key of ['durationMs', 'drainMs'] as const) form.numeric(`/simulation/${key}`, model.simulation[key]).closest('.parameter')!.setAttribute('data-parameter-group', 'configuration');
     form.traffic(`/workloads/${this.workload}/traffic`, model.workloads[this.workload]!.traffic, model.simulation.durationMs);
     form.fields.querySelector('fieldset')!.setAttribute('data-parameter-group', 'traffic');
-    for (const [key, value] of Object.entries(model.simulation.budgets)) form.numeric(`/simulation/budgets/${key}`, value).closest('.parameter')!.setAttribute('data-parameter-group', 'configuration');
+    const advanced = element('details');
+    advanced.dataset['parameterGroup'] = 'configuration';
+    advanced.append(element('summary', 'Advanced settings'));
+    form.content.append(advanced);
+    form.numeric('/simulation/seed', model.simulation.seed, advanced);
+    advanced.append(element('small', 'Keep this number to repeat the same random timings and outcomes.'));
+    form.numeric('/simulation/sampleIntervalMs', model.simulation.sampleIntervalMs, advanced);
+    for (const [key, value] of Object.entries(model.simulation.budgets)) form.numeric(`/simulation/budgets/${key}`, value, advanced);
     form.note('All workloads run together. Reset unlocks parameters after a run.');
     this.parameterForm = form; this.parameterFormHost.replaceChildren(form.node); form.lock(this.hasRun);
   }
@@ -416,13 +423,17 @@ export class Viewer {
     const form = new ParameterForm('Component parameters', changes => this.apply(changes), () => { this.renderInspector(); this.dirtyChanged(); }, () => this.dirtyChanged(), path => valueAt(this.draft.original, path));
     for (const [key, value] of Object.entries(component.config)) {
       const path = `/components/${index}/config/${key}`;
-      if (component.kind === 'message-consumer' && key === 'queueCapacity') form.note('Waiting capacity: 0 (fixed).');
-      else if (typeof value === 'number') form.numeric(path, value);
-      else if (value && typeof value === 'object' && 'kind' in value) form.distribution(path, value as Distribution, key === 'processing' ? 'Processing' : key === 'routingLatency' ? 'Routing' : 'Publish acknowledgement');
-      else form.note(`${key}: ${Array.isArray(value) ? value.join(', ') : String(value)}`);
+      if (component.kind === 'message-consumer' && key === 'queueCapacity') form.note('Messages wait at the broker until a consumer is free.');
+      else if (typeof value === 'number') form.numeric(path, value, form.content, undefined, componentField(component.kind, key));
+      else if (value && typeof value === 'object' && 'kind' in value) form.distribution(path, value as Distribution, key === 'processing' ? 'Processing time' : key === 'routingLatency' ? 'Routing time' : 'Time to confirm a publish');
+      else if (key === 'preset') form.note('Kafka (simplified)');
+      else if (key === 'partitioning') form.note(value === 'key-hash' ? 'Choose the partition by message key.' : 'Send messages to each partition in turn.');
+      else if (key === 'targetFlowIds' && Array.isArray(value)) {
+        form.note('Target flows');
+        form.content.append(element('code', value.join(', ')));
+      }
     }
     if (component.kind === 'cache') form.note('Hit ratio is fixed and independent for every lookup. No cache keys, TTL, eviction, or warm-up are modeled.');
-    if (component.kind === 'message-consumer') form.note('Waiting remains at the broker; Consumer waiting capacity must be zero.');
     if (component.kind === 'event-stream') form.note('Simplified partitions and static owners only. Lag means backlog plus in flight, not Kafka offset lag. Replication, commits, and rebalancing are not modeled.');
     this.componentForm = form; this.inspectorFormHost.replaceChildren(form.node); form.lock(this.hasRun);
     this.renderInspectorNotes(); this.refreshInspectorSelection();
@@ -457,7 +468,7 @@ export class Viewer {
     this.importGeneration++; this.importing = false;
     this.replayIntent = 'ready'; this.graph.particles.reset();
     this.hasRun = false; this.result = undefined; this.clearResults(); this.inspectorView.setResult(undefined); this.progress.value = 0;
-    this.renderParameters(); this.renderInspector(); this.controller.reset(); this.announce('Simulation reset with the current draft and seed.');
+    this.renderParameters(); this.renderInspector(); this.controller.reset(); this.announce('Simulation reset.');
   }
   private clearResults(): void {
     this.results.clear();
@@ -510,7 +521,7 @@ export class Viewer {
   private workerUpdate(state: ViewerState, message?: WorkerResponse): void {
     if (this.disposed) return;
     const unfinished = message?.type === 'COMPLETED' && (message.result.http.unfinished > 0 || message.result.e2e.unfinished > 0);
-    const label = unfinished && state === 'completed' ? 'Drain ended — unfinished work remains' : stateLabels[state]; if (this.status.textContent !== label) this.status.textContent = label;
+    const label = unfinished && state === 'completed' ? 'Time limit reached with unfinished work' : stateLabels[state]; if (this.status.textContent !== label) this.status.textContent = label;
     this.status.dataset['state'] = state;
     if (message?.type === 'PROGRESS') this.progress.value = message.fraction;
     if (message?.type === 'SNAPSHOT' || message?.type === 'PAUSED') this.graph.snapshot(message.snapshot);

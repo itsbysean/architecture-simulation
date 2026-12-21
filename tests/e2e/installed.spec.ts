@@ -74,7 +74,7 @@ test('resets before partition-owner edits and rebuilds unreviewed JSON through t
     const input = join(directory, 'original.json'); writeFileSync(input, canonicalJson(model)); const html = join(directory, 'original.html');
     cli(executable, ['build', '--input', input, '--output', html], directory); await context.setOffline(true);
     await page.goto(pathToFileURL(html).href); await expect(page.locator('#run')).toBeEnabled(); await componentPicker(page); await page.locator('#component-select').selectOption('worker');
-    await inspectorSection(page); const replicas = page.getByRole('form', { name: 'Component parameters' }).getByLabel('Replicas', { exact: true });
+    await inspectorSection(page); const replicas = page.getByRole('form', { name: 'Component parameters' }).getByLabel('Instances', { exact: true });
     await page.locator('#run').click(); await expect(page.locator('#export-results')).toBeEnabled(); await expect(replicas).toBeDisabled();
     await clickMore(page, '#reset'); await expect(replicas).toBeEnabled(); await replicas.fill('1'); await page.getByRole('form', { name: 'Component parameters' }).getByRole('button', { name: 'Apply changes', exact: true }).click();
     const exported = page.waitForEvent('download'); await toolbarMenu(page, 'Export'); await page.getByRole('button', { name: 'Export architecture JSON', exact: true }).click();

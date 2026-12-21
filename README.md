@@ -11,8 +11,10 @@ The deterministic twelve-kind engine, CLI, embedded Worker, standalone HTML, ver
 On the homepage, choose **Sample prompts** and select **Copy prompt**. Paste into a new chat with the skill installed. Try this example.
 
 ```text
-Use architecture-simulation. Model a client calling GET /orders/{id}. Order API works for 5 ms, then holds its slot during a 5 ms PostgreSQL query. Give each resource one slot and 100 waiting places. Send 80 requests/s for 1 s, drain for 1 s, sample every 108 ms and use seed 42. Show the draft and results for review before publishing.
+Use architecture-simulation. A client calls GET /orders/{id} 80 times per second for one second. Order API spends 5 ms processing each request and waits 5 ms for PostgreSQL. The API handles one request at a time and the database runs one query at a time. Each can queue 100 more. How long does the client wait? Show the model and results before publishing.
 ```
+
+Open **Advanced settings** under Configuration to change the random seed, chart recording interval or simulation limits.
 
 ## Interface languages
 
@@ -22,7 +24,7 @@ The website and new standalone HTML files support English, Korean, Japanese and 
 
 Every deployment has a folder, even a single queue or client. Select its header to hide or show the counters. Connections stay active during replay.
 
-In the [order app](website/models/order-app.json), the API and consumer share one paper panel. Click its title or press Enter or Space to fold it during replay. The count appears when both roles have the same replica count. Slots remain independent. Group only confirmed roles in the model view.
+In the [order app](website/models/order-app.json), the API and consumer share one paper panel. Click its title or press Enter or Space to fold it during replay. The count appears when both roles have the same replica count. Each role has its own concurrency limit. Group only confirmed roles in the model view.
 
 ```json
 {"view":{"positions":[],"applications":[{"label":"Order App","componentIds":["api","worker"]}]}}
@@ -38,7 +40,7 @@ Open the freshly approved [Task07 repository-v2 standalone HTML](artifacts/m9-ta
 
 After installation, ask the AI host to use `architecture-simulation`. For example:
 
-> Model GET /orders/{id} in one Order API application. Include the controller, service and repository in its 5 ms of local work. Hold its request slot during a synchronous 5 ms query to PostgreSQL. Use one slot and 100 waiting places per resource. Send 80 requests/s for one second, allow one second to drain, sample every 108 ms and use seed 42. Show the model and results for review.
+> Use architecture-simulation. A client calls GET /orders/{id} 80 times per second for one second. Order API spends 5 ms processing each request and waits 5 ms for PostgreSQL. The API handles one request at a time and the database runs one query at a time. Each can queue 100 more. How long does the client wait? Show the model and results before publishing.
 
 For repository or combined input, name each permitted root and supply any known scenario values:
 
@@ -50,7 +52,7 @@ After explicit model approval, the installed CLI validates and publishes an immu
 
 ### Read the paper components in Studio
 
-The diagram, component list and Inspector share twelve paper designs. NoSQL uses stacked documents, Cache uses a memory module and Message Consumer checks off the bottom message in a vertical stack. Queue, Topic (Pub/Sub) and Event Stream share a tray. Their labels and metrics distinguish them. During playback, the diagram uses saved slot counts and broker backlog. A red flag marks full capacity or local waiting. It does not indicate a failed request. Read the numbers below each shape for exact counts. Pause freezes the motion. Reduced motion keeps the shapes static.
+The diagram, component list and Inspector share twelve paper designs. NoSQL uses stacked documents, Cache uses a memory module and Message Consumer checks off the bottom message in a vertical stack. Queue, Topic (Pub/Sub) and Event Stream share a tray. Their labels and metrics distinguish them. During playback, the diagram uses saved counts of work in progress and broker backlog. A red flag marks full capacity or local waiting. It does not indicate a failed request. Read the numbers below each shape for exact counts. Pause freezes the motion. Reduced motion keeps the shapes static.
 
 Run `node scripts/build-website.mjs` and open `dist/website/components.html` for a guide with illustrative loads.
 
@@ -72,7 +74,7 @@ Use **+** and **−** above the diagram to zoom. **100%** restores actual size. 
 4. Read the root end-to-end totals below the diagram. Expand **Results** for separate HTTP, root E2E and message metrics. **Replay** reuses the same run.
 5. Select **Reset** to unlock changes while keeping the current settings. Change traffic and run again. **More → Restore Original Model** discards your experiment.
 
-In the [synchronous order example](website/models/synchronous-api.json), Order API is one application. PostgreSQL is a separate database. At the 108 ms snapshot the app holds its only slot while the database processes the query. All 79 requests finish in 10 ms each. This draft uses illustrative values.
+In the [synchronous order example](website/models/synchronous-api.json), Order API is one application. PostgreSQL is a separate database. At the 108 ms snapshot the app cannot start another request while the database processes the query. All 79 requests finish in 10 ms each. This draft uses illustrative values.
 
 In the increased-traffic notification sample, start at 200 requests/s. The queue rejects 19 publishes. Select the warning to inspect the queue. Reset and lower traffic to compare runs.
 
@@ -86,7 +88,7 @@ The HTML supports scenario and component edits, local architecture import/export
 
 Supported kinds are HTTP Service, Message Consumer, Processor, DB, NoSQL, Cache, Queue, Event Stream (simplified Kafka), Pub/Sub, Object Storage, External Service and Load Balancer. Generic services use the applicable Processor, HTTP Service or External Service semantics. Processing supports Fixed, Uniform and capped Lognormal distributions; traffic supports Constant, linear Ramp and one rectangular Spike.
 
-HTTP completion includes synchronous children and publish acknowledgement. Root E2E also waits for accepted asynchronous descendants; message-copy outcomes are separate. A drain cutoff can leave unfinished work, which is not automatically failure. Queue capacity counts waiting work; broker in-flight work is separate. Occupied slots are not CPU utilization. Kafka models one group, static partition ownership and per-partition FIFO; it does not promise commits, retries, redelivery, replication or rebalance.
+HTTP completion includes synchronous children and publish acknowledgement. Root E2E also waits for accepted asynchronous descendants; message-copy outcomes are separate. A drain cutoff can leave unfinished work, which is not automatically failure. Queue capacity counts waiting work; broker in-flight work is separate. Requests waiting for a response still count as active. Kafka models one group, static partition ownership and per-partition FIFO; it does not promise commits, retries, redelivery, replication or rebalance.
 
 There is no real traffic generation, production benchmark, continuous simulation, arbitrary timeline seeking, manual graph editing, CPU/RAM contention model, timeout/retry policy or scheduled-job component. Scheduled-job work is planned separately for M11. Display data is bounded to 2MiB encoded UTF-8; particles and SVG pool are each bounded to 128. Encoded size is not a JavaScript heap limit. The standalone HTML budget is 5MiB. See [modeling rules](skills/architecture-simulation/references/modeling.md) and [known verification limits](docs/verification/M10-TASK05.md).
 

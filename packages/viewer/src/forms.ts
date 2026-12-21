@@ -5,10 +5,27 @@ import { distributionAs, trafficAs } from './model';
 export interface Change { path: string; value: unknown }
 let nextId = 0;
 const names: Record<string, string> = {
-  durationMs: 'Duration (ms)', drainMs: 'Drain (ms)', sampleIntervalMs: 'Sample interval (ms)', seed: 'Seed', replicas: 'Replicas', concurrency: 'Concurrency', queueCapacity: 'Waiting capacity',
-  capacity: 'Backlog capacity', capacityPerPartition: 'Capacity per partition', capacityPerSubscription: 'Capacity per subscription', partitions: 'Partitions', hitRatio: 'Hit ratio', failureProbability: 'Failure probability',
-  valueMs: 'Fixed time (ms)', minMs: 'Minimum time (ms)', maxMs: 'Maximum time (ms)', meanMs: 'Arithmetic mean (ms)', stddevMs: 'Arithmetic standard deviation (ms)', rps: 'Rate (requests/s)', startRps: 'Start rate (requests/s)', endRps: 'End rate (requests/s)', baseRps: 'Base rate (requests/s)', peakRps: 'Peak rate (requests/s)', startMs: 'Spike start (ms)', endMs: 'Spike end (ms)', maxEvents: 'Event budget', maxActiveRoots: 'Active-root budget', maxMessages: 'Live-message budget'
+  durationMs: 'Traffic duration (ms)', drainMs: 'Time to finish pending work (ms)', sampleIntervalMs: 'Chart recording interval (ms)', seed: 'Random seed', replicas: 'Instances', concurrency: 'Max concurrent operations', queueCapacity: 'Max waiting tasks',
+  capacity: 'Max queued messages', capacityPerPartition: 'Max queued messages per partition', capacityPerSubscription: 'Max queued messages per subscription', partitions: 'Partitions', hitRatio: 'Cache hit rate (0–1)', failureProbability: 'Failure rate (0–1)',
+  valueMs: 'Fixed time (ms)', minMs: 'Minimum time (ms)', maxMs: 'Maximum time (ms)', meanMs: 'Average time (ms)', stddevMs: 'Standard deviation (ms)', rps: 'Requests per second', startRps: 'Initial requests per second', endRps: 'Final requests per second', baseRps: 'Normal requests per second', peakRps: 'Peak requests per second', startMs: 'Spike start (ms)', endMs: 'Spike end (ms)', maxEvents: 'Max simulation events', maxActiveRoots: 'Max unfinished requests', maxMessages: 'Max unfinished messages'
 };
+export function componentField(kind: string, key: string): string | undefined {
+  if (key === 'concurrency') {
+    switch (kind) {
+      case 'http-service': return 'Max concurrent requests per instance';
+      case 'message-consumer': return 'Max concurrent messages per instance';
+      case 'processor': return 'Max concurrent tasks per instance';
+      case 'db': return 'Max concurrent queries';
+      case 'external-service': return 'Max concurrent requests';
+    }
+  }
+  if (key === 'queueCapacity') {
+    if (kind === 'db') return 'Max waiting queries';
+    if (kind === 'http-service' || kind === 'external-service') return 'Max waiting requests';
+  }
+  return undefined;
+}
+
 function constraints(key: string): { min: number; max: number; integer: boolean } {
   if (key === 'seed') return { min: 0, max: 4294967295, integer: true };
   if (key === 'replicas') return { min: 1, max: 128, integer: true };
@@ -28,7 +45,7 @@ function constraints(key: string): { min: number; max: number; integer: boolean 
 export class ParameterForm {
   readonly node = element('form');
   readonly fields = element('fieldset');
-  private readonly content = element('div');
+  readonly content = element('div');
   private readonly error = element('p', '', 'field-error');
   private readonly actions = element('div', undefined, 'form-actions');
   private readonly changes = new Map<string, unknown>();
@@ -46,7 +63,7 @@ export class ParameterForm {
       else {
         this.error.textContent = `${result.message ?? 'Invalid values.'} Changes were not applied; the previous valid model is kept.`;
         for (const [path, control] of this.controls) if (result.paths?.some(errorPath => errorPath === path || errorPath.startsWith(`${path}/`) || path.startsWith(`${errorPath}/`))) control.setAttribute('aria-invalid', 'true');
-        const first = [...this.controls.values()].find(control => control.isConnected && control.getAttribute('aria-invalid') === 'true'); first?.focus();
+        const first = [...this.controls.values()].find(control => control.isConnected && control.getAttribute('aria-invalid') === 'true'); const advanced = first?.closest('details'); if (advanced) advanced.open = true; first?.focus();
       }
     });
   }
@@ -55,9 +72,9 @@ export class ParameterForm {
     this.changes.set(path, value);
     if (!this.dirty) { this.dirty = true; this.changed(); }
   }
-  numeric(path: string, value: number, parent: HTMLElement = this.content, onValue?: (value: number) => void): HTMLInputElement {
+  numeric(path: string, value: number, parent: HTMLElement = this.content, onValue?: (value: number) => void, title?: string): HTMLInputElement {
     const key = path.split('/').at(-1)!; const bounds = constraints(key); const id = `parameter-${++nextId}`;
-    const row = element('div', undefined, 'parameter'); const label = element('label', names[key] ?? key); label.htmlFor = id;
+    const row = element('div', undefined, 'parameter'); const label = element('label', title ?? names[key] ?? key); label.htmlFor = id;
     const input = element('input'); input.id = id; input.name = path; input.type = 'number'; input.required = true; input.value = Number.isFinite(value) ? String(value) : '';
     input.min = String(bounds.min); input.max = String(bounds.max); input.step = bounds.integer ? '1' : 'any';
     const original = this.original(path); const hint = element('small', `${bounds.min}–${bounds.max}${bounds.integer ? ', integer' : ''}. Original: ${original === undefined ? 'new parameter' : String(original)}`);
@@ -68,7 +85,7 @@ export class ParameterForm {
   }
   distribution(path: string, initial: Distribution, label: string): void {
     let current = structuredClone(initial);
-    const section = element('fieldset'); section.append(element('legend', `${label} distribution`));
+    const section = element('fieldset'); section.append(element('legend', label));
     const options = element('div', undefined, 'choices'); const parameters = element('div'); const groupName = `distribution-${++nextId}`;
     const render = (): void => {
       parameters.replaceChildren();
@@ -78,16 +95,16 @@ export class ParameterForm {
     };
     for (const kind of ['fixed', 'uniform', 'lognormal'] as const) {
       const id = `${groupName}-${kind}`; const input = element('input'); input.type = 'radio'; input.name = groupName; input.id = id; input.value = kind; input.checked = current.kind === kind;
-      const text = element('label', kind); text.htmlFor = id;
+      const text = element('label', { fixed: 'Fixed', uniform: 'Uniform range', lognormal: 'Lognormal (long tail)' }[kind]); text.htmlFor = id;
       input.addEventListener('change', () => { current = distributionAs(kind, current); this.edit(path, structuredClone(current)); render(); });
       options.append(input, text);
     }
-    section.append(options, parameters, element('small', 'Positive time is at least 1µs when sampled. Only Fixed LB routing permits zero. Lognormal caps can change the realized mean.'));
+    section.append(options, parameters, element('small', 'Use a fixed time, a range with equally likely values, or a distribution with occasional slow requests.'));
     this.content.append(section); render();
   }
   traffic(path: string, initial: Traffic, durationMs: number): void {
     let current = structuredClone(initial);
-    const section = element('fieldset'); section.append(element('legend', 'Traffic schedule'));
+    const section = element('fieldset'); section.append(element('legend', 'Traffic pattern'));
     const options = element('div', undefined, 'choices'); const parameters = element('div'); const group = `traffic-${++nextId}`;
     const render = (): void => {
       parameters.replaceChildren();
@@ -95,10 +112,10 @@ export class ParameterForm {
     };
     for (const kind of ['constant', 'ramp', 'spike'] as const) {
       const input = element('input'); input.type = 'radio'; input.name = group; input.id = `${group}-${kind}`; input.checked = current.kind === kind;
-      const label = element('label', kind); label.htmlFor = input.id;
+      const label = element('label', { constant: 'Steady', ramp: 'Gradual change', spike: 'Short spike' }[kind]); label.htmlFor = input.id;
       input.addEventListener('change', () => { current = trafficAs(kind, current, durationMs); this.edit(path, structuredClone(current)); render(); }); options.append(input, label);
     }
-    section.append(options, parameters, element('small', 'Arrivals use a deterministic rate schedule. Spike start < end ≤ duration. All workloads run together.')); this.content.append(section); render();
+    section.append(options, parameters, element('small', 'All traffic starts together. End a spike before traffic stops or at the same time.')); this.content.append(section); render();
   }
   note(text: string): void { this.content.append(element('p', text, 'hint')); }
   lock(locked: boolean): void { this.fields.disabled = locked; }

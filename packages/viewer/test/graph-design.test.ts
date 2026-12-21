@@ -45,7 +45,7 @@ describe('exact architecture card state', () => {
         const p = nodePresentation(c, m, state);
         expect(p.description).toContain('Local 0 · Blocked 1 · Waiting 3');
         expect(p.state).toContain('Fully occupied');
-        expect(p.description).toContain('not CPU utilization');
+        expect(p.description).toContain('not CPU usage');
     });
     it('shows exact Queue saturation then clears current saturation after drain while preserving rejects', () => {
         const m = fixture('async-fixed');

@@ -9,8 +9,10 @@
 ホームページの「プロンプト例」で「プロンプトをコピー」を選び、スキルをインストールした新しいチャットに貼り付けます。
 
 ```text
-architecture-simulation を使って、クライアントが GET /orders/{id} を呼ぶ流れを作ってください。Order API は 5ms 処理し、スロットを保持して PostgreSQL を 5ms 同期呼び出しします。各リソースは 1 枠、待ち 100 件。毎秒 80 件を 1 秒間、残処理 1 秒、記録間隔 108ms、シード 42 とします。 公開前にモデル案と結果を見せてください。
+architecture-simulation で注文照会の応答時間を調べてください。クライアントは GET /orders/{id} を毎秒80回、1秒間呼び出します。Order API は1件ずつ5ms処理し、PostgreSQL の応答を5ms待ちます。DB もクエリを1件ずつ実行し、どちらも100件まで待機できます。 公開前にモデルと結果を見せてください。
 ```
+
+設定の「詳細設定」で乱数の初期値、グラフの記録間隔、上限を変更できます。
 
 ## 言語の選択
 
@@ -20,7 +22,7 @@ architecture-simulation を使って、クライアントが GET /orders/{id} �
 
 クライアントやキューが単独でも、デプロイ単位ごとにフォルダーが表示されます。見出しを押すと数値の表示を切り替えられます。折りたたんでも再生は続きます。
 
-[注文アプリ](website/models/order-app.json)では API とコンシューマーを同じパネルに表示します。再生中も見出しをクリックするか Enter または Space で折りたためます。レプリカ数が一致すると見出しに表示します。スロットは個別に計算します。所属が確認できた役割だけをまとめてください。
+[注文アプリ](website/models/order-app.json)では API とコンシューマーを同じパネルに表示します。再生中も見出しをクリックするか Enter または Space で折りたためます。レプリカ数が一致すると見出しに表示します。同時処理数は役割別に計算します。所属が確認できた役割だけをまとめてください。
 
 ```json
 {"view":{"positions":[],"applications":[{"label":"Order App","componentIds":["api","worker"]}]}}
@@ -36,7 +38,7 @@ npx skills@1.8.1 add '/physical/path/to/architecture-simulation' --skill archite
 
 AI ツールで[スキル](skills/architecture-simulation/SKILL.md)を指定します。
 
-> architecture-simulation で GET /orders/{id} をモデル化してください。Order API は 1 つのアプリで、内部処理に 5 ms、PostgreSQL の同期呼び出しに 5 ms かかります。応答待ちの間も API スロットを保持します。スロットは 1 つ、負荷は毎秒 80 件です。
+> architecture-simulation で注文照会の応答時間を調べてください。クライアントは GET /orders/{id} を毎秒80回、1秒間呼び出します。Order API は1件ずつ5ms処理し、PostgreSQL の応答を5ms待ちます。DB もクエリを1件ずつ実行し、どちらも100件まで待機できます。 公開前にモデルと結果を見せてください。
 
 解析を許可するディレクトリを明示してください。出典と前提条件を確認し、承認してから HTML を生成します。
 
@@ -44,7 +46,7 @@ AI ツールで[スキル](skills/architecture-simulation/SKILL.md)を指定し�
 
 [同期注文照会](website/models/synchronous-api.json)を実行し、クライアント → Order API → PostgreSQL の順にリクエストを追います。コントローラー、サービス、リポジトリは API アプリ内の処理です。PostgreSQL は独立したデータベースです。コンポーネントを選び、設定を変更して再実行できます。
 
-- 使用中スロットは処理中と応答待ちの作業が占める枠です。順番待ちは含みません。CPU 使用率とは異なります。
+- 処理中の件数には応答待ちも含みます。順番待ちは別に数えます。
 - HTTP は同期呼び出しと発行確認までを計測します。全体処理（Root E2E）は受理された非同期処理の完了まで待ちます。終了時に残った作業は未完了です。
 - キューの容量は待機中のメッセージを対象とします。コンシューマーが処理中のメッセージは別に数えます。
 

@@ -51,5 +51,5 @@ export function brokerHistory(data: import('@architecture-simulation/contract').
 }
 export function componentHistory(result: import('@architecture-simulation/contract').SimulationResult | undefined, id: string): ChartSeries[] {
   if (!result) return [];
-  return [ ['Held slots', 'active'], ['Component waiting', 'queued'] ].map(([label, key]) => ({ label: label!, values: result.snapshots.map(frame => ({ timeUs: frame.atUs, value: frame.components.find(c => c.componentId === id)?.[key as 'active' | 'queued'] ?? null })) }));
+  return [ ['In progress', 'active'], ['Component waiting', 'queued'] ].map(([label, key]) => ({ label: label!, values: result.snapshots.map(frame => ({ timeUs: frame.atUs, value: frame.components.find(c => c.componentId === id)?.[key as 'active' | 'queued'] ?? null })) }));
 }

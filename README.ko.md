@@ -9,8 +9,10 @@
 홈페이지에서 **예제 프롬프트**를 누르고 **프롬프트 복사**를 선택하세요. 스킬을 설치한 뒤 새 대화에 붙여 넣으세요.
 
 ```text
-architecture-simulation 스킬로 클라이언트가 GET /orders/{id}를 호출하는 흐름을 만들어 줘. Order API는 5ms 처리 후 PostgreSQL을 5ms 동안 동기 호출하고 응답까지 슬롯을 유지해. 각각 슬롯 1개, 대기 100건으로 설정해. 초당 80건을 1초간 보내고 잔여 처리 1초, 샘플 간격 108ms, 시드 42를 써 줘. 게시 전에 초안과 결과를 보여 줘.
+architecture-simulation 스킬로 주문 조회 API의 응답 시간을 확인해 줘. 클라이언트가 1초 동안 GET /orders/{id}를 초당 80번 호출해. Order API는 요청 하나를 처리하는 데 5ms가 걸리고 PostgreSQL 조회에 5ms가 더 걸려. 조회가 끝나야 다음 요청을 받아. DB도 쿼리를 한 번에 하나씩 실행해. 양쪽 모두 최대 100건까지 대기할 수 있어. 게시 전에 모델과 결과를 보여 줘.
 ```
+
+**설정 → 고급 설정**에서 난수 초기값, 그래프 기록 간격, 시뮬레이션 한도를 바꿀 수 있습니다.
 
 ## 언어 선택
 
@@ -20,7 +22,7 @@ architecture-simulation 스킬로 클라이언트가 GET /orders/{id}를 호출�
 
 클라이언트나 큐 하나도 배포 단위별로 폴더에 표시합니다. 폴더 제목을 눌러 수치를 숨기거나 다시 표시하세요. 접어도 연결선을 따라 재생이 계속됩니다.
 
-[주문 앱](website/models/order-app.json)은 API와 컨슈머를 한 패널에 표시합니다. 재생 중 앱 제목을 누르거나 Enter 또는 Space로 접고 펼칠 수 있습니다. 복제본 수가 같으면 제목에 표시합니다. 슬롯은 따로 계산합니다. 같은 앱에 속한다고 확인한 역할만 아래처럼 묶으세요.
+[주문 앱](website/models/order-app.json)은 API와 컨슈머를 한 패널에 표시합니다. 재생 중 앱 제목을 누르거나 Enter 또는 Space로 접고 펼칠 수 있습니다. 인스턴스 수가 같으면 제목에 표시합니다. 각 역할의 동시 처리 한도는 독립적입니다. 같은 앱에 속한다고 확인한 역할만 아래처럼 묶으세요.
 
 ```json
 {"view":{"positions":[],"applications":[{"label":"Order App","componentIds":["api","worker"]}]}}
@@ -36,7 +38,7 @@ npx skills@1.8.1 add '/physical/path/to/architecture-simulation' --skill archite
 
 AI 도구에서 [스킬](skills/architecture-simulation/SKILL.md)을 지정하고 다음과 같이 요청하세요.
 
-> architecture-simulation으로 GET /orders/{id}를 모델링해 줘. Order API 앱 하나에서 5ms 동안 처리하고 PostgreSQL을 5ms 동안 동기 호출해. 응답을 기다리는 동안 API 슬롯을 유지해. 슬롯은 1개, 부하는 초당 80건으로 설정해.
+> architecture-simulation 스킬로 주문 조회 API의 응답 시간을 확인해 줘. 클라이언트가 1초 동안 GET /orders/{id}를 초당 80번 호출해. Order API는 요청 하나를 처리하는 데 5ms가 걸리고 PostgreSQL 조회에 5ms가 더 걸려. 조회가 끝나야 다음 요청을 받아. DB도 쿼리를 한 번에 하나씩 실행해. 양쪽 모두 최대 100건까지 대기할 수 있어. 게시 전에 모델과 결과를 보여 줘.
 
 저장소를 분석할 때는 읽을 디렉터리를 명시하세요. 출처와 가정을 검토하고 승인한 뒤 HTML을 생성하세요.
 
@@ -44,7 +46,7 @@ AI 도구에서 [스킬](skills/architecture-simulation/SKILL.md)을 지정하�
 
 [동기 주문 조회](website/models/synchronous-api.json)에서 실행을 누르고 클라이언트 → Order API → PostgreSQL 순서로 요청을 따라가세요. 컨트롤러, 서비스, 저장소 계층은 API 앱에 포함됩니다. PostgreSQL은 별도 데이터베이스입니다. 컴포넌트를 선택해 설정을 바꾼 뒤 같은 조건으로 다시 실행해 보세요.
 
-- 사용 중인 슬롯은 처리 중이거나 응답을 기다리는 작업이 차지한 자리입니다. 순번 대기 중인 작업은 제외합니다. CPU 사용률과는 다릅니다.
+- 처리 중인 요청 수에는 응답을 기다리는 요청도 포함합니다. 아직 순서를 기다리는 요청은 별도로 표시합니다.
 - HTTP는 동기 호출과 메시지 발행 확인까지 측정합니다. 전체 처리(Root E2E)는 수락된 비동기 작업까지 기다립니다. 종료 시점에 남은 작업은 미완료로 집계합니다.
 - 큐 용량은 대기 중인 메시지 기준입니다. 컨슈머가 이미 처리 중인 메시지는 별도로 셉니다.
 

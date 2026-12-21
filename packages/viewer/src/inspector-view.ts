@@ -62,7 +62,7 @@ export class InspectorView {
     set(this.primaryLabel, p.label === 'Backlog' ? 'Current backlog / reserved' : p.label); set(this.primaryValue, p.value); this.primary.dataset['tone'] = p.tone;
     const capacity = componentCapacity(c, this.model); this.meter.hidden = p.ratio === undefined;
     this.fillText.hidden = p.ratio === undefined; set(this.fillText, p.ratio === undefined ? '' : `${formatMetric(p.ratio * 100)}% of configured capacity`);
-    this.meter.setAttribute('aria-label', `${p.label} fill; held slots are not CPU utilization`); this.meter.value = p.ratio ?? 0; this.meter.setAttribute('aria-valuetext', p.ratio === undefined ? 'Capacity unavailable' : `${p.value}, ${formatMetric(p.ratio * 100)}%`);
+    this.meter.setAttribute('aria-label', `${p.label} in progress, including response waits`); this.meter.value = p.ratio ?? 0; this.meter.setAttribute('aria-valuetext', p.ratio === undefined ? 'Capacity unavailable' : `${p.value}, ${formatMetric(p.ratio * 100)}%`);
     this.primary.title = p.description; if (capacity === undefined || capacity === 0) this.meter.hidden = true;
     const x = frame?.counters.components.find(x => x.componentId === c.id), b = frame?.counters.brokers.find(b => b.componentId === c.id);
     put('Local processing', x?.processing); put('Downstream-blocked', x ? x.active - x.processing : undefined); put('Waiting', x?.queued); put('Succeeded so far', x?.succeeded); put('Failed so far', x?.failed); put('Rejected so far', x?.rejected);
@@ -73,15 +73,15 @@ export class InspectorView {
     this.chart?.dispose(); this.chart = undefined; this.history.replaceChildren(); const c = this.model?.components.find(c => c.id === this.id); if (!c || this.edge) return;
     const broker = ['queue', 'event-stream', 'pubsub'].includes(c.kind), series = broker ? brokerHistory(this.data, this.id) : componentHistory(this.result, this.id);
     if (!series.length) { this.history.append(element('p', 'Saved history unavailable. No intermediate values are inferred.', 'hint')); return; }
-    this.chart = new StepChart(broker ? 'Backlog over virtual time' : 'Held slots and waiting over virtual time', series, this.result?.simulatedUntilUs ?? this.data?.final.timeUs ?? 0, broker ? 'Retained exact broker frames. Backlog includes pre-ack reservations; in flight is separate. Individual stream/subscription lanes may be full below total capacity.' : 'Canonical component snapshots. Local/blocked split history is unavailable.');
+    this.chart = new StepChart(broker ? 'Backlog over virtual time' : 'In progress and waiting', series, this.result?.simulatedUntilUs ?? this.data?.final.timeUs ?? 0, broker ? 'Retained exact broker frames. Backlog includes pre-ack reservations; in flight is separate. Individual stream/subscription lanes may be full below total capacity.' : 'Canonical component snapshots. Local/blocked split history is unavailable.');
     this.chart.setCursor(this.state?.cursor?.timeUs); this.history.append(this.chart.node);
   }
   private renderFinal(): void {
     this.final.replaceChildren(); const c = this.model?.components.find(c => c.id === this.id); if (!c || this.edge) return;
     const info = element('p', '', 'hint');
-    if (c.kind === 'message-consumer') info.textContent = `${c.config.replicas} configured replicas × ${c.config.concurrency} slots. Consumer waiting remains at the broker. Exact current per-replica history is unavailable.`;
+    if (c.kind === 'message-consumer') info.textContent = `${c.config.replicas} instances × ${c.config.concurrency} messages at a time. Messages wait at the broker.`;
     else if (c.kind === 'event-stream') info.textContent = `${c.config.partitions} configured partitions. Total backlog capacity can mask a full partition. Simplified static ownership only; replication, commits and rebalancing are not modeled.`;
-    else if (c.kind === 'load-balancer') info.textContent = `${c.config.targetFlowIds.length} configured target flows. No slot capacity is configured.`;
+    else if (c.kind === 'load-balancer') info.textContent = `${c.config.targetFlowIds.length} target flows. No concurrency limit.`;
     else info.textContent = 'Current counts use saved frames. Whole-run histories and final integrated metrics are separate.';
     this.final.append(info);
     if (c.kind === 'message-consumer' && this.result) this.final.append(disclosure('Final consumer replica occupancy', metricTable('Final consumer replicas', ['Replica', 'Occupancy', 'Usage'], this.result.consumerReplicas.filter(r => r.componentId === c.id), r => [r.replica, formatMetric(r.occupancy === null ? null : r.occupancy * 100, '%'), r.idle ? 'No message started' : 'Used'])));

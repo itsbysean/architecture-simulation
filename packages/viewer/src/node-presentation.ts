@@ -39,7 +39,14 @@ export function nodePresentation(component: Component, model: Architecture, stat
     const c = state?.aggregate?.counters.components.find(c => c.componentId === component.id);
     const b = state?.aggregate?.counters.brokers.find(b => b.componentId === component.id);
     const broker = ['queue', 'event-stream', 'pubsub'].includes(component.kind);
-    const unavailable: NodePresentation = { kind, label: broker ? 'Backlog' : 'Occupied slots', value: '—', ratio: undefined, state: '— Unavailable', tone: 'unavailable', secondary: 'Saved state unavailable', description: 'No saved component state at this cursor. Final Metrics remain separate.' };
+    const label = broker ? 'Queued messages' : ({
+        'http-service': 'Requests in flight', 'external-service': 'Requests in flight',
+        'message-consumer': 'Active messages', processor: 'Active tasks', db: 'Active queries',
+        'load-balancer': 'Active routing', cache: 'Active operations', nosql: 'Active operations',
+        'object-storage': 'Active operations', queue: 'Queued messages', pubsub: 'Queued messages',
+        'event-stream': 'Queued messages'
+    } as const)[component.kind];
+    const unavailable: NodePresentation = { kind, label, value: '—', ratio: undefined, state: '— Unavailable', tone: 'unavailable', secondary: 'Saved state unavailable', description: 'No saved component state at this cursor. Final Metrics remain separate.' };
     if (broker ? !b : !c)
         return unavailable;
     const active = broker ? b!.queuedCopies : c!.active;
@@ -50,7 +57,6 @@ export function nodePresentation(component: Component, model: Architecture, stat
     const blocked = broker ? 0 : Math.max(0, c!.active - c!.processing);
     const rejected = broker ? b!.rejectedPublishes : c!.rejected;
     const failed = broker ? b!.failedCopies : c!.failed;
-    const label = broker ? 'Backlog' : component.kind === 'load-balancer' ? 'Active routing' : 'Occupied slots';
     const value = `${countText(active)}${capacity !== undefined && capacity > 0 ? ` / ${countText(capacity)}` : ''}`;
     const status = full ? broker ? '△ Capacity reached' : '◉ Fully occupied' : waiting ? '◷ Waiting' : active ? broker ? '◷ Messages waiting' : processing ? '◉ Processing' : '◉ Downstream blocked' : '○ Idle';
     const outcome = rejected ? ` · Rejected so far ${countText(rejected)}` : failed ? ` · Failed so far ${countText(failed)}` : '';
@@ -70,7 +76,7 @@ export function nodePresentation(component: Component, model: Architecture, stat
     const frame = state!.aggregate!;
     const asOf = `${state!.basis === 'final' ? 'Final' : 'Saved'} ${(frame.timeUs / 1000).toFixed(3)} ms / ordinal ${frame.ordinal}`;
     return { kind, label, value, ratio, state: status, tone: full || waiting ? 'warning' : active ? 'occupied' : 'neutral', secondary: outcome ? outcome.slice(3) : summary,
-        description: `${asOf}. ${label} ${value}. ${status}. ${detail}${outcome}.${scope} ${broker ? 'Backlog includes pre-ack reservations; in-flight is separate.' : 'Occupied slots are held slots, not CPU utilization.'} Counts are exact at the saved frame; sampled observations do not update them.` };
+        description: `${asOf}. ${label} ${value}. ${status}. ${detail}${outcome}.${scope} ${broker ? 'Backlog includes pre-ack reservations; in-flight is separate.' : 'Includes requests waiting for a response. This is not CPU usage.'} Counts are exact at the saved frame; sampled observations do not update them.` };
 }
 
 /** Two bounded lines, with word breaks where possible. Full names stay in ARIA/Inspector. */

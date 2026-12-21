@@ -388,7 +388,7 @@ export class GraphView {
             card.group.classList.toggle('capacity-unavailable', ratio === undefined);
             attribute(card.group, 'data-state', ratio === 1 || c.queued ? 'warning' : c.active ? 'occupied' : 'neutral');
             attribute(card.group, 'data-as-of-us', String(snapshot.atUs));
-            text(card.description, `Live snapshot ${(snapshot.atUs / 1000).toFixed(3)} ms. Held slots ${c.active}; waiting ${c.queued}. Local processing and child-blocked split unavailable. Not CPU utilization.`);
+            text(card.description, `Live snapshot ${(snapshot.atUs / 1000).toFixed(3)} ms. In progress ${c.active}; waiting ${c.queued}. Local processing and child-blocked split unavailable. Not CPU utilization.`);
         }
     }
     replay(state: ReplayState): void {
