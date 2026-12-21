@@ -1,5 +1,5 @@
 import type { Architecture, SimulationSnapshot, Step } from '@architecture-simulation/contract';
-import { arrangeApplications, applicationPanel } from './application';
+import { arrangeApplications, applicationPanel, deploymentFolders } from './application';
 import { svg } from './dom';
 import { SvgParticleRenderer } from './particle-renderer';
 import type { ParticleStatus } from './particle-renderer';
@@ -71,7 +71,7 @@ export function layout(model: Architecture): Map<string, {
     for (const id of ids) {
         const level = levels.get(id)!;
         const row = rows.get(level) ?? 0;
-        positions.set(id, { x: 32 + level * 304, y: 32 + row * 184 });
+        positions.set(id, { x: 32 + level * 304, y: 32 + row * 228 });
         rows.set(level, row + 1);
     }
     for (const position of model.view?.positions ?? [])
@@ -148,11 +148,15 @@ export class GraphView {
         });
         const ports = svg('g', { class: 'connection-ports', 'aria-hidden': 'true', 'pointer-events': 'none' });
         const paths: SVGPathElement[] = [];
-        const panels = model.view?.applications?.map(app => applicationPanel(app, positions, this.interactions.signal,
+        const panels = deploymentFolders(model).map(app => applicationPanel(app, positions, this.interactions.signal,
             (id, top, height) => {
                 const x = positions.get(id)!.x;
                 if (height < NODE_HEIGHT) compact.add(id); else compact.delete(id);
                 positions.set(id, { x, y: top + (height - NODE_HEIGHT) / 2 });
+                if (id === CLIENT_ID) {
+                    this.client.node.classList.toggle('compact', height < NODE_HEIGHT);
+                    return;
+                }
                 const group = this.cards.get(id)!.group;
                 const shell = group.parentElement!;
                 shell.classList.toggle('compact', height < NODE_HEIGHT);
@@ -175,7 +179,7 @@ export class GraphView {
                         ports.append(svg('circle', { cx: p.x, cy: p.y, r: 4, class: 'connection-port' }));
                 });
                 this.particles.refreshGeometry();
-            })) ?? [];
+            }));
         this.bounds = boundsOf([...panels.flatMap(p => p.corners), ...all.flatMap(p => [p, { x: p.x + NODE_WIDTH, y: p.y + NODE_HEIGHT }]), ...[...this.geometry.values()].flatMap(g => [{ x: g.bounds.x, y: g.bounds.y }, { x: g.bounds.x + g.bounds.width, y: g.bounds.y + g.bounds.height }])], 24);
         this.overlaps = all.some((p, i) => all.some((q, j) => j > i && Math.abs(p.x - q.x) < NODE_WIDTH && Math.abs(p.y - q.y) < NODE_HEIGHT));
         const uid = `architecture-simulation-graph-${++graphId}`;
@@ -352,7 +356,8 @@ export class GraphView {
     } }
     private updateApplications(model: Architecture): void {
         const badges = this.node.querySelectorAll('.app-replicas');
-        model.view?.applications?.forEach((app, i) => {
+        deploymentFolders(model).forEach((app, i) => {
+            if (app.componentIds[0] === CLIENT_ID) return;
             const counts = new Set(app.componentIds.map(id => {
                 const config = model.components.find(c => c.id === id)!.config;
                 return 'replicas' in config ? config.replicas : undefined;

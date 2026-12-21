@@ -44,9 +44,10 @@ export class ClientView {
 
   constructor(position: FlowPoint) {
     this.node.setAttribute('transform', `translate(${position.x} ${position.y})`);
-    this.node.append(laptop(), svg('text', { x: 101, y: 28, class: 'node-label' }, 'Client'),
-      svg('rect', { x: 5, y: 68, width: 206, height: 68, rx: 9, class: 'client-panel' }),
-      this.rate, ...this.values.flatMap(v => [v.caption, v.value]), this.latency);
+    const details = svg('g', { class: 'client-details' });
+    this.node.append(laptop(), svg('text', { x: 101, y: 28, class: 'node-label' }, 'Client'), this.rate, details);
+    details.append(svg('rect', { x: 5, y: 68, width: 206, height: 68, rx: 9, class: 'client-panel' }),
+      ...this.values.flatMap(v => [v.caption, v.value]), this.latency);
   }
 
   setResult(model: Architecture, result?: SimulationResult): void {

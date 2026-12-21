@@ -350,14 +350,20 @@ html:not(:lang(en)) .app-header { gap: 6px; }
   .run-controls :is(button, summary) { padding-inline: 7px; }
 }
 
-.app-sheet { fill: #f7edd7; stroke: #baa786; stroke-width: 1.2; }
-.app-shadow { fill: #d4c2a1; }
+.app-sheet { fill: var(--paper, #f7edd7); stroke: var(--rim, #baa786); stroke-width: 1.2; }
+.app-shadow { fill: var(--rim, #d4c2a1); }
 .app-toggle { cursor: pointer; }
-.app-toggle rect { fill: #efdbb4; }
-.app-toggle:hover rect { fill: #e8d0a1; }
+.app-toggle rect { fill: var(--tab, #efdbb4); }
+.app-toggle:hover rect { fill: color-mix(in srgb, var(--tab, #efdbb4), black 6%); }
 .app-toggle:focus-visible rect { stroke: #17463f; stroke-width: 3; }
 .app-toggle path { fill: none; stroke: #493a26; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .app-name { font-size: 15px; font-weight: 750; fill: #41301d; }
 .graph-card.compact .node-body, .graph-card.compact .node-readout { display: none; }
 .graph-card.compact .node-surface { fill-opacity: .85; }
 .app-replicas { fill: #634721; font-weight: 700; font-size: 13px; }
+.client.compact .client-details { display: none; }
+.application[data-category="Traffic source"] { --paper: #edf5fa; --tab: #cde3f3; --rim: #91adbf; }
+.application[data-category="Messaging"] { --paper: #fff5d9; --tab: #f8e4a8; --rim: #c5a86a; }
+.application:is([data-category="Database"], [data-category="Storage"]) { --paper: #e7f4ed; --tab: #c5e6da; --rim: #8cafa4; }
+.application[data-category="Cache"] { --paper: #f2edfb; --tab: #dfd3f3; --rim: #a99bc1; }
+.application:is([data-category="Network"], [data-category="External system"]) { --paper: #faede8; --tab: #f3d6cb; --rim: #c29d91; }

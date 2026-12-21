@@ -2,6 +2,8 @@ import type { FlowEdge, FlowPoint } from './flow-timeline';
 import type { Connection } from './graph';
 export const NODE_WIDTH = 216;
 export const NODE_HEIGHT = 136;
+export const FOLDER_HEADER = 52;
+export const COMPACT_HEIGHT = 66;
 export interface Bounds {
     x: number;
     y: number;
@@ -71,7 +73,14 @@ export function connectionGeometry(edge: Connection, from: FlowPoint, to: FlowPo
     const bend = direction * Math.max(32, Math.min(100, Math.abs(end.x - start.x) / 2));
     const direct: Cubic = { a: start, b: { x: start.x + bend, y: start.y + fan }, c: { x: end.x - bend, y: end.y + fan }, d: end };
     const positions = [...(options.positions?.entries() ?? [])];
-    const obstructed = positions.some(([id, p]) => id !== edge.from && id !== edge.to && Array.from({ length: 31 }, (_, i) => point(direct, (i + 1) / 32)).some(q => q.x > p.x - 12 && q.x < p.x + NODE_WIDTH + 12 && Math.abs(q.y - p.y - NODE_HEIGHT / 2) < (options.compact?.has(id) ? 33 : NODE_HEIGHT / 2) + 12));
+    const samples = Array.from({ length: 31 }, (_, i) => point(direct, (i + 1) / 32));
+    const obstructed = positions.some(([id, p]) => {
+        if (id === edge.from || id === edge.to) return false;
+        const half = (options.compact?.has(id) ? COMPACT_HEIGHT : NODE_HEIGHT) / 2;
+        const center = p.y + NODE_HEIGHT / 2;
+        return samples.some(q => q.x > p.x - 16 && q.x < p.x + NODE_WIDTH + 16 &&
+            q.y > center - half - FOLDER_HEADER - 4 && q.y < center + half + 20);
+    });
     let segments = [direct];
     if (direction * (end.x - start.x) < 40 || obstructed) {
         const lane = Math.max(from.y + NODE_HEIGHT, to.y + NODE_HEIGHT, ...positions.map(([, p]) => p.y + NODE_HEIGHT)) + 32 + index * 12;
