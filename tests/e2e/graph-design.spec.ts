@@ -158,6 +158,7 @@ test('real particles stay on shared curves through pan/zoom and panel resize; pa
     const pose = await page.locator('#flow-replay').getAttribute('data-presentation-ms');
     await page.getByRole('button', { name: 'Actual size 100%', exact: true }).click();
     await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
+    await page.getByRole('button', { name: 'Expand Inspector', exact: true }).click();
     await page.getByRole('separator', { name: 'Resize Inspector', exact: true }).focus();
     await page.keyboard.press('Shift+ArrowLeft');
     await page.getByRole('button', { name: 'Collapse Simulation', exact: true }).click();

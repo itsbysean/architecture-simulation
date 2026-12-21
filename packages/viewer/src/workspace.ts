@@ -47,6 +47,7 @@ export class StudioWorkspace {
   private readonly events = new AbortController();
   private readonly preferences = workspaceDefaults();
   private readonly panes: Record<PanelId, Pane>;
+  private readonly outcome = element('span', undefined, 'run-outcome');
   private readonly drawer = element('dialog', undefined, 'studio-drawer');
   private observer?: ResizeObserver;
   private measurement: ReturnType<typeof setTimeout> | undefined;
@@ -66,6 +67,8 @@ export class StudioWorkspace {
   readonly inspectorLauncher: HTMLButtonElement;
 
   constructor() {
+    this.preferences.inspector.collapsed = true;
+    this.preferences.results.collapsed = true;
     this.panes = { sidebar: this.pane('sidebar', 'Simulation'), inspector: this.pane('inspector', 'Inspector'), results: this.pane('results', 'Results') };
     this.sidebarLauncher = button('Simulation', () => this.reveal('sidebar'), undefined, this.events.signal);
     this.inspectorLauncher = button('Inspector', () => this.reveal('inspector'), undefined, this.events.signal);
@@ -73,6 +76,7 @@ export class StudioWorkspace {
       launcher.setAttribute('aria-controls', `studio-${id}`); launcher.setAttribute('aria-expanded', 'false');
     }
     this.launchers.append(this.sidebarLauncher, this.inspectorLauncher);
+    this.panes.results.slot.prepend(this.outcome);
     this.center.append(this.canvas, this.panes.results.slot);
     this.drawer.id = 'studio-drawer';
     this.drawer.addEventListener('close', () => { if (!this.drawer.open) this.restoreDrawer(); }, { signal: this.events.signal });
@@ -82,6 +86,17 @@ export class StudioWorkspace {
   }
   header(id: PanelId): HTMLElement { return this.panes[id].toggle.parentElement!; }
   body(id: PanelId): HTMLElement { return this.panes[id].body; }
+  summarizeResults(text: string): void {
+    const rail = this.panes.results.rail;
+    this.outcome.textContent = text;
+    rail.setAttribute('aria-description', text);
+  }
+  inspectSelection(): void {
+    if (!this.layout.collapsed.inspector) return;
+    const focus = document.activeElement;
+    this.reveal('inspector');
+    if (!this.drawer.open && focus instanceof SVGElement) focus.focus({ preventScroll: true });
+  }
   mount(): void {
     if (this.disposed || this.observer) return;
     if (typeof ResizeObserver === 'function') {
@@ -199,6 +214,7 @@ export class StudioWorkspace {
       const size = this.layout.sizes[id];
       property(`--${id}-size`, size);
       pane.slot.dataset['collapsed'] = String(collapsed); pane.node.hidden = collapsed && !modal;
+      if (id === 'results') this.outcome.hidden = !collapsed;
       pane.rail.hidden = !collapsed; pane.rail.setAttribute('aria-label', `Expand ${pane.name}`); pane.rail.setAttribute('aria-expanded', String(modal || !collapsed));
       pane.toggle.setAttribute('aria-expanded', String(modal || !collapsed));
       if (!modal) { pane.toggle.textContent = id === 'results' ? '⌄' : id === 'inspector' ? '›' : '‹'; pane.toggle.setAttribute('aria-label', `Collapse ${pane.name}`); }

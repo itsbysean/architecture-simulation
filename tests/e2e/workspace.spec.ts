@@ -7,10 +7,15 @@ import type { Architecture } from '@architecture-simulation/contract';
 import { runSimulation } from '../../packages/engine/src/index';
 import { clickMore, studioSection, toolbarMenu } from '../helpers/studio';
 
+async function expandPanels(page: import('@playwright/test').Page): Promise<void> {
+  for (const name of ['Inspector', 'Results']) await page.getByRole('button', { name: 'Expand ' + name, exact: true }).click();
+}
+
 test.use({ viewport: { width: 1280, height: 720 }, reducedMotion: 'no-preference' });
 test.beforeEach(async ({ page }) => { await page.goto('/'); await expect(page.locator('#run-state')).toHaveAttribute('data-state', 'ready'); });
 
 test('keeps a viewport Studio at desktop sizes and all panels reachable through responsive modes', async ({ page }) => {
+  await expandPanels(page);
   for (const [width, height] of [[1280, 720], [1440, 900], [1920, 1080], [1024, 768], [768, 1024], [390, 844], [320, 720]]) {
     await page.setViewportSize({ width: width!, height: height! });
     const expectedMode = width! >= 1200 ? 'desktop' : width! >= 900 ? 'compact' : 'narrow';
@@ -41,6 +46,7 @@ test('keeps a viewport Studio at desktop sizes and all panels reachable through 
 });
 
 test('resizes and collapses each panel by keyboard with a readable Canvas and preserved focus', async ({ page }) => {
+  await expandPanels(page);
   for (const [name, direction, initial] of [['Simulation', 'ArrowRight', 208], ['Inspector', 'ArrowLeft', 280], ['Results', 'ArrowUp', 176]] as const) {
     const separator = page.getByRole('separator', { name: `Resize ${name}`, exact: true });
     await separator.focus(); await page.keyboard.press('Home');
@@ -67,6 +73,7 @@ test('resizes and collapses each panel by keyboard with a readable Canvas and pr
 });
 
 test('cleans pointer capture on cancel and supports repeat drags without document-wide drag handlers', async ({ page }) => {
+  await expandPanels(page);
   for (const [name, dx, dy] of [['Simulation', 30, 0], ['Inspector', -20, 0], ['Results', 0, 15]] as const) {
     const handle = page.getByRole('separator', { name: `Resize ${name}`, exact: true });
     await handle.evaluate(node => node.addEventListener('pointerdown', event => { (globalThis as typeof globalThis & { resizePointer: number }).resizePointer = (event as PointerEvent).pointerId; }, { once: true }));
@@ -123,6 +130,7 @@ test('panel interactions preserve a prepared playback, geometry and exact final 
   await page.evaluate(() => { const original = Worker.prototype.postMessage; (globalThis as typeof globalThis & { runs: number }).runs = 0; Worker.prototype.postMessage = function(...args) { if (args[0]?.type === 'RUN') (globalThis as typeof globalThis & { runs: number }).runs++; return Reflect.apply(original, this, args); }; });
   await page.locator('#run').click(); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing');
   const edges = await page.locator('.edge').evaluateAll(nodes => nodes.map(n => n.getAttribute('d')));
+  await expandPanels(page);
   const count = await page.locator('.graph-node').count(); await page.getByRole('button', { name: 'Collapse Simulation', exact: true }).click();
   await page.getByRole('button', { name: 'Expand Simulation', exact: true }).click();
   await page.getByRole('separator', { name: 'Resize Inspector', exact: true }).focus(); await page.keyboard.press('ArrowLeft');
@@ -143,6 +151,7 @@ test('panel interactions preserve a prepared playback, geometry and exact final 
 test('desktop and modal content retain names, focus indicators and accessibility semantics', async ({ page }) => {
   for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 900 });
+    await expect(page.locator('.studio-workspace')).toHaveAttribute('data-mode', width === 390 ? 'narrow' : 'desktop');
     if (width === 390) await studioSection(page, 'Overview');
     const audit = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
     expect(audit.violations.map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) }))).toEqual([]);

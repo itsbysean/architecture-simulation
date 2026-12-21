@@ -22,7 +22,17 @@ For repository or combined input, name each permitted root and supply any known 
 
 Paths and numbers above are examples, not permission to inspect a directory or approval of a model. The host reads only selected roots, records file/line provenance, asks about important gaps or conflicts, and presents a draft. CPU/RAM metadata does not establish processing time or throughput. Source publish/subscribe names alone do not prove a deployed shared broker.
 
-After explicit model approval, the installed CLI validates and publishes an immutable pair such as `output/v0001/architecture.json` and `output/v0001/simulation.html`. Open the HTML through `file://`; moving that file alone does not require Node, a server or network access. Run executes the modeled workload in its embedded Worker. Play/Replay shows prepared observations; Show results displays the final calculation without waiting for animation.
+After explicit model approval, the installed CLI validates and publishes an immutable pair such as `output/v0001/architecture.json` and `output/v0001/simulation.html`. Open the HTML through `file://`; moving that file alone does not require Node, a server or network access. The embedded Worker runs the simulation locally.
+
+### Try a run
+
+1. Set **Traffic** in requests per second or keep the model value. For ramp and spike workloads the slider adjusts **End rate** and **Peak rate** respectively. Use **Traffic & Workload** to switch workloads or enter precise values.
+2. Select **Run** once. Calculation and playback start in sequence at the default 1× speed. Pause or resume the flow, or use **Show results** to skip to the final state. Reduced motion shows the final state directly.
+3. Select a card to open **Inspector**. A dashed card border marks a signal to inspect. Select the message above the diagram to see that component. Studio shows one signal at a time, prioritizing rejected publishes, other capacity rejections, remaining backlog, then occupancy of at least 85%. High occupancy alone does not prove a bottleneck.
+4. Read the root end-to-end totals below the diagram. Expand **Results** for separate HTTP, root E2E and message metrics. **Replay** reuses the same run.
+5. Select **Reset** to unlock changes while keeping the current settings. Change traffic and run again. **More → Restore Original Model** discards your experiment.
+
+In the increased-traffic notification sample, start at 200 requests/s. The queue rejects 19 publishes. Select the warning to inspect the queue. Reset and lower traffic to compare runs.
 
 To follow one connection in the Clay paper diagram, set **Speed** to **0.5×** before you select **Run**. Filled arrows show requests and publishes. Hollow arrows show responses and acknowledgements. Purple diamonds show asynchronous delivery. A red cross marks a failed return. Playback uses sampled events. Travel time on screen does not measure latency.
 

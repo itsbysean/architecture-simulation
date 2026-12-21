@@ -22,7 +22,7 @@ async function pose(page: Page) {
 
 test('prepared playback pauses, changes speed, shows final results and replays without another DES run', async ({ page }) => {
   const model = await load(page);
-  // Observe a short finite replay at0.5x; default4x remains covered separately.
+  // Observe a short finite replay at0.5x; default 1x remains covered separately.
   await page.getByLabel('Playback speed', { exact: true }).selectOption('0.5');
   await page.evaluate(() => {
     const original = Worker.prototype.postMessage; const sent: string[] = []; (globalThis as typeof globalThis & { playbackCommands: string[] }).playbackCommands = sent;

@@ -57,5 +57,6 @@ test('contextual controls, menu Escape/outside focus and current chart cursor ke
 
 test('Results section popup stays inside desktop and narrow viewports', async ({page})=>{
  await load(page,fixture('http-fixed')); await page.locator('#run').click(); await expect(page.locator('#export-results')).toBeEnabled();
+ await page.getByRole('button',{name:'Expand Results'}).click();
  for(const [width,height]of [[1280,720],[1024,768],[390,844]]){await page.setViewportSize({width:width!,height:height!});const menu=page.locator('.results-section-menu');await menu.locator(':scope > summary').click();await expect.poll(async()=>{const r=(await page.locator('.results-navigation').boundingBox())!;return r.x>=0&&r.y>=0&&r.x+r.width<=width!&&r.y+r.height<=height!;}).toBe(true);if(width===1280)expect(await page.evaluate(()=>document.documentElement.scrollHeight)).toBe(720);await page.keyboard.press('Escape');}
 });

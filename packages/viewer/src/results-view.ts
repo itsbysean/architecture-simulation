@@ -88,6 +88,7 @@ export class ResultsView {
       this.content.append(details('Time-series values', table('Simulation-time snapshots', ['Time (ms)', 'HTTP succeeded', 'E2E succeeded', 'Waiting / reserved copies', 'In-flight copies'], samples, s => [s.atUs / 1000, s.httpSucceeded, s.e2eSucceeded, s.queuedCopies, s.inFlightCopies])));
     } else {
       const signals = result.components.filter(c => (c.occupancy ?? 0) >= .85 || c.capacityRejected > 0).map(c => `${c.componentId}: ${c.capacityRejected ? 'capacity rejected' : 'occupancy ≥85%'}`);
+      signals.push(...result.brokers.filter(b => b.rejectedPublishes > 0).map(b => `${b.componentId}: ${b.rejectedPublishes} publishes rejected at capacity`));
       signals.push(...result.brokers.filter(b => b.queuedCopies > 0).map(b => `${b.componentId}: backlog remains at cutoff`));
       const list = element('ul'); for (const signal of signals) list.append(element('li', signal)); this.content.append(element('h3', 'Signals to inspect'), element('p', 'These heuristics do not prove a cause or prescribe replica counts.', 'hint'), signals.length ? list : element('p', 'No existing heuristic signal was triggered.'));
     }

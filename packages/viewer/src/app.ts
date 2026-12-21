@@ -13,6 +13,7 @@ import type { ParticleStatus } from './particle-renderer';
 import { PLAYBACK_SPEEDS } from './particle-renderer';
 import type { PlaybackSpeed } from './particle-renderer';
 import { ReplayView } from './replay-view';
+import { firstSignal } from './run-summary';
 import { StudioWorkspace } from './workspace';
 import { componentIcon } from './icons';
 import { InspectorView } from './inspector-view';
@@ -73,6 +74,15 @@ export class Viewer {
   private readonly playbackState = element('p', 'Replay not prepared.', 'playback-state');
   private readonly playbackTime = element('p', '', 'playback-time');
   private readonly playbackProgress = element('progress', undefined, 'playback-progress');
+  private readonly quickTraffic = element('div', undefined, 'quick-traffic');
+  private readonly rate = element('input');
+  private readonly rateLabel = element('label');
+  private readonly rateValue = element('output');
+  private readonly resetRun = this.control('Reset', () => { this.reset(); this.rate.focus({ preventScroll: true }); });
+  private readonly signal = this.control('', () => {
+    const id = this.signal.dataset['component'];
+    if (id) { this.select(id); this.graph.reveal(id); this.workspace.reveal('inspector'); }
+  }, 'run-signal');
   private readonly speedSelect = element('select');
   private readonly motionSelect = element('select');
   private readonly motionPreference = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : undefined;
@@ -93,13 +103,14 @@ export class Viewer {
   private readonly run = this.control('Run', () => {
     if (this.disposed || this.pending()) return;
     this.graph.particles.reset(); this.replayIntent = 'play';
-    this.hasRun = true; this.result = undefined; this.results.clear(); this.inspectorView.setResult(undefined); this.controller.run();
+    this.hasRun = true; this.result = undefined; this.clearResults(); this.inspectorView.setResult(undefined); this.controller.run();
+    if (!this.contextual.hidden && !this.contextual.disabled) this.contextual.focus({ preventScroll: true });
   }, 'primary');
   private readonly play = this.control('Play', () => { this.replayIntent = 'play'; this.graph.particles.play(); });
   private readonly pause = this.control('Pause', () => { this.replayIntent = 'pause'; this.controller.pause(); this.graph.particles.pause(); this.updatePlaybackState(this.graph.particles.status); this.updateControls(); });
   private readonly resume = this.control('Resume', () => { this.replayIntent = 'play'; this.controller.resume(); this.graph.particles.play(); this.updatePlaybackState(this.graph.particles.status); this.updateControls(); });
   private readonly resetPlayback = this.control('Reset playback', () => { this.replayIntent = 'ready'; this.graph.particles.rewind(); });
-  private readonly showResults = this.control('Show results', () => { this.replayIntent = 'ready'; this.graph.particles.showResults(); });
+  private readonly showResults = this.control('Show results', () => { this.replayIntent = 'ready'; this.graph.particles.showResults(); this.workspace.reveal('results'); });
   private readonly stop = this.control('Stop', () => { this.replayIntent = 'stop'; this.graph.particles.stop(); this.controller.cancel(); });
 
   constructor(private readonly root: HTMLElement, input: unknown, workerSource: string, integrity?: Integrity) {
@@ -110,7 +121,7 @@ export class Viewer {
     this.draft = new DraftModel(input); this.selected = this.draft.model.components[0].id;
     this.originalText = integrity?.text ?? canonicalJson(this.draft.original); this.currentText = this.originalText;
     this.controller = new WorkerController(workerSource, (state, message) => this.workerUpdate(state, message), undefined, receipt => this.visualizationUpdate(receipt));
-    this.build(); this.renderModel(); this.workspace.mount();
+    this.build(); this.clearResults(); this.renderModel(); this.workspace.mount();
     document.addEventListener('visibilitychange', this.visibilityListener); this.motionPreference?.addEventListener('change', this.motionListener);
     this.controller.configure(this.draft.model);
   }
@@ -149,13 +160,15 @@ export class Viewer {
     this.run.id = 'run'; this.pause.id = 'pause'; this.resume.id = 'resume'; this.stop.id = 'stop';
     this.play.id = 'play'; this.resetPlayback.id = 'reset-playback'; this.showResults.id = 'show-results';
     const reset = this.control('Reset Simulation', () => this.reset()); reset.id = 'reset';
-    const restore = this.control('Restore Original Model', () => { this.importGeneration++; this.importing = false; this.draft.restore(); this.currentText = this.originalText; this.hasRun = false; this.result = undefined; this.results.clear(); this.inspectorView.setResult(undefined); this.renderModel(); this.controller.configure(this.draft.model); this.announce('Original model restored.'); });
+    const restore = this.control('Restore Original Model', () => { this.importGeneration++; this.importing = false; this.draft.restore(); this.currentText = this.originalText; this.hasRun = false; this.result = undefined; this.clearResults(); this.inspectorView.setResult(undefined); this.renderModel(); this.controller.configure(this.draft.model); this.announce('Original model restored.'); });
     const speedLabel = element('label', 'Speed'); speedLabel.htmlFor = 'playback-speed'; this.speedSelect.id = speedLabel.htmlFor; this.speedSelect.setAttribute('aria-label', 'Playback speed');
-    for (const speed of PLAYBACK_SPEEDS) { const option = element('option', `${speed}×`); option.value = String(speed); this.speedSelect.append(option); } this.speedSelect.value = '4';
+    for (const speed of PLAYBACK_SPEEDS) { const option = element('option', `${speed}×`); option.value = String(speed); this.speedSelect.append(option); } this.speedSelect.value = '1';
     this.speedSelect.addEventListener('change', () => this.graph.particles.setSpeed(Number(this.speedSelect.value) as PlaybackSpeed), { signal: this.interactions.signal });
     const speedField = element('div', undefined, 'toolbar-speed'); speedField.append(speedLabel, this.speedSelect);
     this.contextual.id = 'playback-action'; this.contextual.dataset['action'] = 'play';
-    controls.append(this.run, this.contextual, speedField, this.showResults);
+    this.resetRun.id = 'reset-run';
+    this.contextual.classList.add('primary');
+    controls.append(this.run, this.contextual, this.resetRun, speedField, this.showResults);
     const exports = element('details', undefined, 'toolbar-menu'); exports.append(element('summary', 'Export'));
     const exportBody = element('div', undefined, 'menu-body'); exportBody.append(this.exportModel, this.exportResults); exports.append(exportBody);
     this.exportModel.id = 'export-model'; this.exportResults.id = 'export-results';
@@ -231,8 +244,15 @@ export class Viewer {
     camera.querySelectorAll('button')[1]!.setAttribute('aria-label', 'Zoom out'); camera.querySelectorAll('button')[2]!.setAttribute('aria-label', 'Zoom in');
     camera.querySelectorAll('button')[0]!.setAttribute('aria-label', 'Fit to view'); camera.querySelectorAll('button')[3]!.setAttribute('aria-label', 'Actual size 100%');
     toolBody.append(element('p', 'Drag blank space to pan. Alt+wheel zooms; ordinary wheel scrolls. Ctrl/Meta wheel remains browser zoom.', 'camera-help'));
-    canvasHeading.append(camera);
-    canvasBar.append(this.playbackBadge, this.virtualClock, this.savedClock, tools, details);
+    this.rate.type = 'range'; this.rate.id = 'quick-rate'; this.rate.min = '0'; this.rate.step = 'any';
+    this.rateLabel.htmlFor = this.rate.id; this.rateValue.htmlFor.add(this.rate.id);
+    this.rate.addEventListener('input', () => this.displayRate(), { signal: this.interactions.signal });
+    this.rate.addEventListener('change', () => this.commitRate(), { signal: this.interactions.signal });
+    this.quickTraffic.append(this.rateLabel, this.rate, this.rateValue);
+    this.signal.hidden = true;
+    canvasHeading.append(this.quickTraffic, camera);
+    detailBody.prepend(this.virtualClock, this.savedClock);
+    canvasBar.append(this.playbackBadge, this.signal, tools, details);
     this.diagram.setAttribute('aria-labelledby', diagramTitle.id); this.diagram.tabIndex = 0; this.diagram.setAttribute('role', 'group');
     central.append(canvasHeading, canvasBar, this.diagram);
 
@@ -278,7 +298,8 @@ export class Viewer {
     for (const flow of model.flows) { const option = element('option', flow.id); option.value = flow.id; this.flowSelect.append(option); }
     this.inspectorView.configure(model);
     this.graph?.dispose(); this.edgeSelection.textContent = ''; this.replayIntent = 'ready';
-    this.graph = new GraphView(model, id => this.select(id), status => this.flowUpdate(status), (id, from) => { this.selectEdge(id, from); }); this.diagram.replaceChildren(this.graph.node); this.graph.mount(this.diagram, scale => { this.zoomLevel.textContent = `${Math.round(scale * 1000) / 10}%`; }); this.graph.select(this.selected);
+    this.graph = new GraphView(model, id => { this.select(id); this.workspace.inspectSelection(); }, status => this.flowUpdate(status), (id, from) => { if (this.selectEdge(id, from) && id) this.workspace.inspectSelection(); }); this.diagram.replaceChildren(this.graph.node); this.graph.mount(this.diagram, scale => { this.zoomLevel.textContent = `${Math.round(scale * 1000) / 10}%`; }); this.graph.select(this.selected);
+    if (this.diagram.clientWidth >= 620 && model.components.length <= 12) this.graph.fit();
     if (this.graph.overlaps) this.announce('Supplied positions overlap larger cards. Use Explorer and Inspector; positions are preserved.');
     this.graph.particles.setSpeed(Number(this.speedSelect.value) as PlaybackSpeed); this.graph.particles.setMotionOff(this.motionSelect.value === 'off');
     this.sourceNotes.replaceChildren();
@@ -306,7 +327,7 @@ export class Viewer {
     const result = this.draft.apply(changes);
     if (!result.ok) return { ok: false, message: result.diagnostics[0]?.message ?? 'Invalid model.', paths: result.diagnostics.map(item => item.path) };
     if (result.changed) {
-      this.currentText = canonicalJson(result.model); this.result = undefined; this.results.clear(); this.inspectorView.setResult(undefined); this.renderMetadata(); this.renderInspectorNotes(); this.controller.configure(result.model);
+      this.syncRate(); this.currentText = canonicalJson(result.model); this.result = undefined; this.clearResults(); this.inspectorView.setResult(undefined); this.renderMetadata(); this.renderInspectorNotes(); this.controller.configure(result.model);
       this.graph.updatePresentationModel(result.model); this.inspectorView.configure(result.model); this.refreshInspectorSelection();
       this.announce('Changes applied. The model is UNREVIEWED.');
     }
@@ -318,9 +339,36 @@ export class Viewer {
     else if (this.notice.textContent?.startsWith('Changes pending.')) this.announce('The current validated model is ready.');
     this.updateControls();
   }
+  private displayRate(): void {
+    const rate = Number(this.rate.value);
+    this.rateValue.value = `${rate} req/s`;
+    this.rate.setAttribute('aria-valuetext', `${rate} requests per second`);
+  }
+  private syncRate(): void {
+    const workload = this.draft.model.workloads[this.workload]!;
+    const traffic = workload.traffic;
+    const key = traffic.kind === 'constant' ? 'rps' : traffic.kind === 'ramp' ? 'endRps' : 'peakRps';
+    const value = traffic.kind === 'constant' ? traffic.rps : traffic.kind === 'ramp' ? traffic.endRps : traffic.peakRps;
+    const label = traffic.kind === 'constant' ? 'Traffic' : traffic.kind === 'ramp' ? 'End rate' : 'Peak rate';
+    this.rateLabel.textContent = this.draft.model.workloads.length > 1 ? `${label} · ${workload.id}` : label;
+    this.rate.dataset['path'] = `/workloads/${this.workload}/traffic/${key}`;
+    this.rate.max = String(Math.min(100000, Math.max(10, 2 ** Math.ceil(Math.log2(Math.max(1, value))) * 2)));
+    this.rate.step = Number.isInteger(value) ? '1' : 'any';
+    this.rate.value = String(value);
+    this.displayRate();
+  }
+  private commitRate(): void {
+    if (this.hasRun || this.importing || this.pending()) { this.syncRate(); return; }
+    const ceiling = this.rate.max;
+    const result = this.apply([{ path: this.rate.dataset['path']!, value: Number(this.rate.value) }]);
+    if (!result.ok) { this.announce(result.message ?? 'Invalid rate.'); this.syncRate(); return; }
+    this.renderParameters();
+    this.rate.max = ceiling;
+  }
   private renderParameters(): void {
     if (this.disposed) return;
     const model = this.draft.model;
+    this.syncRate();
     const form = new ParameterForm('Simulation parameters', changes => this.apply(changes), () => { this.renderParameters(); this.dirtyChanged(); }, () => this.dirtyChanged(), path => valueAt(this.draft.original, path));
     for (const key of ['seed', 'durationMs', 'drainMs', 'sampleIntervalMs'] as const) form.numeric(`/simulation/${key}`, model.simulation[key]).closest('.parameter')!.setAttribute('data-parameter-group', 'configuration');
     form.traffic(`/workloads/${this.workload}/traffic`, model.workloads[this.workload]!.traffic, model.simulation.durationMs);
@@ -400,8 +448,27 @@ export class Viewer {
   private reset(): void {
     this.importGeneration++; this.importing = false;
     this.replayIntent = 'ready'; this.graph.particles.reset();
-    this.hasRun = false; this.result = undefined; this.results.clear(); this.inspectorView.setResult(undefined); this.progress.value = 0;
+    this.hasRun = false; this.result = undefined; this.clearResults(); this.inspectorView.setResult(undefined); this.progress.value = 0;
     this.renderParameters(); this.renderInspector(); this.controller.reset(); this.announce('Simulation reset with the current draft and seed.');
+  }
+  private clearResults(): void {
+    this.results.clear();
+    this.signal.hidden = true;
+    this.graph?.highlightSignal();
+    this.workspace.summarizeResults('Run to see outcomes');
+  }
+  private summarize(result: SimulationResult): void {
+    const { succeeded, failed, unfinished } = result.e2e;
+    const prefix = result.status === 'completed' ? 'Final' : 'Partial';
+    this.workspace.summarizeResults(`${prefix} E2E · ${succeeded} succeeded · ${failed} failed · ${unfinished} unfinished`);
+    const signal = firstSignal(result);
+    this.graph.highlightSignal(signal?.id);
+    this.signal.hidden = !signal;
+    if (signal) {
+      const label = this.draft.model.components.find(c => c.id === signal.id)?.label ?? signal.id;
+      this.signal.dataset['component'] = signal.id;
+      this.signal.textContent = `${prefix} · ${label} · ${signal.reason}`;
+    }
   }
   private updateControls(): void {
     if (this.disposed) return;
@@ -422,6 +489,13 @@ export class Viewer {
     const contextual = playbackAction(state, receiving, this.replayIntent, replay?.state);
     this.contextual.dataset['action'] = contextual.action; this.contextual.textContent = contextual.label;
     this.contextual.disabled = (contextual.action === 'play' ? this.play : contextual.action === 'pause' ? this.pause : this.resume).disabled;
+    this.rate.disabled = this.importing || this.pending() || this.hasRun;
+    this.resetRun.hidden = !this.hasRun;
+    const active = contextual.action !== 'play';
+    this.run.hidden = active;
+    this.contextual.hidden = !active && this.contextual.disabled;
+    this.contextual.classList.toggle('primary', active);
+    this.showResults.hidden = this.showResults.disabled;
     this.stop.textContent = ['running', 'pausing', 'paused', 'stopping'].includes(state) ? 'Stop calculation' : receiving ? 'Stop replay preparation' : 'Stop playback';
   }
   private workerUpdate(state: ViewerState, message?: WorkerResponse): void {
@@ -431,13 +505,17 @@ export class Viewer {
     this.status.dataset['state'] = state;
     if (message?.type === 'PROGRESS') this.progress.value = message.fraction;
     if (message?.type === 'SNAPSHOT' || message?.type === 'PAUSED') this.graph.snapshot(message.snapshot);
-    if (message?.type === 'COMPLETED' || message?.type === 'CANCELLED') { this.result = message.result; this.results.set(message.result, { title: this.draft.model.title, version: this.draft.model.modelVersion }); this.inspectorView.setResult(message.result); this.graph.snapshot(message.result.snapshots.at(-1)!); this.progress.value = message.result.status === 'completed' ? 1 : this.progress.value; }
+    if (message?.type === 'COMPLETED' || message?.type === 'CANCELLED') { this.result = message.result; this.summarize(message.result); this.results.set(message.result, { title: this.draft.model.title, version: this.draft.model.modelVersion }); this.inspectorView.setResult(message.result); this.graph.snapshot(message.result.snapshots.at(-1)!); this.progress.value = message.result.status === 'completed' ? 1 : this.progress.value; }
     if (state === 'error') this.announce(message?.type === 'ERROR' ? this.diagnostics(message.diagnostics) : 'A Web Worker could not start. Simulation requires Web Worker support.');
+    // The controller immediately delivers the receiving state in the same task.
+    // Keep keyboard focus on Pause while the worker hands off the result.
+    if ((message?.type === 'COMPLETED' || message?.type === 'CANCELLED') && message.visualizationPending) return;
     this.updatePlaybackState(this.graph.particles.status);
     this.updateControls();
   }
   private visualizationUpdate(receipt: VisualizationReceipt): void {
     if (this.disposed || !this.graph) return;
+    const retainFocus = document.activeElement === this.contextual;
     if (receipt.status === 'ready') {
       try {
         if (receipt.data.modelHash !== this.draft.hash) throw new Error('Stale replay model.');
@@ -452,6 +530,7 @@ export class Viewer {
       if (receipt.status === 'unavailable') { this.flowNote.textContent = 'Edge replay unavailable. Final Metrics remain available.'; if (this.result) this.graph.snapshot(this.result.snapshots.at(-1)!); }
     }
     this.updatePlaybackState(this.graph.particles.status);
+    if (retainFocus) (this.contextual.hidden ? this.run : this.contextual).focus({ preventScroll: true });
   }
   private flowUpdate(status: ParticleStatus): void {
     if (this.disposed) return;
@@ -476,6 +555,9 @@ export class Viewer {
     const data = status.timeline?.data;
     const text = !data ? this.controller.visualization.status === 'receiving' ? `Preparing replay${this.replayIntent === 'pause' ? ' — paused by user' : ''}. Final Metrics are ready.` : ['running', 'pausing', 'paused'].includes(this.controller.state) ? 'Waiting for calculation. Replay controls will use its completed data.' : 'Replay not prepared.' : status.state === 'paused' ? status.pauseReason === 'visibility' ? 'Playback paused after the tab was hidden. Use Resume when visible; it will not auto-resume.' : 'Playback paused by user.' : status.state === 'completed' ? 'Playback completed. Exact final state shown.' : `Playback ${status.state}.`;
     if (this.playbackState.textContent !== text) this.playbackState.textContent = text;
+    this.status.hidden = this.controller.state === 'completed' && (this.controller.visualization.status === 'receiving' || Boolean(data && status.state !== 'completed'));
+    this.progress.hidden = this.controller.state !== 'running';
+    this.playbackBadge.hidden = !data && this.controller.visualization.status !== 'receiving' && this.controller.visualization.status !== 'unavailable';
     const badge = data && status.state === 'completed' && (status.reducedMotion || status.motionOff) ? `${status.reducedMotion ? 'Motion reduced' : 'Motion off'} · final`
       : this.controller.visualization.status === 'unavailable' ? 'Replay unavailable; final Metrics available'
       : status.state === 'paused' && status.pauseReason === 'visibility' ? 'Paused · tab hidden; Resume manually'
@@ -497,7 +579,7 @@ export class Viewer {
       if (generation !== this.importGeneration || this.hasRun) return;
       const result = this.draft.import(bytes);
       if (!result.ok) { this.announce(`Import rejected. ${this.diagnostics(result.diagnostics)}`); return; }
-      this.currentText = new TextDecoder('utf-8', { fatal: true }).decode(bytes); this.hasRun = false; this.result = undefined; this.results.clear(); this.inspectorView.setResult(undefined); this.renderModel(); this.controller.configure(result.model);
+      this.currentText = new TextDecoder('utf-8', { fatal: true }).decode(bytes); this.hasRun = false; this.result = undefined; this.clearResults(); this.inspectorView.setResult(undefined); this.renderModel(); this.controller.configure(result.model);
       this.announce('Model imported. Review its approval status and assumptions before running.'); this.title.focus();
     } catch { this.announce('Import rejected: the file could not be read as UTF-8 JSON.'); }
     finally { if (generation === this.importGeneration) { this.importing = false; this.importInput.value = ''; this.updateControls(); } }

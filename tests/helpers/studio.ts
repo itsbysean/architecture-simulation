@@ -34,6 +34,7 @@ export async function inspectorSection(page: Page, name = 'Configuration'): Prom
 }
 export async function componentPicker(page: Page): Promise<void> { await inspectorSection(page, 'Select component'); }
 export async function resultsSection(page: Page, name: string): Promise<void> {
+  if (!await page.locator('#studio-results').isVisible()) await page.getByRole('button', { name: 'Expand Results', exact: true }).click();
   const menu = page.locator('.results-section-menu');
   if (!await menu.evaluate(n => (n as HTMLDetailsElement).open)) await menu.locator(':scope > summary').click();
   await menu.getByRole('button', { name, exact: true }).click();

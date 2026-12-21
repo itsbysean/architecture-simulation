@@ -274,6 +274,9 @@ export class GraphView {
             card.group.classList.toggle('capacity-unavailable', p.ratio === undefined);
         }
     }
+    highlightSignal(id?: string): void {
+        for (const [key, card] of this.cards) card.group.toggleAttribute('data-signal', key === id);
+    }
     select(id: string): void {
         if (this.disposed)
             return;

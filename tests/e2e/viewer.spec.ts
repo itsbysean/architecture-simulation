@@ -25,6 +25,7 @@ test('runs in the Worker and exports exact headless results with separate HTTP/E
   const model = fixture('async-fixed'); await load(page, model);
   await page.locator('#run').click(); await expect(page.locator('#export-results')).toBeEnabled();
   const result = await exportJson(page, 'Export results JSON'); expect(result).toBe(canonicalJson(runSimulation(model)));
+  await page.getByRole('button', { name: 'Expand Results' }).click();
   await expect(page.getByRole('radio', { name: 'HTTP', exact: true })).toBeChecked();
   await page.getByRole('radio', { name: 'Root E2E', exact: true }).check();
   await expect(page.getByText('Root E2E waits for HTTP and every asynchronous descendant.', { exact: false })).toBeVisible();
@@ -95,6 +96,7 @@ test('handles pause/reset and stop/new-run races without stale snapshots', async
 test('shows partial and unfinished work and rejects unsafe imports as plain data', async ({ page }) => {
   const model = fixture('async-fixed'); model.simulation.durationMs = 5; model.simulation.drainMs = 0; model.workloads[0].traffic = { kind: 'constant', rps: 1000 };
   await load(page, model); await page.locator('#run').click(); await expect(page.locator('#export-results')).toBeEnabled();
+  await page.getByRole('button', { name: 'Expand Results' }).click();
   await expect(page.getByText('Drain ended with unfinished work', { exact: true })).toBeVisible();
   await clickMore(page, '#reset'); await expect(page.locator('#import-model')).toBeEnabled();
   await page.locator('#import-model').setInputFiles({ name: 'invalid.json', mimeType: 'application/json', buffer: Buffer.from('{"__proto__":{}}') });
@@ -135,5 +137,6 @@ test('passes accessibility smoke checks and returns explicit cancelled results w
   writeFileSync(testInfo.outputPath('stop-response.json'), JSON.stringify({ browser: testInfo.project.name, stopMs: stoppedWithin, limitMs: 250, fixture: 'reference-20-nodes', afterProgress: true, axeViolations: audit.violations.length }));
   const cancelled = JSON.parse(await exportJson(page, 'Export results JSON')) as { status: string; cutoffReason: string };
   expect(cancelled).toMatchObject({ status: 'cancelled', cutoffReason: 'cancelled' });
+  await page.getByRole('button', { name: 'Expand Results' }).click();
   await expect(page.getByText('Partial results — cancelled: cancelled', { exact: true })).toBeVisible();
 });

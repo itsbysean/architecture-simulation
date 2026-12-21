@@ -26,7 +26,7 @@ Final Metrics/export become available at calculation completion. Replay may stil
 | Resume | Explicit continuation of a paused calculation/replay; never auto-resume on foreground. Disabled while hidden. |
 | Reset playback | `rewind()`: invalidate callbacks, clear particle pool and observed component/edge markers, set presentation/virtual cursor to zero and ready, retain the same timeline/data/result. No DES run. Before the first saved frame, counts are labelled unavailable. |
 | Reset Simulation | Existing full reset: discard package/results, reset Worker/run identity, unlock draft fields; a later Run recalculates the same draft/seed. |
-| Show results | Enabled only with canonical result and validated replay data. Cancel RAF, remove particles, select the package's exact final frame and mark playback completed. It never cancels or changes DES. Final Metrics already remain readable during data handoff. |
+| Show results | Enabled only with canonical result and validated replay data. Cancel RAF, remove particles, select the package's exact final frame and mark playback completed. Open the Results panel. It never cancels or changes DES. Final Metrics already remain readable during data handoff. |
 | Stop | Cancel live calculation/handoff if any; stop/rewind prepared playback and hide its particles. Keep any canonical terminal/partial result. A completed calculation is not relabelled cancelled. |
 | Dispose / replace / new Run | Invalidate old callbacks, discard owned data/pool/presentation state; final disposal also removes policy listeners and disables controls. |
 
@@ -34,7 +34,7 @@ Settings are view-only. Speed and the user's motion choice survive playback and 
 
 ## Clock and speed
 
-Supported speeds are **0.5×, 1×, 2×, 4× and 8×**. Task06 sets the Viewer default to **4×** after frame/control measurements; the standalone Renderer API retains its 1× initial value. The one Renderer clock accumulates `max(0, now-lastWallTimestamp) * speed`. It uses RAF timestamps and the same performance time origin for control actions. At a speed change, first settle to the control timestamp with the old speed, then apply the new speed. Pause settles the last visible interval, cancels the callback and freezes the cursor. Resume establishes a new wall origin, excluding the paused interval.
+Supported speeds are **0.5×, 1×, 2×, 4× and 8×**. The Viewer and standalone Renderer start at **1×** so users can follow individual transitions. Task06 measured the previous 4× default. The one Renderer clock accumulates `max(0, now-lastWallTimestamp) * speed`. It uses RAF timestamps and the same performance time origin for control actions. At a speed change, first settle to the control timestamp with the old speed, then apply the new speed. Pause settles the last visible interval, cancels the callback and freezes the cursor. Resume establishes a new wall origin, excluding the paused interval.
 
 FlowTimeline is unchanged. Its 120ms logical presentation wave takes 120/speed wall milliseconds; virtual time remains held throughout that wave. Real virtual gaps are sped up by the same factor. No authoritative event is deleted to shorten replay. Some sampled transitions can pass between display frames at high speed: look up the current frame directly, retain the package/order and exact aggregate projection, and do not queue a catch-up animation history.
 

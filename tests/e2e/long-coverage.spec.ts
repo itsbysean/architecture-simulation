@@ -15,7 +15,7 @@ test('long late-spike package keeps late rejection cues and exact final state of
   const errors: string[] = [], requests: string[] = [];
   page.on('pageerror', error => errors.push(error.message)); page.on('request', request => { if (/^(https?|wss?):/.test(request.url())) requests.push(request.url()); });
   const file = info.outputPath('late-spike.html'); writeFileSync(file, buildHtml(canonicalJson(model))); await context.setOffline(true); await page.goto(pathToFileURL(file).href);
-  await expect(page.locator('#run-state')).toHaveAttribute('data-state', 'ready'); await expect(page.locator('#playback-speed')).toHaveValue('4');
+  await expect(page.locator('#run-state')).toHaveAttribute('data-state', 'ready'); await expect(page.locator('#playback-speed')).toHaveValue('1');
   await page.locator('#run').click(); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing'); await page.locator('#show-results').click();
   await expect(page.locator('.replay-summary')).toHaveAttribute('data-basis', 'final'); await expect(page.locator('.replay-copies')).toContainText(`capacity rejections ${expected.result.messages.rejectedPublishes}`);
   await inspectorSection(page, 'Detailed counters and sampled events'); await page.getByText('Sampled request/message events', { exact: true }).click(); await page.locator('#replay-root').selectOption(late.rootId);

@@ -25,7 +25,11 @@ const model=():Architecture=>JSON.parse(readFileSync('docs/verification/host-app
 
 test('keyboard-only Studio journey reaches graph, Inspector, playback, Results, resize and native exports',async({page},info)=>{
   test.setTimeout(60000);const m=model(),file=info.outputPath('keyboard.html');writeFileSync(file,buildHtml(canonicalJson(m)));await page.goto(pathToFileURL(file).href);await page.locator('#run-state[data-state=ready]').waitFor();
-  await expect(page.getByRole('status',{name:'Canvas zoom',exact:true})).toHaveText('100%');
+  const zoom = page.getByRole('status',{name:'Canvas zoom',exact:true});
+  await expect(zoom).toHaveText(/^\d+(\.\d+)?%$/);
+  expect(parseFloat(await zoom.innerText())).toBeLessThanOrEqual(100);
+  await expect(page.locator('#studio-inspector')).toBeHidden();
+  await expect(page.locator('#studio-results')).toBeHidden();
   await activate(page,page.locator('#run'));await expect(page.locator('#flow-replay')).toHaveAttribute('data-state','playing');
   await activate(page,page.locator('#playback-action'));await expect(page.locator('#flow-replay')).toHaveAttribute('data-state','paused');const cursor=await page.locator('#flow-replay').getAttribute('data-presentation-ms');
   await tabTo(page,page.locator('#playback-speed'));await page.keyboard.press('8');await page.keyboard.press('Tab');await expect(page.locator('#playback-speed')).toHaveValue('8');await expect(page.locator('#flow-replay')).toHaveAttribute('data-presentation-ms',cursor!);
@@ -59,4 +63,35 @@ test('untrusted strings remain text in new Inspector, chart and evidence paths u
  expect(await page.evaluate(()=>Object.hasOwn(globalThis,'pwned'))).toBe(false);await expect(page.locator('#app img,#app script,#app iframe')).toHaveCount(0);expect(requests).toEqual([]);expect(errors).toEqual([]);
  const scan=await new AxeBuilder({page}).analyze();expect(scan.violations).toEqual([]);
  await clickMore(page,'#reset');await toolbarMenu(page,'Export');const exported=page.waitForEvent('download');await page.locator('#export-model').click();expect(readFileSync((await(await exported).path())!,'utf8')).toBe(text);
+});
+
+test('guided run explains queue rejection, opens the inspector and clears stale results before a rate edit', async ({page}, info) => {
+  const file = info.outputPath('guided.html');
+  writeFileSync(file, buildHtml(canonicalJson(model())));
+  await page.goto(pathToFileURL(file).href);
+  const rate = page.getByRole('slider', {name: 'Traffic'});
+  await expect(rate).toHaveValue('200');
+  await expect(page.locator('#playback-action')).toBeHidden();
+  await page.locator('#run').click();
+  await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing');
+  await expect(page.locator('#run-state')).toBeHidden();
+  await expect(rate).toBeDisabled();
+  await expect(page.locator('.run-outcome')).toContainText('180 succeeded · 19 failed');
+  await expect(page.locator('.run-signal')).toContainText('19 rejected publishes');
+  await expect(page.locator('.graph-node[data-signal]')).toHaveAttribute('data-component-id', 'order_queue');
+  await page.locator('.run-signal').click();
+  await expect(page.locator('#studio-inspector')).toBeVisible();
+  await expect(page.locator('#component-select')).toHaveValue('order_queue');
+  await page.locator('#reset-run').click();
+  await expect(page.locator('.run-signal')).toBeHidden();
+  await expect(page.locator('.graph-node[data-signal]')).toHaveCount(0);
+  await expect(rate).toBeFocused();
+  await rate.press('Home');
+  await expect(rate).toHaveValue('0');
+  await expect(page.locator('.approval-badge')).toContainText('UNREVIEWED');
+  await rate.press('ArrowRight');
+  await expect(rate).toHaveValue('1');
+  await page.locator('#run').click();
+  await expect(page.locator('.run-outcome')).toContainText('0 failed');
+  await expect(page.locator('.run-signal')).toBeHidden();
 });
