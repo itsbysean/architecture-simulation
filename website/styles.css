@@ -109,3 +109,23 @@ html:not(:lang(en)) .eyebrow { letter-spacing:.02em; }
   .header-inner .github-link { display:none; }
   .language-picker { max-width:42%; }
 }
+
+#prompts { scroll-margin-block-start: 7rem; }
+.sample-grid article { display: flex; flex-direction: column; align-items: flex-start; min-inline-size: 0; }
+.sample-grid article > a { margin-block-end: 1.1rem; }
+.prompt-panel { background: #fffdf7; border: 1px solid #d7cbb8; border-radius: 12px; box-shadow: 0 3px #e7dcc9; padding: 1.1rem 1.25rem; margin-block: 1rem 1.5rem; }
+.sample-grid .prompt-panel { margin-block-start: auto; }
+.prompt-panel blockquote { background: none; margin: 0; padding: 0; border: 0; font-size: .97rem; font-style: normal; line-height: 1.65; overflow-wrap: anywhere; }
+.prompt-actions { margin-block-start: .9rem; display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1rem; color: var(--primary); font-size: .9rem; }
+.copy-prompt { display: flex; align-items: center; gap: .6rem; min-height: 44px; padding: .55rem .95rem; border: 1px solid #93b4a8; background: var(--soft); color: var(--primary); font: inherit; font-weight: 700; border-radius: 9px; cursor: pointer; }
+.copy-prompt::before { content: ''; inline-size: .63rem; block-size: .78rem; border: 1.5px solid; border-radius: 2px; box-shadow: -3px 3px 0 -1px var(--soft), -4px 4px currentColor; transform: translateY(-2px); }
+.copy-prompt:hover { background: #d5eadf; }
+.copy-prompt:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+@media (min-width: 651px) {
+  @supports (grid-template-rows: subgrid) {
+    .sample-grid article { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: .9rem; }
+    .sample-grid article > :is(h3, p, a, .prompt-panel) { min-block-size: 0; margin: 0; }
+    .sample-grid article > a { justify-self: start; }
+    .sample-grid .prompt-panel { display: flex; flex-direction: column; align-self: stretch; justify-content: space-between; }
+  }
+}

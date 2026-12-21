@@ -8,7 +8,8 @@ import { spawnSync } from 'node:child_process';
 import { samples } from '../website/samples.mjs';
 import { pages, shell } from '../website/pages.mjs';
 
-const root = resolve('.'), out = join(root, 'dist/website');
+const root = resolve('.');
+const out = join(root, 'dist', process.argv.includes('--test-site') ? `website-test-${process.pid}` : 'website');
 const cli = join(root, 'skills/architecture-simulation/scripts/architecture-simulation.mjs');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 await rm(out, { recursive: true, force: true }); await mkdir(out, { recursive: true });
@@ -70,4 +71,4 @@ if (!process.argv.includes('--samples-only')) {
   const walk = async path => { const rows = []; for (const e of await readdir(path, { withFileTypes: true })) rows.push(...(e.isDirectory() ? await walk(join(path, e.name)) : [join(path, e.name)])); return rows; };
   for (const path of await walk(out)) if (/\.(?:html|json|css|svg)$/.test(path)) assert.ok(!/(?:\/Users\/|\/private\/|\/home\/)/.test(await readFile(path, 'utf8')), `Private path in ${path}`);
 }
-console.log(JSON.stringify({ output: 'dist/website', samples: records, pages: process.argv.includes('--samples-only') ? 0 : pages.length }, null, 2));
+console.log(JSON.stringify({ output: process.argv.includes('--test-site') ? out : 'dist/website', samples: records, pages: process.argv.includes('--samples-only') ? 0 : pages.length }, null, 2));

@@ -1,4 +1,4 @@
-import { languagePicker, translator } from '../packages/viewer/src/language';
+import { languagePicker, translator, supported } from '../packages/viewer/src/language';
 import common from '../packages/viewer/src/messages.json';
 import site from './messages.json';
 
@@ -42,3 +42,48 @@ const picker = languagePicker(lang => {
   }
 });
 document.querySelector('.github-link')!.before(picker);
+
+// Read the rendered text at click time so the clipboard follows language changes.
+for (const quote of document.querySelectorAll('blockquote')) {
+  const panel = document.createElement('div');
+  panel.className = 'prompt-panel';
+  const copy = document.createElement('button');
+  copy.type = 'button';
+  copy.className = 'copy-prompt';
+  const status = document.createElement('span');
+  status.setAttribute('role', 'status');
+  const actions = document.createElement('div');
+  actions.className = 'prompt-actions';
+  quote.before(panel);
+  actions.append(copy, status);
+  panel.append(quote, actions);
+  let generation = 0;
+  const reset = () => {
+    generation++;
+    copy.textContent = translator(messages, supported(picker.value) ?? 'en')('Copy prompt');
+    status.textContent = '';
+  };
+  reset();
+  picker.addEventListener('change', reset);
+  copy.addEventListener('click', async () => {
+    const t = translator(messages, supported(picker.value) ?? 'en');
+    const current = ++generation;
+    const content = quote.textContent!.trim();
+    try {
+      await navigator.clipboard.writeText(content);
+      if (current !== generation) return;
+      status.textContent = t('Copied');
+      window.setTimeout(() => {
+        if (current === generation) status.textContent = '';
+      }, 2400);
+    } catch {
+      if (current !== generation) return;
+      const range = document.createRange();
+      range.selectNodeContents(quote);
+      const selection = window.getSelection();
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+      status.textContent = t('Text selected. Use your device’s Copy command.');
+    }
+  });
+}

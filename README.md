@@ -6,6 +6,14 @@ Architecture Simulation turns reviewed architecture descriptions into offline ar
 
 The deterministic twelve-kind engine, CLI, embedded Worker, standalone HTML, versioned publication and installable Skill are implemented. M8 technical verification and M9-Task01–06 are complete. The user accepted M10 Studio verification as **PASS WITH LIMITATIONS**. **M9-Task07 final MVP acceptance is complete: READY WITH LIMITATIONS, with final independent review PASS. No public Release is authorized.** See the [current acceptance report](docs/verification/M9-TASK07.md), [release checklist](docs/release/MVP-RELEASE-CHECKLIST.md), [progress](docs/PROGRESS.md) and [HANDOVER](HANDOVER.md).
 
+## Sample prompts
+
+On the homepage, choose **Sample prompts** and select **Copy prompt**. Paste into a new chat with the skill installed. Try this example.
+
+```text
+Use architecture-simulation. Model a client calling GET /orders/{id}. Order API works for 5 ms, then holds its slot during a 5 ms PostgreSQL query. Give each resource one slot and 100 waiting places. Send 80 requests/s for 1 s, drain for 1 s, sample every 108 ms and use seed 42. Show the draft and results for review before publishing.
+```
+
 ## Interface languages
 
 The website and new standalone HTML files support English, Korean, Japanese and Simplified Chinese. Use the language menu at the top. A link such as `simulation.html?lang=ko` takes priority over the saved choice and browser language. Links to examples carry your selection. Storage may be unavailable for local files. Translation runs offline and leaves model names, assumptions, source evidence and JSON unchanged. Regenerate older HTML files to get the menu.
