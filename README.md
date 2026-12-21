@@ -30,6 +30,10 @@ The diagram, component list and Inspector share twelve paper designs. NoSQL uses
 
 Run `node scripts/build-website.mjs` and open `dist/website/components.html` for a guide with illustrative loads.
 
+### Navigate the diagram
+
+Use **+** and **−** above the diagram to zoom. **100%** restores actual size. **Fit** brings the diagram back into view. When the diagram extends beyond the viewport, drag empty space or scroll to move around. Select a connection to inspect it. Open **Playback details → How to read playback** for the line and arrow legend.
+
 ### Try a run
 
 1. Set **Traffic** in requests per second or keep the model value. For ramp and spike workloads the slider adjusts **End rate** and **Peak rate** respectively. Use **Traffic & Workload** to switch workloads or enter precise values.

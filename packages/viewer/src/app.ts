@@ -92,7 +92,6 @@ export class Viewer {
   private readonly motionListener = (): void => { if (!this.disposed) this.graph?.particles.policyChanged(); };
   private readonly workloadSelect = element('select');
   private readonly componentSelect = element('select');
-  private readonly flowSelect = element('select');
   private readonly parameterFormHost = element('div');
   private readonly inspectorFormHost = element('div');
   private readonly inspectorHeading = element('h3');
@@ -226,12 +225,6 @@ export class Viewer {
     this.progress.max = 1; this.progress.value = 0; this.progress.setAttribute('aria-label', 'Simulation progress');
     const canvasHeading = element('div', undefined, 'canvas-heading'); canvasHeading.append(diagramTitle, this.status, this.progress);
     const canvasBar = element('div', undefined, 'canvas-bar');
-    const tools = element('details', undefined, 'canvas-disclosure'); tools.append(element('summary', 'Canvas tools'));
-    const toolBody = element('div', undefined, 'menu-body'); const zoom = element('div', undefined, 'diagram-controls');
-    zoom.append(this.control('Zoom out', () => this.graph.zoom(0.8)), this.control('Zoom in', () => this.graph.zoom(1.25)), this.control('Pan left', () => this.graph.pan(-200, 0)), this.control('Pan right', () => this.graph.pan(200, 0)), this.control('Pan up', () => this.graph.pan(0, -150)), this.control('Pan down', () => this.graph.pan(0, 150)));
-    const flowLabel = element('label', 'Displayed flow'); this.flowSelect.id = 'flow-select'; flowLabel.htmlFor = this.flowSelect.id;
-    this.flowSelect.addEventListener('change', () => this.graph.displayFlow(this.flowSelect.value), { signal: this.interactions.signal });
-    toolBody.append(zoom, flowLabel, this.flowSelect, element('p', 'Solid: synchronous call or publish acknowledgement. Dashed: asynchronous delivery. Edge × N total: saved cumulative failures. Select a node with click, Enter, or Space.', 'diagram-legend')); tools.append(toolBody);
     const details = element('details', undefined, 'canvas-disclosure'); details.append(element('summary', 'Playback details'));
     const detailBody = element('div', undefined, 'menu-body playback-details');
     const help = element('p', 'Run calculates. Play/Replay and Reset playback reuse the prepared data. Final Metrics are ready after calculation; Show results completes only the replay and shows final component state. Fast playback can pass cues between frames. No sampled movement does not mean idle.', 'hint'); help.id = 'playback-help';
@@ -240,7 +233,9 @@ export class Viewer {
     this.clocks.node.id = 'playback-time'; this.playbackProgress.id = 'playback-progress'; this.playbackProgress.max = 1; this.playbackProgress.value = 0; this.playbackProgress.setAttribute('aria-label', 'Playback progress');
     this.flowNote.id = 'flow-replay';
     const guide = element('details');
-    guide.append(element('summary', 'How to read playback'), this.timeRange, help, element('p', 'Filled arrows show requests and publishes. Hollow arrows show responses and acknowledgements. Diamonds: async delivery. X: failed return. Movement is stretched for display, not latency. Node counts use the saved aggregate time above. Red flags mark full capacity or local waiting. Counts below each shape show saved state; cumulative outcomes are labelled separately. Metrics remain final calculation values. Stop ends the preview.', 'diagram-legend'));
+    guide.append(element('summary', 'How to read playback'), this.timeRange, help,
+      element('p', 'Solid lines show synchronous calls or publish acknowledgements. Dashed lines show asynchronous delivery. × N total counts failures so far. Select a line to inspect it.', 'diagram-legend'),
+      element('p', 'Filled arrows show requests and publishes. Hollow arrows show responses and acknowledgements. Diamonds: async delivery. X: failed return. Movement is stretched for display, not latency. Node counts use the saved aggregate time above. Red flags mark full capacity or local waiting. Counts below each shape show saved state; cumulative outcomes are labelled separately. Metrics remain final calculation values. Stop ends the preview.', 'diagram-legend'));
     detailBody.append(this.playbackState, this.playbackProgress, this.clocks.node, this.flowNote, this.replay.summary, guide);
     details.append(detailBody);
     const camera = element('div', undefined, 'canvas-camera');
@@ -248,7 +243,6 @@ export class Viewer {
     camera.append(this.control('Fit', () => this.graph.fit()), this.control('−', () => this.graph.zoom(.8)), this.zoomLevel, this.control('+', () => this.graph.zoom(1.25)), this.control('100%', () => this.graph.actualSize()));
     camera.querySelectorAll('button')[1]!.setAttribute('aria-label', 'Zoom out'); camera.querySelectorAll('button')[2]!.setAttribute('aria-label', 'Zoom in');
     camera.querySelectorAll('button')[0]!.setAttribute('aria-label', 'Fit to view'); camera.querySelectorAll('button')[3]!.setAttribute('aria-label', 'Actual size 100%');
-    toolBody.append(element('p', 'Drag blank space to pan. Alt+wheel zooms; ordinary wheel scrolls. Ctrl/Meta wheel remains browser zoom.', 'camera-help'));
     this.rate.type = 'range'; this.rate.id = 'quick-rate'; this.rate.min = '0'; this.rate.step = 'any';
     this.rateLabel.htmlFor = this.rate.id; this.rateValue.htmlFor.add(this.rate.id);
     this.rate.addEventListener('input', () => this.displayRate(), { signal: this.interactions.signal });
@@ -256,7 +250,7 @@ export class Viewer {
     this.quickTraffic.append(this.rateLabel, this.rate, this.rateValue);
     this.signal.hidden = true;
     canvasHeading.append(this.quickTraffic, camera);
-    canvasBar.append(this.playbackBadge, this.signal, tools, details);
+    canvasBar.append(this.playbackBadge, this.signal, details);
     this.diagram.setAttribute('aria-labelledby', diagramTitle.id); this.diagram.tabIndex = 0; this.diagram.setAttribute('role', 'group');
     central.append(canvasHeading, canvasBar, this.diagram);
 
@@ -298,8 +292,6 @@ export class Viewer {
     this.workload = Math.min(this.workload, model.workloads.length - 1);
     this.workloadSelect.replaceChildren(); model.workloads.forEach((workload, index) => { const option = element('option', workload.id); option.value = String(index); this.workloadSelect.append(option); }); this.workloadSelect.value = String(this.workload);
     this.componentSelect.replaceChildren(); for (const component of [...model.components].sort((a, b) => a.id < b.id ? -1 : 1)) { const option = element('option', `${component.label} (${kindLabels[component.kind]})`); option.value = component.id; this.componentSelect.append(option); }
-    this.flowSelect.replaceChildren(); const all = element('option', 'All flows'); all.value = ''; this.flowSelect.append(all);
-    for (const flow of model.flows) { const option = element('option', flow.id); option.value = flow.id; this.flowSelect.append(option); }
     this.inspectorView.configure(model);
     this.graph?.dispose(); this.edgeSelection.textContent = ''; this.replayIntent = 'ready';
     this.graph = new GraphView(model, id => { this.select(id); this.workspace.inspectSelection(); }, status => this.flowUpdate(status), (id, from) => { if (this.selectEdge(id, from) && id) this.workspace.inspectSelection(); }); this.diagram.replaceChildren(this.graph.node); this.graph.mount(this.diagram, scale => { this.zoomLevel.textContent = `${Math.round(scale * 1000) / 10}%`; }); this.graph.select(this.selected);

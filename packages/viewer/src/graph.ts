@@ -20,13 +20,12 @@ export interface Connection {
     to: string;
     async: boolean;
     label: string;
-    flowId: string | null;
 }
 export function connections(model: Architecture): Connection[] {
     const edges: Connection[] = [];
     const steps = (items: Step[], from: string, flowId: string, miss = false): void => {
         for (const step of items) {
-            edges.push({ id: step.id, visualizationId: `step:${flowId}:${step.id}`, from, to: step.targetId, async: false, label: `${miss ? 'miss: ' : ''}${step.kind === 'publish' ? 'publish ack' : step.kind}`, flowId });
+            edges.push({ id: step.id, visualizationId: `step:${flowId}:${step.id}`, from, to: step.targetId, async: false, label: `${miss ? 'miss: ' : ''}${step.kind === 'publish' ? 'publish ack' : step.kind}` });
             if (step.kind === 'cache')
                 steps(step.missSteps, from, flowId, true);
         }
@@ -34,10 +33,10 @@ export function connections(model: Architecture): Connection[] {
     for (const flow of model.flows)
         steps(flow.steps, flow.entryComponentId, flow.id);
     for (const subscription of model.subscriptions)
-        edges.push({ id: subscription.id, visualizationId: `subscription:${subscription.id}`, from: subscription.brokerId, to: subscription.consumerId, async: true, label: 'delivery', flowId: null });
+        edges.push({ id: subscription.id, visualizationId: `subscription:${subscription.id}`, from: subscription.brokerId, to: subscription.consumerId, async: true, label: 'delivery' });
     for (const component of model.components)
         if (component.kind === 'load-balancer')
-            component.config.targetFlowIds.forEach((target, index) => edges.push({ id: `${component.id}_${index}`, visualizationId: `route:${component.id}:${target}`, from: component.id, to: model.flows.find(flow => flow.id === target)!.entryComponentId, async: false, label: 'route', flowId: null }));
+            component.config.targetFlowIds.forEach((target, index) => edges.push({ id: `${component.id}_${index}`, visualizationId: `route:${component.id}:${target}`, from: component.id, to: model.flows.find(flow => flow.id === target)!.entryComponentId, async: false, label: 'route' }));
     return edges.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 }
 export { connectionGeometry } from './graph-geometry';
@@ -132,7 +131,7 @@ export class GraphView {
         this.overlaps = all.some((p, i) => all.some((q, j) => j > i && Math.abs(p.x - q.x) < NODE_WIDTH && Math.abs(p.y - q.y) < NODE_HEIGHT));
         const uid = `architecture-simulation-graph-${++graphId}`;
         this.node = svg('svg', { class: 'architecture-graph', role: 'group', 'aria-label': 'Architecture components; Tab selects a node, Enter or Space inspects it', viewBox: `${this.bounds.x} ${this.bounds.y} ${this.bounds.width} ${this.bounds.height}`, width: this.bounds.width, height: this.bounds.height });
-        this.node.append(svg('title', {}, 'Architecture diagram'), svg('desc', {}, this.overlaps ? 'Supplied positions overlap larger cards. Use Explorer and Inspector for full details; positions are preserved.' : 'Use Canvas tools to pan, zoom or fit. Alt+wheel zooms; ordinary wheel scrolls.'));
+        this.node.append(svg('title', {}, 'Architecture diagram'), svg('desc', {}, this.overlaps ? 'Supplied positions overlap larger cards. Use Explorer and Inspector for full details; positions are preserved.' : 'Use + or − to zoom and Fit to show the diagram. When zoomed in, drag blank space or scroll to pan.'));
         this.node.dataset['overlaps'] = String(this.overlaps);
         const defs = svg('defs');
         const marker = svg('marker', { id: `${uid}-arrow`, markerWidth: 8, markerHeight: 8, refX: 12, refY: 4, orient: 'auto', markerUnits: 'userSpaceOnUse' });
@@ -294,9 +293,6 @@ export class GraphView {
         attribute(item.hit, 'aria-pressed', String(item.edge.visualizationId === id));
         attribute(item.hit, 'tabindex', item.edge.visualizationId === id || !id && item === this.edges[0] ? '0' : '-1');
     } }
-    displayFlow(id: string): void { if (!this.disposed)
-        for (const item of this.edges)
-            item.path.classList.toggle('edge-flow', item.edge.flowId === id); }
     updatePresentationModel(model: Architecture): void {
         if (this.disposed) return;
         this.model = model; this.clearReplay();
@@ -399,8 +395,6 @@ export class GraphView {
     actualSize(): void { this.setScale(1); }
     fit(): void { if (this.disposed)
         return; this.setScale(this.viewport ? fitScale(this.bounds, this.viewport.clientWidth, this.viewport.clientHeight) : 1); this.viewport?.scrollTo(0, 0); }
-    pan(x: number, y: number): void { if (!this.disposed)
-        this.viewport?.scrollBy({ left: x, top: y, behavior: 'instant' }); }
     reveal(id: string): void {
         const viewport = this.viewport;
         const group = this.cards.get(id)?.group;

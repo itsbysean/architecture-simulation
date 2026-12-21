@@ -104,6 +104,9 @@ test('direct edge selection has a wide hit target and preserves dirty-form guard
 test('blank-space pan, cancel, wheel zoom, Fit and Explorer reveal preserve one graph and model bytes', async ({ page }) => {
     const model = fixture('all-kinds');
     await load(page, model);
+    await expect(page.getByText('Canvas tools', { exact: true })).toHaveCount(0);
+    await expect(page.locator('#flow-select')).toHaveCount(0);
+    await expect(page.locator('.canvas-camera button')).toHaveCount(4);
     const canvas = page.locator('.diagram-scroll');
     const before = await page.locator('.architecture-graph').evaluate(n => ({ viewBox: n.getAttribute('viewBox'), count: n.querySelectorAll('.graph-node').length, paths: [...n.querySelectorAll('.edge')].map(p => p.getAttribute('d')) }));
     await page.getByRole('button', { name: 'Actual size 100%', exact: true }).click();
