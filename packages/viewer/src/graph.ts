@@ -2,7 +2,8 @@ import type { Architecture, SimulationSnapshot, Step } from '@architecture-simul
 import { svg } from './dom';
 import { SvgParticleRenderer } from './particle-renderer';
 import type { ParticleStatus } from './particle-renderer';
-import type { FlowPoint } from './flow-timeline';
+import { CLIENT_ID, clientEdgeId, type FlowPoint } from './flow-timeline';
+import { ClientView } from './client-view';
 import { eventLabel } from './replay-state';
 import { componentIcon } from './icons';
 import { nodePresentation, componentCapacity, occupancyRatio, nodeNameLines } from './node-presentation';
@@ -119,10 +120,19 @@ export class GraphView {
         top: number;
     } | undefined;
     readonly overlaps: boolean;
+    readonly client: ClientView;
     constructor(private model: Architecture, select: (id: string) => void, flowChanged?: (status: ParticleStatus) => void, private readonly edgeSelected?: (id: string, from: string) => void) {
         const positions = this.positions = layout(model);
         const all = [...positions.values()];
-        const items = connections(model);
+        const entries = [...new Set(model.workloads.map(w => w.entryId))];
+        const ys = entries.map(id => positions.get(id)!.y);
+        const source = { x: Math.min(...all.map(p => p.x)) - 304, y: (Math.min(...ys) + Math.max(...ys)) / 2 };
+        this.client = new ClientView(source);
+        this.client.update(model);
+        positions.set(CLIENT_ID, source);
+        all.push(source);
+        const clientEdges = entries.map(to => ({ id: clientEdgeId(to), visualizationId: clientEdgeId(to), from: CLIENT_ID, to, async: false, label: 'HTTP' }));
+        const items = [...connections(model), ...clientEdges];
         for (const edge of items) {
             const parallel = items.filter(other => other.from === edge.from && other.to === edge.to).sort((a, b) => a.visualizationId < b.visualizationId ? -1 : 1);
             this.geometry.set(edge.visualizationId, connectionGeometry(edge, positions.get(edge.from)!, positions.get(edge.to)!, { positions, index: parallel.indexOf(edge), count: parallel.length }));
@@ -142,6 +152,13 @@ export class GraphView {
         for (const [edgeIndex, edge] of items.entries()) {
             const geometry = this.geometry.get(edge.visualizationId)!;
             const path = svg('path', { d: geometry.d, class: edge.async ? 'edge edge-async' : 'edge', 'marker-end': `url(#${uid}-arrow)`, 'data-visualization-id': edge.visualizationId });
+            if (edge.from === CLIENT_ID) {
+                path.append(svg('title', {}, `Client → ${edge.to} (HTTP)`));
+                this.node.append(path);
+                for (const p of [geometry.start, geometry.end])
+                    ports.append(svg('circle', { cx: p.x, cy: p.y, r: 4, class: 'connection-port' }));
+                continue;
+            }
             const label = `${edge.from} → ${edge.to}: ${edge.label}`;
             path.append(svg('title', {}, label));
             const hit = svg('path', { d: geometry.d, class: 'edge-hit', role: 'button', tabindex: edgeIndex === 0 ? 0 : -1, 'aria-label': label, 'aria-pressed': 'false', 'data-edge-id': edge.visualizationId });
@@ -243,7 +260,7 @@ export class GraphView {
             shell.append(group, body);
             this.node.append(shell);
         });
-        this.node.append(ports);
+        this.node.append(this.client.node, ports);
         const layer = svg('g', { class: 'flow-particles', 'aria-hidden': 'true', 'pointer-events': 'none' });
         this.node.append(layer);
         this.particles = new SvgParticleRenderer(layer, id => this.geometry.get(id), status => {
@@ -321,6 +338,7 @@ export class GraphView {
     replay(state: ReplayState): void {
         if (this.disposed)
             return;
+        this.client.update(this.model, state);
         this.paintCards(state);
         const counts = new Map(state.aggregate?.counters.edges.map(c => [c.edgeId, c]));
         for (const item of this.edges) {
@@ -330,7 +348,7 @@ export class GraphView {
             text(item.outcome, c?.failed ? `× ${c.failed} total` : '');
         }
     }
-    clearReplay(): void { this.paintCards(); for (const card of this.cards.values())
+    clearReplay(): void { this.client.update(this.model); this.paintCards(); for (const card of this.cards.values())
         for (const name of ['data-observed', 'data-processing', 'data-blocked', 'data-waiting'])
             card.group.removeAttribute(name); for (const item of this.edges) {
         item.path.removeAttribute('data-cumulative-failed');

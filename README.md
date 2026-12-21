@@ -30,6 +30,12 @@ The diagram, component list and Inspector share twelve paper designs. NoSQL uses
 
 Run `node scripts/build-website.mjs` and open `dist/website/components.html` for a guide with illustrative loads.
 
+### Follow a client request
+
+The Client on the left represents all external HTTP workloads. Each entry service or load balancer has a connection from the Client. The diagram adds no service, processing time or network delay to the model.
+
+Follow the filled arrow to the API and the hollow arrow back to the Client. A cross marks a failed response. The rate is the configured total at the saved time. **Awaiting**, **Succeeded** and **Failed** count HTTP requests at that time. **Final HTTP p95** uses successful responses from the whole run. The notification example returns an HTTP response after the queue acknowledges the publish. The consumer can still be working.
+
 ### Navigate the diagram
 
 Use **+** and **−** above the diagram to zoom. **100%** restores actual size. **Fit** brings the diagram back into view. When the diagram extends beyond the viewport, drag empty space or scroll to move around. Select a connection to inspect it. Open **Playback details → How to read playback** for the line and arrow legend.

@@ -14,7 +14,16 @@ export interface FlowCoverage { sourceOmittedEvents: number; gappedRoots: number
 export interface FlowFrame { presentationMs: number; timeUs: number; ordinal: number; staged: boolean; completed: boolean; observations: VisualizationEvent[]; active: { transition: FlowTransition; progress: number }[] }
 interface Candidate { event: VisualizationEvent; edgeId: string; from: string; to: string; async: boolean; direction: 1 | -1; kind: FlowKind; outcome: FlowTransition['outcome'] }
 
+export const CLIENT_ID = ':client';
+export const clientEdgeId = (entry: string): string => `client:${entry}`;
+
 function candidate(event: VisualizationEvent): Candidate | undefined {
+  if (event.type === 'arrival' || event.type === 'http-completed') {
+    const edgeId = clientEdgeId(event.componentId);
+    const incoming = event.type === 'arrival';
+    return { event, edgeId, from: CLIENT_ID, to: event.componentId, async: false,
+      direction: incoming ? 1 : -1, kind: incoming ? 'request' : 'response', outcome: incoming ? null : event.outcome };
+  }
   if (event.type === 'request' && event.edgeId && event.sourceComponentId && ['entered', 'completed', 'rejected'].includes(event.phase)) return {
     event, edgeId: event.edgeId, from: event.sourceComponentId, to: event.componentId, async: false,
     direction: event.phase === 'entered' ? 1 : -1, kind: event.phase === 'entered' ? 'request' : 'response', outcome: event.outcome
@@ -43,6 +52,8 @@ export class FlowTimeline {
       if (!root || root.omittedEvents > 0) { this.coverage.gappedCues++; continue; }
       try {
         const edge = resolve(cue.edgeId);
+        // A standalone timeline may have only model edges.
+        if (!edge && cue.from === CLIENT_ID) continue;
         if (!edge || edge.from !== cue.from || edge.to !== cue.to || edge.async !== cue.async || ![edge.pointAt(0), edge.pointAt(1)].every(point => Number.isFinite(point.x) && Number.isFinite(point.y))) throw new Error('Missing edge geometry.');
         transitions.set(event.ordinal, { event, edge, direction: cue.direction, kind: cue.kind, outcome: cue.outcome });
       } catch { invalid.add(event.rootId); this.coverage.missingEdges++; }

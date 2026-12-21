@@ -328,3 +328,13 @@ figure { margin: 1rem 0; }
 @keyframes paper-lift { 50% { translate:0 -7px; } }
 @keyframes paper-out { 0%,100% { opacity:0; } 15%,75% { opacity:1; } 90%,100% { transform:translate(39px,-35px); } }
 @keyframes paper-route { 0%,50%,100% { transform:translate(0); } 25% { transform:translate(-23px,-23px); } 75% { transform:translate(23px,-23px); } }
+
+.client { fill: #122e2d; font-size: 12px; font-variant-numeric: tabular-nums; }
+.client-laptop { filter: drop-shadow(1px 2px 1px #603e234d) drop-shadow(3px 4px 3px #774a202e); }
+.client-panel { fill: #dbeaf5; }
+.client-count, .client-rate { font-size: 14px; font-weight: 650; }
+@media (forced-colors: active) {
+  .client-laptop { forced-color-adjust: none; }
+  .client-panel { fill: Canvas; }
+  .client text { fill: CanvasText; }
+}

@@ -25,3 +25,20 @@ describe('approved model → visualization package → SVG renderer', () => {
     expect(canonicalJson(data)).toBe(source); expect(canonicalJson(result)).toBe(expected); expect(fileHash(expected)).toBe(history.cases.find(c => c.name === name)!.resultSha256);
   });
 });
+
+it('returns to the client on HTTP completion before asynchronous work finishes', () => {
+  const model = JSON.parse(readFileSync('docs/verification/host-approved/repository-v2.architecture.json', 'utf8')) as Architecture;
+  const { data } = visualize(model);
+  const edges = geometry(model);
+  const to = model.workloads[0].entryId;
+  const id = 'client:' + to;
+  edges.set(id, { id, from: ':client', to, async: false, pointAt: x => ({ x, y: 0 }) });
+  const timeline = new FlowTimeline(data, key => edges.get(key), 128, true);
+  const transitions = timeline.waves.flatMap(w => w.transitions).filter(t => t.edge.id === id);
+  const arrival = transitions.find(t => t.direction === 1)!;
+  const pair = transitions.filter(t => t.event.rootId === arrival.event.rootId);
+  expect(pair.map(t => [t.direction, t.event.type])).toEqual([[1, 'arrival'], [-1, 'http-completed']]);
+  const end = data.events.find(e => e.rootId === arrival.event.rootId && e.type === 'e2e-completed')!;
+  expect(pair[1]!.event.timeUs).toBeLessThan(end.timeUs);
+  expect(transitions.some(t => t.direction === -1 && t.outcome === 'failure')).toBe(true);
+});

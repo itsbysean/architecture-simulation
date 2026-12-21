@@ -235,7 +235,7 @@ export class Viewer {
     const guide = element('details');
     guide.append(element('summary', 'How to read playback'), this.timeRange, help,
       element('p', 'Solid lines show synchronous calls or publish acknowledgements. Dashed lines show asynchronous delivery. × N total counts failures so far. Select a line to inspect it.', 'diagram-legend'),
-      element('p', 'Filled arrows show requests and publishes. Hollow arrows show responses and acknowledgements. Diamonds: async delivery. X: failed return. Movement is stretched for display, not latency. Node counts use the saved aggregate time above. Red flags mark full capacity or local waiting. Counts below each shape show saved state; cumulative outcomes are labelled separately. Metrics remain final calculation values. Stop ends the preview.', 'diagram-legend'));
+      element('p', 'Client combines all HTTP workloads. Its rate follows the configured traffic. Awaiting, Succeeded and Failed use saved HTTP counts. Final HTTP p95 covers successful responses over the run. Filled arrows show requests and publishes. Hollow arrows show responses and acknowledgements. Diamonds: async delivery. X: failed return. Movement is stretched for display, not latency. Node counts use the saved aggregate time above. Red flags mark full capacity or local waiting. Counts below each shape show saved state; cumulative outcomes are labelled separately. Metrics remain final calculation values. Stop ends the preview.', 'diagram-legend'));
     detailBody.append(this.playbackState, this.playbackProgress, this.clocks.node, this.flowNote, this.replay.summary, guide);
     details.append(detailBody);
     const camera = element('div', undefined, 'canvas-camera');
@@ -449,6 +449,7 @@ export class Viewer {
   }
   private clearResults(): void {
     this.results.clear();
+    this.graph?.client.setResult(this.draft.model);
     this.signal.hidden = true;
     this.graph?.highlightSignal();
     this.workspace.summarizeResults('Run to see outcomes');
@@ -501,7 +502,7 @@ export class Viewer {
     this.status.dataset['state'] = state;
     if (message?.type === 'PROGRESS') this.progress.value = message.fraction;
     if (message?.type === 'SNAPSHOT' || message?.type === 'PAUSED') this.graph.snapshot(message.snapshot);
-    if (message?.type === 'COMPLETED' || message?.type === 'CANCELLED') { this.result = message.result; this.summarize(message.result); this.results.set(message.result, { title: this.draft.model.title, version: this.draft.model.modelVersion }); this.inspectorView.setResult(message.result); this.graph.snapshot(message.result.snapshots.at(-1)!); this.progress.value = message.result.status === 'completed' ? 1 : this.progress.value; }
+    if (message?.type === 'COMPLETED' || message?.type === 'CANCELLED') { this.result = message.result; this.graph.client.setResult(this.draft.model, message.result); this.summarize(message.result); this.results.set(message.result, { title: this.draft.model.title, version: this.draft.model.modelVersion }); this.inspectorView.setResult(message.result); this.graph.snapshot(message.result.snapshots.at(-1)!); this.progress.value = message.result.status === 'completed' ? 1 : this.progress.value; }
     if (state === 'error') this.announce(message?.type === 'ERROR' ? this.diagnostics(message.diagnostics) : 'A Web Worker could not start. Simulation requires Web Worker support.');
     // The controller immediately delivers the receiving state in the same task.
     // Keep keyboard focus on Pause while the worker hands off the result.

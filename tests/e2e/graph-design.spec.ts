@@ -244,3 +244,32 @@ test('edge keyboard access works before Run and selection survives preparation b
     await page.keyboard.press('ArrowRight');
     await expect(page.locator('.edge-hit[aria-pressed=true]')).toBeFocused();
 });
+
+test('Client sends and receives HTTP requests and resets its saved totals', async ({ page }) => {
+    const model = JSON.parse(readFileSync('website/models/synchronous-api.json', 'utf8')) as Architecture;
+    await load(page, model);
+    const client = page.locator('.client');
+    await expect(client.locator('.client-rate')).toHaveText('80 req/s');
+    await expect(page.locator('.graph-node')).toHaveCount(2);
+    await page.locator('#run').click();
+    for (const direction of ['1', '-1']) {
+        await page.waitForFunction(dir => !!document.querySelector(`.flow-particle[data-edge-id="client:order_api"][data-direction="${dir}"]:not([display="none"])`), direction);
+    }
+    await page.locator('#show-results').click();
+    await expect(client.locator('.client-count')).toHaveText(['0', '79', '0']);
+    await expect(client).toContainText('Final HTTP p95 10 ms');
+    await clickMore(page, '#reset');
+    await expect(client.locator('.client-count')).toHaveText(['—', '—', '—']);
+    await expect(client).not.toContainText('10 ms');
+});
+
+test('Client aggregates multiple workloads and connects once per distinct entry', async ({ page }) => {
+    const model = JSON.parse(readFileSync('website/models/synchronous-api.json', 'utf8')) as Architecture;
+    model.components.push({ ...model.components[0]!, id: 'second', label: 'Second API' });
+    model.flows.push({ id: 'second_flow', entryComponentId: 'second', steps: [] });
+    model.workloads.push({ ...model.workloads[0]!, id: 'other', entryId: 'second' },
+        { ...model.workloads[0]!, id: 'more' });
+    await load(page, model);
+    await expect(page.locator('.client-rate')).toHaveText('240 req/s');
+    await expect(page.locator('.edge[data-visualization-id^="client:"]')).toHaveCount(2);
+});
