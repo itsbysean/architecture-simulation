@@ -52,6 +52,8 @@ function rounded(points: FlowPoint[]): Cubic[] {
     return segments;
 }
 export function connectionGeometry(edge: Connection, from: FlowPoint, to: FlowPoint, options: {
+    grouped?: boolean;
+    compact?: ReadonlySet<string>;
     index?: number;
     count?: number;
     positions?: ReadonlyMap<string, FlowPoint>;
@@ -61,16 +63,19 @@ export function connectionGeometry(edge: Connection, from: FlowPoint, to: FlowPo
     const laneOffset = (index - (count - 1) / 2) * 12;
     const offset = Math.max(-28, Math.min(28, laneOffset));
     const fan = laneOffset - offset;
-    const start = { x: from.x + NODE_WIDTH, y: from.y + NODE_HEIGHT / 2 + offset };
-    const end = { x: to.x, y: to.y + NODE_HEIGHT / 2 + offset };
-    const bend = Math.max(32, Math.min(100, (end.x - start.x) / 2));
+    const reverse = options.grouped && from.x - to.x >= NODE_WIDTH + 40;
+    const direction = reverse ? -1 : 1;
+    const port = reverse ? 14 : 0;
+    const start = { x: from.x + (reverse ? 0 : NODE_WIDTH), y: from.y + NODE_HEIGHT / 2 + offset + port };
+    const end = { x: to.x + (reverse ? NODE_WIDTH : 0), y: to.y + NODE_HEIGHT / 2 + offset - port };
+    const bend = direction * Math.max(32, Math.min(100, Math.abs(end.x - start.x) / 2));
     const direct: Cubic = { a: start, b: { x: start.x + bend, y: start.y + fan }, c: { x: end.x - bend, y: end.y + fan }, d: end };
     const positions = [...(options.positions?.entries() ?? [])];
-    const obstructed = positions.some(([id, p]) => id !== edge.from && id !== edge.to && Array.from({ length: 31 }, (_, i) => point(direct, (i + 1) / 32)).some(q => q.x > p.x - 12 && q.x < p.x + NODE_WIDTH + 12 && q.y > p.y - 12 && q.y < p.y + NODE_HEIGHT + 12));
+    const obstructed = positions.some(([id, p]) => id !== edge.from && id !== edge.to && Array.from({ length: 31 }, (_, i) => point(direct, (i + 1) / 32)).some(q => q.x > p.x - 12 && q.x < p.x + NODE_WIDTH + 12 && Math.abs(q.y - p.y - NODE_HEIGHT / 2) < (options.compact?.has(id) ? 33 : NODE_HEIGHT / 2) + 12));
     let segments = [direct];
-    if (end.x - start.x < 40 || obstructed) {
+    if (direction * (end.x - start.x) < 40 || obstructed) {
         const lane = Math.max(from.y + NODE_HEIGHT, to.y + NODE_HEIGHT, ...positions.map(([, p]) => p.y + NODE_HEIGHT)) + 32 + index * 12;
-        segments = rounded([start, { x: start.x + 24 + index * 12, y: start.y }, { x: start.x + 24 + index * 12, y: lane }, { x: end.x - 24 - index * 12, y: lane }, { x: end.x - 24 - index * 12, y: end.y }, end]);
+        segments = rounded([start, { x: start.x + direction * (24 + index * 12), y: start.y }, { x: start.x + direction * (24 + index * 12), y: lane }, { x: end.x - direction * (24 + index * 12), y: lane }, { x: end.x - direction * (24 + index * 12), y: end.y }, end]);
     }
     const lengths = segments.map(s => { let total = 0; let previous = s.a; for (let i = 1; i <= 24; i++) {
         const next = point(s, i / 24);

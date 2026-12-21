@@ -503,6 +503,17 @@ export interface Workload {
 }
 export interface View {
   /**
+   * @maxItems 100
+   */
+  applications?: {
+    label: string;
+    /**
+     * @minItems 2
+     * @maxItems 200
+     */
+    componentIds: [Id, Id, ...Id[]];
+  }[];
+  /**
    * @minItems 0
    * @maxItems 200
    */

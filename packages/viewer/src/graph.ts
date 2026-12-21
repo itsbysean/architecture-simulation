@@ -1,4 +1,5 @@
 import type { Architecture, SimulationSnapshot, Step } from '@architecture-simulation/contract';
+import { arrangeApplications, applicationPanel } from './application';
 import { svg } from './dom';
 import { SvgParticleRenderer } from './particle-renderer';
 import type { ParticleStatus } from './particle-renderer';
@@ -75,6 +76,7 @@ export function layout(model: Architecture): Map<string, {
     }
     for (const position of model.view?.positions ?? [])
         positions.set(position.componentId, { x: Math.max(-10000, Math.min(10000, position.x)), y: Math.max(-10000, Math.min(10000, position.y)) });
+    arrangeApplications(model, positions);
     return positions;
 }
 interface Card {
@@ -133,11 +135,48 @@ export class GraphView {
         all.push(source);
         const clientEdges = entries.map(to => ({ id: clientEdgeId(to), visualizationId: clientEdgeId(to), from: CLIENT_ID, to, async: false, label: 'HTTP' }));
         const items = [...connections(model), ...clientEdges];
-        for (const edge of items) {
+        const compact = new Set<string>();
+        const grouped = Boolean(model.view?.applications?.length);
+        const routes = items.map(edge => {
             const parallel = items.filter(other => other.from === edge.from && other.to === edge.to).sort((a, b) => a.visualizationId < b.visualizationId ? -1 : 1);
-            this.geometry.set(edge.visualizationId, connectionGeometry(edge, positions.get(edge.from)!, positions.get(edge.to)!, { positions, index: parallel.indexOf(edge), count: parallel.length }));
-        }
-        this.bounds = boundsOf([...all.flatMap(p => [p, { x: p.x + NODE_WIDTH, y: p.y + NODE_HEIGHT }]), ...[...this.geometry.values()].flatMap(g => [{ x: g.bounds.x, y: g.bounds.y }, { x: g.bounds.x + g.bounds.width, y: g.bounds.y + g.bounds.height }])], 24);
+            const route = () => connectionGeometry(edge, positions.get(edge.from)!, positions.get(edge.to)!, {
+                positions, index: parallel.indexOf(edge), count: parallel.length, grouped, compact
+            });
+            const geometry = route();
+            this.geometry.set(edge.visualizationId, geometry);
+            return { route, geometry };
+        });
+        const ports = svg('g', { class: 'connection-ports', 'aria-hidden': 'true', 'pointer-events': 'none' });
+        const paths: SVGPathElement[] = [];
+        const panels = model.view?.applications?.map(app => applicationPanel(app, positions, this.interactions.signal,
+            (id, top, height) => {
+                const x = positions.get(id)!.x;
+                if (height < NODE_HEIGHT) compact.add(id); else compact.delete(id);
+                positions.set(id, { x, y: top + (height - NODE_HEIGHT) / 2 });
+                const group = this.cards.get(id)!.group;
+                const shell = group.parentElement!;
+                shell.classList.toggle('compact', height < NODE_HEIGHT);
+                attribute(shell, 'transform', `translate(${x},${top})`);
+                attribute(group.querySelector('.node-surface')!, 'height', String(height));
+            }, () => {
+                ports.replaceChildren();
+                routes.forEach(({ route, geometry }, index) => {
+                    // Active transitions hold this exact geometry object, including while paused.
+                    Object.assign(geometry, route());
+                    attribute(paths[index]!, 'd', geometry.d);
+                    const target = this.edges[index];
+                    if (target) {
+                        attribute(target.hit, 'd', geometry.d);
+                        const middle = geometry.pointAt(.5);
+                        attribute(target.outcome, 'x', String(middle.x));
+                        attribute(target.outcome, 'y', String(middle.y - 10));
+                    }
+                    for (const p of [geometry.start, geometry.end])
+                        ports.append(svg('circle', { cx: p.x, cy: p.y, r: 4, class: 'connection-port' }));
+                });
+                this.particles.refreshGeometry();
+            })) ?? [];
+        this.bounds = boundsOf([...panels.flatMap(p => p.corners), ...all.flatMap(p => [p, { x: p.x + NODE_WIDTH, y: p.y + NODE_HEIGHT }]), ...[...this.geometry.values()].flatMap(g => [{ x: g.bounds.x, y: g.bounds.y }, { x: g.bounds.x + g.bounds.width, y: g.bounds.y + g.bounds.height }])], 24);
         this.overlaps = all.some((p, i) => all.some((q, j) => j > i && Math.abs(p.x - q.x) < NODE_WIDTH && Math.abs(p.y - q.y) < NODE_HEIGHT));
         const uid = `architecture-simulation-graph-${++graphId}`;
         this.node = svg('svg', { class: 'architecture-graph', role: 'group', 'aria-label': 'Architecture components; Tab selects a node, Enter or Space inspects it', viewBox: `${this.bounds.x} ${this.bounds.y} ${this.bounds.width} ${this.bounds.height}`, width: this.bounds.width, height: this.bounds.height });
@@ -147,11 +186,12 @@ export class GraphView {
         const marker = svg('marker', { id: `${uid}-arrow`, markerWidth: 8, markerHeight: 8, refX: 12, refY: 4, orient: 'auto', markerUnits: 'userSpaceOnUse' });
         marker.append(svg('path', { d: 'M0 0 L8 4 L0 8 Z', fill: 'context-stroke' }));
         defs.append(marker);
-        this.node.append(defs);
-        const ports = svg('g', { class: 'connection-ports', 'aria-hidden': 'true', 'pointer-events': 'none' });
+        this.node.append(defs, ...panels.map(p => p.panel));
+        this.updateApplications(model);
         for (const [edgeIndex, edge] of items.entries()) {
             const geometry = this.geometry.get(edge.visualizationId)!;
             const path = svg('path', { d: geometry.d, class: edge.async ? 'edge edge-async' : 'edge', 'marker-end': `url(#${uid}-arrow)`, 'data-visualization-id': edge.visualizationId });
+            paths.push(path);
             if (edge.from === CLIENT_ID) {
                 path.append(svg('title', {}, `Client → ${edge.to} (HTTP)`));
                 this.node.append(path);
@@ -310,9 +350,20 @@ export class GraphView {
         attribute(item.hit, 'aria-pressed', String(item.edge.visualizationId === id));
         attribute(item.hit, 'tabindex', item.edge.visualizationId === id || !id && item === this.edges[0] ? '0' : '-1');
     } }
+    private updateApplications(model: Architecture): void {
+        const badges = this.node.querySelectorAll('.app-replicas');
+        model.view?.applications?.forEach((app, i) => {
+            const counts = new Set(app.componentIds.map(id => {
+                const config = model.components.find(c => c.id === id)!.config;
+                return 'replicas' in config ? config.replicas : undefined;
+            }));
+            const [replicas] = counts;
+            text(badges[i]!, counts.size === 1 && replicas ? `× ${replicas}` : '');
+        });
+    }
     updatePresentationModel(model: Architecture): void {
         if (this.disposed) return;
-        this.model = model; this.clearReplay();
+        this.model = model; this.updateApplications(model); this.clearReplay();
     }
     snapshot(snapshot: SimulationSnapshot): void {
         if (this.disposed || this.particles.status.timeline)
@@ -360,7 +411,7 @@ export class GraphView {
         this.viewport = viewport;
         this.cameraChanged = cameraChanged;
         viewport.addEventListener('pointerdown', event => {
-            if (this.disposed || this.drag || event.button !== 0 || !event.isPrimary || event.target instanceof Element && event.target.closest('.graph-node,.edge-hit'))
+            if (this.disposed || this.drag || event.button !== 0 || !event.isPrimary || event.target instanceof Element && event.target.closest('.graph-node,.edge-hit,.app-toggle'))
                 return;
             this.drag = { pointer: event.pointerId, x: event.clientX, y: event.clientY, left: viewport.scrollLeft, top: viewport.scrollTop };
             try {

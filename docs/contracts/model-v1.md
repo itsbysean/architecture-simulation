@@ -57,3 +57,7 @@ At most 200000 expected roots are allowed across workloads. HTTP and E2E each ne
 `result.schema.json` now defines strict result structure and generates shared result types. `validateSimulationResult` checks the schema, success/failure/unfinished conservation, copy conservation, nearest-rank summary shape, throughput denominators, integrated queue/occupancy fields, and snapshot coverage/point limits. Time sums use decimal strings so BigInt accumulation can be serialized without loss. Generic canonical serialization does not impose the architecture-input byte limit on results.
 
 The 10000-point series budget counts one aggregate point plus one point per component at each timestamp. Static stride calculation reserves both initial and final snapshots. More frequent requested sampling cannot change final counters, areas, or percentiles.
+
+### Application groups
+
+Optional `view.applications` lists display groups with a nonblank label and at least two component IDs. Each HTTP service, processor or message consumer may appear once across all groups. The first positioned member anchors the stack, in declared order. The viewer can shift other cards down to prevent overlaps. Grouping does not change calculation hashes, resources or flows. Fold state is local to the diagram.

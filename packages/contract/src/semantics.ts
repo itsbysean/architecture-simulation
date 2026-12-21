@@ -246,6 +246,18 @@ export function validateSemantics(model: Architecture, purpose: ValidationPurpos
     if (claim.classification === 'observed' && claim.sourceIds.length === 0) error('claim-evidence', `${path}/sourceIds`, 'Observed claims require evidence.');
     if (claim.classification === 'estimated' || claim.classification === 'assumed') warn('model-assumption', path, 'This claim uses an estimate or assumption.');
   });
+  const grouped = new Set<string>();
+  model.view?.applications?.forEach((app, i) => {
+    app.componentIds.forEach((id, j) => {
+      const path = `/view/applications/${i}/componentIds/${j}`;
+      const component = components.get(id);
+      if (!component) error('unknown-reference', path, 'Application member does not exist.');
+      else if (!['http-service', 'message-consumer', 'processor'].includes(component.kind))
+        error('application-role', path, 'Only HTTP services, message consumers and processors can be application roles.');
+      if (grouped.has(id)) error('duplicate-role', path, 'An application role can occur only once.');
+      grouped.add(id);
+    });
+  });
   const positioned = new Set<string>();
   model.view?.positions.forEach((position, index) => {
     if (!components.has(position.componentId)) error('unknown-reference', `/view/positions/${index}/componentId`, 'Position component does not exist.');

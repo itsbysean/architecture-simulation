@@ -349,3 +349,15 @@ html:not(:lang(en)) .app-header { gap: 6px; }
   .app-header, .run-controls { gap: 4px; }
   .run-controls :is(button, summary) { padding-inline: 7px; }
 }
+
+.app-sheet { fill: #f7edd7; stroke: #baa786; stroke-width: 1.2; }
+.app-shadow { fill: #d4c2a1; }
+.app-toggle { cursor: pointer; }
+.app-toggle rect { fill: #efdbb4; }
+.app-toggle:hover rect { fill: #e8d0a1; }
+.app-toggle:focus-visible rect { stroke: #17463f; stroke-width: 3; }
+.app-toggle path { fill: none; stroke: #493a26; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.app-name { font-size: 15px; font-weight: 750; fill: #41301d; }
+.graph-card.compact .node-body, .graph-card.compact .node-readout { display: none; }
+.graph-card.compact .node-surface { fill-opacity: .85; }
+.app-replicas { fill: #634721; font-weight: 700; font-size: 13px; }

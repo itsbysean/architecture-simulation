@@ -10,6 +10,14 @@ The deterministic twelve-kind engine, CLI, embedded Worker, standalone HTML, ver
 
 The website and new standalone HTML files support English, Korean, Japanese and Simplified Chinese. Use the language menu at the top. A link such as `simulation.html?lang=ko` takes priority over the saved choice and browser language. Links to examples carry your selection. Storage may be unavailable for local files. Translation runs offline and leaves model names, assumptions, source evidence and JSON unchanged. Regenerate older HTML files to get the menu.
 
+## One app, two roles
+
+In the [order app](website/models/order-app.json), the API and consumer share one paper panel. Click its title or press Enter or Space to fold it during replay. The count appears when both roles have the same replica count. Slots remain independent. Group only confirmed roles in the model view.
+
+```json
+{"view":{"positions":[],"applications":[{"label":"Order App","componentIds":["api","worker"]}]}}
+```
+
 ## Studio Viewer design (M10)
 
 The Studio uses a Canvas-first viewport, Component Explorer, resizable/collapsible panels, SVG paper components, curved edges, Inspector and Results. It supports pan/zoom/Fit, component/edge selection, configuration edits, import/export, playback speed, Show results and reduced motion. Request particles come from sampled authoritative events; saved aggregate counters and final Metrics remain exact. Display duration is not request latency. See the [design system](docs/m10/DESIGN.md), [official reference](docs/m10/reference/psim-studio-viewer.jpg), [visualization](docs/contracts/visualization-v1.md), [renderer](docs/contracts/particle-renderer.md) and [playback](docs/contracts/playback.md) contracts.

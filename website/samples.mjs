@@ -19,5 +19,12 @@ export const samples = [
     description: 'See a bounded Queue reach capacity and reject new publishes.',
     input: 'Revise the approved baseline: change only traffic100→200 requests/s and consumer replicas1→2. Preserve all other calculation settings. Show the changed paths, assumptions, results and new version output for separate approval.',
     config: 'Same baseline settings, except traffic200/s and consumer replicas2. Queue waiting capacity100. Reject-new admission. Consumer waiting stays at the broker.1000ms arrivals +2000ms drain; seed42.',
-    observation: '19 requests fail at Queue admission; they are not Mail-provider failures.180 message copies are accepted and completed; failed copies0. Final waiting/in-flight are0/0 after drain. The lower successful p95 is conditional on success and does not prove overall performance improvement; traffic and replica count both changed.' }
+    observation: '19 requests fail at Queue admission; they are not Mail-provider failures.180 message copies are accepted and completed; failed copies0. Final waiting/in-flight are0/0 after drain. The lower successful p95 is conditional on success and does not prove overall performance improvement; traffic and replica count both changed.' },
+  { slug: 'order-app', title: 'One app, two roles',
+    architecture: 'Client → Order API → Queue → Order worker → NoSQL', traffic: 100, replicas: 2,
+    offered: 99, succeeded: 99, failed: 0, httpP95: 3, e2eP95: 17, backlog: 1,
+    description: 'Order API and the message consumer run in one app. Select Order App to fold or expand the two roles.',
+    input: 'Group the API and the consumer in Order App. Return the HTTP response after the queue accepts the message. Let the consumer write the order to NoSQL.',
+    config: 'Each of two instances has four API slots and two consumer slots. Each role has its own capacity.',
+    observation: 'Fold the app during replay. Follow the message back from the queue to the consumer. Expand the app to compare slot use.' }
 ];

@@ -147,6 +147,9 @@ export class SvgParticleRenderer {
     node.setAttribute('data-edge-id', transition.edge.id); node.setAttribute('data-root-id', transition.event.rootId);
     node.setAttribute('data-event-ordinal', String(transition.event.ordinal)); node.setAttribute('data-virtual-us', String(transition.event.timeUs)); node.setAttribute('data-direction', String(transition.direction));
   }
+  refreshGeometry(): void {
+    if (this.currentFrame && this.active) this.paint(this.currentFrame);
+  }
   private paint(frame: FlowFrame): void {
     this.active = 0;
     for (const item of frame.active) {

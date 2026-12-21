@@ -191,3 +191,19 @@ describe('evidence and review', () => {
     expect(result.diagnostics.map(item => item.code)).toContain('unaccepted-assumption');
   });
 });
+
+describe('application membership', () => {
+  it('groups roles without changing the simulation hash', async () => {
+    const { modelHash } = await import('../src/index');
+    const model = fixture('async-fixed');
+    const before = modelHash(model);
+    model.view = { positions: [], applications: [{ label: 'Orders', componentIds: ['api', 'worker'] }] };
+    expect(validateArchitecture(model).ok).toBe(true);
+    expect(modelHash(model)).toBe(before);
+  });
+  it.each([['unknown','unknown-reference'], ['events','application-role'], ['api','duplicate-role']])('rejects %s', (id, code) => {
+    const model = fixture('async-fixed');
+    model.view = { positions: [], applications: [{ label: 'Orders', componentIds: ['api', id!] }] };
+    fails(model, code!, '/view/applications/0/componentIds/1');
+  });
+});

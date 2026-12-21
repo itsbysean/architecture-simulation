@@ -20,7 +20,6 @@
   "A preimplemented discrete-event engine performs the calculation. The AI does not invent a new engine for each session. The same model and seed give the same result.": ["이산 사건 시뮬레이션 엔진이 계산합니다. 같은 모델과 시드는 같은 결과를 냅니다.", "離散事象シミュレーションエンジンが計算します。同じモデルとシードなら結果も同じです。", "离散事件模拟引擎负责计算。模型与种子相同，结果也相同。"],
   "After explicit model approval, you get  and a self-contained . Open the HTML offline, inspect HTTP and Root E2E outcomes, and replay sampled request flows.": ["모델을 승인하면 @ 파일과 독립 실행형 @ 파일을 받습니다. 오프라인에서 HTTP 응답과 전체 처리 결과를 비교하고 요청 표본을 재생할 수 있습니다.", "承認後に @ と単体で開ける @ が生成されます。オフラインでHTTP応答と全体処理を比較し、要求の標本を再生できます。", "批准后生成 @ 和独立的 @。可离线比较 HTTP 响应与全流程结果并回放采样请求。"],
   "Try the real product": ["직접 실행해 보기", "実際に試す", "亲自体验"],
-  "Three models. No installation needed.": ["설치 없이 실행하는 세 가지 예제", "インストール不要の3つの例", "三个免安装示例"],
   "Explore all samples": ["모든 예제 보기", "全サンプルを見る", "查看全部示例"],
   "Synchronous API — Order lookup": ["동기 API · 주문 조회", "同期API · 注文の照会", "同步 API · 查询订单"],
   "The client sends GET /orders/{id}. Order API waits for PostgreSQL before returning the order to the client.": ["클라이언트가 GET /orders/{id}를 보냅니다. Order API는 PostgreSQL 조회가 끝나면 주문 정보를 반환합니다.", "クライアントが GET /orders/{id} を送ります。Order APIはPostgreSQLの照会後に注文情報を返します。", "客户端发送 GET /orders/{id}。Order API 等待 PostgreSQL 查询完成后返回订单。"],
@@ -187,5 +186,13 @@
   "Release checklist": ["배포 체크리스트", "配布チェックリスト", "发布检查清单"],
   "Apache-2.0 License": ["Apache-2.0 라이선스", "Apache-2.0 ライセンス", "Apache-2.0 许可证"],
   "This site is prepared for GitHub Pages. Public deployment, GitHub Release and public Skill publication have not been performed by this milestone. No public release version is selected. Repository links identify the intended source; local-only changes may await a separately approved push.": ["GitHub Pages용으로 준비했습니다. 공개 배포와 GitHub 릴리스, 스킬 발행은 아직 진행하지 않았습니다.", "GitHub Pages向けに準備しました。公開、GitHubリリース、スキル配布は未実施です。", "已为 GitHub Pages 准备。尚未公开部署、发布 GitHub 版本或发布技能。"],
-  "Main navigation": ["주 메뉴", "メインナビゲーション", "主导航"]
+  "Main navigation": ["주 메뉴", "メインナビゲーション", "主导航"],
+  "Four models. No installation needed.": ["설치 없이 실행하는 네 가지 예제", "インストール不要の4つの例", "四个免安装示例"],
+  "Sample 04": ["예제 04", "例 04", "示例 04"],
+  "Constant traffic of 100 requests/s; consumer replicas: 2.": ["초당 100건 · 컨슈머 2개", "毎秒100件 · コンシューマー2台", "每秒 100 次 · 2 个消费者"],
+  "One app, two roles": ["한 앱의 두 가지 역할", "1つのアプリに2つの役割", "一个应用，两种角色"],
+  "Order API and the message consumer run in one app. Select Order App to fold or expand the two roles.": ["주문 API와 메시지 컨슈머가 한 앱에서 실행됩니다. Order App 제목을 눌러 두 역할을 접거나 펼쳐 보세요.", "注文 API とコンシューマーは同じアプリで動作します。Order App を押して表示を切り替えます。", "订单 API 和消息消费者在同一个应用中运行。点击 Order App 可折叠或展开两个角色。"],
+  "Group the API and the consumer in Order App. Return the HTTP response after the queue accepts the message. Let the consumer write the order to NoSQL.": ["API와 컨슈머를 Order App으로 묶어 줘. 큐가 메시지를 수락하면 HTTP 응답을 보내고, 컨슈머가 주문을 NoSQL에 저장하게 해 줘.", "API とコンシューマーを Order App にまとめます。キューがメッセージを受理したら HTTP 応答を返し、コンシューマーが注文を NoSQL に保存します。", "将 API 和消费者归入 Order App。队列接受消息后返回 HTTP 响应，再由消费者将订单写入 NoSQL。"],
+  "Each of two instances has four API slots and two consumer slots. Each role has its own capacity.": ["앱 인스턴스는 2개입니다. 각 인스턴스에서 API는 슬롯 4개, 컨슈머는 슬롯 2개를 따로 사용합니다.", "インスタンスは2台です。各インスタンスに API 用の4枠とコンシューマー用の2枠があります。", "共两个实例，每个实例分别有 4 个 API 槽位和 2 个消费者槽位。"],
+  "Fold the app during replay. Follow the message back from the queue to the consumer. Expand the app to compare slot use.": ["재생 중 앱을 접고 큐에서 컨슈머로 돌아오는 메시지를 따라가세요. 다시 펼치면 각 역할의 슬롯 사용량을 비교할 수 있습니다.", "再生中にアプリを折りたたみ、キューからコンシューマーに戻るメッセージを追います。展開すると使用中の枠を比較できます。", "回放时折叠应用，观察消息从队列返回消费者的过程。展开应用可比较槽位使用情况。"]
 }

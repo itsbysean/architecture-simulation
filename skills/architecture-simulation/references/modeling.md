@@ -22,3 +22,7 @@ HTTP completes after synchronous work and broker acknowledgements. Root E2E wait
 Kafka is the simplified Event Stream preset. It models one group, static ownership, per-partition FIFO, reject-new, and round-robin or root-ID key hashing. Replication, rebalance, commits, redelivery, offsets, and retries are excluded. A replica count above P leaves some replicas idle.
 
 Distributions are Fixed, Uniform, or Lognormal (arithmetic mean/stddev with mandatory maximum). Traffic is Constant, linear Ramp, or one rectangular Spike. All processing/traffic times are explicit milliseconds in JSON; the engine uses integer microseconds. Capacity and latency are modeled assumptions; occupied slots are not CPU utilization.
+
+## One application with several roles
+
+When the user or source confirms one deployed application hosts HTTP and consumer handlers, keep separate components and flows. Set `view.applications` to e.g. `[{"label":"Order App","componentIds":["api","worker"]}]` and provide `view.positions` (use `[]` for automatic placement). List each HTTP service, consumer or processor at most once. Do not infer co-location from a shared repository or topic. Omit groups for a single role. This view does not share slots, change replicas or simulate coupled failures.
