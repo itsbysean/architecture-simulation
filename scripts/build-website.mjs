@@ -1,3 +1,4 @@
+import { build } from 'esbuild';
 import assert from 'node:assert/strict';
 import { Buffer } from 'node:buffer';
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
@@ -53,7 +54,11 @@ for (const sample of samples) {
 if (!process.argv.includes('--samples-only')) {
   for (const sample of samples) await readFile(join(out, 'assets', `${sample.slug}.webp`));
   await cp('website/styles.css', join(out, 'styles.css'));
-  for (const page of pages) await writeFile(join(out, page.file), shell(page));
+  const bundle = await build({ entryPoints: ['website/language.ts'], bundle: true, write: false, minify: true, target: 'es2023' });
+  const script = bundle.outputFiles[0].contents;
+  const scriptHash = createHash('sha256').update(script).digest('base64');
+  assert.ok(!/<\/script/i.test(bundle.outputFiles[0].text));
+  for (const page of pages) await writeFile(join(out, page.file), shell(page, scriptHash, bundle.outputFiles[0].text));
   await writeFile(join(out, '.nojekyll'), '');
   await writeFile(join(out, 'sample-manifest.json'), JSON.stringify(records, null, 2) + '\n');
   // The output contains no local evidence paths or deployment claim.

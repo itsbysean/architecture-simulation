@@ -93,3 +93,19 @@
   .paper-sheet figure { padding-block:.3rem .55rem; }
   .paper-sheet svg { width:clamp(8.25rem,19vh,10rem); }
 }
+
+.language-picker { max-width:100%; min-height:38px; padding:.4rem .65rem; border:1px solid var(--border); border-radius:.6rem; background:var(--surface); color:var(--primary); font:inherit; font-size:.92rem; cursor:pointer; }
+.language-picker:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+:lang(ko) :is(h1,h2,h3,p,.button) { word-break:keep-all; overflow-wrap:anywhere; }
+html:not(:lang(en)) .hero h1 { line-height:1.22; letter-spacing:-.035em; font-size:clamp(2.1rem,4.2vw,4rem); }
+html:not(:lang(en)) .eyebrow { letter-spacing:.02em; }
+@media (max-width:1190px) {
+  .site-header nav { order:3; inline-size:100%; margin:0; }
+  .language-picker { margin-inline-start:auto; }
+  .header-inner .github-link { margin-inline-start:0; }
+}
+@media (max-width:540px) {
+  .header-inner { gap:.5rem; }
+  .header-inner .github-link { display:none; }
+  .language-picker { max-width:42%; }
+}

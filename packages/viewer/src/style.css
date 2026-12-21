@@ -338,3 +338,14 @@ figure { margin: 1rem 0; }
   .client-panel { fill: Canvas; }
   .client text { fill: CanvasText; }
 }
+
+.language-picker { inline-size: auto; max-inline-size: 100%; margin: 0; font-size: .93rem; }
+:lang(ko) :is(button, summary, dt, h1, h2, h3) { word-break: keep-all; overflow-wrap: anywhere; }
+html:not(:lang(en)) .client-count { font-size: 13px; }
+html:not(:lang(en)) .node-kind { font-size: 11px; }
+html:not(:lang(en)) .app-header { gap: 6px; }
+@media (min-width: 900px) and (max-width: 1399px) {
+  .model-heading { flex: 1 1 112px; }
+  .app-header, .run-controls { gap: 4px; }
+  .run-controls :is(button, summary) { padding-inline: 7px; }
+}

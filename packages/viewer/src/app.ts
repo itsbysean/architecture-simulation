@@ -1,3 +1,4 @@
+import { localize } from './localize';
 import { canonicalJson, fileHash, LIMITS, modelHash, parseArchitecture } from '@architecture-simulation/contract';
 import type { Diagnostic, Distribution, SimulationResult, Step } from '@architecture-simulation/contract';
 import { WorkerController } from './controller';
@@ -22,6 +23,15 @@ import { playbackAction } from './playback-presentation';
 
 export interface Integrity { text: string; fileHash: string; modelHash: string }
 const stateLabels: Record<ViewerState, string> = { loading: 'Starting Worker…', ready: 'Ready', running: 'Running', pausing: 'Pausing…', paused: 'Paused', stopping: 'Stopping…', completed: 'Completed', cancelled: 'Cancelled — partial results', 'limit-exceeded': 'Limit reached — partial results', error: 'Worker error — simulation unavailable' };
+
+function assumptionItem({ text, impact, accepted }: { text: string; impact: string; accepted: boolean }): HTMLElement {
+  const item = element('li');
+  const description = element('span', text);
+  const effect = element('span', impact);
+  description.translate = effect.translate = false;
+  item.append(description, ' Impact: ', effect, accepted ? ' Accepted.' : ' Not accepted.');
+  return item;
+}
 
 export class Viewer {
   private readonly interactions = new AbortController();
@@ -122,7 +132,9 @@ export class Viewer {
     this.draft = new DraftModel(input); this.selected = this.draft.model.components[0].id;
     this.originalText = integrity?.text ?? canonicalJson(this.draft.original); this.currentText = this.originalText;
     this.controller = new WorkerController(workerSource, (state, message) => this.workerUpdate(state, message), undefined, receipt => this.visualizationUpdate(receipt));
-    this.build(); this.clearResults(); this.renderModel(); this.workspace.mount();
+    this.build(); this.clearResults(); this.renderModel();
+    this.workspace.toolbar.querySelector('.run-controls')!.before(localize(root, this.interactions.signal));
+    this.workspace.mount();
     document.addEventListener('visibilitychange', this.visibilityListener); this.motionPreference?.addEventListener('change', this.motionListener);
     this.controller.configure(this.draft.model);
   }
@@ -147,7 +159,7 @@ export class Viewer {
     }, className, this.interactions.signal);
     return control;
   }
-  private announce(text: string): void { if (this.notice.textContent !== text) this.notice.textContent = text; }
+  private announce(text: string): void { this.notice.dataset['pending'] = String(text.startsWith('Changes pending.')); if (this.notice.textContent !== text) this.notice.textContent = text; }
   private build(): void {
     const licenses = this.root.querySelector('.licenses') ?? document.querySelector('body > .licenses');
     this.root.replaceChildren();
@@ -299,13 +311,13 @@ export class Viewer {
     if (this.graph.overlaps) this.announce('Supplied positions overlap larger cards. Use Explorer and Inspector; positions are preserved.');
     this.graph.particles.setSpeed(Number(this.speedSelect.value) as PlaybackSpeed); this.graph.particles.setMotionOff(this.motionSelect.value === 'off');
     this.sourceNotes.replaceChildren();
-    const sources = element('ul');
+    const sources = element('ul', undefined, 'model-source');
     for (const source of model.sources.slice(0, 50)) sources.append(element('li', source.kind === 'repository' ? `${source.repoAlias}/${source.path} · lines ${source.startLine ?? '?'}–${source.endLine ?? '?'} · revision ${source.revision ?? 'unavailable'} · SHA-256 ${source.contentHash}` : `${source.kind}: ${source.statement}`));
-    const limitations = element('ul'); for (const text of model.limitations.slice(0, 50)) limitations.append(element('li', text));
+    const limitations = element('ul', undefined, 'model-source'); for (const text of model.limitations.slice(0, 50)) limitations.append(element('li', text));
     this.sourceNotes.append(element('h3', 'Sources'), sources, element('h3', 'Limitations'), limitations);
     if (model.sources.length > 50 || model.limitations.length > 50) this.sourceNotes.append(element('p', 'The first 50 items are shown. Exported JSON retains all items.'));
     this.assumptionsNotes.replaceChildren();
-    for (const assumption of model.assumptions.slice(0, 50)) this.assumptionsNotes.append(element('li', `${assumption.text} Impact: ${assumption.impact} ${assumption.accepted ? 'Accepted.' : 'Not accepted.'}`));
+    for (const assumption of model.assumptions.slice(0, 50)) this.assumptionsNotes.append(assumptionItem(assumption));
     if (model.assumptions.length > 50) this.assumptionsNotes.append(element('li', 'The first 50 assumptions are shown. Exported JSON retains all items.'));
     this.renderExplorer(); this.renderMetadata(); this.renderParameters(); this.renderInspector(); this.updateControls();
   }
@@ -332,7 +344,7 @@ export class Viewer {
   private dirtyChanged(): void {
     if (this.disposed) return;
     if (this.pending()) this.announce('Changes pending. Apply or discard them before Run or export.');
-    else if (this.notice.textContent?.startsWith('Changes pending.')) this.announce('The current validated model is ready.');
+    else if (this.notice.dataset['pending'] === 'true') this.announce('The current validated model is ready.');
     this.updateControls();
   }
   private displayRate(): void {
@@ -437,7 +449,7 @@ export class Viewer {
     claims.slice(0, 50).forEach(claim => evidence.append(element('li', `${claim.classification}: ${claim.note} (${claim.sourceIds.join(', ') || 'no source'})`)));
     if (!claims.length) evidence.append(element('li', 'No node-specific evidence is recorded.'));
     this.inspectorNotes.append(element('h3', 'Evidence'), evidence);
-    const assumptions = element('ul'); model.assumptions.slice(0, 50).forEach(assumption => assumptions.append(element('li', `${assumption.text} Impact: ${assumption.impact} ${assumption.accepted ? 'Accepted.' : 'Not accepted.'}`)));
+    const assumptions = element('ul'); model.assumptions.slice(0, 50).forEach(assumption => assumptions.append(assumptionItem(assumption)));
     this.inspectorNotes.append(element('h3', 'Assumptions'), assumptions);
     if (claims.length > 50 || model.assumptions.length > 50) this.inspectorNotes.append(element('p', 'The inspector shows the first 50 items. Exported JSON contains the full evidence and assumption lists.'));
   }

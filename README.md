@@ -1,8 +1,14 @@
 # Architecture Simulation
 
+[English](README.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
+
 Architecture Simulation turns reviewed architecture descriptions into offline architecture simulations. Its AI Skill can use natural language and explicitly selected repositories. Results describe model assumptions, not measurements or performance guarantees.
 
 The deterministic twelve-kind engine, CLI, embedded Worker, standalone HTML, versioned publication and installable Skill are implemented. M8 technical verification and M9-Task01–06 are complete. The user accepted M10 Studio verification as **PASS WITH LIMITATIONS**. **M9-Task07 final MVP acceptance is complete: READY WITH LIMITATIONS, with final independent review PASS. No public Release is authorized.** See the [current acceptance report](docs/verification/M9-TASK07.md), [release checklist](docs/release/MVP-RELEASE-CHECKLIST.md), [progress](docs/PROGRESS.md) and [HANDOVER](HANDOVER.md).
+
+## Interface languages
+
+The website and new standalone HTML files support English, Korean, Japanese and Simplified Chinese. Use the language menu at the top. A link such as `simulation.html?lang=ko` takes priority over the saved choice and browser language. Links to examples carry your selection. Storage may be unavailable for local files. Translation runs offline and leaves model names, assumptions, source evidence and JSON unchanged. Regenerate older HTML files to get the menu.
 
 ## Studio Viewer design (M10)
 
