@@ -24,12 +24,16 @@ const processor = path('M70 19H130L162 73L130 128H70L38 73Z','#6b588e') +
   path('M70 13H130L162 67L130 122H70L38 67Z','#cabaf4') +
   path('M75 23H125L151 67L125 112H75L49 67Z','#937bc1') +
   line('M40 65L71 14H129','#f2eaff',2) + gear;
-const consumer = path('M42 57L100 20L158 57L139 126H61Z','#a7486f') +
-  path('M42 51L100 14L158 51L139 120H61Z','#ff9bbf') +
-  path('M56 56L100 28L144 56L132 107H68Z','#793b5d') +
-  layer('translate(100 55)',`<g class="receive">${letter(0,0, -6)}</g>`) +
-  path('M48 71L100 88L152 71L139 120H61Z','#ee79a4','lift') +
-  line('M49 72L100 89L151 72','#ffd6e3',2) + line('M90 97l10 9 10-9',paper);
+const consumer = path('M36 44L48 28H152L164 44V55H36Z','#ffb8d0') +
+  path('M46 45L53 35H147L154 45Z','#763854') +
+  layer('translate(0 0)',rect(69,13,16,16,3,'#ef9e57') + rect(93,7,16,16,3,'#90cabb') +
+    rect(117,17,16,16,3,'#aa91dc'),'working receive') +
+  path('M38 47H162L126 91V126H74V91Z','#9c466a') +
+  path('M38 45H162L124 88V121H76V88Z','#f799b8') +
+  path('M147 49H162L124 88V121H112V88Z','#d06b94') +
+  rect(34,44,132,12,3,'#ffbed3') + line('M37 45H163','#fff0e5',2) +
+  line('M89 65L100 74L111 65',paper,5) +
+  layer('translate(64 76) scale(.36)',gear);
 const database = repeat(3,i => layer(`translate(0 ${-i*29})`,
   path('M46 89V110C46 136 154 136 154 110V89Z','#417971') +
   path('M46 84V106C46 132 154 132 154 106V84Z',mint) +
@@ -37,38 +41,33 @@ const database = repeat(3,i => layer(`translate(0 ${-i*29})`,
   '<ellipse cx="100" cy="84" rx="54" ry="17" fill="#d5f0e0" stroke="#edf9e7" stroke-width="2"/>' +
   disc(65,105,3.6,ink) + disc(65,105,3.6,'#ffdf76',i===2?'extra':'working blink') +
   line('M76 109l7 1','#51877d',3)));
-const cube = path('M42 40L100 13L158 40V101L100 130L42 101Z','#52816b') +
-  path('M42 40L100 13L158 40L100 69Z','#d3f1cb') +
-  path('M42 40L100 69V124L42 96Z','#a6d9b1') + path('M158 40L100 69V124L158 96Z','#73ab93') +
-  line('M43 40L100 69L157 40M100 69V123','#f1ffe6',2) +
-  repeat(3,i => layer(`translate(${56+i*11} ${40-i*5})`,line('M0 0l43 21','#517e65',4))) +
-  layer('translate(57 61) skewY(26)',rect(0,0,28,29,3,paper)+line('M6 8h16M6 15h12M6 22h15','#5d957e',2),'lift') +
-  repeat(3,i => line(`M114 ${79+i*10}l29-14`,'#35675c',4)) +
-  path('M114 79l29-14v5l-29 14Z','#fff2aa','working blink');
-const cache = path('M100 22L158 18L123 61L151 58L70 132L86 86L49 90Z','#376a6e') +
-  path('M99 15L156 11L121 54L149 51L68 125L84 79L47 83Z','#96d6d2') +
-  path('M99 15L116 41L47 83Z','#d2f2e6') + path('M116 41L121 54L156 11Z','#63acae') +
-  path('M84 79L149 51L68 125Z','#58a7a4') + path('M84 79L109 81L68 125Z','#b1e3d7') +
-  line('M100 17L153 13M51 81L83 77','#fffce9',2) +
-  layer('translate(0 0)',line('M49 32l12 9M36 52l13 3M151 92l12 6M137 105l6 11','#e69a24',5),'working blink');
+const stamp = (word,y,size,fill) =>
+  `<text x="100" y="${y}" font-family="system-ui,sans-serif" font-size="${size}" font-weight="800" text-anchor="middle" fill="${fill}">${word}</text>`;
+const documents = layer('rotate(-15 100 100)',rect(49,20,85,103,4,'#529589'),'lift') +
+  layer('rotate(13 100 100)',rect(67,17,85,103,4,'#95cfb7'),'lift') +
+  layer('rotate(-3 100 70)',path('M58 14H118L142 38V122H58Z','#b5bda4') +
+    path('M58 11H118L142 35V119H58Z',paper) +
+    path('M118 11V35H142Z','#9bd4bd','lift') +
+    stamp('nosql',65,23,ink) + line('M73 80H127M73 91H116M73 102H103','#80bba5',4) +
+    disc(126,103,5,'#e69537','working blink'),'lift');
+const cache = layer('rotate(-10 100 70)',
+  rect(23,37,154,74,6,'#387873') + rect(23,32,154,74,5,'#8ccfc2') +
+  line('M28 33H172','#d8ffea',2) +
+  repeat(16,i => i===9 ? '' : rect(29+i*9,94,7,14,1,'#ffda83')) +
+  repeat(4,i => layer(`translate(${33+i*35} 60)`,
+    repeat(4,j=>rect(3+j*6,-3,3,34,1,'#f2eed2')) +
+    rect(0,0,28,27,3,'#284e50') + rect(0,-1,28,25,3,'#416968') +
+    line('M5 5H18','#7ba09b',2),'lift')) +
+  stamp('CACHE',52,16,ink) + disc(36,45,4,ink) + disc(36,45,4,'#fff3a3','working blink') +
+  line('M141 43H164M149 49H164','#edffeb',2));
 
-const queue = path('M30 52H170L183 110H17Z','#af7134') +
+const messageTray = path('M30 52H170L183 110H17Z','#af7134') +
   path('M30 52H170L154 84H46Z','#8f592f') + path('M30 52L46 84L17 110Z','#ffe4a1') +
   path('M170 52L154 84L183 110Z','#edac4a') +
   repeat(5,i=>layer(`translate(${54+i*23} ${74-i*6})`,letter(0,0,-13+i*6),i>2?'extra':i?'working':'first-letter')) +
   path('M17 88H183L174 125H26Z','#ac7035') +
   path('M17 83H74L81 94H119L126 83H183L174 120H26Z','#ffcf64','lift') +
   line('M20 84H73L80 95H120L127 84H180','#fff1c1',2) + rect(79,103,42,7,3,'#8c5528');
-const film = repeat(3,i => layer(`translate(0 ${i*36}) rotate(-5 100 35)`,
-  rect(24,23,152,31,4,'#a15939') + rect(24,20,152,31,3,'#ffb084') +
-  repeat(10,j=>rect(30+j*15,23,6,4,1,paper)+rect(30+j*15,44,6,4,1,paper)) +
-  repeat(5,j=>rect(31+j*28,30,25,11,2,'#9d5537')) +
-  layer('translate(31 30)',rect(0,0,25,11,2,'#fff4cd'),`working slide lane-${i}`)));
-const fan = repeat(5,i => layer(`rotate(${(i-2)*32} 100 119)`,
-  path('M100 119L72 38Q100 21 128 38Z',['#b4669a','#f598b6','#cd7198','#ffabc9','#ed85ab'][i],'lift') +
-  path('M100 119V32L126 39Z','#ffffff42') +
-  line('M100 110V45','#fff1dd',2) + disc(100,44,8,paper) + disc(100,44,4,'#91476a','working blink'))) +
-  disc(100,115,14,'#713c59','lift') + disc(100,115,7,'#ffe09b');
 const box = path('M44 50L100 28L156 50V109L100 130L44 109Z','#3e746e') +
   path('M44 50L27 28L80 10L100 28L120 10L173 28L156 50L100 71Z','#b2dcd6') +
   path('M44 50L100 28L156 50L100 71Z','#305954') +
@@ -95,12 +94,12 @@ const pieces = [
   ['Message Consumer', consumer, 'In flight', 0, 2, 6],
   ['Load Balancer', balance, 'Requests/s', 0, 80, 200],
   ['Database', database, 'Connections', '0 / 3', '2 / 3', '3 / 3'],
-  ['NoSQL', cube, 'Reads/s', 0, 64, 180],
+  ['NoSQL', documents, 'Reads/s', 0, 64, 180],
   ['Cache', cache, 'Lookups/s', 0, 120, 300],
   ['Object Storage', box, 'Uploads', 0, 3, 12],
-  ['Queue', queue, 'Waiting', '0 / 5', '3 / 5', '5 / 5'],
-  ['Event Stream', film, 'Backlog', 0, 18, 240],
-  ['Pub/Sub', fan, 'Pending copies', 0, 5, 120],
+  ['Queue', messageTray, 'Waiting', '0 / 5', '3 / 5', '5 / 5'],
+  ['Event Stream', messageTray, 'Backlog', 0, 18, 240],
+  ['Topic (Pub/Sub)', messageTray, 'Pending copies', 0, 5, 120],
   ['External Service', cloud, 'Calls/s', 0, 16, 96]
 ];
 

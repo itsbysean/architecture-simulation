@@ -26,7 +26,7 @@ After explicit model approval, the installed CLI validates and publishes an immu
 
 ### Preview the paper components
 
-Run `node scripts/build-website.mjs` and open `dist/website/components.html`. Switch between Idle, Active and Congested to compare all twelve silhouettes. Pause motion to examine the folds. The preview uses illustrative values and leaves the current Studio diagrams and simulation results unchanged.
+Run `node scripts/build-website.mjs` and open `dist/website/components.html`. Switch between Idle, Active and Congested to compare the twelve component types. NoSQL uses stacked documents, Cache uses a memory module and Message Consumer takes in data blocks. Queue, Topic (Pub/Sub) and Event Stream share a tray. Their labels and metrics distinguish them. Pause motion to examine the folds. The preview uses illustrative values and leaves the current Studio diagrams and simulation results unchanged.
 
 ### Try a run
 
