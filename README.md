@@ -24,6 +24,10 @@ Paths and numbers above are examples, not permission to inspect a directory or a
 
 After explicit model approval, the installed CLI validates and publishes an immutable pair such as `output/v0001/architecture.json` and `output/v0001/simulation.html`. Open the HTML through `file://`; moving that file alone does not require Node, a server or network access. The embedded Worker runs the simulation locally.
 
+### Preview the paper components
+
+Run `node scripts/build-website.mjs` and open `dist/website/components.html`. Switch between Idle, Active and Congested to compare all twelve silhouettes. Pause motion to examine the folds. The preview uses illustrative values and leaves the current Studio diagrams and simulation results unchanged.
+
 ### Try a run
 
 1. Set **Traffic** in requests per second or keep the model value. For ramp and spike workloads the slider adjusts **End rate** and **Peak rate** respectively. Use **Traffic & Workload** to switch workloads or enter precise values.
