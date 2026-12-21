@@ -1,10 +1,19 @@
 import type { Architecture } from '@architecture-simulation/contract';
-import { svg } from './dom';
+import { paperModel } from './paper-models.mjs';
 
-// Trusted local design paths; no fetched assets or model text is parsed as markup.
-const paths = {"http-service":[{"tag":"rect","attrs":{"x":"3","y":"3","width":"18","height":"7","rx":"2"}},{"tag":"rect","attrs":{"x":"3","y":"14","width":"18","height":"7","rx":"2"}},{"tag":"path","attrs":{"d":"M7 6.5h.01M10 6.5h7M7 17.5h.01M10 17.5h7"}}],"processor":[{"tag":"rect","attrs":{"x":"6","y":"6","width":"12","height":"12","rx":"2"}},{"tag":"path","attrs":{"d":"M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m12 0h4M2 15h4m12 0h4"}}],"message-consumer":[{"tag":"path","attrs":{"d":"M13 2 4 14h7l-1 8 10-13h-7z"}}],"db":[{"tag":"ellipse","attrs":{"cx":"12","cy":"5","rx":"8","ry":"3"}},{"tag":"path","attrs":{"d":"M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"}}],"nosql":[{"tag":"path","attrs":{"d":"M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10"}}],"cache":[{"tag":"path","attrs":{"d":"M5 4h14v16H5zM8 8h8M8 12h5M8 16h8"}}],"queue":[{"tag":"rect","attrs":{"x":"3","y":"3","width":"18","height":"4","rx":"1.5"}},{"tag":"rect","attrs":{"x":"3","y":"10","width":"18","height":"4","rx":"1.5"}},{"tag":"rect","attrs":{"x":"3","y":"17","width":"18","height":"4","rx":"1.5"}}],"event-stream":[{"tag":"path","attrs":{"d":"M3 5h18M3 12h18M3 19h18M6 3v4m6 3v4m6 3v4"}}],"pubsub":[{"tag":"circle","attrs":{"cx":"5","cy":"12","r":"3"}},{"tag":"circle","attrs":{"cx":"19","cy":"5","r":"3"}},{"tag":"circle","attrs":{"cx":"19","cy":"19","r":"3"}},{"tag":"path","attrs":{"d":"m8 11 8-5m-8 7 8 5"}}],"object-storage":[{"tag":"path","attrs":{"d":"M3 7h18l-2 14H5zM3 7l3-5h12l3 5M8 12h8"}}],"external-service":[{"tag":"rect","attrs":{"x":"3","y":"6","width":"15","height":"15","rx":"2"}},{"tag":"path","attrs":{"d":"M12 12 21 3m-6 0h6v6"}}],"load-balancer":[{"tag":"path","attrs":{"d":"M3 12h7m0 0 5-7h6m-11 7 5 7h6m-3-3 3 3-3 3M18 2l3 3-3 3"}}]} as const;
-export function componentIcon(kind: Architecture['components'][number]['kind']): SVGSVGElement {
-  const node = svg('svg', { class: 'kind-icon', viewBox: '0 0 24 24', 'aria-hidden': 'true', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
-  for (const part of paths[kind]) node.append(svg(part.tag, part.attrs));
-  return node;
+type Kind = Architecture['components'][number]['kind'];
+const templates = new Map<Kind, SVGSVGElement>();
+
+export function componentIcon(kind: Kind): SVGSVGElement {
+  let template = templates.get(kind);
+  if (!template) {
+    // Only bundled artwork enters the parser. Labels and counts stay in text nodes.
+    const doc = new DOMParser().parseFromString(paperModel(kind), 'image/svg+xml');
+    if (!(doc.documentElement instanceof SVGSVGElement)) throw new Error('Invalid paper model');
+    template = document.importNode(doc.documentElement, true);
+    template.setAttribute('class', 'kind-icon');
+    template.setAttribute('data-kind', kind);
+    templates.set(kind, template);
+  }
+  return template.cloneNode(true) as SVGSVGElement;
 }

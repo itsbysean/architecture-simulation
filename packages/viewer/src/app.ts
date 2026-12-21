@@ -240,7 +240,7 @@ export class Viewer {
     this.clocks.node.id = 'playback-time'; this.playbackProgress.id = 'playback-progress'; this.playbackProgress.max = 1; this.playbackProgress.value = 0; this.playbackProgress.setAttribute('aria-label', 'Playback progress');
     this.flowNote.id = 'flow-replay';
     const guide = element('details');
-    guide.append(element('summary', 'How to read playback'), this.timeRange, help, element('p', 'Filled arrows show requests and publishes. Hollow arrows show responses and acknowledgements. Diamonds: async delivery. X: failed return. Movement is stretched for display, not latency. Node counts use the saved aggregate time above. Node cards show exact saved state; cumulative outcomes are labelled separately. Metrics remain final calculation values. Stop ends the preview.', 'diagram-legend'));
+    guide.append(element('summary', 'How to read playback'), this.timeRange, help, element('p', 'Filled arrows show requests and publishes. Hollow arrows show responses and acknowledgements. Diamonds: async delivery. X: failed return. Movement is stretched for display, not latency. Node counts use the saved aggregate time above. Red flags mark full capacity or local waiting. Counts below each shape show saved state; cumulative outcomes are labelled separately. Metrics remain final calculation values. Stop ends the preview.', 'diagram-legend'));
     detailBody.append(this.playbackState, this.playbackProgress, this.clocks.node, this.flowNote, this.replay.summary, guide);
     details.append(detailBody);
     const camera = element('div', undefined, 'canvas-camera');

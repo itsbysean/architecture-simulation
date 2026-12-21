@@ -20,3 +20,11 @@ Branch `feat/consumer-message-stack`
 
 - Replace the funnel and gear with vertical paper messages. Mark the lowest message as processed.
 - Check the load states, pause control and reduced motion. Update the homepage and README with the preview.
+
+## Studio integration
+
+Branch `feat/studio-paper-nodes`
+
+1. Share the twelve reviewed SVG designs across the reference page and the offline Studio. Keep the existing node bounds, ports, labels and keyboard targets.
+2. Drive symbols from saved occupancy and backlog. Respect playback, pause and reduced motion. Keep illustrative counts out of Studio.
+3. Test the real graph, rebuild offline outputs, refresh README and homepage samples, then verify the private demo.

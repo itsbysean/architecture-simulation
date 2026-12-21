@@ -21,7 +21,11 @@ test('all twelve card kinds reuse icons and exact saved data; keyboard nodes and
         const card = page.locator(`.graph-node[data-component-id="${c.id}"]`);
         await expect(card.locator('.node-surface')).toHaveAttribute('width', '216');
         await expect(card.locator('.node-surface')).toHaveAttribute('height', '136');
-        await expect(card.locator('.kind-icon')).toHaveCount(1);
+        await expect(card.locator('.kind-icon')).toHaveAttribute('data-kind', c.kind);
+        await expect(card.locator('.kind-icon .model')).toHaveCount(1);
+        await expect(card.locator('.kind-icon .warning')).toBeHidden();
+        await expect(card.locator('.kind-icon')).toHaveAttribute('aria-hidden', 'true');
+        if (c.kind === 'message-consumer') await expect(card.locator('.acknowledge')).toBeHidden();
         expect(await card.getAttribute('aria-label')).toContain(c.label);
     }
     await page.locator('#run').click();
@@ -57,16 +61,25 @@ test('all twelve card kinds reuse icons and exact saved data; keyboard nodes and
     if (info.project.name !== 'firefox') expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     else info.annotations.push({type:'audit-limit',description:'Task05 exact post-interaction full axe audit crashes Firefox159; native journey/contrast run, full audits in stable states run separately. See M10-TASK05.'});
     const contrast = await page.locator('.graph-card').evaluateAll(cards => {
-        const rgb = (s: string): number[] => s.match(/[\d.]+/g)!.slice(0, 3).map(Number).map(c => c / 255);
+        // color-mix() may serialize as color(srgb ...) instead of rgb(...).
+        const pixel = document.createElement('canvas').getContext('2d')!;
+        const rgb = (s: string): number[] => {
+            pixel.fillStyle = s;
+            pixel.fillRect(0, 0, 1, 1);
+            return Array.from(pixel.getImageData(0, 0, 1, 1).data).slice(0, 3).map(c => c / 255);
+        };
         const luminance = (s: string): number => rgb(s).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((sum, v, i) => sum + v * [ .2126, .7152, .0722 ][i]!, 0);
         const ratio = (a: string, b: string): number => { const x = luminance(a), y = luminance(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
         return cards.flatMap(card => {
-            const background = getComputedStyle(card.querySelector('.node-surface')!).fill;
+            const background = getComputedStyle(card.querySelector('.node-readout')!).fill;
             const border = getComputedStyle(card.querySelector('.node-surface')!).stroke;
-            const rows = [...card.querySelectorAll('.node-kind,.node-label,.node-metric-label,.node-metric-value,.node-state,.node-secondary')].map(n => ({ text: n.textContent, ratio: ratio(getComputedStyle(n).fill, background), minimum: 4.5 }));
-            const icon = card.querySelector('.kind-icon')!, tile = card.querySelector('.node-icon-tile')!;
-            rows.push({ text: 'card outline', ratio: ratio(border, background), minimum: 3 });
-            rows.push({ text: 'kind icon', ratio: ratio(getComputedStyle(icon).color, getComputedStyle(tile).fill), minimum: 3 }); return rows;
+            const surface = getComputedStyle(card.querySelector('.node-surface')!).fill;
+            const rows = [...card.querySelectorAll('.node-kind,.node-label,.node-metric-label,.node-metric-value,.node-state,.node-secondary')].map(n => ({
+                text: n.textContent, ratio: ratio(getComputedStyle(n).fill, n.closest('.node-body') ? background : surface), minimum: 4.5
+            }));
+            rows.push({ text: 'card outline', ratio: ratio(border, surface), minimum: 3 });
+            rows.push({ text: 'occupancy bar', ratio: ratio(getComputedStyle(card.querySelector('.node-fill')!).fill, getComputedStyle(card.querySelector('.node-track')!).fill), minimum: 3 });
+            return rows;
         });
     });
     expect(contrast.filter(row => row.ratio < row.minimum)).toEqual([]);
@@ -137,6 +150,8 @@ test('real particles stay on shared curves through pan/zoom and panel resize; pa
     await page.locator('#run').click();
     await page.waitForFunction(() => { if (!document.querySelector('.flow-particle:not([display="none"])'))
         return false; (document.querySelector('#playback-action[data-action=pause]') as HTMLButtonElement).click(); if (document.querySelector('.flow-particle:not([display="none"])')) return true; (document.querySelector('#playback-action[data-action=resume]') as HTMLButtonElement).click(); return false; });
+    await expect(page.locator('.architecture-graph')).not.toHaveAttribute('data-moving', '');
+    await expect(page.locator('.graph-node[data-state=warning] .warning:visible')).toHaveCount(await page.locator('.graph-node[data-state=warning]').count());
     const check = async (): Promise<void> => {
         const distances = await page.locator('.flow-particle:not([display="none"])').evaluateAll(nodes => nodes.map(n => {
             const id = n.getAttribute('data-edge-id');

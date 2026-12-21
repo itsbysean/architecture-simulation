@@ -180,7 +180,7 @@ export class GraphView {
         components.forEach((component, index) => {
             const p = positions.get(component.id)!;
             const projection = nodePresentation(component, model);
-            const nameLines = nodeNameLines(component.label);
+            const nameLines = nodeNameLines(component.label, 14);
             const shownName = nameLines.join(' ');
             // Voice labels contain the literal visible name, including ellipsis.
             // Preserve the full model name when the bounded card cannot show it.
@@ -188,24 +188,20 @@ export class GraphView {
             const id = `${uid}-${component.id}`;
             const shell = svg('g', { transform: `translate(${p.x},${p.y})`, class: `graph-card kind-${component.kind}`, 'data-card-id': component.id });
             const group = svg('g', { class: 'graph-node', role: 'button', tabindex: index === 0 ? 0 : -1, 'aria-label': `${projection.kind}: ${accessibleName} (${kindLabels[component.kind]})`, 'aria-describedby': `${id}-description`, 'aria-pressed': 'false', 'data-component-id': component.id });
+            // The full footprint remains clickable even around irregular paper shapes.
             group.append(
-                svg('rect', { class: 'node-backing', y: 2, width: NODE_WIDTH, height: NODE_HEIGHT, rx: 12, 'pointer-events': 'none' }),
                 svg('rect', { class: 'node-surface', width: NODE_WIDTH, height: NODE_HEIGHT, rx: 12 }),
-                svg('path', { class: 'node-crease', d: 'M200 136L216 120V124Q216 136 204 136Z' }),
-                svg('path', { class: 'node-fold', d: 'M200 136V120H216Z' }),
-                svg('rect', { class: 'node-icon-tile', x: 16, y: 16, width: 32, height: 32, rx: 8 })
+                svg('rect', { class: 'node-readout', x: 5, y: 68, width: 206, height: 68, rx: 9 })
             );
             const icon = componentIcon(component.kind);
-            icon.setAttribute('x', '20');
-            icon.setAttribute('y', '20');
-            icon.setAttribute('width', '24');
-            icon.setAttribute('height', '24');
+            icon.setAttribute('width', '94');
+            icon.setAttribute('height', '66');
             group.append(icon);
-            const kind = svg('text', { x: 60, y: 27, class: 'node-kind' }, projection.kind + ' ');
-            const name = svg('text', { x: 60, y: 47, class: 'node-label', 'aria-hidden': 'true' });
-            nameLines.forEach((line, index) => name.append(svg('tspan', { x: 60, y: 47 + index * 17 }, line + (index < nameLines.length - 1 ? ' ' : ''))));
+            const kind = svg('text', { x: 92, y: 22, class: 'node-kind' }, projection.kind + ' ');
+            const name = svg('text', { x: 92, y: 42, class: 'node-label', 'aria-hidden': 'true' });
+            nameLines.forEach((line, index) => name.append(svg('tspan', { x: 92, y: 42 + index * 17 }, line + (index < nameLines.length - 1 ? ' ' : ''))));
             const clip = svg('clipPath', { id: `${id}-clip` });
-            clip.append(svg('rect', { x: 60, y: 12, width: 140, height: 58 }));
+            clip.append(svg('rect', { x: 92, y: 6, width: 121, height: 61 }));
             defs.append(clip);
             name.setAttribute('clip-path', `url(#${id}-clip)`);
             kind.setAttribute('clip-path', `url(#${id}-clip)`);
@@ -251,7 +247,12 @@ export class GraphView {
         this.node.append(ports);
         const layer = svg('g', { class: 'flow-particles', 'aria-hidden': 'true', 'pointer-events': 'none' });
         this.node.append(layer);
-        this.particles = new SvgParticleRenderer(layer, id => this.geometry.get(id), flowChanged);
+        this.particles = new SvgParticleRenderer(layer, id => this.geometry.get(id), status => {
+            const moving = status.state === 'playing' && !status.hidden && !status.motionOff && !status.reducedMotion;
+            this.node.toggleAttribute('data-moving', moving);
+            this.node.toggleAttribute('data-paused', status.state === 'paused' && !status.motionOff && !status.reducedMotion);
+            flowChanged?.(status);
+        });
         this.paintCards();
     }
     private paintCards(state?: ReplayState): void {
@@ -313,10 +314,10 @@ export class GraphView {
             const capacity = componentCapacity(component, this.model), ratio = occupancyRatio(c.active, capacity);
             text(card.value, `${c.active}${capacity && capacity > 0 ? ' / ' + capacity : ''}`);
             text(card.state, c.active ? '◉ Occupied' : '○ Idle');
-            text(card.secondary, `Waiting ${c.queued} · local/blocked —`);
+            text(card.secondary, `Waiting ${c.queued} · Blocked —`);
             attribute(card.bar, 'width', String(ratio === undefined ? 0 : 184 * ratio));
             card.group.classList.toggle('capacity-unavailable', ratio === undefined);
-            attribute(card.group, 'data-state', 'neutral');
+            attribute(card.group, 'data-state', ratio === 1 || c.queued ? 'warning' : c.active ? 'occupied' : 'neutral');
             attribute(card.group, 'data-as-of-us', String(snapshot.atUs));
             text(card.description, `Live snapshot ${(snapshot.atUs / 1000).toFixed(3)} ms. Held slots ${c.active}; waiting ${c.queued}. Local processing and child-blocked split unavailable. Not CPU utilization.`);
         }

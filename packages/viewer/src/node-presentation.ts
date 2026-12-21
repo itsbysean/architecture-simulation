@@ -54,6 +54,7 @@ export function nodePresentation(component: Component, model: Architecture, stat
     const value = `${countText(active)}${capacity !== undefined && capacity > 0 ? ` / ${countText(capacity)}` : ''}`;
     const status = full ? broker ? '△ Capacity reached' : '◉ Fully occupied' : waiting ? '◷ Waiting' : active ? broker ? '◷ Messages waiting' : processing ? '◉ Processing' : '◉ Downstream blocked' : '○ Idle';
     const outcome = rejected ? ` · Rejected so far ${countText(rejected)}` : failed ? ` · Failed so far ${countText(failed)}` : '';
+    const summary = broker ? `In flight ${b!.inFlightCopies}` : `Blocked ${blocked} · Waiting ${waiting}`;
     let detail = broker ? `In flight ${countText(b!.inFlightCopies)}` : `Local ${countText(processing)} · Blocked ${countText(blocked)} · Waiting ${countText(waiting)}`;
     let scope = '';
     if (component.kind === 'event-stream') {
@@ -68,7 +69,7 @@ export function nodePresentation(component: Component, model: Architecture, stat
         detail = `${component.config.targetFlowIds.length} target flows · ${detail}`;
     const frame = state!.aggregate!;
     const asOf = `${state!.basis === 'final' ? 'Final' : 'Saved'} ${(frame.timeUs / 1000).toFixed(3)} ms / ordinal ${frame.ordinal}`;
-    return { kind, label, value, ratio, state: status, tone: full || waiting ? 'warning' : active ? 'occupied' : 'neutral', secondary: outcome ? outcome.slice(3) + ' · ' + detail : detail,
+    return { kind, label, value, ratio, state: status, tone: full || waiting ? 'warning' : active ? 'occupied' : 'neutral', secondary: outcome ? outcome.slice(3) : summary,
         description: `${asOf}. ${label} ${value}. ${status}. ${detail}${outcome}.${scope} ${broker ? 'Backlog includes pre-ack reservations; in-flight is separate.' : 'Occupied slots are held slots, not CPU utilization.'} Counts are exact at the saved frame; sampled observations do not update them.` };
 }
 

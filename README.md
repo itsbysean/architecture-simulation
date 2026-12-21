@@ -6,7 +6,7 @@ The deterministic twelve-kind engine, CLI, embedded Worker, standalone HTML, ver
 
 ## Studio Viewer design (M10)
 
-The Studio uses a Canvas-first viewport, Component Explorer, resizable/collapsible panels, SVG component cards, curved edges, Inspector and Results. It supports pan/zoom/Fit, component/edge selection, configuration edits, import/export, playback speed, Show results and reduced motion. Request particles come from sampled authoritative events; saved aggregate counters and final Metrics remain exact. Display duration is not request latency. See the [design system](docs/m10/DESIGN.md), [official reference](docs/m10/reference/psim-studio-viewer.jpg), [visualization](docs/contracts/visualization-v1.md), [renderer](docs/contracts/particle-renderer.md) and [playback](docs/contracts/playback.md) contracts.
+The Studio uses a Canvas-first viewport, Component Explorer, resizable/collapsible panels, SVG paper components, curved edges, Inspector and Results. It supports pan/zoom/Fit, component/edge selection, configuration edits, import/export, playback speed, Show results and reduced motion. Request particles come from sampled authoritative events; saved aggregate counters and final Metrics remain exact. Display duration is not request latency. See the [design system](docs/m10/DESIGN.md), [official reference](docs/m10/reference/psim-studio-viewer.jpg), [visualization](docs/contracts/visualization-v1.md), [renderer](docs/contracts/particle-renderer.md) and [playback](docs/contracts/playback.md) contracts.
 
 Open the freshly approved [Task07 repository-v2 standalone HTML](artifacts/m9-task07/published/repository/v0002/simulation.html) or inspect its [actual Queue-saturation screenshot](artifacts/m9-task07/browser/repository-v2-accepted/chromium.queue-saturation.png). The [historical M10 review](artifacts/m10-task05/review/repository-v2.html) is retained separately. The [M10 verification report](docs/verification/M10-TASK05.md) records 351 passing performance combinations and 174 browser cases, earlier loaded-host failures, partial Firefox accessibility coverage, and unperformed screen-reader/native checks. These limits remain relevant to final acceptance.
 
@@ -24,9 +24,11 @@ Paths and numbers above are examples, not permission to inspect a directory or a
 
 After explicit model approval, the installed CLI validates and publishes an immutable pair such as `output/v0001/architecture.json` and `output/v0001/simulation.html`. Open the HTML through `file://`; moving that file alone does not require Node, a server or network access. The embedded Worker runs the simulation locally.
 
-### Preview the paper components
+### Read the paper components in Studio
 
-Run `node scripts/build-website.mjs` and open `dist/website/components.html`. Switch between Idle, Active and Congested to compare the twelve component types. NoSQL uses stacked documents, Cache uses a memory module and Message Consumer checks off the bottom message in a vertical stack. Queue, Topic (Pub/Sub) and Event Stream share a tray. Their labels and metrics distinguish them. Pause motion to examine the folds. The preview uses illustrative values and leaves the current Studio diagrams and simulation results unchanged.
+The diagram, component list and Inspector share twelve paper designs. NoSQL uses stacked documents, Cache uses a memory module and Message Consumer checks off the bottom message in a vertical stack. Queue, Topic (Pub/Sub) and Event Stream share a tray. Their labels and metrics distinguish them. During playback, the diagram uses saved slot counts and broker backlog. A red flag marks full capacity or local waiting. It does not indicate a failed request. Read the numbers below each shape for exact counts. Pause freezes the motion. Reduced motion keeps the shapes static.
+
+Run `node scripts/build-website.mjs` and open `dist/website/components.html` for a guide with illustrative loads.
 
 ### Try a run
 
