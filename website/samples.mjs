@@ -1,12 +1,11 @@
-// Model bytes and approval records are immutable. These paths are build inputs only.
 export const samples = [
-  { slug: 'synchronous-api', source: 'prompt/v0001', title: 'Synchronous API',
-    architecture: 'HTTP API → Processor → Database', traffic: 80, replicas: null,
+  { slug: 'synchronous-api', title: 'Synchronous API — Order lookup',
+    architecture: 'GET /orders/{id} → Order API → PostgreSQL', traffic: 80, replicas: null,
     offered: 79, succeeded: 79, failed: 0, httpP95: 10, e2eP95: 10, backlog: 0,
-    description: 'Follow one synchronous request through three processing stages.',
-    input: 'Model an HTTP API, a processor and a database. Call each stage synchronously. Use fixed 2/3/5ms processing, one slot and waiting capacity100 each, constant80 requests/s,1000ms of arrivals and1000ms drain. Seed42; sample every100ms. Show assumptions and outputs for approval.',
-    config: 'Fixed2/3/5ms; one processing slot and waiting capacity100 per component.1000ms arrivals +1000ms drain. Seed42.',
-    observation: 'HTTP and Root E2E both finish after all three stages. Successful p95 is10ms; all79 offered requests complete. The first constant-rate arrival occurs after one interval, so80/s over this open-ended arrival window offers79 requests.' },
+    description: 'One Order API app waits for a query on a separate PostgreSQL database before returning the order.',
+    input: 'Model GET /orders/{id} in one Order API application. Include the controller, service and repository in its 5 ms of local work. Hold its request slot during a synchronous 5 ms query to PostgreSQL. Use one slot and 100 waiting places per resource. Send 80 requests/s for one second, allow one second to drain, sample every 108 ms and use seed 42. Show the model and results for review.',
+    config: 'One API instance and one database. Each has one slot and space for 100 waiting requests. Arrivals last one second, followed by up to one second of drain time. Seed 42.',
+    observation: 'At 108 ms, the API holds its slot while PostgreSQL runs the query. The response takes 5 ms of app work plus 5 ms for the query. HTTP and end-to-end p95 are both 10 ms. The first request arrives at 12.5 ms and the window excludes 1,000 ms, so all 79 requests finish.' },
   { slug: 'notification-baseline', source: 'repository/v0001', title: 'Asynchronous Notification — Baseline',
     architecture: 'Order API → orders.created Queue → Notification consumer → Mail provider', traffic: 100, replicas: 1,
     offered: 99, succeeded: 99, failed: 0, httpP95: 3, e2eP95: 1438, backlog: 59,

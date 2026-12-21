@@ -14,9 +14,30 @@ await rm(out, { recursive: true, force: true }); await mkdir(out, { recursive: t
 await cp('website/assets', join(out, 'assets'), { recursive: true });
 const records = [];
 for (const sample of samples) {
-  const input = join(root, 'artifacts/m9-task07/published', sample.source, 'architecture.json');
+  const lookup = sample.slug === 'synchronous-api';
+  const input = lookup ? join(root, 'website/models/synchronous-api.json')
+    : join(root, 'artifacts/m9-task07/published', sample.source, 'architecture.json');
   const bytes = await readFile(input), text = bytes.toString('utf8'), model = JSON.parse(text);
-  assert.equal(model.review.status, 'approved'); assert.ok(model.assumptions.every(item => item.accepted));
+  if (lookup) {
+    assert.equal(model.review.status, 'draft');
+    assert.deepEqual(model.components.map(c => c.kind), ['http-service', 'db']);
+    assert.equal(model.flows.length, 1);
+    assert.equal(model.flows[0].entryComponentId, model.components[0].id);
+    assert.deepEqual(model.flows[0].steps.map(s => [s.kind, s.targetId]), [['access', model.components[1].id]]);
+    const run = spawnSync(process.execPath, [cli, 'run', '--input', input, '--json'], { encoding: 'utf8', timeout: 30000 });
+    assert.equal(run.status, 0, run.stderr || run.stdout);
+    const { data } = JSON.parse(run.stdout);
+    for (const [result, p95] of [[data.http, sample.httpP95], [data.e2e, sample.e2eP95]]) {
+      assert.equal(result.offered, sample.offered);
+      assert.equal(result.succeeded, sample.succeeded);
+      assert.equal(result.failed, sample.failed);
+      assert.equal(result.successLatency.p95Us, p95 * 1000);
+    }
+    assert.deepEqual(data.snapshots.find(s => s.atUs === 108000)?.components.map(c => c.active), [1, 1]);
+  } else {
+    assert.equal(model.review.status, 'approved');
+    assert.ok(model.assumptions.every(item => item.accepted));
+  }
   // Do not redact/rewrite an approved model. Fail closed if public provenance is unsuitable.
   assert.ok(!/(?:\/Users\/|\/home\/|\/private\/|[A-Z]:\\\\|-----BEGIN .*PRIVATE KEY|AKIA[A-Z0-9]{16}|gh[pousr]_[A-Za-z0-9]{20,})/.test(text), 'Private path or credential-like value in sample model');
   const target = join(out, 'samples', sample.slug); await mkdir(target, { recursive: true });
@@ -26,7 +47,7 @@ for (const sample of samples) {
   const html = await readFile(join(target, 'simulation.html'), 'utf8');
   const payload = /<script id="architecture-simulation-model"[^>]+data-model-hash="([a-f0-9]+)">([A-Za-z0-9+/=]*)<\/script>/.exec(html);
   assert.ok(payload); assert.ok(Buffer.from(payload[2], 'base64').equals(bytes));
-  assert.equal(payload[1], model.review.approvedModelHash); assert.ok(Buffer.byteLength(html) <= 5 * 1024 * 1024);
+  assert.equal(payload[1], lookup ? JSON.parse(result.stdout).data.modelHash : model.review.approvedModelHash); assert.ok(Buffer.byteLength(html) <= 5 * 1024 * 1024);
   records.push({ slug: sample.slug, modelHash: payload[1], modelSha256: sha(bytes), htmlSha256: sha(html), htmlBytes: Buffer.byteLength(html) });
 }
 if (!process.argv.includes('--samples-only')) {

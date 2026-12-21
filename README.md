@@ -14,7 +14,7 @@ Open the freshly approved [Task07 repository-v2 standalone HTML](artifacts/m9-ta
 
 After installation, ask the AI host to use `architecture-simulation`. For example:
 
-> Model a REST API that invokes a processor and accesses a database synchronously. Use fixed processing times of 2/3/5ms, one slot per component, waiting capacity 100, constant 80 requests/s, a 1000ms arrival window and a 1000ms drain. Use seed 42. Identify any remaining assumptions and show the model, calculation and proposed output location for approval before publication.
+> Model GET /orders/{id} in one Order API application. Include the controller, service and repository in its 5 ms of local work. Hold its request slot during a synchronous 5 ms query to PostgreSQL. Use one slot and 100 waiting places per resource. Send 80 requests/s for one second, allow one second to drain, sample every 108 ms and use seed 42. Show the model and results for review.
 
 For repository or combined input, name each permitted root and supply any known scenario values:
 
@@ -41,6 +41,8 @@ Use **+** and **−** above the diagram to zoom. **100%** restores actual size. 
 3. Select a card to open **Inspector**. A dashed card border marks a signal to inspect. Select the message above the diagram to see that component. Studio shows one signal at a time, prioritizing rejected publishes, other capacity rejections, remaining backlog, then occupancy of at least 85%. High occupancy alone does not prove a bottleneck.
 4. Read the root end-to-end totals below the diagram. Expand **Results** for separate HTTP, root E2E and message metrics. **Replay** reuses the same run.
 5. Select **Reset** to unlock changes while keeping the current settings. Change traffic and run again. **More → Restore Original Model** discards your experiment.
+
+In the [synchronous order example](website/models/synchronous-api.json), Order API is one application. PostgreSQL is a separate database. At the 108 ms snapshot the app holds its only slot while the database processes the query. All 79 requests finish in 10 ms each. This draft uses illustrative values.
 
 In the increased-traffic notification sample, start at 200 requests/s. The queue rejects 19 publishes. Select the warning to inspect the queue. Reset and lower traffic to compare runs.
 

@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "1.0.0",
+  "modelId": "order_lookup",
+  "modelVersion": 1,
+  "title": "Synchronous order lookup",
+  "engine": {
+    "version": "1.0.0",
+    "mathVersion": "1.0.0"
+  },
+  "sources": [
+    {
+      "id": "scenario",
+      "kind": "prompt",
+      "statement": "Simulate GET /orders/{id}. One Order API application reads an order from a separate PostgreSQL database and returns the result. All numbers are illustrative."
+    }
+  ],
+  "claims": [],
+  "assumptions": [
+    {
+      "id": "application",
+      "text": "Order API includes the controller, service and repository in one process. It spends 5 ms on local work and holds its slot during the 5 ms PostgreSQL query.",
+      "impact": "A request without queueing takes 10 ms. No response is sent before the query finishes.",
+      "accepted": false
+    },
+    {
+      "id": "capacity",
+      "text": "Use one API replica with one request slot and one shared database slot. Each resource can queue 100 requests.",
+      "impact": "The API can complete at most 100 requests per second under these assumptions.",
+      "accepted": false
+    },
+    {
+      "id": "traffic",
+      "text": "Offer 80 requests per second at fixed intervals for one second. Allow one second to drain.",
+      "impact": "The first arrival is at 12.5 ms. The arrival at 1000 ms is excluded.",
+      "accepted": false
+    }
+  ],
+  "limitations": [
+    "Synthetic example with fixed times. No network delay, retries or failures are modeled.",
+    "PostgreSQL is a shared database resource. Its internal execution plan and connection pool are outside the model."
+  ],
+  "review": {
+    "status": "draft",
+    "approvedModelHash": null,
+    "approvedAt": null
+  },
+  "simulation": {
+    "seed": 42,
+    "durationMs": 1000,
+    "drainMs": 1000,
+    "sampleIntervalMs": 108,
+    "budgets": {
+      "maxEvents": 5000000,
+      "maxActiveRoots": 200000,
+      "maxMessages": 500000
+    }
+  },
+  "components": [
+    {
+      "id": "order_api",
+      "kind": "http-service",
+      "label": "Order API",
+      "config": {
+        "replicas": 1,
+        "concurrency": 1,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 5
+        }
+      }
+    },
+    {
+      "id": "postgres",
+      "kind": "db",
+      "label": "PostgreSQL",
+      "config": {
+        "concurrency": 1,
+        "queueCapacity": 100,
+        "processing": {
+          "kind": "fixed",
+          "valueMs": 5
+        }
+      }
+    }
+  ],
+  "flows": [
+    {
+      "id": "get_order",
+      "entryComponentId": "order_api",
+      "steps": [
+        {
+          "id": "select_order",
+          "kind": "access",
+          "targetId": "postgres"
+        }
+      ]
+    }
+  ],
+  "subscriptions": [],
+  "workloads": [
+    {
+      "id": "requests",
+      "entryId": "order_api",
+      "traffic": {
+        "kind": "constant",
+        "rps": 80
+      }
+    }
+  ]
+}
