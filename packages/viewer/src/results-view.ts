@@ -3,7 +3,7 @@ import { button, element } from './dom';
 import { kindLabels } from './graph';
 import { formatMetric as number, metricGrid as summary, metricTable as table, disclosure as details } from './metric-ui';
 import { StepChart, brokerHistory, componentHistory } from './chart-view';
-const SECTIONS = ['Overview', 'Time series', 'Components', 'Brokers & partitions', 'Consumer replica occupancy', 'Message copies', 'Signals to inspect'] as const;
+const SECTIONS = ['Overview', 'Time series', 'Components', 'Brokers & partitions', 'Consumer replica occupancy', 'Message copies', 'Scheduled jobs', 'Signals to inspect'] as const;
 type Section = typeof SECTIONS[number];
 export class ResultsView {
   readonly node = element('section', undefined, 'results-panel');
@@ -47,19 +47,28 @@ export class ResultsView {
   clear(): void { this.result = undefined; this.data = undefined; this.render(); }
   set(result: SimulationResult, context?: { title: string; version: number }): void {
     this.result = result;
+    // A job-only run has no HTTP roots. Show its jobs first.
+    if (result.schedules && !result.http.offered && this.section === 'Overview') this.section = 'Scheduled jobs';
     this.identity.textContent = `Final calculation${context ? ` · ${context.title} / v${context.version}` : ''} · model ${result.modelHash.slice(0, 12)} · computed ${(result.simulatedUntilUs / 1000).toFixed(3)} ms`;
     this.render();
   }
   setVisualization(data: VisualizationData): void { if (this.data === data) return; this.data = data; if (this.section === 'Brokers & partitions') this.render(); }
   setCursor(timeUs?: number): void { this.cursorUs = timeUs; this.chart?.setCursor(timeUs); }
   private render(): void {
+    // Keep the section while the next run calculates.
+    if (this.section === 'Scheduled jobs' && this.result && !this.result.schedules) this.section = 'Overview';
+    this.sectionButtons.get('Scheduled jobs')!.hidden = !this.result?.schedules;
     this.chart?.dispose(); this.chart = undefined; this.content.replaceChildren(); this.exportButton.disabled = !this.result; this.sectionLabel.textContent = this.section;
     for (const [name, button] of this.sectionButtons) { button.disabled = !this.result; button.setAttribute('aria-pressed', String(name === this.section)); }
     const result = this.result;
     if (!result) { this.finalBadge.textContent = 'No result'; this.status.textContent = 'Final calculation not available'; this.identity.textContent = ''; this.content.append(element('p', 'Run the model to compare HTTP and asynchronous root completion.', 'hint')); return; }
     const m = result[this.scope], partial = result.status !== 'completed';
-    this.status.textContent = partial ? `Partial results — ${result.status}: ${result.cutoffReason}` : result.e2e.unfinished || result.http.unfinished ? 'Time limit reached with unfinished work' : result.e2e.failed || result.http.failed ? 'Run ended with modeled failures' : m.offered ? 'All modeled roots completed' : 'No arrivals in the modeled interval';
-    this.finalBadge.textContent = partial ? 'Partial calculation' : m.unfinished ? 'Final · unfinished' : 'Final calculation';
+    const jobs = result.schedules ?? [];
+    this.status.textContent = partial ? `Partial results — ${result.status}: ${result.cutoffReason}`
+      : result.e2e.unfinished || result.http.unfinished || jobs.some(j => j.unfinished || j.e2e.unfinished) ? 'Time limit reached with unfinished work'
+      : result.e2e.failed || result.http.failed || jobs.some(j => j.failed || j.e2e.failed) ? 'Run ended with modeled failures'
+      : m.offered ? 'All modeled roots completed' : jobs.some(j => j.started) ? 'All started job runs completed' : 'No arrivals in the modeled interval';
+    this.finalBadge.textContent = partial ? 'Partial calculation' : m.unfinished || jobs.some(j => j.unfinished || j.e2e.unfinished) ? 'Final · unfinished' : 'Final calculation';
     const explanation = element('p', this.scope === 'http' ? 'HTTP ends at response or failure, including publish acknowledgement.' : 'Includes the HTTP response and all related background tasks.', 'hint');
     if (this.section === 'Overview') {
       this.content.append(summary([['Offered', String(m.offered)], ['Succeeded', String(m.succeeded)], ['Failed', String(m.failed)], ['Unfinished', String(m.unfinished)], ['Failure rate', m.failureRate === null ? 'No arrivals' : number(m.failureRate * 100, '%')], ['Success p95', number(m.successLatency.p95Us === null ? null : m.successLatency.p95Us / 1000, ' ms')]], 'metric-grid result-kpis'));
@@ -72,6 +81,11 @@ export class ResultsView {
     } else if (this.section === 'Message copies') {
       const c = result.messages;
       this.content.append(element('h3', 'Asynchronous copies'), summary([['Publish attempts', String(c.publishAttempts)], ['Accepted copies', String(c.acceptedCopies)], ['Rejected publishes', String(c.rejectedPublishes)], ['Completed copies', String(c.completedCopies)], ['Failed copies', String(c.failedCopies)], ['Waiting / reserved copies', String(c.queuedCopies)], ['In-flight copies', String(c.inFlightCopies)]]), element('p', 'Message copies are separate from HTTP/Root E2E. Accepted = completed + failed + queued/reserved + in flight. Rejected publishes are not added to root failure again.', 'hint'));
+    } else if (this.section === 'Scheduled jobs') {
+      const ms = (value: number | null): string => number(value === null ? null : value / 1000);
+      this.content.append(element('p', 'Job runs are counted apart from HTTP requests.', 'hint'),
+        table('Scheduled jobs', ['Schedule', 'Triggered', 'Skipped', 'Rejected', 'Started', 'Succeeded', 'Failed', 'Unfinished', 'Start delay p95 (ms)', 'Success p95 (ms)'], jobs, j => [j.scheduleId, j.triggered, j.skipped, j.rejected, j.started, j.succeeded, j.failed, j.unfinished, ms(j.startDelay.p95Us), ms(j.successLatency.p95Us)]),
+        table('Job runs including background work', ['Schedule', 'Succeeded', 'Failed', 'Unfinished', 'Success p95 (ms)'], jobs, j => [j.scheduleId, j.e2e.succeeded, j.e2e.failed, j.e2e.unfinished, ms(j.e2e.successLatency.p95Us)]));
     } else if (this.section === 'Components') {
       this.content.append(element('p', 'Average capacity used over the run, including time spent waiting for responses.', 'hint'));
       this.content.append(table('Components', ['ID', 'Kind', 'Started', 'Rejected', 'Waiting', 'Mean waiting', 'Mean wait (ms)', 'Occupancy', 'Cache hits', 'Cache misses', 'External failures', 'Clamps'], result.components, c => [c.componentId, kindLabels[c.kind], c.started, c.capacityRejected, c.queued, number(c.meanQueue), number(c.meanWaitUs === null ? null : c.meanWaitUs / 1000), c.occupancy === null ? 'No limit' : number(c.occupancy * 100, '%'), c.cacheHits, c.cacheMisses, c.externalFailures, c.distributionClamps]));
@@ -90,6 +104,8 @@ export class ResultsView {
       const signals = result.components.filter(c => (c.occupancy ?? 0) >= .85 || c.capacityRejected > 0).map(c => `${c.componentId}: ${c.capacityRejected ? 'capacity rejected' : 'occupancy ≥85%'}`);
       signals.push(...result.brokers.filter(b => b.rejectedPublishes > 0).map(b => `${b.componentId}: ${b.rejectedPublishes} publishes rejected at capacity`));
       signals.push(...result.brokers.filter(b => b.queuedCopies > 0).map(b => `${b.componentId}: backlog remains at cutoff`));
+      signals.push(...jobs.filter(j => j.rejected > 0).map(j => `${j.scheduleId}: ${j.rejected} job runs rejected at the overlap limit`));
+      signals.push(...jobs.filter(j => j.skipped > 0).map(j => `${j.scheduleId}: ${j.skipped} triggers skipped while a run was active`));
       const list = element('ul'); for (const signal of signals) list.append(element('li', signal)); this.content.append(element('h3', 'Signals to inspect'), element('p', 'These heuristics do not prove a cause or prescribe replica counts.', 'hint'), signals.length ? list : element('p', 'No existing heuristic signal was triggered.'));
     }
     this.content.append(explanation); this.chart?.setCursor(this.cursorUs);

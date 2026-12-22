@@ -187,8 +187,6 @@ export function validateSemantics(model: Architecture, purpose: ValidationPurpos
     if (model.schedules) error('schedule-version', '/schedules', 'Schedules require version 1.1.0.');
     if (model.workloads.length === 0) error('workload-required', '/workloads', 'Version 1.0.0 requires at least one workload.');
   } else if (!model.schedules) error('schedule-required', '/schedules', 'Version 1.1.0 requires at least one schedule.');
-  // The engine does not run schedules yet. Never produce a result that silently omits them.
-  if (model.schedules && purpose !== 'draft') error('schedules-not-executable', '/schedules', 'Scheduled jobs can be validated but cannot run yet.');
 
   const invoked = new Set<string>();
   const collectInvoked = (steps: Step[]): void => steps.forEach(step => {

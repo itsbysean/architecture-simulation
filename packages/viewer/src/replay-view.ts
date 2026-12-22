@@ -8,6 +8,8 @@ import type { ReplayState } from './replay-state';
 const set = (node: HTMLElement, value: string): void => { if (node.textContent !== value) node.textContent = value; };
 const at = (frame: VisualizationFrame): string => `${(frame.timeUs / 1000).toFixed(3)} ms / ordinal ${frame.ordinal}`;
 
+const sampledRuns = (data: VisualizationData) => [...data.coverage.roots, ...data.coverage.jobs?.runs ?? []];
+
 /** Static text/tables stay readable without spatial animation. No live per-event announcements. */
 export class ReplayView {
   private readonly interactions = new AbortController();
@@ -28,6 +30,7 @@ export class ReplayView {
     entered: 'Entered', completed: 'Succeeded', failed: 'Failed', rejected: 'Of those, rejected'
   }, 'replay-edges');
   private readonly coverage = element('p', '', 'replay-coverage');
+  private readonly jobCoverage = element('p', '', 'replay-coverage');
   private readonly component = element('p', '', 'replay-component');
   private readonly edgeDetail = element('p', '', 'replay-edge-detail');
   private readonly edgeSelect = element('select');
@@ -43,7 +46,7 @@ export class ReplayView {
   get aggregate(): VisualizationFrame | undefined { return this.currentState?.aggregate; }
   constructor(private readonly selected?: (id: string) => boolean) {
     const sampling = element('details');
-    sampling.append(element('summary', 'Sampling and limits'), this.coverage);
+    sampling.append(element('summary', 'Sampling and limits'), this.coverage, this.jobCoverage);
     this.summary.append(element('h3', 'Exact aggregate counters'), this.asOf, this.roots.node,
       element('h3', 'Message copies'), this.copies.node, element('h3', 'Edge totals'), this.edges.node, sampling);
     const label = element('label', 'Sampled root to inspect'); label.htmlFor = 'replay-root'; this.rootSelect.id = label.htmlFor;
@@ -64,15 +67,16 @@ export class ReplayView {
     this.rootSelect.replaceChildren(); this.eventRows.replaceChildren();
     this.edgeSelect.replaceChildren(); this.edgeOwner = ''; this.selectedEdge = ''; this.currentState = undefined;
     for (const key of ['basis', 'asOfUs', 'ordinal']) delete this.summary.dataset[key];
-    for (const node of [this.asOf, this.coverage, this.component, this.edgeDetail, this.edgeCounts, this.rootCoverage]) set(node, '');
+    for (const node of [this.asOf, this.coverage, this.jobCoverage, this.component, this.edgeDetail, this.edgeCounts, this.rootCoverage]) set(node, '');
   }
   setData(data: VisualizationData): void {
     if (this.data === data) return;
     this.data = data; this.summary.hidden = false; this.inspector.hidden = false;
     this.rootSelect.replaceChildren();
-    for (const root of data.coverage.roots) { const option = element('option', root.rootId); option.value = root.rootId; this.rootSelect.append(option); }
-    this.rootSelect.disabled = data.coverage.roots.length === 0; this.renderEvents();
+    for (const root of sampledRuns(data)) { const option = element('option', root.rootId); option.value = root.rootId; this.rootSelect.append(option); }
+    this.rootSelect.disabled = sampledRuns(data).length === 0; this.renderEvents();
     const c = data.coverage;
+    set(this.jobCoverage, c.jobs ? `Job runs: ${c.jobs.selectedRuns} sampled, ${c.jobs.omittedRuns} counted only.` : '');
     set(this.coverage, `Sample: ${c.selectedRoots} selected roots; ${c.omittedRoots} aggregate-only roots. ${c.retainedEvents}/${c.observedEvents} retained events; ${c.framesOmitted} omitted frames. ${c.byteLimited ? 'Byte limit applied. ' : ''}${c.details === 'global-only' ? 'Final component/broker details unavailable. ' : ''}${c.edgeUpdatesOmitted ? `Per-edge counters incomplete: ${c.edgeUpdatesOmitted} omitted updates. Global edge totals remain exact. ` : ''}Counts include all work. Rejection is included in failure, not an additional failure.`);
   }
   update(cursor: FlowFrame | undefined, selected: string, connectedEdges: string[] = []): ReplayState | undefined {
@@ -114,7 +118,7 @@ export class ReplayView {
   }
   private renderEvents(): void {
     this.eventRows.replaceChildren(); const data = this.data; if (!data) return;
-    const root = data.coverage.roots.find(item => item.rootId === this.rootSelect.value);
+    const root = sampledRuns(data).find(item => item.rootId === this.rootSelect.value);
     set(this.rootCoverage, root ? `${root.retainedEvents} retained, ${root.omittedEvents} omitted. ${root.omittedEvents ? 'Gapped trace; no continuous request path is claimed. ' : ''}${root.terminalRetained ? 'Root E2E terminal retained.' : 'No retained Root E2E terminal; this alone does not mean failure or unfinished work.'}` : 'No sampled roots; use exact aggregate counters and final Metrics.');
     for (const event of data.events) if (event.rootId === root?.rootId) {
       const row = element('tr'); row.append(element('td', `${(event.timeUs / 1000).toFixed(3)} / ${event.ordinal}`), element('td', eventLabel(event)), element('td', eventIdentity(event))); this.eventRows.append(row);

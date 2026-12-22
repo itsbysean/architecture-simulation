@@ -330,18 +330,26 @@ figure { margin: 1rem 0; }
 @keyframes paper-route { 0%,50%,100% { transform:translate(0); } 25% { transform:translate(-23px,-23px); } 75% { transform:translate(23px,-23px); } }
 
 .client { fill: #122e2d; font-size: 12px; font-variant-numeric: tabular-nums; }
+.schedule { fill: #122e2d; font-size: 12px; font-variant-numeric: tabular-nums; }
+.schedule-surface { fill: #f2edfb; stroke: #a99bc1; stroke-width: 1.2; }
+.schedule-clock circle { fill: #fffbed; stroke: #49799f; stroke-width: 4; }
+.schedule-clock path { fill: none; stroke: #122e2d; stroke-width: 3; stroke-linecap: round; }
+.quick-traffic[hidden] { display: none; }
 .client-laptop { filter: drop-shadow(1px 2px 1px #603e234d) drop-shadow(3px 4px 3px #774a202e); }
 .client-panel { fill: #dbeaf5; }
 .client-count, .client-rate { font-size: 14px; font-weight: 650; }
 @media (forced-colors: active) {
   .client-laptop { forced-color-adjust: none; }
   .client-panel { fill: Canvas; }
-  .client text { fill: CanvasText; }
+  .client text, .schedule text { fill: CanvasText; }
+  .schedule-surface, .schedule-clock circle { fill: Canvas; stroke: CanvasText; }
+  .schedule-clock path { stroke: CanvasText; }
 }
 
 .language-picker { inline-size: auto; max-inline-size: 100%; margin: 0; font-size: .93rem; }
 :lang(ko) :is(button, summary, dt, h1, h2, h3) { word-break: keep-all; overflow-wrap: anywhere; }
 html:not(:lang(en)) .client-count { font-size: 13px; }
+html:not(:lang(en)) .schedule text:last-of-type { font-size: 11px; }
 html:not(:lang(en)) .node-kind { font-size: 11px; }
 html:not(:lang(en)) .app-header { gap: 6px; }
 @media (min-width: 900px) and (max-width: 1399px) {

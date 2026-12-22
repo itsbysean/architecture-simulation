@@ -1,10 +1,10 @@
 # M11 — Scheduled Jobs plan
 
-Date: 2026-12-22. Baseline: local `main` at `6d23c97`. Direction: [Scheduled Jobs note](README.md). Status: **D1–D8 approved on 2026-12-22 as recommended; SJ01–SJ04 are complete; SJ05 is authorized**. Exact rules: [scheduled jobs contract](../contracts/scheduled-jobs-v1.md). The contract takes precedence over §4.
+Date: 2026-12-22. Baseline: local `main` at `6d23c97`. Direction: [Scheduled Jobs note](README.md). Status: **D1–D8 approved on 2026-12-22 as recommended; SJ01–SJ05 are complete; SJ06 is authorized**. Exact rules: [scheduled jobs contract](../contracts/scheduled-jobs-v1.md). The contract takes precedence over §4.
 
 ## 1. Authorization
 
-The user approved D1–D8, SJ01, SJ02, SJ03, SJ04, and then SJ05 on 2026-12-22. Push, deployment, and Release are not authorized. Each commit needs permission. SJ06 and later tasks need a separate instruction.
+The user approved D1–D8, SJ01, SJ02, SJ03, SJ04, SJ05, and then SJ06 on 2026-12-22. Push, deployment, and Release are not authorized. Each commit needs permission. SJ07 and later tasks need a separate instruction.
 
 The label "M11" also names the website and branding work ([plan](PLAN.md), [checkpoint](CHECKPOINT.md)). That checkpoint records an incomplete state. This document does not change those files. Task IDs here use `SJ` to avoid confusion.
 
@@ -156,7 +156,7 @@ The user requires current README files and homepage. The acceptance of each task
 
 `pnpm lint` checks generated files, and CI runs `verify:skill`. Each task that changes the bundle must regenerate the generated files and the distribution. Its acceptance includes `pnpm lint` and `pnpm verify:skill`.
 
-Until the result contract and the Studio support schedules, `validateArchitecture` rejects schedules for execution (`schedules-not-executable`). The engine option `unreleasedSchedules` bypasses this guard for engine tests. SJ06 removes the guard and the option, after SJ05 completes the result contract. The result of a scheduled model reports versions `1.1.0` and has job metrics.
+SJ06 removed the temporary execution guard (`schedules-not-executable`) and the engine option `unreleasedSchedules`. The result of a scheduled model reports versions `1.1.0` and has job metrics.
 
 ### SJ01 — Contract specification and baseline
 
@@ -205,6 +205,7 @@ Until the result contract and the Studio support schedules, `validateArchitectur
 - **Scope:** schedule events and counters, deterministic sampling of job runs, trigger card and edge, Inspector fields, result table, four languages.
 - **Acceptance:** root totals still equal `http.offered`. Job runs have a separate coverage record. The 128-particle, 2 MiB visualization, and 5 MiB HTML limits hold. A `1.0.0` model looks and behaves as before.
 - **Tests:** collector unit tests, Worker/Node result equality, Chromium, Firefox, and WebKit journeys, offline and CSP checks, keyboard and reduced motion.
+- **State on 2026-12-22:** implemented. Chromium journeys pass. Firefox and WebKit journeys did not run because the required browser versions are not installed.
 
 ### SJ07 — CLI, Skill, and documents
 

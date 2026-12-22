@@ -92,8 +92,8 @@ describe('headless CLI', () => {
   });
 });
 
-describe('scheduled jobs before engine support', () => {
-  it('validates a 1.1.0 draft and refuses run, build and publish without output', () => {
+describe('scheduled jobs', () => {
+  it('validates, runs and builds a 1.1.0 model', () => {
     const model = JSON.parse(readFileSync(input, 'utf8')) as Architecture;
     model.schemaVersion = '1.1.0'; model.engine.version = '1.1.0';
     model.components.push({ id: 'job', kind: 'processor', label: 'Job', config: { replicas: 1, concurrency: 1, queueCapacity: 0, processing: { kind: 'fixed', valueMs: 1 } } });
@@ -101,12 +101,9 @@ describe('scheduled jobs before engine support', () => {
     model.schedules = [{ id: 'sync', targetId: 'job', execution: 'single', trigger: { kind: 'fixed-delay', initialDelayMs: 0, delayMs: 100 } }];
     const file = join(directory, 'scheduled.json'); writeFileSync(file, JSON.stringify(model));
     expect(execute('validate', '--input', file).status).toBe(0);
-    const before = readdirSync(directory);
-    for (const args of [['run', '--input', file, '--output', join(directory, 'scheduled-results.json')], ['build', '--input', file, '--output', join(directory, 'scheduled.html')], ['publish', '--input', file, '--output-root', join(directory, 'scheduled-root')]]) {
-      const result = execute(...args, '--json');
-      expect(result.status, args[0]).toBe(2);
-      expect(result.stdout).toContain('schedules-not-executable');
-    }
-    expect(readdirSync(directory)).toEqual(before);
+    const results = join(directory, 'scheduled-results.json');
+    expect(execute('run', '--input', file, '--output', results).status).toBe(0);
+    expect(JSON.parse(readFileSync(results, 'utf8'))).toMatchObject({ schedules: [{ scheduleId: 'sync', failed: 0 }] });
+    expect(execute('build', '--input', file, '--output', join(directory, 'scheduled.html')).status).toBe(0);
   });
 });

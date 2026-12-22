@@ -16,6 +16,8 @@ interface Candidate { event: VisualizationEvent; edgeId: string; from: string; t
 
 export const CLIENT_ID = ':client';
 export const clientEdgeId = (entry: string): string => `client:${entry}`;
+export const scheduleNodeId = (id: string): string => `:schedule:${id}`;
+export const scheduleEdgeId = (id: string): string => `schedule:${id}`;
 
 function candidate(event: VisualizationEvent): Candidate | undefined {
   if (event.type === 'arrival' || event.type === 'http-completed') {
@@ -28,6 +30,7 @@ function candidate(event: VisualizationEvent): Candidate | undefined {
     event, edgeId: event.edgeId, from: event.sourceComponentId, to: event.componentId, async: false,
     direction: event.phase === 'entered' ? 1 : -1, kind: event.phase === 'entered' ? 'request' : 'response', outcome: event.outcome
   };
+  if (event.type === 'job-started') return { event, edgeId: scheduleEdgeId(event.scheduleId), from: scheduleNodeId(event.scheduleId), to: event.componentId, async: false, direction: 1, kind: 'request', outcome: null };
   if (event.type === 'publish') return { event, edgeId: event.edgeId, from: event.sourceComponentId, to: event.componentId, async: false, direction: event.phase === 'attempt' ? 1 : -1, kind: event.phase === 'attempt' ? 'publish' : 'acknowledgement', outcome: event.phase === 'attempt' ? null : event.phase === 'acknowledged' ? 'success' : 'failure' };
   if (event.type === 'message' && event.phase === 'dequeued') return { event, edgeId: `subscription:${event.subscriptionId}`, from: event.componentId, to: event.consumerId, async: true, direction: 1, kind: 'delivery', outcome: null };
 }
@@ -41,11 +44,12 @@ export class FlowTimeline {
   private readonly stamps: { timeUs: number; ordinal: number }[];
   constructor(readonly data: VisualizationData, resolve: (id: string) => FlowEdge | undefined, maximum: number = VISUALIZATION_LIMITS.maxParticles, lifecycle = false) {
     if (!Number.isSafeInteger(maximum) || maximum < 1) throw new RangeError('Invalid particle limit.');
-    if (data.events.length > VISUALIZATION_LIMITS.maxEvents || data.coverage.roots.length > VISUALIZATION_LIMITS.maxRoots) throw new RangeError('Display package exceeds timeline limits.');
+    if (data.events.length > VISUALIZATION_LIMITS.maxEvents || data.coverage.roots.length + (data.coverage.jobs?.runs.length ?? 0) > VISUALIZATION_LIMITS.maxRoots) throw new RangeError('Display package exceeds timeline limits.');
     this.maximum = Math.min(maximum, data.policy.maxParticles, VISUALIZATION_LIMITS.maxParticles);
-    const roots = new Map(data.coverage.roots.map(root => [root.rootId, root]));
+    const sampled = [...data.coverage.roots, ...data.coverage.jobs?.runs ?? []];
+    const roots = new Map(sampled.map(root => [root.rootId, root]));
     const invalid = new Set<string>(); const capped = new Set<string>(); const transitions = new Map<number, FlowTransition>();
-    this.coverage = { sourceOmittedEvents: data.coverage.omittedEvents, gappedRoots: data.coverage.roots.filter(root => root.omittedEvents > 0).length, gappedCues: 0, invalidRoots: 0, invalidCues: 0, missingEdges: 0, cappedRoots: 0, capOmissions: 0, retainedCues: 0 };
+    this.coverage = { sourceOmittedEvents: data.coverage.omittedEvents, gappedRoots: sampled.filter(root => root.omittedEvents > 0).length, gappedCues: 0, invalidRoots: 0, invalidCues: 0, missingEdges: 0, cappedRoots: 0, capOmissions: 0, retainedCues: 0 };
     for (const event of data.events) {
       const cue = candidate(event); if (!cue) continue;
       const root = roots.get(event.rootId);
@@ -53,7 +57,7 @@ export class FlowTimeline {
       try {
         const edge = resolve(cue.edgeId);
         // A standalone timeline may have only model edges.
-        if (!edge && cue.from === CLIENT_ID) continue;
+        if (!edge && cue.from.startsWith(':')) continue;
         if (!edge || edge.from !== cue.from || edge.to !== cue.to || edge.async !== cue.async || ![edge.pointAt(0), edge.pointAt(1)].every(point => Number.isFinite(point.x) && Number.isFinite(point.y))) throw new Error('Missing edge geometry.');
         transitions.set(event.ordinal, { event, edge, direction: cue.direction, kind: cue.kind, outcome: cue.outcome });
       } catch { invalid.add(event.rootId); this.coverage.missingEdges++; }

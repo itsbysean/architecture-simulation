@@ -39,7 +39,7 @@ export class VisualizationReceiver {
     if (this.nextIndex !== this.manifest.chunks) return;
     if (fileHash(this.bytes) !== this.manifest.sha256) throw new Error('Visualization digest mismatch.');
     const data: unknown = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(this.bytes));
-    if (!isVisualizationData(data) || !visualizationMatchesResult(data, this.result)) throw new Error('Invalid visualization payload.');
+    if (!isVisualizationData(data) || data.version !== this.manifest.version || !visualizationMatchesResult(data, this.result)) throw new Error('Invalid visualization payload.');
     return data;
   }
 }

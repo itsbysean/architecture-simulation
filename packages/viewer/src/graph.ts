@@ -1,10 +1,11 @@
-import type { Architecture, SimulationSnapshot, Step } from '@architecture-simulation/contract';
+import type { Architecture, SimulationResult, SimulationSnapshot, Step } from '@architecture-simulation/contract';
 import { arrangeApplications, applicationPanel, deploymentFolders } from './application';
 import { svg } from './dom';
 import { SvgParticleRenderer } from './particle-renderer';
 import type { ParticleStatus } from './particle-renderer';
-import { CLIENT_ID, clientEdgeId, type FlowPoint } from './flow-timeline';
+import { CLIENT_ID, clientEdgeId, scheduleEdgeId, scheduleNodeId, type FlowPoint } from './flow-timeline';
 import { ClientView } from './client-view';
+import { ScheduleView } from './schedule-view';
 import { eventLabel } from './replay-state';
 import { componentIcon } from './icons';
 import { nodePresentation, componentCapacity, occupancyRatio, nodeNameLines } from './node-presentation';
@@ -122,19 +123,41 @@ export class GraphView {
         top: number;
     } | undefined;
     readonly overlaps: boolean;
-    readonly client: ClientView;
+    private readonly client: ClientView | undefined;
+    private readonly schedules: ScheduleView[];
     constructor(private model: Architecture, select: (id: string) => void, flowChanged?: (status: ParticleStatus) => void, private readonly edgeSelected?: (id: string, from: string) => void) {
         const positions = this.positions = layout(model);
         const all = [...positions.values()];
         const entries = [...new Set(model.workloads.map(w => w.entryId))];
-        const ys = entries.map(id => positions.get(id)!.y);
-        const source = { x: Math.min(...all.map(p => p.x)) - 304, y: (Math.min(...ys) + Math.max(...ys)) / 2 };
-        this.client = new ClientView(source);
-        this.client.update(model);
-        positions.set(CLIENT_ID, source);
-        all.push(source);
+        const sourceX = Math.min(...all.map(p => p.x)) - 304;
+        // Vertical space that a source card occupies. The Client folder is taller than its card.
+        const taken: [number, number][] = [];
+        if (entries.length) {
+            const ys = entries.map(id => positions.get(id)!.y);
+            const source = { x: sourceX, y: (Math.min(...ys) + Math.max(...ys)) / 2 };
+            this.client = new ClientView(source);
+            this.client.update(model);
+            positions.set(CLIENT_ID, source);
+            all.push(source);
+            taken.push([source.y - 52, source.y + NODE_HEIGHT + 18]);
+        }
+        // Each schedule sits left of its target. It moves down only to avoid another source card.
+        const targets = [...model.schedules ?? []].sort((a, b) => positions.get(a.targetId)!.y - positions.get(b.targetId)!.y || (a.id < b.id ? -1 : 1));
+        this.schedules = targets.map(schedule => {
+            let y = positions.get(schedule.targetId)!.y;
+            for (const [top, bottom] of taken.slice().sort((a, b) => a[0] - b[0]))
+                if (y < bottom + 16 && y + NODE_HEIGHT > top - 16) y = bottom + 16;
+            const source = { x: sourceX, y };
+            taken.push([y, y + NODE_HEIGHT]);
+            positions.set(scheduleNodeId(schedule.id), source);
+            all.push(source);
+            const view = new ScheduleView(schedule.id, source);
+            view.update(model);
+            return view;
+        });
         const clientEdges = entries.map(to => ({ id: clientEdgeId(to), visualizationId: clientEdgeId(to), from: CLIENT_ID, to, async: false, label: 'HTTP' }));
-        const items = [...connections(model), ...clientEdges];
+        const triggerEdges = (model.schedules ?? []).map(s => ({ id: scheduleEdgeId(s.id), visualizationId: scheduleEdgeId(s.id), from: scheduleNodeId(s.id), to: s.targetId, async: false, label: 'trigger' }));
+        const items = [...connections(model), ...clientEdges, ...triggerEdges];
         const compact = new Set<string>();
         const grouped = Boolean(model.view?.applications?.length);
         const routes = items.map(edge => {
@@ -154,7 +177,7 @@ export class GraphView {
                 if (height < NODE_HEIGHT) compact.add(id); else compact.delete(id);
                 positions.set(id, { x, y: top + (height - NODE_HEIGHT) / 2 });
                 if (id === CLIENT_ID) {
-                    this.client.node.classList.toggle('compact', height < NODE_HEIGHT);
+                    this.client!.node.classList.toggle('compact', height < NODE_HEIGHT);
                     return;
                 }
                 const group = this.cards.get(id)!.group;
@@ -196,8 +219,9 @@ export class GraphView {
             const geometry = this.geometry.get(edge.visualizationId)!;
             const path = svg('path', { d: geometry.d, class: edge.async ? 'edge edge-async' : 'edge', 'marker-end': `url(#${uid}-arrow)`, 'data-visualization-id': edge.visualizationId });
             paths.push(path);
-            if (edge.from === CLIENT_ID) {
-                path.append(svg('title', {}, `Client → ${edge.to} (HTTP)`));
+            if (edge.from.startsWith(':')) {
+                // Source edges show particles. They are not selectable model connections.
+                path.append(svg('title', {}, edge.from === CLIENT_ID ? `Client → ${edge.to} (HTTP)` : `Schedule → ${edge.to} (trigger)`));
                 this.node.append(path);
                 for (const p of [geometry.start, geometry.end])
                     ports.append(svg('circle', { cx: p.x, cy: p.y, r: 4, class: 'connection-port' }));
@@ -219,7 +243,7 @@ export class GraphView {
                 if (['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown', 'Home', 'End'].includes(e.key)) {
                     e.preventDefault();
                     const direction = e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 1;
-                    const index = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : (edgeIndex + direction + items.length) % items.length;
+                    const index = e.key === 'Home' ? 0 : e.key === 'End' ? this.edges.length - 1 : (edgeIndex + direction + this.edges.length) % this.edges.length;
                     const next = this.edges[index]!;
                     edgeSelected?.(next.edge.visualizationId, next.edge.from);
                     next.hit.focus();
@@ -304,7 +328,7 @@ export class GraphView {
             shell.append(group, body);
             this.node.append(shell);
         });
-        this.node.append(this.client.node, ports);
+        this.node.append(...this.client ? [this.client.node] : [], ...this.schedules.map(view => view.node), ports);
         const layer = svg('g', { class: 'flow-particles', 'aria-hidden': 'true', 'pointer-events': 'none' });
         this.node.append(layer);
         this.particles = new SvgParticleRenderer(layer, id => this.geometry.get(id), status => {
@@ -394,7 +418,8 @@ export class GraphView {
     replay(state: ReplayState): void {
         if (this.disposed)
             return;
-        this.client.update(this.model, state);
+        this.client?.update(this.model, state);
+        for (const view of this.schedules) view.update(this.model, state);
         this.paintCards(state);
         const counts = new Map(state.aggregate?.counters.edges.map(c => [c.edgeId, c]));
         for (const item of this.edges) {
@@ -404,7 +429,8 @@ export class GraphView {
             text(item.outcome, c?.failed ? `× ${c.failed} total` : '');
         }
     }
-    clearReplay(): void { this.client.update(this.model); this.paintCards(); for (const card of this.cards.values())
+    setResult(model: Architecture, result?: SimulationResult): void { this.client?.setResult(model, result); for (const view of this.schedules) view.setResult(model, result); }
+    clearReplay(): void { this.client?.update(this.model); for (const view of this.schedules) view.update(this.model); this.paintCards(); for (const card of this.cards.values())
         for (const name of ['data-observed', 'data-processing', 'data-blocked', 'data-waiting'])
             card.group.removeAttribute(name); for (const item of this.edges) {
         item.path.removeAttribute('data-cumulative-failed');

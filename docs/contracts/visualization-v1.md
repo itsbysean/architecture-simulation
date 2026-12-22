@@ -36,6 +36,21 @@ Request outcomes are null before a terminal phase. Completed failures identify `
 - Message IDs reuse `<rootId>/<stepId>/<publishOrdinal>/<subscriptionId>`. `publishId=<rootId>/publish/<publishOrdinal>` links the attempt/ack and all copies. Message `sourceCallId`, publisher, consumer, subscription and flow identify the actual branch. Descendant request records carry `messageId`.
 - Message `partition` and `replica` are null when not assigned. Event Stream reservation carries its static owner; dequeue carries the actual replica. Queue/PubSub replica is unassigned until dispatch. Fixed partition FIFO/ownership and atomic Pub/Sub admission are unchanged. No Kafka replication, offset, rebalance or retry event is invented.
 
+## Scheduled jobs: visualization 1.1.0
+
+A model with schedules uses visualization `1.1.0`. A `1.0.0` model keeps `1.0.0` data without any change. The manifest version equals the data version.
+
+| Type | Meaning |
+| --- | --- |
+| `schedule-trigger` | One trigger. The decision is `start`, `wait`, `skip`, `reject`, or `denied` (live-root budget). |
+| `job-started` | A run takes its slot. The display starts its particle here. |
+| `job-completed` | The run releases its slot. |
+| `job-e2e-completed` | The run and its asynchronous work have terminated. |
+
+Each frame has one `schedules` entry for each schedule. `triggered = skipped + rejected + denied + waiting + active + succeeded + failed`. These counts stay exact in each fallback and must match the canonical result.
+
+`coverage.jobs` lists sampled job runs. `selectedRuns + omittedRuns` equals the number of admitted runs. Job runs are not roots in `selectedRoots` or `omittedRoots`. With both a workload and a schedule, each kind gets one half of the root, window, and event byte limits. A job-only model gets all of them. Job runs sample in each time band of `durationMs / ceil(maxRoots / rootsPerWindow)`.
+
 ## Display package and counters
 
 `VisualizationCollector` is a pure Worker-adapter collector. It consumes all observations for exact counters and converts non-checkpoint observations into retained `VisualizationEvent` records. It neither runs nor changes the engine. [Implementation](../../packages/viewer/src/visualization-collector.ts).

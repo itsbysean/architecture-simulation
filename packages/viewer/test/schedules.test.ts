@@ -12,14 +12,11 @@ function scheduled(): Architecture {
   return model;
 }
 
-describe('Viewer before scheduled job support', () => {
-  it('does not open a model whose schedules it cannot show', () => {
-    expect(() => new DraftModel(scheduled())).toThrow();
-  });
-  it('rejects an import and keeps the current model', () => {
-    const draft = new DraftModel(fixture()); const hash = draft.hash;
-    const result = draft.import(new TextEncoder().encode(JSON.stringify(scheduled())));
-    expect(result).toMatchObject({ ok: false, diagnostics: expect.arrayContaining([expect.objectContaining({ code: 'schedules-not-executable' })]) });
-    expect(draft.hash).toBe(hash);
+describe('Viewer drafts with schedules', () => {
+  it('opens and imports a scheduled model', () => {
+    expect(new DraftModel(scheduled()).model.schedules).toHaveLength(1);
+    const draft = new DraftModel(fixture());
+    expect(draft.import(new TextEncoder().encode(JSON.stringify(scheduled())))).toMatchObject({ ok: true });
+    expect(draft.model.schedules![0]!.id).toBe('sync');
   });
 });

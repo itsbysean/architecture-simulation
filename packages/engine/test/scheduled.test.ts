@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { validateSimulationResult } from '@architecture-simulation/contract';
 import type { Architecture, Component, ScheduleMetrics, SimulationResult } from '@architecture-simulation/contract';
-import { ModelValidationError, Simulation } from '../src/index';
+import { Simulation } from '../src/index';
 import type { SimulationOptions } from '../src/index';
 
 type Schedule = NonNullable<Architecture['schedules']>[number];
@@ -42,7 +42,6 @@ function shared(jobMs: number, dbQueueCapacity: number): Architecture {
 function run(model: Architecture, options: SimulationOptions = {}, batch = 10_000) {
   const starts: string[] = []; const processed: string[] = [];
   const simulation = new Simulation(model, {
-    unreleasedSchedules: true,
     started: event => starts.push(`${event.rootId}/${event.componentId}@${event.timeUs}`),
     trace: event => { if (event.label.startsWith('processed:')) processed.push(`${event.label.slice('processed:'.length)}@${event.timeUs}`); },
     ...options
@@ -156,7 +155,7 @@ describe('fixed-interval schedules: terminal states', () => {
     expect(counters).toEqual([counts(4, 0, 0, 2, 1, 0, 3)]);
   });
   it('reports live runs as unfinished after cancel', () => {
-    const simulation = new Simulation(jobOnly(25, 1000, 100, wait(5)), { unreleasedSchedules: true });
+    const simulation = new Simulation(jobOnly(25, 1000, 100, wait(5)));
     simulation.batch(5); simulation.cancel();
     expect(simulation.liveRoots).toBe(2);
     const result = simulation.result();
@@ -181,12 +180,6 @@ describe('fixed-interval schedules: terminal states', () => {
       const one = run(model(), {}, 1); const many = run(model());
       expect(JSON.stringify([one.result, one.counters, one.starts])).toBe(JSON.stringify([many.result, many.counters, many.starts]));
     }
-  });
-});
-
-describe('fixed-interval schedules: release guard', () => {
-  it('rejects schedules without the unreleased option', () => {
-    expect(() => new Simulation(jobOnly(1, 25, 1))).toThrow(ModelValidationError);
   });
 });
 
@@ -295,7 +288,7 @@ describe('per-instance schedules', () => {
   });
   it('reports live delay runs as unfinished after cancel', () => {
     let started = 0;
-    const simulation = new Simulation(delayJob(10, 5, 40), { unreleasedSchedules: true, started: () => { started++; } });
+    const simulation = new Simulation(delayJob(10, 5, 40), { started: () => { started++; } });
     while (started < 2) simulation.batch(1);
     simulation.cancel();
     const result = simulation.result();

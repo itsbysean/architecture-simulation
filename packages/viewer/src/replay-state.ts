@@ -36,6 +36,10 @@ export function eventLabel(event: VisualizationEvent): string {
     case 'arrival': return event.admitted ? '→ REST arrival' : '× root budget denied';
     case 'http-completed': return `${event.outcome === 'success' ? '✓' : '×'} HTTP ${event.outcome}`;
     case 'e2e-completed': return `${event.outcome === 'success' ? '✓' : '×'} Root E2E ${event.outcome}`;
+    case 'schedule-trigger': return ({ start: '⏱ schedule trigger: start', wait: '⏱ schedule trigger: wait', skip: '× schedule trigger skipped', reject: '× schedule trigger rejected: overlap limit', denied: '× root budget denied' })[event.decision];
+    case 'job-started': return '→ job started';
+    case 'job-completed': return `${event.outcome === 'success' ? '✓' : '×'} job ${event.outcome}`;
+    case 'job-e2e-completed': return `${event.outcome === 'success' ? '✓' : '×'} job E2E ${event.outcome}`;
     case 'publish': return event.phase === 'attempt' ? '→ publish attempt' : event.phase === 'acknowledged' ? '↩ publish acknowledged' : '× publish rejected: capacity';
     case 'message': return ({ enqueued: '⌛ message queued/reserved', dequeued: '→ message dispatched', completed: '✓ message copy complete', failed: '× message copy failed' })[event.phase];
     case 'request': return ({ entered: '→ request entered', queued: '⌛ component waiting', started: '▶ local processing started', 'processing-completed': '◇ local work complete', completed: `${event.outcome === 'success' ? '✓' : '×'} request ${event.outcome}${event.reason ? `: ${event.reason}` : ''}`, rejected: '× request rejected: capacity' })[event.phase];
@@ -44,7 +48,7 @@ export function eventLabel(event: VisualizationEvent): string {
 
 export function eventIdentity(event: VisualizationEvent): string {
   const values = [`root ${event.rootId}`, `component ${event.componentId}`];
-  for (const key of ['callId', 'parentCallId', 'messageId', 'publishId', 'sourceCallId', 'flowId', 'edgeId', 'subscriptionId', 'consumerId', 'partition', 'replica'] as const) {
+  for (const key of ['scheduleId', 'callId', 'parentCallId', 'messageId', 'publishId', 'sourceCallId', 'flowId', 'edgeId', 'subscriptionId', 'consumerId', 'partition', 'replica'] as const) {
     if (key in event) { const value = (event as unknown as Record<string, unknown>)[key]; if (value !== null) values.push(`${key} ${String(value)}`); }
   }
   return values.join(' · ');

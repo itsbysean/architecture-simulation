@@ -284,7 +284,7 @@ export class Viewer {
     this.navViews.get(name)!.hidden = false;
     for (const [key, control] of this.navButtons) { if (key === name) control.setAttribute('aria-current', 'page'); else control.removeAttribute('aria-current'); }
     this.parameterFormHost.dataset['view'] = name === 'Traffic & Workload' ? 'traffic' : 'configuration';
-    this.workloadRow.hidden = name !== 'Traffic & Workload';
+    this.workloadRow.hidden = name !== 'Traffic & Workload' || !this.draft.model.workloads.length;
   }
   private renderExplorer(): void {
     this.explorer.replaceChildren();
@@ -301,7 +301,9 @@ export class Viewer {
   private renderModel(): void {
     const model = this.draft.model;
     if (!model.components.some(component => component.id === this.selected)) this.selected = model.components[0].id;
-    this.workload = Math.min(this.workload, model.workloads.length - 1);
+    this.workload = Math.max(0, Math.min(this.workload, model.workloads.length - 1));
+    this.quickTraffic.hidden = !model.workloads.length;
+    this.workloadRow.hidden = this.navigation !== 'Traffic & Workload' || !model.workloads.length;
     this.workloadSelect.replaceChildren(); model.workloads.forEach((workload, index) => { const option = element('option', workload.id); option.value = String(index); this.workloadSelect.append(option); }); this.workloadSelect.value = String(this.workload);
     this.componentSelect.replaceChildren(); for (const component of [...model.components].sort((a, b) => a.id < b.id ? -1 : 1)) { const option = element('option', `${component.label} (${kindLabels[component.kind]})`); option.value = component.id; this.componentSelect.append(option); }
     this.inspectorView.configure(model);
@@ -324,7 +326,7 @@ export class Viewer {
   private renderMetadata(): void {
     const model = this.draft.model; this.title.textContent = model.title; this.modelName.textContent = model.title;
     document.title = `${model.title} | Architecture Simulation Studio`;
-    this.metadata.textContent = `Model v${model.modelVersion} · Traffic ${model.simulation.durationMs} ms`;
+    this.metadata.textContent = `Model v${model.modelVersion} · ${model.workloads.length ? 'Traffic' : 'Duration'} ${model.simulation.durationMs} ms`;
     this.metadata.dataset['review'] = model.review.status;
     this.approval.textContent = model.review.status === 'approved' ? '✓ Approved model' : '○ Draft · UNREVIEWED';
     this.approval.dataset['review'] = model.review.status; this.version.textContent = `v${model.modelVersion}`;
@@ -353,7 +355,8 @@ export class Viewer {
     this.rate.setAttribute('aria-valuetext', `${rate} requests per second`);
   }
   private syncRate(): void {
-    const workload = this.draft.model.workloads[this.workload]!;
+    const workload = this.draft.model.workloads[this.workload];
+    if (!workload) return;
     const traffic = workload.traffic;
     const key = traffic.kind === 'constant' ? 'rps' : traffic.kind === 'ramp' ? 'endRps' : 'peakRps';
     const value = traffic.kind === 'constant' ? traffic.rps : traffic.kind === 'ramp' ? traffic.endRps : traffic.peakRps;
@@ -379,8 +382,14 @@ export class Viewer {
     this.syncRate();
     const form = new ParameterForm('Simulation parameters', changes => this.apply(changes), () => { this.renderParameters(); this.dirtyChanged(); }, () => this.dirtyChanged(), path => valueAt(this.draft.original, path));
     for (const key of ['durationMs', 'drainMs'] as const) form.numeric(`/simulation/${key}`, model.simulation[key]).closest('.parameter')!.setAttribute('data-parameter-group', 'configuration');
-    form.traffic(`/workloads/${this.workload}/traffic`, model.workloads[this.workload]!.traffic, model.simulation.durationMs);
-    form.fields.querySelector('fieldset')!.setAttribute('data-parameter-group', 'traffic');
+    const workload = model.workloads[this.workload];
+    if (workload) {
+      form.traffic(`/workloads/${this.workload}/traffic`, workload.traffic, model.simulation.durationMs);
+      form.fields.querySelector('fieldset')!.setAttribute('data-parameter-group', 'traffic');
+    } else {
+      form.note('This model has no HTTP workload. Select a job target to edit its schedule.');
+      form.content.lastElementChild!.setAttribute('data-parameter-group', 'traffic');
+    }
     const advanced = element('details');
     advanced.dataset['parameterGroup'] = 'configuration';
     advanced.append(element('summary', 'Advanced settings'));
@@ -389,7 +398,7 @@ export class Viewer {
     advanced.append(element('small', 'Keep this number to repeat the same random timings and outcomes.'));
     form.numeric('/simulation/sampleIntervalMs', model.simulation.sampleIntervalMs, advanced);
     for (const [key, value] of Object.entries(model.simulation.budgets)) form.numeric(`/simulation/budgets/${key}`, value, advanced);
-    form.note('All workloads run together. Reset unlocks parameters after a run.');
+    form.note(model.schedules ? 'All workloads and schedules run together. Reset unlocks parameters after a run.' : 'All workloads run together. Reset unlocks parameters after a run.');
     this.parameterForm = form; this.parameterFormHost.replaceChildren(form.node); form.lock(this.hasRun);
   }
   private select(id: string): void {
@@ -421,9 +430,12 @@ export class Viewer {
     const model = this.draft.model; const index = model.components.findIndex(component => component.id === this.selected); const component = model.components[index]!;
     this.updateExplorer(); this.componentSelect.value = component.id; this.inspectorHeading.replaceChildren(componentIcon(component.kind), element('span', `${component.label} — ${kindLabels[component.kind]}`)); this.inspectorHeading.className = `inspector-component kind-${component.kind}`;
     const form = new ParameterForm('Component parameters', changes => this.apply(changes), () => { this.renderInspector(); this.dirtyChanged(); }, () => this.dirtyChanged(), path => valueAt(this.draft.original, path));
+    const scheduleIndex = model.schedules?.findIndex(schedule => schedule.targetId === component.id) ?? -1;
+    const schedule = model.schedules?.[scheduleIndex];
     for (const [key, value] of Object.entries(component.config)) {
       const path = `/components/${index}/config/${key}`;
       if (component.kind === 'message-consumer' && key === 'queueCapacity') form.note('Messages wait at the broker until a consumer is free.');
+      else if (schedule && key === 'queueCapacity') form.note('Waiting job runs stay in the schedule. This Processor has no waiting queue.');
       else if (typeof value === 'number') form.numeric(path, value, form.content, undefined, componentField(component.kind, key));
       else if (value && typeof value === 'object' && 'kind' in value) form.distribution(path, value as Distribution, key === 'processing' ? 'Processing time' : key === 'routingLatency' ? 'Routing time' : 'Time to confirm a publish');
       else if (key === 'preset') form.note('Kafka (simplified)');
@@ -432,6 +444,18 @@ export class Viewer {
         form.note('Target flows');
         form.content.append(element('code', value.join(', ')));
       }
+    }
+    if (schedule) {
+      const { trigger, overlap, execution } = schedule, path = `/schedules/${scheduleIndex}`;
+      const name = element('code', schedule.id); name.translate = false;
+      form.note('Scheduled job'); form.content.append(name);
+      form.note(trigger.kind === 'fixed-interval' ? 'Triggers at a fixed interval.' : 'Triggers after the previous run completes.');
+      form.note(execution === 'per-instance' ? 'Each instance triggers its own runs.' : 'One run starts for all instances.');
+      if (overlap) form.note(overlap.policy === 'skip' ? 'A trigger is skipped while a run is active.' : overlap.policy === 'wait' ? 'A new run waits while a run is active.' : 'Runs can overlap up to the concurrency limit.');
+      form.numeric(`${path}/trigger/initialDelayMs`, trigger.initialDelayMs);
+      if (trigger.kind === 'fixed-interval') form.numeric(`${path}/trigger/intervalMs`, trigger.intervalMs);
+      else form.numeric(`${path}/trigger/delayMs`, trigger.delayMs);
+      if (overlap && overlap.policy !== 'skip') form.numeric(`${path}/overlap/maxPending`, overlap.maxPending, form.content, undefined, undefined, overlap.policy === 'wait' ? 1 : 0);
     }
     if (component.kind === 'cache') form.note('Hit ratio is fixed and independent for every lookup. No cache keys, TTL, eviction, or warm-up are modeled.');
     if (component.kind === 'event-stream') form.note('Simplified partitions and static owners only. Lag means backlog plus in flight, not Kafka offset lag. Replication, commits, and rebalancing are not modeled.');
@@ -454,8 +478,9 @@ export class Viewer {
       };
       this.inspectorNotes.append(element('h3', 'Sequential handler steps'), list(handler.steps));
     }
-    const prefix = `/components/${index}`;
-    const claims = model.claims.filter(claim => claim.path === '' || claim.path === prefix || claim.path.startsWith(`${prefix}/`));
+    const scheduleIndex = model.schedules?.findIndex(schedule => schedule.targetId === component.id) ?? -1;
+    const prefixes = [`/components/${index}`, ...scheduleIndex < 0 ? [] : [`/schedules/${scheduleIndex}`]];
+    const claims = model.claims.filter(claim => claim.path === '' || prefixes.some(prefix => claim.path === prefix || claim.path.startsWith(`${prefix}/`)));
     const evidence = element('ul');
     claims.slice(0, 50).forEach(claim => evidence.append(element('li', `${claim.classification}: ${claim.note} (${claim.sourceIds.join(', ') || 'no source'})`)));
     if (!claims.length) evidence.append(element('li', 'No node-specific evidence is recorded.'));
@@ -472,7 +497,7 @@ export class Viewer {
   }
   private clearResults(): void {
     this.results.clear();
-    this.graph?.client.setResult(this.draft.model);
+    this.graph?.setResult(this.draft.model);
     this.signal.hidden = true;
     this.graph?.highlightSignal();
     this.workspace.summarizeResults('Run to see outcomes');
@@ -480,8 +505,13 @@ export class Viewer {
   private summarize(result: SimulationResult): void {
     const { succeeded, failed, unfinished } = result.e2e;
     const prefix = result.status === 'completed' ? 'Final' : 'Partial';
-    this.workspace.summarizeResults(`${prefix} E2E · ${succeeded} succeeded · ${failed} failed · ${unfinished} unfinished`);
-    const signal = firstSignal(result);
+    // Job totals include background work, like the E2E totals. A denied trigger stays unfinished.
+    const jobs = (result.schedules ?? []).reduce((sum, job) => ({ succeeded: sum.succeeded + job.e2e.succeeded, failed: sum.failed + job.e2e.failed, unfinished: sum.unfinished + job.triggered - job.skipped - job.rejected - job.e2e.succeeded - job.e2e.failed }), { succeeded: 0, failed: 0, unfinished: 0 });
+    const jobText = `${jobs.succeeded} succeeded · ${jobs.failed} failed · ${jobs.unfinished} unfinished`;
+    this.workspace.summarizeResults(!result.schedules ? `${prefix} E2E · ${succeeded} succeeded · ${failed} failed · ${unfinished} unfinished`
+      : !this.draft.model.workloads.length ? `${prefix} jobs · ${jobText}`
+      : `${prefix} E2E · ${succeeded} succeeded · ${failed} failed · ${unfinished} unfinished · Jobs: ${jobs.failed} failed · ${jobs.unfinished} unfinished`);
+    const signal = firstSignal(result, this.draft.model.schedules);
     this.graph.highlightSignal(signal?.id);
     this.signal.hidden = !signal;
     if (signal) {
@@ -520,12 +550,12 @@ export class Viewer {
   }
   private workerUpdate(state: ViewerState, message?: WorkerResponse): void {
     if (this.disposed) return;
-    const unfinished = message?.type === 'COMPLETED' && (message.result.http.unfinished > 0 || message.result.e2e.unfinished > 0);
+    const unfinished = message?.type === 'COMPLETED' && (message.result.http.unfinished > 0 || message.result.e2e.unfinished > 0 || Boolean(message.result.schedules?.some(job => job.unfinished > 0 || job.e2e.unfinished > 0)));
     const label = unfinished && state === 'completed' ? 'Time limit reached with unfinished work' : stateLabels[state]; if (this.status.textContent !== label) this.status.textContent = label;
     this.status.dataset['state'] = state;
     if (message?.type === 'PROGRESS') this.progress.value = message.fraction;
     if (message?.type === 'SNAPSHOT' || message?.type === 'PAUSED') this.graph.snapshot(message.snapshot);
-    if (message?.type === 'COMPLETED' || message?.type === 'CANCELLED') { this.result = message.result; this.graph.client.setResult(this.draft.model, message.result); this.summarize(message.result); this.results.set(message.result, { title: this.draft.model.title, version: this.draft.model.modelVersion }); this.inspectorView.setResult(message.result); this.graph.snapshot(message.result.snapshots.at(-1)!); this.progress.value = message.result.status === 'completed' ? 1 : this.progress.value; }
+    if (message?.type === 'COMPLETED' || message?.type === 'CANCELLED') { this.result = message.result; this.graph.setResult(this.draft.model, message.result); this.summarize(message.result); this.results.set(message.result, { title: this.draft.model.title, version: this.draft.model.modelVersion }); this.inspectorView.setResult(message.result); this.graph.snapshot(message.result.snapshots.at(-1)!); this.progress.value = message.result.status === 'completed' ? 1 : this.progress.value; }
     if (state === 'error') this.announce(message?.type === 'ERROR' ? this.diagnostics(message.diagnostics) : 'A Web Worker could not start. Simulation requires Web Worker support.');
     // The controller immediately delivers the receiving state in the same task.
     // Keep keyboard focus on Pause while the worker hands off the result.

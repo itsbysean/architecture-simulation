@@ -14,7 +14,7 @@ type Folder = Pick<Application, 'label'> & { componentIds: [string, ...string[]]
 export function deploymentFolders(model: Architecture): Folder[] {
   const apps = model.view?.applications ?? [];
   const members = new Set(apps.flatMap(app => app.componentIds));
-  const folders: Folder[] = [{ category: 'Traffic source', label: 'Traffic source', componentIds: [CLIENT_ID] }];
+  const folders: Folder[] = model.workloads.length ? [{ category: 'Traffic source', label: 'Traffic source', componentIds: [CLIENT_ID] }] : [];
   for (const app of apps) folders.push({ ...app, category: 'Application', explicit: true });
   for (const c of model.components) {
     if (!members.has(c.id)) folders.push({ category: categories[c.kind], label: categories[c.kind], componentIds: [c.id] });

@@ -7,7 +7,8 @@ let nextId = 0;
 const names: Record<string, string> = {
   durationMs: 'Traffic duration (ms)', drainMs: 'Time to finish pending work (ms)', sampleIntervalMs: 'Chart recording interval (ms)', seed: 'Random seed', replicas: 'Instances', concurrency: 'Max concurrent operations', queueCapacity: 'Max waiting tasks',
   capacity: 'Max queued messages', capacityPerPartition: 'Max queued messages per partition', capacityPerSubscription: 'Max queued messages per subscription', partitions: 'Partitions', hitRatio: 'Cache hit rate (0–1)', failureProbability: 'Failure rate (0–1)',
-  valueMs: 'Fixed time (ms)', minMs: 'Minimum time (ms)', maxMs: 'Maximum time (ms)', meanMs: 'Average time (ms)', stddevMs: 'Standard deviation (ms)', rps: 'Requests per second', startRps: 'Initial requests per second', endRps: 'Final requests per second', baseRps: 'Normal requests per second', peakRps: 'Peak requests per second', startMs: 'Spike start (ms)', endMs: 'Spike end (ms)', maxEvents: 'Max simulation events', maxActiveRoots: 'Max unfinished requests', maxMessages: 'Max unfinished messages'
+  valueMs: 'Fixed time (ms)', minMs: 'Minimum time (ms)', maxMs: 'Maximum time (ms)', meanMs: 'Average time (ms)', stddevMs: 'Standard deviation (ms)', rps: 'Requests per second', startRps: 'Initial requests per second', endRps: 'Final requests per second', baseRps: 'Normal requests per second', peakRps: 'Peak requests per second', startMs: 'Spike start (ms)', endMs: 'Spike end (ms)', maxEvents: 'Max simulation events', maxActiveRoots: 'Max unfinished requests', maxMessages: 'Max unfinished messages',
+  initialDelayMs: 'First trigger time (ms)', intervalMs: 'Trigger interval (ms)', delayMs: 'Delay after completion (ms)', maxPending: 'Max waiting job runs'
 };
 export function componentField(kind: string, key: string): string | undefined {
   if (key === 'concurrency') {
@@ -36,6 +37,7 @@ function constraints(key: string): { min: number; max: number; integer: boolean 
   if (key === 'maxEvents') return { min: 1, max: 5000000, integer: true };
   if (key === 'maxActiveRoots') return { min: 1, max: 200000, integer: true };
   if (key === 'maxMessages') return { min: 1, max: 500000, integer: true };
+  if (key === 'intervalMs' || key === 'delayMs') return { min: 1, max: 3600000, integer: false };
   if (key.endsWith('Ms')) return { min: key === 'durationMs' ? 1 : 0, max: 3600000, integer: false };
   if (key.endsWith('Rps') || key === 'rps') return { min: 0, max: 100000, integer: false };
   return { min: key === 'queueCapacity' ? 0 : 1, max: 100000, integer: true };
@@ -72,8 +74,8 @@ export class ParameterForm {
     this.changes.set(path, value);
     if (!this.dirty) { this.dirty = true; this.changed(); }
   }
-  numeric(path: string, value: number, parent: HTMLElement = this.content, onValue?: (value: number) => void, title?: string): HTMLInputElement {
-    const key = path.split('/').at(-1)!; const bounds = constraints(key); const id = `parameter-${++nextId}`;
+  numeric(path: string, value: number, parent: HTMLElement = this.content, onValue?: (value: number) => void, title?: string, min?: number): HTMLInputElement {
+    const key = path.split('/').at(-1)!; const bounds = constraints(key); if (min !== undefined) bounds.min = min; const id = `parameter-${++nextId}`;
     const row = element('div', undefined, 'parameter'); const label = element('label', title ?? names[key] ?? key); label.htmlFor = id;
     const input = element('input'); input.id = id; input.name = path; input.type = 'number'; input.required = true; input.value = Number.isFinite(value) ? String(value) : '';
     input.min = String(bounds.min); input.max = String(bounds.max); input.step = bounds.integer ? '1' : 'any';

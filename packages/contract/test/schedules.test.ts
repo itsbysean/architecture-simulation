@@ -25,11 +25,8 @@ function estimate(model: Architecture) {
 }
 
 describe('scheduled job contract 1.1.0', () => {
-  it('accepts a draft but refuses to execute or publish it', () => {
-    expect(validateArchitecture(scheduled()).ok).toBe(true);
-    for (const purpose of ['execute', 'publish'] as const) {
-      expect(validateArchitecture(scheduled(), purpose).diagnostics).toEqual(expect.arrayContaining([expect.objectContaining({ code: 'schedules-not-executable', path: '/schedules' })]));
-    }
+  it('accepts a model for drafting and execution', () => {
+    for (const purpose of ['draft', 'execute'] as const) expect(validateArchitecture(scheduled(), purpose).ok).toBe(true);
   });
   it('allows a job-only model in 1.1.0 and not in 1.0.0', () => {
     const model = scheduled(); model.workloads = [];

@@ -100,11 +100,6 @@ export interface Transition {
   arrivals: number; succeeded: number; failed: number;
 }
 export interface SimulationOptions {
-  /**
-   * Internal. Runs 1.1.0 schedules before release.
-   * CLI and Viewer must not set this option.
-   */
-  unreleasedSchedules?: true;
   /** Display-only observer. Failure disables observation, never the calculation. */
   observation?: (event: SimulationObservation) => void;
   trace?: (event: TraceEvent) => void;
@@ -144,8 +139,7 @@ export class Simulation {
   private observationOrdinal = 0;
   private failedObservation = false;
   constructor(input: unknown, private readonly options: SimulationOptions = {}) {
-    // Draft validation differs from execute validation only in the release guard for schedules.
-    const validated = validateArchitecture(input, options.unreleasedSchedules ? 'draft' : 'execute');
+    const validated = validateArchitecture(input, 'execute');
     if (!validated.ok) throw new ModelValidationError(validated.diagnostics);
     this.model = JSON.parse(JSON.stringify(validated.model)) as Architecture;
     this.hash = modelHash(this.model);
@@ -248,7 +242,11 @@ export class Simulation {
 
   private trigger(scope: ScheduleScope<Root>): void {
     const { decision, runId } = this.schedules.decide(scope);
-    if (decision === 'skip' || decision === 'reject' || !this.budgets.reserve('roots')) return;
+    const observed = { type: 'schedule-trigger', rootId: runId, componentId: scope.targetId, scheduleId: scope.id } as const;
+    if (decision === 'skip' || decision === 'reject') { this.observe({ ...observed, decision }); return; }
+    const admitted = this.budgets.reserve('roots');
+    this.observe({ ...observed, decision: admitted ? decision : 'denied' });
+    if (!admitted) return;
     const root: Root = { id: runId, arrivedUs: this.nowUs, httpTerminal: false, failed: false, outstandingAsync: 0, publishOrdinal: 0, hops: 0, entryId: scope.targetId, observationCalls: 0, scope };
     this.roots.set(root.id, root);
     scope.stats.admitted++;
@@ -261,10 +259,12 @@ export class Simulation {
     scope.active++;
     this.kernel.schedule(this.nowUs, 1, () => {
       scope.stats.started++; scope.stats.startDelayUs.push(this.nowUs - root.arrivedUs);
+      this.observe({ type: 'job-started', rootId: root.id, componentId: scope.targetId, scheduleId: scope.id });
       this.request(root, scope.targetId, '', '', outcome => {
         root.httpTerminal = true; root.failed ||= !outcome.ok;
         scope.active--; scope.stats[outcome.ok ? 'succeeded' : 'failed']++;
         (outcome.ok ? scope.stats.successUs : scope.stats.failedUs).push(this.nowUs - root.arrivedUs);
+        this.observe({ type: 'job-completed', rootId: root.id, componentId: scope.targetId, scheduleId: scope.id, outcome: outcome.ok ? 'success' : 'failure' });
         const next = scope.pending.shift();
         if (next) this.launch(scope, next);
         // Register the next delay trigger before the finish check.
@@ -291,8 +291,10 @@ export class Simulation {
 
   private completeRoot(root: Root): void {
     if (!root.httpTerminal || root.outstandingAsync !== 0) return;
-    if (root.scope) (root.failed ? root.scope.stats.e2eFailedUs : root.scope.stats.e2eSuccessUs).push(this.nowUs - root.arrivedUs);
-    else {
+    if (root.scope) {
+      (root.failed ? root.scope.stats.e2eFailedUs : root.scope.stats.e2eSuccessUs).push(this.nowUs - root.arrivedUs);
+      this.observe({ type: 'job-e2e-completed', rootId: root.id, componentId: root.entryId, scheduleId: root.scope.id, outcome: root.failed ? 'failure' : 'success' });
+    } else {
       this.e2e.complete(!root.failed, root.arrivedUs, this.nowUs);
       this.observe({ type: 'e2e-completed', rootId: root.id, componentId: root.entryId, outcome: root.failed ? 'failure' : 'success' });
     }

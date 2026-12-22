@@ -39,7 +39,8 @@ export class DraftModel {
     for (const { path, value } of changes) {
     const allowed = /^\/simulation\/(seed|durationMs|drainMs|sampleIntervalMs|budgets\/(maxEvents|maxActiveRoots|maxMessages))$/.test(path)
       || /^\/components\/(0|[1-9][0-9]*)\/config\/[a-zA-Z]+(?:\/[a-zA-Z]+)?$/.test(path)
-      || /^\/workloads\/(0|[1-9][0-9]*)\/traffic(?:\/[a-zA-Z]+)?$/.test(path);
+      || /^\/workloads\/(0|[1-9][0-9]*)\/traffic(?:\/[a-zA-Z]+)?$/.test(path)
+      || /^\/schedules\/(0|[1-9][0-9]*)\/(trigger\/(initialDelayMs|intervalMs|delayMs)|overlap\/maxPending)$/.test(path);
     const old = valueAt(this.current, path);
     if (!allowed || old === undefined || typeof old === 'string' || (typeof old !== 'number' && (old === null || typeof old !== 'object'))) {
       return { ok: false, diagnostics: [{ code: 'edit-path', path, message: 'Only existing numeric values, distributions, and traffic can be edited.', severity: 'error' }] };
