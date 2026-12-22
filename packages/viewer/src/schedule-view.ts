@@ -40,7 +40,7 @@ export class ScheduleView {
     if (!schedule) return;
     const saved = state?.aggregate?.counters.schedules?.find(item => item.scheduleId === this.id);
     const final = state ? undefined : this.result?.schedules?.find(item => item.scheduleId === this.id);
-    const totals = saved ? [saved.waiting + saved.active, saved.succeeded, saved.failed]
+    const totals = saved ? [saved.waiting + saved.active + saved.denied, saved.succeeded, saved.failed]
       : [final?.unfinished, final?.succeeded, final?.failed];
     const counts = saved ?? final;
     write(this.rule, triggerText(schedule));

@@ -49,6 +49,8 @@ test('a model with traffic and a job runs like Node and replays both sources', a
 test('a job-only model can be edited, run, reset and replaced by an HTTP model', async ({ page }, info) => {
   await load(page, jobOnly());
   await expect(page.locator('.client')).toHaveCount(0);
+  const clientLegend = page.getByText('Client combines all HTTP workloads.');
+  await expect(clientLegend).toHaveAttribute('hidden', '');
   await expect(page.locator('.quick-traffic')).toBeHidden();
   const folder = page.locator('.app-toggle');
   await folder.press('Enter'); await expect(folder).toHaveAttribute('aria-expanded', 'false');
@@ -73,6 +75,7 @@ test('a job-only model can be edited, run, reset and replaced by an HTTP model',
   await expect(card(page)).toHaveCount(0);
   await expect(page.locator('.client')).toHaveCount(1);
   await expect(page.locator('.quick-traffic')).toBeVisible();
+  await expect(clientLegend).not.toHaveAttribute('hidden');
   await page.screenshot({ path: info.outputPath('after-import.png') });
 });
 
@@ -98,6 +101,14 @@ test('summary counts failed background work, and edge keys stay on model connect
   const edges = page.locator('.edge-hit');
   await edges.first().press('End'); await expect(edges.last()).toBeFocused();
   await edges.last().press('ArrowRight'); await expect(edges.first()).toBeFocused();
+});
+
+test('the job card counts the run that reached the root limit', async ({ page }) => {
+  const model = jobOnly(25, 40, 5); model.simulation.budgets.maxActiveRoots = 1;
+  await load(page, model); await setMotion(page, 'off'); await page.locator('.toolbar-menu[open] > summary').click();
+  await page.locator('#run').click();
+  // One run is active and the next trigger is denied. Both are unfinished, as in the results table.
+  await expect(card(page).locator('.client-count')).toHaveText(['2', '0', '0']);
 });
 
 test('four-digit counts fit the job card in each language', async ({ page }, info) => {

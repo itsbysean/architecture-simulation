@@ -1,6 +1,6 @@
 # M11 Scheduled Jobs — integrated verification (SJ08)
 
-Date: 2026-12-23. Code: `39c3ae6` on `feat/scheduled-jobs`. Baseline: `main` at `6d23c97`. Machine: macOS (Darwin 27.3.0), Apple silicon.
+Date: 2026-12-23. Code: `87f91db` plus the three review fixes on `feat/scheduled-jobs`. Baseline: `main` at `6d23c97`. Machine: macOS (Darwin 27.3.0), Apple silicon.
 
 **Verdict: PARTIAL.** One browser test fails in Firefox, so the E2E acceptance is not met. The first integration run failed with one timeout, and later runs passed. The review was not independent. This is a local result. It does not authorize a merge, deployment, or Release.
 
@@ -10,7 +10,7 @@ Date: 2026-12-23. Code: `39c3ae6` on `feat/scheduled-jobs`. Baseline: `main` at 
 | --- | --- | --- |
 | `pnpm lint` (ESLint and generated-file checks) | PASS | PASS |
 | `pnpm typecheck` | PASS | PASS |
-| `pnpm test` (636 tests) | PASS | PASS |
+| `pnpm test` (637 tests) | PASS | PASS |
 | `pnpm test:integration` (87 tests) | First run FAIL (1 timeout), reruns PASS, see note 1 | PASS |
 | `pnpm build` | PASS | PASS |
 | `pnpm verify:skill` | PASS | PASS |
@@ -20,11 +20,11 @@ Date: 2026-12-23. Code: `39c3ae6` on `feat/scheduled-jobs`. Baseline: `main` at 
 
 On Node 26, the commands of the same scripts ran directly with the Node 26 executable.
 
-| Browser journeys (`pnpm test:e2e` on Node 24, 73 per browser) | Result |
+| Browser journeys (`pnpm test:e2e` on Node 24, 74 per browser) | Result |
 | --- | --- |
-| Chromium | PASS, 73 of 73 |
-| WebKit | PASS, 73 of 73 |
-| Firefox | FAIL, 72 of 73, see note 2 |
+| Chromium | PASS, 74 of 74 |
+| WebKit | PASS, 74 of 74 |
+| Firefox | FAIL, 73 of 74, see note 2 |
 
 ## Determinism and unchanged artifacts
 
@@ -53,11 +53,11 @@ The scheduled scenario is one measurement, not a gate. Its standalone HTML is 1.
 
 An automated code review (high effort) read the source and schema changes against `main`. The same AI session that wrote the code ran it. It is not an independent review and not a human review. It did not read the generated files, and it did not read the new tests or the documents line by line.
 
-It found no defect that changes a result. It found three minor defects. They are not fixed:
+It found no defect that changes a result. It found three minor defects. All three are fixed, and each fix has a test that failed before the fix. After the fixes, the checks in the tables ran again. The determinism hash and the large scheduled model measurement are from before the fixes. The fixes do not change the engine or the visualization data.
 
-1. A job-only model shows the playback legend for the Client, but the diagram has no Client (`packages/viewer/src/app.ts`).
-2. After a `max-active-roots` stop, the job card in replay state does not count the denied run in Unfinished. The results table counts it (`packages/viewer/src/schedule-view.ts`).
-3. The `arrival-budget` and `sample-budget` diagnostics point to `/workloads` when schedules cause them (`packages/contract/src/semantics.ts`).
+1. A job-only model showed the playback legend for the Client, but the diagram has no Client.
+2. After a `max-active-roots` stop, the job card in replay state did not count the denied run in Unfinished.
+3. The `arrival-budget` and `sample-budget` diagnostics pointed to `/workloads` when schedules caused them.
 
 ## Not run
 

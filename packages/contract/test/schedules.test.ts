@@ -42,6 +42,15 @@ describe('scheduled job contract 1.1.0', () => {
     const empty = scheduled(); delete empty.schedules;
     fails(empty, 'schedule-required', '/schedules');
   });
+  it('reports a budget error on the part that exceeds the limit', () => {
+    const many = scheduled({ trigger: { kind: 'fixed-interval', initialDelayMs: 0, intervalMs: 1 } });
+    many.simulation.durationMs = 300_000;
+    fails(many, 'arrival-budget', '/schedules');
+    many.workloads = [];
+    fails(many, 'arrival-budget', '/schedules');
+    const busy = scheduled(); Object.assign(busy.workloads[0]!.traffic, { rps: 100_000 }); busy.simulation.durationMs = 3000;
+    fails(busy, 'arrival-budget', '/workloads');
+  });
   it('checks the dedicated Processor target', () => {
     fails(scheduled({ targetId: 'missing' }), 'unknown-reference', '/schedules/0/targetId');
     fails(scheduled({ targetId: 'api' }), 'target-kind', '/schedules/0/targetId');

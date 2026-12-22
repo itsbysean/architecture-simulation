@@ -16,7 +16,7 @@
           "status": "installed",
           "source": "<development-repository>",
           "ref": null,
-          "hash": "3da0d0bed99fe66f82443bc7e547b017d0fe3682fe689ebca4121933f52542e9",
+          "hash": "237d2e7c25c73bd675c91cbd70f598d3a48fb597ff9aa46498beb5d4c1ade2ad",
           "path": "<temporary>/linked/.agents/skills/architecture-simulation",
           "scope": "project",
           "agents": [
@@ -39,7 +39,7 @@
           "status": "installed",
           "source": "<development-repository>",
           "ref": null,
-          "hash": "3da0d0bed99fe66f82443bc7e547b017d0fe3682fe689ebca4121933f52542e9",
+          "hash": "237d2e7c25c73bd675c91cbd70f598d3a48fb597ff9aa46498beb5d4c1ade2ad",
           "path": "<temporary>/copied/.agents/skills/architecture-simulation",
           "scope": "project",
           "agents": [

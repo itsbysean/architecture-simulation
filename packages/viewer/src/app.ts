@@ -87,6 +87,7 @@ export class Viewer {
   private readonly playbackState = element('p', 'Replay not prepared.', 'playback-state');
   private readonly playbackProgress = element('progress', undefined, 'playback-progress');
   private readonly quickTraffic = element('div', undefined, 'quick-traffic');
+  private readonly clientLegend = element('p', 'Client combines all HTTP workloads. Its rate follows the configured traffic. Awaiting, Succeeded and Failed use saved HTTP counts. Final HTTP p95 covers successful responses over the run.', 'diagram-legend');
   private readonly rate = element('input');
   private readonly rateLabel = element('label');
   private readonly rateValue = element('output');
@@ -247,7 +248,8 @@ export class Viewer {
     const guide = element('details');
     guide.append(element('summary', 'How to read playback'), this.timeRange, help,
       element('p', 'Solid lines show synchronous calls or publish acknowledgements. Dashed lines show asynchronous delivery. × N total counts failures so far. Select a line to inspect it.', 'diagram-legend'),
-      element('p', 'Client combines all HTTP workloads. Its rate follows the configured traffic. Awaiting, Succeeded and Failed use saved HTTP counts. Final HTTP p95 covers successful responses over the run. Filled arrows show requests and publishes. Hollow arrows show responses and acknowledgements. Diamonds: async delivery. X: failed return. Movement is stretched for display, not latency. Node counts use the saved aggregate time above. Red flags mark full capacity or local waiting. Counts below each shape show saved state; cumulative outcomes are labelled separately. Metrics remain final calculation values. Stop ends the preview.', 'diagram-legend'));
+      this.clientLegend,
+      element('p', 'Filled arrows show requests and publishes. Hollow arrows show responses and acknowledgements. Diamonds: async delivery. X: failed return. Movement is stretched for display, not latency. Node counts use the saved aggregate time above. Red flags mark full capacity or local waiting. Counts below each shape show saved state; cumulative outcomes are labelled separately. Metrics remain final calculation values. Stop ends the preview.', 'diagram-legend'));
     detailBody.append(this.playbackState, this.playbackProgress, this.clocks.node, this.flowNote, this.replay.summary, guide);
     details.append(detailBody);
     const camera = element('div', undefined, 'canvas-camera');
@@ -303,6 +305,7 @@ export class Viewer {
     if (!model.components.some(component => component.id === this.selected)) this.selected = model.components[0].id;
     this.workload = Math.max(0, Math.min(this.workload, model.workloads.length - 1));
     this.quickTraffic.hidden = !model.workloads.length;
+    this.clientLegend.hidden = !model.workloads.length;
     this.workloadRow.hidden = this.navigation !== 'Traffic & Workload' || !model.workloads.length;
     this.workloadSelect.replaceChildren(); model.workloads.forEach((workload, index) => { const option = element('option', workload.id); option.value = String(index); this.workloadSelect.append(option); }); this.workloadSelect.value = String(this.workload);
     this.componentSelect.replaceChildren(); for (const component of [...model.components].sort((a, b) => a.id < b.id ? -1 : 1)) { const option = element('option', `${component.label} (${kindLabels[component.kind]})`); option.value = component.id; this.componentSelect.append(option); }

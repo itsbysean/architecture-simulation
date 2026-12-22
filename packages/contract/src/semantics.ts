@@ -329,8 +329,10 @@ export function validateSemantics(model: Architecture, purpose: ValidationPurpos
     else if (component.kind === 'event-stream') configuredCapacity += component.config.partitions * component.config.capacityPerPartition;
     else if (component.kind === 'pubsub') configuredCapacity += component.config.capacityPerSubscription * (subscriptions.get(component.id)?.length ?? 0);
   }
-  const expectedRoots = scheduledRuns + model.workloads.reduce((sum, workload) => sum + Math.max(0, expectedArrivals(workload.traffic, model.simulation.durationMs)), 0);
-  const arrivalUpperBound = scheduledRuns + model.workloads.reduce((sum, workload) => sum + Math.ceil(Math.max(0, expectedArrivals(workload.traffic, model.simulation.durationMs))), 0);
+  const workloadRoots = model.workloads.reduce((sum, workload) => sum + Math.max(0, expectedArrivals(workload.traffic, model.simulation.durationMs)), 0);
+  const expectedRoots = scheduledRuns + workloadRoots;
+  const workloadUpperBound = model.workloads.reduce((sum, workload) => sum + Math.ceil(Math.max(0, expectedArrivals(workload.traffic, model.simulation.durationMs))), 0);
+  const arrivalUpperBound = scheduledRuns + workloadUpperBound;
   // HTTP arrivals give two samples (HTTP, E2E). Job runs give three.
   const latencySamplesUpperBound = 2 * arrivalUpperBound + scheduledRuns;
   const durationUs = Math.round(model.simulation.durationMs * 1_000) + Math.round(model.simulation.drainMs * 1_000);
@@ -342,7 +344,7 @@ export function validateSemantics(model: Architecture, purpose: ValidationPurpos
   const snapshotUpperBound = Math.ceil((rawSnapshotCount - 1) / snapshotStride) + 1;
   const seriesPointsUpperBound = snapshotUpperBound * pointsPerSnapshot;
   if (configuredCapacity > LIMITS.configuredCapacity) error('capacity-budget', '/components', 'Configured waiting capacity exceeds 1000000, including broker multipliers.');
-  if (expectedRoots > LIMITS.expectedRoots) error('arrival-budget', '/workloads', model.schedules ? 'Expected roots across workloads and schedules exceed 200000.' : 'Expected roots across workloads exceed 200000.');
-  if (latencySamplesUpperBound > LIMITS.latencySamples) error('sample-budget', '/workloads', 'Latency sample upper bound exceeds 1000000.');
+  if (expectedRoots > LIMITS.expectedRoots) error('arrival-budget', workloadRoots > LIMITS.expectedRoots ? '/workloads' : '/schedules', model.schedules ? 'Expected roots across workloads and schedules exceed 200000.' : 'Expected roots across workloads exceed 200000.');
+  if (latencySamplesUpperBound > LIMITS.latencySamples) error('sample-budget', 2 * workloadUpperBound > LIMITS.latencySamples ? '/workloads' : '/schedules', 'Latency sample upper bound exceeds 1000000.');
   return { diagnostics, estimate: { expectedRoots, arrivalUpperBound, latencySamplesUpperBound, configuredCapacity, totalSlots, rawSnapshotCount, snapshotStride, snapshotUpperBound, pointsPerSnapshot, seriesPointsUpperBound } };
 }
