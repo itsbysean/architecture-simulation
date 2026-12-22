@@ -70,9 +70,17 @@ test('OS reduced motion wins over system mode and motion-off changes keep final 
 
 test('pause and resume during the bounded package handoff determine autoplay without recalculation', async ({ page }) => {
   const model = JSON.parse(readFileSync('docs/verification/host-approved/repository-v2.architecture.json', 'utf8')) as Architecture;
-  await load(page, model); await page.locator('#run').click();
-  await expect(page.locator('#playback-state')).toHaveAttribute('data-state', 'preparing');
-  await page.locator('#playback-action[data-action=pause]').click(); await expect(page.locator('#playback-state')).toContainText('paused by user');
+  await load(page, model);
+  // The page clicks Pause when the handoff starts. A slow browser cannot finish the handoff before that click.
+  await page.evaluate(() => {
+    const state = document.getElementById('playback-state')!;
+    new MutationObserver((_, observer) => {
+      if (state.dataset['state'] !== 'preparing') return;
+      observer.disconnect(); document.querySelector<HTMLButtonElement>('#playback-action[data-action=pause]')!.click();
+    }).observe(state, { attributes: true, attributeFilter: ['data-state'] });
+  });
+  await page.locator('#run').click();
+  await expect(page.locator('#playback-state')).toContainText('paused by user');
   await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'paused');
   await expect(page.locator('#flow-replay')).toHaveAttribute('data-presentation-ms', '0'); await expect(page.locator('.flow-particle')).toHaveCount(0);
   await page.locator('#playback-action[data-action=resume]').click(); await expect(page.locator('#flow-replay')).toHaveAttribute('data-state', 'playing'); await page.locator('#show-results').click();

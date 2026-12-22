@@ -75,4 +75,6 @@ The first GitHub Actions run on `main` (51053853981, Ubuntu 26.04) passed the `c
 - Particles, 3 failures in WebKit: the runner painted less often than the 120 ms particle movement. The test now controls the page clock.
 - Accessibility scan, 1 failure in Firefox: the test now skips the scan in Firefox. Note 2 describes the crash. Chromium and WebKit run the scan.
 
-All 222 browser tests passed locally. A Linux run of these fixes is not available yet. The verdict does not change until that run.
+All 222 browser tests passed locally.
+
+The second run (51143388764) passed the 7 tests above and 221 of 222 browser tests. One WebKit test failed: the replay handoff finished before the test clicked Pause. The page now clicks Pause when the handoff starts. The test passed 45 local repetitions in three browsers. A Linux run of this change is not available yet. The verdict does not change until that run.
