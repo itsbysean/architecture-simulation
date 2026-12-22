@@ -7,7 +7,7 @@ import { VisualizationCollector } from '../../packages/viewer/src/visualization-
 export const fixture = (name = 'http-fixed'): Architecture => JSON.parse(readFileSync(new URL(`../../fixtures/valid/${name}.json`, import.meta.url), 'utf8')) as Architecture;
 export function single(name = 'http-fixed'): Architecture {
   const model = fixture(name); model.simulation.durationMs = 2; model.simulation.drainMs = 100;
-  model.workloads[0].traffic = { kind: 'constant', rps: 1000 }; return model;
+  model.workloads[0]!.traffic = { kind: 'constant', rps: 1000 }; return model;
 }
 export function visualize(model: Architecture, policy: Partial<VisualizationPolicy> = {}, batch = 10_000, observations?: SimulationObservation[]) {
   const collector = new VisualizationCollector(modelHash(model), model.simulation.seed, model, policy);

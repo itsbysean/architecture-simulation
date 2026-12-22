@@ -18,7 +18,7 @@ export class DraftModel {
   readonly original: Architecture;
   private current: Architecture;
   constructor(input: unknown) {
-    const validation = validateArchitecture(input);
+    const validation = validateArchitecture(input, 'execute');
     if (!validation.ok) throw new Error('Initial architecture is invalid.');
     this.original = clone(validation.model); this.current = clone(validation.model);
   }
@@ -26,7 +26,7 @@ export class DraftModel {
   get hash(): string { return modelHash(this.current); }
   restore(): Architecture { this.current = clone(this.original); return this.current; }
   import(bytes: Uint8Array): EditResult {
-    const validation = parseArchitecture(bytes);
+    const validation = parseArchitecture(bytes, 'execute');
     if (!validation.ok) return validation;
     this.current = clone(validation.model); return { ok: true, model: this.current, changed: true };
   }

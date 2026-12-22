@@ -29,7 +29,9 @@ export function calculationModel(model: Architecture): unknown {
     components: sorted(model.components),
     flows: sorted(model.flows),
     subscriptions: sorted(model.subscriptions),
-    workloads: sorted(model.workloads)
+    workloads: sorted(model.workloads),
+    // Absent in 1.0.0 models. Adding an empty key would change every approved hash.
+    ...(model.schedules && { schedules: sorted(model.schedules) })
   };
 }
 

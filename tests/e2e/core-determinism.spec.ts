@@ -37,7 +37,7 @@ test('matches Node synchronous component results across seeds, batches, and paus
   model.flows = original.flows.filter(flow => ids.has(flow.entryComponentId)) as Architecture['flows'];
   model.flows.forEach(flow => { flow.steps = flow.steps.filter(step => step.kind !== 'publish'); });
   model.simulation.durationMs = 100;
-  model.workloads[0].traffic = { kind: 'constant', rps: 1000 };
+  model.workloads[0]!.traffic = { kind: 'constant', rps: 1000 };
   await page.goto('/'); await page.addScriptTag({ content: source });
   for (const seed of [0, 42, 4294967295]) {
     model.simulation.seed = seed;
@@ -54,7 +54,7 @@ test('matches Node synchronous component results across seeds, batches, and paus
 
 test('matches complete twelve-kind asynchronous results and message conservation', async ({ page }) => {
   const model = JSON.parse(readFileSync(new URL('../../fixtures/valid/all-kinds.json', import.meta.url), 'utf8')) as Architecture;
-  model.simulation.durationMs = 100; model.workloads[0].traffic = { kind: 'constant', rps: 1000 };
+  model.simulation.durationMs = 100; model.workloads[0]!.traffic = { kind: 'constant', rps: 1000 };
   await page.goto('/'); await page.addScriptTag({ content: source });
   for (const seed of [0, 42, 4294967295]) {
     model.simulation.seed = seed;

@@ -8,7 +8,7 @@ import type { SimulationOptions } from '../src/index';
 type MessageEvent = Parameters<NonNullable<SimulationOptions['message']>>[0];
 function fixture(): Architecture {
   const model = JSON.parse(readFileSync(new URL('../../../fixtures/valid/async-fixed.json', import.meta.url), 'utf8')) as Architecture;
-  model.simulation.durationMs = 2; model.simulation.drainMs = 100; model.workloads[0].traffic = { kind: 'constant', rps: 1000 };
+  model.simulation.durationMs = 2; model.simulation.drainMs = 100; model.workloads[0]!.traffic = { kind: 'constant', rps: 1000 };
   return model;
 }
 function queue(): Architecture {

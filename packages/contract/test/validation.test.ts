@@ -22,7 +22,7 @@ describe('schema and semantic contract', () => {
     const model = fixture();
     if (field === 'schemaVersion') Object.assign(model, { schemaVersion: '2.0.0' });
     else Object.assign(model.engine, field === 'engine' ? { version: '2.0.0' } : { mathVersion: '2.0.0' });
-    fails(model, 'schema-const');
+    fails(model, field === 'math' ? 'schema-const' : 'schema-enum');
   });
   it('rejects unknown properties and incorrect numeric types without coercion', () => {
     const model = fixture(); Object.assign(model.simulation, { durationMs: '1000' });
@@ -77,7 +77,7 @@ describe('schema and semantic contract', () => {
     const model = fixture('order-demo');
     const consumer = model.components.find(component => component.kind === 'message-consumer')!;
     Object.assign(consumer.config, { queueCapacity: 1 }); fails(model, 'schema-const');
-    Object.assign(consumer.config, { queueCapacity: 0 }); model.workloads[0].entryId = consumer.id;
+    Object.assign(consumer.config, { queueCapacity: 0 }); model.workloads[0]!.entryId = consumer.id;
     fails(model, 'entry-kind', '/workloads/0/entryId');
   });
   it('checks subscription flow ownership, uniqueness, group, and broker counts', () => {
@@ -123,16 +123,16 @@ describe('schema and semantic contract', () => {
   });
   it('checks spike boundaries in milliseconds and after quantization', () => {
     const model = fixture('spike');
-    Object.assign(model.workloads[0].traffic, { endMs: 1001 }); fails(model, 'traffic-bounds');
-    Object.assign(model.workloads[0].traffic, { startMs: 1, endMs: 1.0001 }); fails(model, 'traffic-bounds');
+    Object.assign(model.workloads[0]!.traffic, { endMs: 1001 }); fails(model, 'traffic-bounds');
+    Object.assign(model.workloads[0]!.traffic, { startMs: 1, endMs: 1.0001 }); fails(model, 'traffic-bounds');
   });
   it('limits total expected arrivals across workloads', () => {
     const model = fixture(); model.simulation.durationMs = 2001;
-    Object.assign(model.workloads[0].traffic, { rps: 100_000 }); fails(model, 'arrival-budget');
+    Object.assign(model.workloads[0]!.traffic, { rps: 100_000 }); fails(model, 'arrival-budget');
   });
   it('aggregates snapshot estimates to the fixed series limit', () => {
     const model = fixture(); model.simulation.durationMs = 3_600_000; model.simulation.drainMs = 3_600_000;
-    model.simulation.sampleIntervalMs = 100; Object.assign(model.workloads[0].traffic, { rps: 0 });
+    model.simulation.sampleIntervalMs = 100; Object.assign(model.workloads[0]!.traffic, { rps: 0 });
     const result = validateArchitecture(model);
     expect(result.ok && result.estimate.rawSnapshotCount).toBe(72_001);
     expect(result.ok && result.estimate.snapshotUpperBound).toBeLessThanOrEqual(10_000);

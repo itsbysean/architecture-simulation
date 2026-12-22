@@ -75,8 +75,8 @@ export function validateSemantics(model: Architecture, purpose: ValidationPurpos
     else ids.set(id, path);
   };
   register(model.modelId, '/modelId');
-  for (const field of ['sources', 'claims', 'assumptions', 'components', 'flows', 'subscriptions', 'workloads'] as const) {
-    model[field].forEach((value, index) => register(value.id, `/${field}/${index}/id`));
+  for (const field of ['sources', 'claims', 'assumptions', 'components', 'flows', 'subscriptions', 'workloads', 'schedules'] as const) {
+    model[field]?.forEach((value, index) => register(value.id, `/${field}/${index}/id`));
   }
   const components = new Map(model.components.map(component => [component.id, component]));
   const flows = new Map(model.flows.map(flow => [flow.id, flow]));
@@ -181,6 +181,49 @@ export function validateSemantics(model: Architecture, purpose: ValidationPurpos
     }
   });
 
+  const schedules = model.schedules ?? [];
+  if (model.schemaVersion !== model.engine.version) error('version-mismatch', '/engine/version', 'Schema and engine versions must be equal.');
+  if (model.schemaVersion === '1.0.0') {
+    if (model.schedules) error('schedule-version', '/schedules', 'Schedules require version 1.1.0.');
+    if (model.workloads.length === 0) error('workload-required', '/workloads', 'Version 1.0.0 requires at least one workload.');
+  } else if (!model.schedules) error('schedule-required', '/schedules', 'Version 1.1.0 requires at least one schedule.');
+  // The engine does not run schedules yet. Never produce a result that silently omits them.
+  if (model.schedules && purpose !== 'draft') error('schedules-not-executable', '/schedules', 'Scheduled jobs can be validated but cannot run yet.');
+
+  const invoked = new Set<string>();
+  const collectInvoked = (steps: Step[]): void => steps.forEach(step => {
+    if (step.kind === 'invoke') invoked.add(step.targetId);
+    else if (step.kind === 'cache') collectInvoked(step.missSteps);
+  });
+  model.flows.forEach(flow => collectInvoked(flow.steps));
+  const arrivalEndUs = Math.round(model.simulation.durationMs * 1_000);
+  const scheduled = new Set<string>();
+  let scheduledRuns = 0;
+  let pendingCapacity = 0;
+  schedules.forEach((schedule, index) => {
+    const path = `/schedules/${index}`;
+    const target = components.get(schedule.targetId);
+    let scopes = 1;
+    if (!target) error('unknown-reference', `${path}/targetId`, 'Schedule target does not exist.');
+    else if (target.kind !== 'processor') error('target-kind', `${path}/targetId`, 'Schedule target must be a Processor.');
+    else {
+      if (target.config.queueCapacity !== 0) error('schedule-target-queue', `${path}/targetId`, 'Schedule target requires queueCapacity 0.');
+      if (invoked.has(target.id)) error('schedule-target-invoked', `${path}/targetId`, 'An invoke step cannot target a schedule target.');
+      if (scheduled.has(target.id)) error('schedule-target-shared', `${path}/targetId`, 'Only one schedule can target a Processor.');
+      scheduled.add(target.id);
+      if (schedule.execution === 'per-instance') scopes = target.config.replicas;
+    }
+    const { trigger, overlap } = schedule;
+    if (trigger.kind === 'fixed-interval' && !overlap) error('schedule-overlap', `${path}/overlap`, 'A fixed-interval schedule requires an overlap policy.');
+    if (trigger.kind === 'fixed-delay' && overlap) error('schedule-overlap', `${path}/overlap`, 'A fixed-delay schedule cannot have an overlap policy.');
+    if (overlap && overlap.policy !== 'skip') pendingCapacity += overlap.maxPending * scopes;
+    const initialUs = Math.round(trigger.initialDelayMs * 1_000);
+    if (initialUs >= arrivalEndUs) { error('schedule-start', `${path}/trigger/initialDelayMs`, 'initialDelayMs must be less than durationMs.'); return; }
+    scheduledRuns += scopes * (trigger.kind === 'fixed-interval'
+      ? Math.floor((arrivalEndUs - 1 - initialUs) / Math.round(trigger.intervalMs * 1_000)) + 1
+      : Math.floor((arrivalEndUs - initialUs) / Math.round(trigger.delayMs * 1_000)) + 1);
+  });
+
   // The same graph contains synchronous calls, broker deliveries, cache misses, and LB targets.
   const state = new Map<string, 'visiting' | 'done'>();
   let hasCycle = false;
@@ -213,17 +256,20 @@ export function validateSemantics(model: Architecture, purpose: ValidationPurpos
       model.workloads.forEach((workload, index) => {
         if (cost(workload.entryId) > LIMITS.hops) error('hop-limit', `/workloads/${index}/entryId`, 'Worst-case root expansion exceeds 256 component visits.');
       });
+      schedules.forEach((schedule, index) => {
+        if (cost(schedule.targetId) > LIMITS.hops) error('hop-limit', `/schedules/${index}/targetId`, 'Worst-case root expansion exceeds 256 component visits.');
+      });
     }
   }
   const reachable = new Set<string>();
-  const pending = model.workloads.map(workload => workload.entryId);
+  const pending = [...model.workloads.map(workload => workload.entryId), ...schedules.map(schedule => schedule.targetId)];
   for (let i = 0; i < pending.length; i++) {
     const id = pending[i]!;
     if (reachable.has(id)) continue;
     reachable.add(id); pending.push(...graph.get(id) ?? []);
   }
   model.components.forEach((component, index) => {
-    if (!reachable.has(component.id)) warn('disconnected-component', `/components/${index}`, 'Component is unreachable from HTTP workloads.');
+    if (!reachable.has(component.id)) warn('disconnected-component', `/components/${index}`, model.schedules ? 'Component is unreachable from HTTP workloads and schedules.' : 'Component is unreachable from HTTP workloads.');
   });
 
   model.sources.forEach((source, index) => {
@@ -276,7 +322,7 @@ export function validateSemantics(model: Architecture, purpose: ValidationPurpos
     if (model.review.approvedModelHash !== modelHash(model)) error('approval-hash', '/review/approvedModelHash', 'Approval hash differs from the calculation model.');
   } else if (purpose === 'publish') error('approval-required', '/review/status', 'Publication requires user approval recorded by the AI host.');
 
-  let configuredCapacity = 0;
+  let configuredCapacity = pendingCapacity;
   let totalSlots = 0;
   for (const component of model.components) {
     totalSlots += effectiveSlots(component);
@@ -285,9 +331,10 @@ export function validateSemantics(model: Architecture, purpose: ValidationPurpos
     else if (component.kind === 'event-stream') configuredCapacity += component.config.partitions * component.config.capacityPerPartition;
     else if (component.kind === 'pubsub') configuredCapacity += component.config.capacityPerSubscription * (subscriptions.get(component.id)?.length ?? 0);
   }
-  const expectedRoots = model.workloads.reduce((sum, workload) => sum + Math.max(0, expectedArrivals(workload.traffic, model.simulation.durationMs)), 0);
-  const arrivalUpperBound = model.workloads.reduce((sum, workload) => sum + Math.ceil(Math.max(0, expectedArrivals(workload.traffic, model.simulation.durationMs))), 0);
-  const latencySamplesUpperBound = 2 * arrivalUpperBound;
+  const expectedRoots = scheduledRuns + model.workloads.reduce((sum, workload) => sum + Math.max(0, expectedArrivals(workload.traffic, model.simulation.durationMs)), 0);
+  const arrivalUpperBound = scheduledRuns + model.workloads.reduce((sum, workload) => sum + Math.ceil(Math.max(0, expectedArrivals(workload.traffic, model.simulation.durationMs))), 0);
+  // HTTP arrivals give two samples (HTTP, E2E). Job runs give three.
+  const latencySamplesUpperBound = 2 * arrivalUpperBound + scheduledRuns;
   const durationUs = Math.round(model.simulation.durationMs * 1_000) + Math.round(model.simulation.drainMs * 1_000);
   const intervalUs = Math.round(model.simulation.sampleIntervalMs * 1_000);
   const rawSnapshotCount = Math.ceil(durationUs / intervalUs) + 1;
@@ -297,7 +344,7 @@ export function validateSemantics(model: Architecture, purpose: ValidationPurpos
   const snapshotUpperBound = Math.ceil((rawSnapshotCount - 1) / snapshotStride) + 1;
   const seriesPointsUpperBound = snapshotUpperBound * pointsPerSnapshot;
   if (configuredCapacity > LIMITS.configuredCapacity) error('capacity-budget', '/components', 'Configured waiting capacity exceeds 1000000, including broker multipliers.');
-  if (expectedRoots > LIMITS.expectedRoots) error('arrival-budget', '/workloads', 'Expected roots across workloads exceed 200000.');
+  if (expectedRoots > LIMITS.expectedRoots) error('arrival-budget', '/workloads', model.schedules ? 'Expected roots across workloads and schedules exceed 200000.' : 'Expected roots across workloads exceed 200000.');
   if (latencySamplesUpperBound > LIMITS.latencySamples) error('sample-budget', '/workloads', 'Latency sample upper bound exceeds 1000000.');
   return { diagnostics, estimate: { expectedRoots, arrivalUpperBound, latencySamplesUpperBound, configuredCapacity, totalSlots, rawSnapshotCount, snapshotStride, snapshotUpperBound, pointsPerSnapshot, seriesPointsUpperBound } };
 }

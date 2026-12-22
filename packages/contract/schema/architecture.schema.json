@@ -6,7 +6,7 @@
   "additionalProperties": false,
   "properties": {
     "schemaVersion": {
-      "const": "1.0.0"
+      "enum": ["1.0.0", "1.1.0"]
     },
     "modelId": {
       "$ref": "#/$defs/Id"
@@ -26,7 +26,7 @@
       "additionalProperties": false,
       "properties": {
         "version": {
-          "const": "1.0.0"
+          "enum": ["1.0.0", "1.1.0"]
         },
         "mathVersion": {
           "const": "1.0.0"
@@ -107,7 +107,13 @@
         "$ref": "#/$defs/Workload"
       },
       "maxItems": 20,
-      "minItems": 1
+      "minItems": 0
+    },
+    "schedules": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Schedule" },
+      "minItems": 1,
+      "maxItems": 20
     },
     "view": {
       "$ref": "#/$defs/View"
@@ -1385,6 +1391,143 @@
         "drainMs",
         "sampleIntervalMs",
         "budgets"
+      ]
+    },
+    "ScheduleTrigger": {
+      "title": "ScheduleTrigger",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "fixed-interval"
+            },
+            "initialDelayMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3600000
+            },
+            "intervalMs": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 3600000
+            }
+          },
+          "required": [
+            "kind",
+            "initialDelayMs",
+            "intervalMs"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "fixed-delay"
+            },
+            "initialDelayMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3600000
+            },
+            "delayMs": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 3600000
+            }
+          },
+          "required": [
+            "kind",
+            "initialDelayMs",
+            "delayMs"
+          ]
+        }
+      ]
+    },
+    "ScheduleOverlap": {
+      "title": "ScheduleOverlap",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "policy": {
+              "const": "skip"
+            }
+          },
+          "required": [
+            "policy"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "policy": {
+              "const": "wait"
+            },
+            "maxPending": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            }
+          },
+          "required": [
+            "policy",
+            "maxPending"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "policy": {
+              "const": "concurrent"
+            },
+            "maxPending": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000
+            }
+          },
+          "required": [
+            "policy",
+            "maxPending"
+          ]
+        }
+      ]
+    },
+    "Schedule": {
+      "title": "Schedule",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "targetId": {
+          "$ref": "#/$defs/Id"
+        },
+        "execution": {
+          "enum": [
+            "single",
+            "per-instance"
+          ]
+        },
+        "trigger": {
+          "$ref": "#/$defs/ScheduleTrigger"
+        },
+        "overlap": {
+          "$ref": "#/$defs/ScheduleOverlap"
+        }
+      },
+      "required": [
+        "id",
+        "targetId",
+        "execution",
+        "trigger"
       ]
     },
     "View": {

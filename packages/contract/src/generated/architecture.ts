@@ -97,14 +97,37 @@ export type Traffic =
       startMs: number;
       endMs: number;
     };
+export type ScheduleTrigger =
+  | {
+      kind: 'fixed-interval';
+      initialDelayMs: number;
+      intervalMs: number;
+    }
+  | {
+      kind: 'fixed-delay';
+      initialDelayMs: number;
+      delayMs: number;
+    };
+export type ScheduleOverlap =
+  | {
+      policy: 'skip';
+    }
+  | {
+      policy: 'wait';
+      maxPending: number;
+    }
+  | {
+      policy: 'concurrent';
+      maxPending: number;
+    };
 
 export interface Architecture {
-  schemaVersion: '1.0.0';
+  schemaVersion: '1.0.0' | '1.1.0';
   modelId: Id;
   modelVersion: number;
   title: string;
   engine: {
-    version: '1.0.0';
+    version: '1.0.0' | '1.1.0';
     mathVersion: '1.0.0';
   };
   /**
@@ -145,10 +168,11 @@ export interface Architecture {
    */
   subscriptions: Subscription[];
   /**
-   * @minItems 1
+   * @minItems 0
    * @maxItems 20
    */
   workloads:
+    | []
     | [Workload]
     | [Workload, Workload]
     | [Workload, Workload, Workload]
@@ -321,6 +345,184 @@ export interface Architecture {
         Workload,
         Workload,
         Workload
+      ];
+  /**
+   * @minItems 1
+   * @maxItems 20
+   */
+  schedules?:
+    | [Schedule]
+    | [Schedule, Schedule]
+    | [Schedule, Schedule, Schedule]
+    | [Schedule, Schedule, Schedule, Schedule]
+    | [Schedule, Schedule, Schedule, Schedule, Schedule]
+    | [Schedule, Schedule, Schedule, Schedule, Schedule, Schedule]
+    | [Schedule, Schedule, Schedule, Schedule, Schedule, Schedule, Schedule]
+    | [Schedule, Schedule, Schedule, Schedule, Schedule, Schedule, Schedule, Schedule]
+    | [Schedule, Schedule, Schedule, Schedule, Schedule, Schedule, Schedule, Schedule, Schedule]
+    | [Schedule, Schedule, Schedule, Schedule, Schedule, Schedule, Schedule, Schedule, Schedule, Schedule]
+    | [Schedule, Schedule, Schedule, Schedule, Schedule, Schedule, Schedule, Schedule, Schedule, Schedule, Schedule]
+    | [
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule
+      ]
+    | [
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule
+      ]
+    | [
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule
+      ]
+    | [
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule
+      ]
+    | [
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule
+      ]
+    | [
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule
+      ]
+    | [
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule
+      ]
+    | [
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule
+      ]
+    | [
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule,
+        Schedule
       ];
   view?: View;
 }
@@ -500,6 +702,13 @@ export interface Workload {
   id: Id;
   entryId: Id;
   traffic: Traffic;
+}
+export interface Schedule {
+  id: Id;
+  targetId: Id;
+  execution: 'single' | 'per-instance';
+  trigger: ScheduleTrigger;
+  overlap?: ScheduleOverlap;
 }
 export interface View {
   /**

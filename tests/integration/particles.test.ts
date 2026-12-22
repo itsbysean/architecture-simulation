@@ -30,7 +30,7 @@ it('returns to the client on HTTP completion before asynchronous work finishes',
   const model = JSON.parse(readFileSync('docs/verification/host-approved/repository-v2.architecture.json', 'utf8')) as Architecture;
   const { data } = visualize(model);
   const edges = geometry(model);
-  const to = model.workloads[0].entryId;
+  const to = model.workloads[0]!.entryId;
   const id = 'client:' + to;
   edges.set(id, { id, from: ':client', to, async: false, pointAt: x => ({ x, y: 0 }) });
   const timeline = new FlowTimeline(data, key => edges.get(key), 128, true);

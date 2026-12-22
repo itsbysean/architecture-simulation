@@ -10,7 +10,7 @@ import { fixture, visualize } from '../helpers/visualization';
 
 test('long late-spike package keeps late rejection cues and exact final state offline', async ({ page, context }, info) => {
   const model = fixture('async-fixed'); model.simulation.durationMs = 30000; model.simulation.drainMs = 2000; model.simulation.sampleIntervalMs = 100;
-  model.workloads[0].traffic = { kind: 'spike', baseRps: 80, peakRps: 2000, startMs: 27000, endMs: 29900 }; model.components.find(c => c.kind === 'queue')!.config.capacity = 8;
+  model.workloads[0]!.traffic = { kind: 'spike', baseRps: 80, peakRps: 2000, startMs: 27000, endMs: 29900 }; model.components.find(c => c.kind === 'queue')!.config.capacity = 8;
   const expected = visualize(model); const late = expected.data.events.find(e => e.timeUs > 27000000 && 'phase' in e && e.phase === 'rejected')!;
   const errors: string[] = [], requests: string[] = [];
   page.on('pageerror', error => errors.push(error.message)); page.on('request', request => { if (/^(https?|wss?):/.test(request.url())) requests.push(request.url()); });
@@ -25,7 +25,7 @@ test('long late-spike package keeps late rejection cues and exact final state of
 });
 
 test('configured byte/event pressure uses aggregate-only fallback without invented particles', async ({ page, context }, info) => {
-  const model = fixture('http-fixed'); model.simulation.durationMs = 5000; model.simulation.drainMs = 10000; model.workloads[0].traffic = { kind: 'constant', rps: 10 };
+  const model = fixture('http-fixed'); model.simulation.durationMs = 5000; model.simulation.drainMs = 10000; model.workloads[0]!.traffic = { kind: 'constant', rps: 10 };
   // Existing fixed per-root cap: a real long flow has >64 observations. Each
   // retained root is explicitly gapped; timeline must not invent its route.
   const api = model.components.find(c => c.id === 'api')!; if (api.kind === 'http-service') { api.config.concurrency = 128; api.config.queueCapacity = 1000; }

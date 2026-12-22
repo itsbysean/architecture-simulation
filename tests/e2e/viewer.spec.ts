@@ -68,7 +68,7 @@ test('supports distribution/traffic changes and keyboard inspection of all twelv
   await parameters.getByRole('button', { name: 'Apply changes', exact: true }).click(); await expect(page.locator('#run')).toBeEnabled();
   const exported = JSON.parse(await exportJson(page, 'Export architecture JSON')) as Architecture;
   expect(exported.components.find(component => component.id === 'lookup')?.config).toMatchObject({ processing: { kind: 'uniform', minMs: 1, maxMs: 2 } });
-  expect(exported.workloads[0].traffic.kind).toBe('ramp');
+  expect(exported.workloads[0]!.traffic.kind).toBe('ramp');
   const node = page.locator('[data-component-id="worker"]'); await node.focus(); await page.keyboard.press('Space');
   await expect(page.locator('#component-select')).toHaveValue('worker');
 });
@@ -94,7 +94,7 @@ test('handles pause/reset and stop/new-run races without stale snapshots', async
 });
 
 test('shows partial and unfinished work and rejects unsafe imports as plain data', async ({ page }) => {
-  const model = fixture('async-fixed'); model.simulation.durationMs = 5; model.simulation.drainMs = 0; model.workloads[0].traffic = { kind: 'constant', rps: 1000 };
+  const model = fixture('async-fixed'); model.simulation.durationMs = 5; model.simulation.drainMs = 0; model.workloads[0]!.traffic = { kind: 'constant', rps: 1000 };
   await load(page, model); await page.locator('#run').click(); await expect(page.locator('#export-results')).toBeEnabled();
   await page.getByRole('button', { name: 'Expand Results' }).click();
   await expect(page.locator('.result-status')).toHaveText('Time limit reached with unfinished work');

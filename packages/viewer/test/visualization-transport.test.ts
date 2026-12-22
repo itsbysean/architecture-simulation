@@ -9,7 +9,7 @@ afterEach(() => vi.useRealTimers());
 
 describe('bounded structured-clone display transport', () => {
   it('round-trips display data, limits each chunk and applies a two-chunk credit window', () => {
-    const model = fixture('all-kinds'); model.simulation.durationMs = 1000; model.workloads[0].traffic = { kind: 'constant', rps: 1000 };
+    const model = fixture('all-kinds'); model.simulation.durationMs = 1000; model.workloads[0]!.traffic = { kind: 'constant', rps: 1000 };
     const run = visualize(model); const sender = new VisualizationSender(run.data); const receiver = new VisualizationReceiver(sender.manifest, run.result);
     expect(sender.manifest.chunks).toBeGreaterThan(2);
     const first = sender.next()!; const second = sender.next()!;

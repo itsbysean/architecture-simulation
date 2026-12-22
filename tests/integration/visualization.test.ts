@@ -70,7 +70,7 @@ describe('actual bundled Worker adapter', () => {
     expect(testWorker.messages.some(message => message.type.startsWith('VISUALIZATION_'))).toBe(false);
   });
   it('bounds unacknowledged chunks and times out display without losing the canonical result', async () => {
-    vi.useFakeTimers(); const model = fixture('all-kinds'); model.simulation.durationMs = 1000; model.workloads[0].traffic = { kind: 'constant', rps: 1000 };
+    vi.useFakeTimers(); const model = fixture('all-kinds'); model.simulation.durationMs = 1000; model.workloads[0]!.traffic = { kind: 'constant', rps: 1000 };
     const testWorker = worker(false); testWorker.send({ type: 'INIT', model }); testWorker.send({ type: 'RUN' });
     await vi.advanceTimersByTimeAsync(4999);
     expect(testWorker.messages.filter(message => message.type === 'VISUALIZATION_CHUNK')).toHaveLength(2);

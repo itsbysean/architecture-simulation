@@ -94,7 +94,7 @@ describe('authoritative lifecycle conversion', () => {
     const model = single(); model.simulation.durationMs = 3;
     const alternate = structuredClone(model.components[0]) as Component; alternate.id = 'alternate'; model.components.push(alternate);
     model.flows.push({ id: 'alternate_flow', entryComponentId: 'alternate', steps: [] });
-    model.components.push({ id: 'router', kind: 'load-balancer', label: 'Router', config: { targetFlowIds: ['http_flow', 'alternate_flow'], routingLatency: { kind: 'fixed', valueMs: 0 } } }); model.workloads[0].entryId = 'router';
+    model.components.push({ id: 'router', kind: 'load-balancer', label: 'Router', config: { targetFlowIds: ['http_flow', 'alternate_flow'], routingLatency: { kind: 'fixed', valueMs: 0 } } }); model.workloads[0]!.entryId = 'router';
     const { data } = visualize(model);
     const routes = data.events.filter(e => e.type === 'request' && e.phase === 'entered' && e.sourceComponentId === 'router');
     expect(routes.map(e => e.type === 'request' && [e.rootId, e.componentId, e.edgeId, e.timeUs])).toEqual([['orders:1', 'api', 'route:router:http_flow', 1000], ['orders:2', 'alternate', 'route:router:alternate_flow', 2000]]);
@@ -171,7 +171,7 @@ describe('display-only budgets, sampling and deterministic replay', () => {
     expect(trace(true)).toBe(trace(false));
   });
   it('spreads fixed virtual windows and keeps exact aggregates when every lifecycle is truncated', () => {
-    const model = fixture('http-fixed'); model.workloads[0].traffic = { kind: 'constant', rps: 1000 }; model.simulation.durationMs = 250;
+    const model = fixture('http-fixed'); model.workloads[0]!.traffic = { kind: 'constant', rps: 1000 }; model.simulation.durationMs = 250;
     const { data, result } = visualize(model, { eventsPerRoot: 1, maxRoots: 16 });
     expect(data.coverage.roots.map(root => root.rootId)).toEqual([...Array.from({ length: 8 }, (_, i) => `orders:${i + 1}`), ...Array.from({ length: 8 }, (_, i) => `orders:${i + 200}`)]);
     expect(data.coverage.roots.every(root => root.retainedEvents === 1 && root.omittedEvents > 0 && !root.terminalRetained)).toBe(true);
@@ -179,7 +179,7 @@ describe('display-only budgets, sampling and deterministic replay', () => {
     expect(data.coverage.omittedEvents).toBeGreaterThan(data.coverage.retainedEvents); expect(isVisualizationData(data)).toBe(true);
   });
   it('enforces 32KiB through 2MiB serialized budgets and count caps without changing workload', () => {
-    const model = fixture('all-kinds'); model.simulation.durationMs = 1000; model.workloads[0].traffic = { kind: 'constant', rps: 1000 }; model.simulation.sampleIntervalMs = 100;
+    const model = fixture('all-kinds'); model.simulation.durationMs = 1000; model.workloads[0]!.traffic = { kind: 'constant', rps: 1000 }; model.simulation.sampleIntervalMs = 100;
     const expected = canonicalJson(runSimulation(model));
     for (const maxBytes of [32768, 65536, VISUALIZATION_LIMITS.maxBytes]) {
       const { data, result } = visualize(model, { maxBytes, maxFrames: 4, maxEdges: 1 }); const encoded = encodeVisualization(data);

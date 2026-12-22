@@ -6,7 +6,7 @@ import { fixture, visualize } from '../helpers/visualization';
 describe('bounded long-run coverage', () => {
   it('retains first/last-quarter activity and late rejection without changing computation', () => {
     const model = fixture('async-fixed'); model.simulation.durationMs = 30000; model.simulation.drainMs = 2000; model.simulation.sampleIntervalMs = 100;
-    model.workloads[0].traffic = { kind: 'spike', baseRps: 80, peakRps: 2000, startMs: 27000, endMs: 29900 };
+    model.workloads[0]!.traffic = { kind: 'spike', baseRps: 80, peakRps: 2000, startMs: 27000, endMs: 29900 };
     model.components.find(c => c.kind === 'queue')!.config.capacity = 8;
     const a = visualize(model, {}, 317); const b = visualize(model, {}, 10000);
     expect(canonicalJson(a.result)).toBe(canonicalJson(runSimulation(model)));

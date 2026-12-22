@@ -1,6 +1,6 @@
 # Scheduled jobs contract 1.1.0
 
-Status: **approved on 2026-12-22 (D1–D8 and the detailed rules); not implemented**. The current schema, engine, and Skill reject `schedules`. Plan and decisions: [M11 Scheduled Jobs plan](../m11/SCHEDULED-JOBS-PLAN.md). This document adds to [model 1.0.0](model-v1.md) and [engine 1.0.0](engine-v1.md). Rules there stay in force unless this document changes them.
+Status: **approved on 2026-12-22 (D1–D8 and the detailed rules); validation implemented, execution not implemented**. A `1.1.0` model passes draft validation. Run, build, publish, and the Viewer reject it. Plan and decisions: [M11 Scheduled Jobs plan](../m11/SCHEDULED-JOBS-PLAN.md). This document adds to [model 1.0.0](model-v1.md) and [engine 1.0.0](engine-v1.md). Rules there stay in force unless this document changes them.
 
 ## 1. Versions
 

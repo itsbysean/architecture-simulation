@@ -267,7 +267,7 @@ test('Client aggregates multiple workloads and connects once per distinct entry'
     const model = JSON.parse(readFileSync('website/models/synchronous-api.json', 'utf8')) as Architecture;
     model.components.push({ ...model.components[0]!, id: 'second', label: 'Second API' });
     model.flows.push({ id: 'second_flow', entryComponentId: 'second', steps: [] });
-    model.workloads.push({ ...model.workloads[0]!, id: 'other', entryId: 'second' },
+    (model.workloads as Architecture['workloads'][number][]).push({ ...model.workloads[0]!, id: 'other', entryId: 'second' },
         { ...model.workloads[0]!, id: 'more' });
     await load(page, model);
     await expect(page.locator('.client-rate')).toHaveText('240 req/s');

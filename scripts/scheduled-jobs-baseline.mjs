@@ -15,13 +15,16 @@ const list = async (directory, match) => (await readdir(new URL(`../${directory}
 
 async function paths() {
   const manifest = JSON.parse(await readFile(new URL('../fixtures/manifest.json', import.meta.url), 'utf8'));
-  return [
+  const candidates = [
     ...Object.entries(manifest).filter(([, entry]) => entry.valid).map(([name]) => `fixtures/${name}`),
     ...await list('docs/verification/host-approved', /\.architecture\.json$/),
     ...await list('artifacts/m9-task07/published', /(^|\/)architecture\.json$/),
     'docs/verification/host-revision/architecture.json',
     ...await list('website/models', /\.json$/)
   ].sort();
+  // Only 1.0.0 models belong to the baseline. Later versions have no earlier behavior to keep.
+  const versions = await Promise.all(candidates.map(async path => JSON.parse(await readFile(new URL(`../${path}`, import.meta.url), 'utf8')).schemaVersion));
+  return candidates.filter((_, index) => versions[index] === '1.0.0');
 }
 
 const cases = [];

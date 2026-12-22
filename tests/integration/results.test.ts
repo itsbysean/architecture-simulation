@@ -30,7 +30,7 @@ describe('result schema and metric semantics', () => {
   });
   it('separates arrival-interval and drain throughput without changing latency', () => {
     const model = fixture('http-fixed'); model.simulation.durationMs = 2; model.simulation.drainMs = 100;
-    model.workloads[0].traffic = { kind: 'constant', rps: 1000 };
+    model.workloads[0]!.traffic = { kind: 'constant', rps: 1000 };
     const result = runSimulation(model);
     expect(result.http.arrivalInterval).toEqual({ startUs: 0, endUs: 2000, succeeded: 0, perSecond: 0 });
     expect(result.http.drainInterval).toEqual({ startUs: 2000, endUs: 11000, succeeded: 1, perSecond: 1_000_000 / 9000 });
@@ -48,7 +48,7 @@ describe('result schema and metric semantics', () => {
     model.components = [api]; model.flows = [{ id: 'http_flow', entryComponentId: api.id, steps: [] }];
     for (let i = 0; i < 199; i++) model.components.push({ id: `resource_${i}`, kind: 'db', label: 'DB', config: { concurrency: 1, queueCapacity: 0, processing: { kind: 'fixed', valueMs: 1 } } });
     model.simulation.durationMs = 1; model.simulation.drainMs = 3_600_000; model.simulation.sampleIntervalMs = 100;
-    model.workloads[0].traffic = { kind: 'constant', rps: 100_000 };
+    model.workloads[0]!.traffic = { kind: 'constant', rps: 100_000 };
     const validation = validateArchitecture(model); expect(validation.ok).toBe(true);
     if (!validation.ok) return;
     expect(validation.estimate.seriesPointsUpperBound).toBeLessThanOrEqual(LIMITS.seriesPoints);
@@ -57,7 +57,7 @@ describe('result schema and metric semantics', () => {
     expect(validateSimulationResult(result).diagnostics).toEqual([]);
   });
   it('releases terminal task state while preserving unfinished metrics and snapshots', () => {
-    const model = fixture('async-fixed'); model.simulation.durationMs = 5; model.simulation.drainMs = 0; model.workloads[0].traffic = { kind: 'constant', rps: 1000 };
+    const model = fixture('async-fixed'); model.simulation.durationMs = 5; model.simulation.drainMs = 0; model.workloads[0]!.traffic = { kind: 'constant', rps: 1000 };
     const simulation = new Simulation(model); while (!simulation.terminal) simulation.batch();
     const result = simulation.result(); expect(result.e2e.unfinished).toBeGreaterThan(0);
     expect(simulation.retainedWork).toBe(0); expect(simulation.snapshot()).toEqual(result.snapshots.at(-1));

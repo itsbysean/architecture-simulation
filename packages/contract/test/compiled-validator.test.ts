@@ -21,4 +21,16 @@ describe('precompiled structural validator', () => {
     }
     for (const value of [null, [], 0, {}, { components: [{ kind: '__proto__' }] }]) expect(compiled(value)).toBe(baseline(value));
   });
+  it('agrees with the public schema on schedule unions', () => {
+    const model = JSON.parse(readFileSync(new URL('../../../fixtures/valid/http-fixed.json', import.meta.url), 'utf8'));
+    const interval = { kind: 'fixed-interval', initialDelayMs: 0, intervalMs: 10 };
+    const delay = { kind: 'fixed-delay', initialDelayMs: 0, delayMs: 10 };
+    const schedule = (trigger: unknown, overlap?: unknown) => ({ ...model, schemaVersion: '1.1.0', schedules: [{ id: 'sync', targetId: 'logic', execution: 'single', trigger, ...(overlap === undefined ? {} : { overlap }) }] });
+    const valid = [schedule(delay), schedule(interval, { policy: 'skip' }), schedule(interval, { policy: 'wait', maxPending: 1 }), schedule(interval, { policy: 'concurrent', maxPending: 0 })];
+    const invalid = [schedule({ ...delay, kind: 'cron' }), schedule({ ...interval, kind: 'fixed-delay' }), schedule(interval, { policy: 'queue' }), schedule(interval, {}), schedule(interval, { policy: 'wait' }), schedule(interval, { policy: 'concurrent' }), schedule(interval, { policy: 'skip', maxPending: 1 })];
+    for (const [cases, expected] of [[valid, true], [invalid, false]] as const) for (const value of cases) {
+      expect(compiled(value), JSON.stringify(value.schedules)).toBe(expected);
+      expect(baseline(value)).toBe(expected);
+    }
+  });
 });

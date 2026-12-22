@@ -7,7 +7,7 @@ import { runSimulation, Simulation } from '../src/index';
 function fixed(): Architecture {
   const model = JSON.parse(readFileSync(new URL('../../../fixtures/valid/http-fixed.json', import.meta.url), 'utf8')) as Architecture;
   model.simulation.durationMs = 2; model.simulation.drainMs = 100;
-  model.workloads[0].traffic = { kind: 'constant', rps: 1000 };
+  model.workloads[0]!.traffic = { kind: 'constant', rps: 1000 };
   return model;
 }
 function single(processingMs = 10, queueCapacity = 0): Architecture {
@@ -54,7 +54,7 @@ describe('shared synchronous slot execution', () => {
     const model = single(); const api = model.components[0];
     if (api.kind !== 'http-service') throw new Error('HTTP required.');
     api.config.replicas = 2; api.config.concurrency = 2; model.simulation.durationMs = 1.25;
-    model.workloads[0].traffic = { kind: 'constant', rps: 4000 };
+    model.workloads[0]!.traffic = { kind: 'constant', rps: 4000 };
     const slots: number[] = []; const sim = new Simulation(model, { started: event => slots.push(event.slot) });
     while (!sim.terminal) sim.batch(); expect(slots).toEqual([0, 1, 2, 3]);
     expect(sim.result().http.succeeded).toBe(4);
@@ -118,7 +118,7 @@ describe('Cache, External Service, and Load Balancer', () => {
     model.components.push({ id: 'backup', kind: 'http-service', label: 'Backup', config: { replicas: 1, concurrency: 2, queueCapacity: 10, processing: { kind: 'fixed', valueMs: 4 } } });
     model.flows.push({ id: 'backup_flow', entryComponentId: 'backup', steps: [] });
     model.components.push({ id: 'router', kind: 'load-balancer', label: 'Router', config: { targetFlowIds: ['http_flow', 'backup_flow'], routingLatency: { kind: 'fixed', valueMs: 1 } } });
-    model.workloads[0].entryId = 'router';
+    model.workloads[0]!.entryId = 'router';
     const result = runSimulation(model);
     expect(result.http.successLatency).toMatchObject({ p50Us: 3000, p95Us: 5000 });
     expect(result.components.find(component => component.componentId === 'api')?.arrivals).toBe(2);
@@ -159,7 +159,7 @@ describe('run lifecycle and conservation', () => {
     expect(result.http.unfinished).toBeGreaterThan(0);
   });
   it('returns null for empty latency samples and zero observation denominators', () => {
-    const model = single(); model.workloads[0].traffic = { kind: 'constant', rps: 0 };
+    const model = single(); model.workloads[0]!.traffic = { kind: 'constant', rps: 0 };
     const result = runSimulation(model);
     expect(result.http.successLatency).toEqual({ count: 0, sumUs: '0', p50Us: null, p95Us: null, p99Us: null, maxUs: null });
     expect(result.components[0]?.occupancy).toBeNull(); expect(result.http.failureRate).toBeNull();
