@@ -54,7 +54,7 @@ npx skills@1.8.1 add '/physical/path/to/architecture-simulation' --skill archite
 
 支持 12 种组件，以及恒定、线性增长和短时突增三种负载。模拟不会发送真实请求。处理时间和失败率取决于模型假设。模型未涵盖重试、超时、CPU 和内存争用。
 
-定时任务模拟已在开发版本中。CLI 和 Studio 可以运行 1.1.0 模型中的固定间隔任务和固定延迟任务。Skill 会询问触发条件、实例和重叠执行方式。定时任务模拟尚未发布。
+定时任务模拟已在开发版本中。CLI 和 Studio 可以运行 1.1.0 模型中的固定间隔任务和固定延迟任务。Skill 会询问触发条件、实例和重叠执行方式。定时任务模拟尚未发布。请参阅[定时任务验证记录](docs/verification/M11-SCHEDULED-JOBS.md)。
 
 使用 Node.js 24 或更高版本和 pnpm 12.18.0。
 
