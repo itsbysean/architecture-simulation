@@ -1,6 +1,6 @@
 # Scheduled jobs contract 1.1.0
 
-Status: **approved on 2026-12-22 (D1–D8 and the detailed rules); validation implemented; engine execution implemented; result, Viewer, and CLI support not implemented; not released**. A `1.1.0` model passes draft validation. Run, build, publish, and the Viewer reject it. Plan and decisions: [M11 Scheduled Jobs plan](../m11/SCHEDULED-JOBS-PLAN.md). This document adds to [model 1.0.0](model-v1.md) and [engine 1.0.0](engine-v1.md). Rules there stay in force unless this document changes them.
+Status: **approved on 2026-12-22 (D1–D8 and the detailed rules); validation implemented; engine execution implemented; result contract implemented; Viewer and CLI support not implemented; not released**. A `1.1.0` model passes draft validation. Run, build, publish, and the Viewer reject it. Plan and decisions: [M11 Scheduled Jobs plan](../m11/SCHEDULED-JOBS-PLAN.md). This document adds to [model 1.0.0](model-v1.md) and [engine 1.0.0](engine-v1.md). Rules there stay in force unless this document changes them.
 
 ## 1. Versions
 
@@ -108,6 +108,8 @@ A `1.1.0` result has one `schedules` entry for each schedule, sorted by ID.
 - Start delay: trigger to start, for each started run.
 - Completion latency: trigger to handler completion. Successful and failed samples are separate. It includes the start delay.
 - Job E2E: trigger to the last async descendant, for admitted runs. It has succeeded, failed, and unfinished counts, with separate latency samples. It fails if the run or a descendant fails.
+
+Result fields of each entry: `scheduleId`, the counters above, `startDelay`, `successLatency`, `failedLatency`, and `e2e` with `succeeded`, `failed`, `unfinished`, `successLatency`, `failedLatency`. Each latency value is a latency summary as in `http`. The result validator rejects an accepted trigger without an admitted run, except one trigger of a `max-active-roots` stop.
 
 Job runs do not count in `http` or `e2e`. Without workloads, the HTTP and E2E counts are 0 and their ratios are `null`. Component, broker, and message metrics include all load. Snapshots do not include pending runs.
 

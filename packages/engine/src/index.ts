@@ -9,4 +9,3 @@ export { compileDistribution } from './distribution';
 export { ArrivalSchedule, arrivalTimeUs } from './traffic';
 export { Simulation, runSimulation, ModelValidationError } from './simulation';
 export type { SimulationOptions, Transition } from './simulation';
-export type { ScheduleCounters } from './schedules';

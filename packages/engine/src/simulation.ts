@@ -1,4 +1,4 @@
-import { effectiveSlots, ENGINE_VERSION, LIMITS, MATH_VERSION, modelHash, SCHEMA_VERSION, validateArchitecture } from '@architecture-simulation/contract';
+import { effectiveSlots, LIMITS, MATH_VERSION, modelHash, validateArchitecture } from '@architecture-simulation/contract';
 import type { Architecture, BrokerMetrics, Component, ComponentMetrics, CutoffReason, Diagnostic, Flow, MessageMetrics, ObservationInput, RequestObservation, SimulationObservation, SimulationResult, SimulationSnapshot, Step, Subscription } from '@architecture-simulation/contract';
 import { StateBudgets } from './budgets';
 import { compileDistribution } from './distribution';
@@ -8,7 +8,7 @@ import { EventKernel } from './kernel';
 import type { TraceEvent } from './kernel';
 import { CompletionAccumulator } from './metrics';
 import { ScheduleRuns } from './schedules';
-import type { ScheduleCounters, ScheduleScope } from './schedules';
+import type { ScheduleScope } from './schedules';
 import { fnv1a, RandomStreams } from './random';
 import { ArrivalSchedule } from './traffic';
 import type { Arrival } from './traffic';
@@ -101,7 +101,7 @@ export interface Transition {
 }
 export interface SimulationOptions {
   /**
-   * Internal. Runs 1.1.0 schedules before release. Results do not contain job metrics yet.
+   * Internal. Runs 1.1.0 schedules before release.
    * CLI and Viewer must not set this option.
    */
   unreleasedSchedules?: true;
@@ -251,6 +251,7 @@ export class Simulation {
     if (decision === 'skip' || decision === 'reject' || !this.budgets.reserve('roots')) return;
     const root: Root = { id: runId, arrivedUs: this.nowUs, httpTerminal: false, failed: false, outstandingAsync: 0, publishOrdinal: 0, hops: 0, entryId: scope.targetId, observationCalls: 0, scope };
     this.roots.set(root.id, root);
+    scope.stats.admitted++;
     if (decision === 'wait') scope.pending.push(root);
     else this.launch(scope, root);
   }
@@ -259,10 +260,11 @@ export class Simulation {
   private launch(scope: ScheduleScope<Root>, root: Root): void {
     scope.active++;
     this.kernel.schedule(this.nowUs, 1, () => {
-      scope.counters.started++;
+      scope.stats.started++; scope.stats.startDelayUs.push(this.nowUs - root.arrivedUs);
       this.request(root, scope.targetId, '', '', outcome => {
         root.httpTerminal = true; root.failed ||= !outcome.ok;
-        scope.active--; scope.counters[outcome.ok ? 'succeeded' : 'failed']++;
+        scope.active--; scope.stats[outcome.ok ? 'succeeded' : 'failed']++;
+        (outcome.ok ? scope.stats.successUs : scope.stats.failedUs).push(this.nowUs - root.arrivedUs);
         const next = scope.pending.shift();
         if (next) this.launch(scope, next);
         // Register the next delay trigger before the finish check.
@@ -289,7 +291,8 @@ export class Simulation {
 
   private completeRoot(root: Root): void {
     if (!root.httpTerminal || root.outstandingAsync !== 0) return;
-    if (!root.scope) {
+    if (root.scope) (root.failed ? root.scope.stats.e2eFailedUs : root.scope.stats.e2eSuccessUs).push(this.nowUs - root.arrivedUs);
+    else {
       this.e2e.complete(!root.failed, root.arrivedUs, this.nowUs);
       this.observe({ type: 'e2e-completed', rootId: root.id, componentId: root.entryId, outcome: root.failed ? 'failure' : 'success' });
     }
@@ -555,9 +558,6 @@ export class Simulation {
     this.observe({ type: 'checkpoint' });
   }
 
-  /** Job run counters, by schedule ID. The result contract does not include them yet. */
-  scheduleCounters(): ScheduleCounters[] { return this.schedules.counters(); }
-
   result(): SimulationResult {
     if (!this.terminal) throw new Error('A final result requires a terminal run state.');
     if (this.cachedResult) return this.cachedResult;
@@ -589,11 +589,13 @@ export class Simulation {
     const partitions = [...this.brokers.values()].flatMap(broker => broker.component.kind === 'event-stream' ? broker.lanes.map(lane => ({ brokerId: broker.component.id, partition: lane.partition!, ownerReplica: lane.owner!, accepted: lane.accepted, backlog: lane.queue.length, inFlight: lane.inFlight, completed: lane.completed, failed: lane.failed })) : []);
     this.cachedResult = {
       status: this.kernel.state === 'cancelled' ? 'cancelled' : this.kernel.state === 'limit-exceeded' ? 'limit-exceeded' : 'completed',
-      schemaVersion: SCHEMA_VERSION, engineVersion: ENGINE_VERSION, mathVersion: MATH_VERSION, modelHash: this.hash, seed: this.model.simulation.seed,
+      schemaVersion: this.model.schemaVersion, engineVersion: this.model.engine.version, mathVersion: MATH_VERSION, modelHash: this.hash, seed: this.model.simulation.seed,
       simulatedUntilUs: this.nowUs, cutoffReason: this.kernel.cutoffReason as CutoffReason,
       http: this.http.result(this.nowUs), e2e: this.e2e.result(this.nowUs),
       messages: this.messageTotals(), brokers,
-      components, partitions, consumerReplicas, snapshots: this.snapshots as SimulationResult['snapshots']
+      components, partitions, consumerReplicas, snapshots: this.snapshots as SimulationResult['snapshots'],
+      // A 1.0.0 result has no schedules key.
+      ...(this.model.schedules && { schedules: this.schedules.metrics() as NonNullable<SimulationResult['schedules']> })
     };
     // Keep aggregate counts, not completed roots or terminal task closures.
     this.roots.clear(); this.schedules.clear(); for (const node of this.nodes.values()) node.queue.clear();

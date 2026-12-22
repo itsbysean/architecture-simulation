@@ -9,10 +9,16 @@
       "$ref": "#/$defs/RunStatus"
     },
     "schemaVersion": {
-      "const": "1.0.0"
+      "enum": [
+        "1.0.0",
+        "1.1.0"
+      ]
     },
     "engineVersion": {
-      "const": "1.0.0"
+      "enum": [
+        "1.0.0",
+        "1.1.0"
+      ]
     },
     "mathVersion": {
       "const": "1.0.0"
@@ -78,6 +84,14 @@
       },
       "maxItems": 10000,
       "minItems": 1
+    },
+    "schedules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ScheduleMetrics"
+      },
+      "minItems": 1,
+      "maxItems": 20
     }
   },
   "required": [
@@ -785,6 +799,113 @@
         "max-messages",
         "max-latency-samples",
         "cancelled"
+      ]
+    },
+    "ScheduleE2EMetrics": {
+      "title": "ScheduleE2EMetrics",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "succeeded": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "unfinished": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "successLatency": {
+          "$ref": "#/$defs/LatencySummary"
+        },
+        "failedLatency": {
+          "$ref": "#/$defs/LatencySummary"
+        }
+      },
+      "required": [
+        "succeeded",
+        "failed",
+        "unfinished",
+        "successLatency",
+        "failedLatency"
+      ]
+    },
+    "ScheduleMetrics": {
+      "title": "ScheduleMetrics",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "scheduleId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+        },
+        "triggered": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "skipped": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "rejected": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "started": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "succeeded": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "unfinished": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "startDelay": {
+          "$ref": "#/$defs/LatencySummary"
+        },
+        "successLatency": {
+          "$ref": "#/$defs/LatencySummary"
+        },
+        "failedLatency": {
+          "$ref": "#/$defs/LatencySummary"
+        },
+        "e2e": {
+          "$ref": "#/$defs/ScheduleE2EMetrics"
+        }
+      },
+      "required": [
+        "scheduleId",
+        "triggered",
+        "skipped",
+        "rejected",
+        "started",
+        "succeeded",
+        "failed",
+        "unfinished",
+        "startDelay",
+        "successLatency",
+        "failedLatency",
+        "e2e"
       ]
     }
   }

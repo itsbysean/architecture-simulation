@@ -6,8 +6,8 @@ export type CutoffReason =
 
 export interface SimulationResult {
   status: RunStatus;
-  schemaVersion: '1.0.0';
-  engineVersion: '1.0.0';
+  schemaVersion: '1.0.0' | '1.1.0';
+  engineVersion: '1.0.0' | '1.1.0';
   mathVersion: '1.0.0';
   modelHash: string;
   seed: number;
@@ -37,6 +37,234 @@ export interface SimulationResult {
    * @maxItems 10000
    */
   snapshots: [SimulationSnapshot, ...SimulationSnapshot[]];
+  /**
+   * @minItems 1
+   * @maxItems 20
+   */
+  schedules?:
+    | [ScheduleMetrics]
+    | [ScheduleMetrics, ScheduleMetrics]
+    | [ScheduleMetrics, ScheduleMetrics, ScheduleMetrics]
+    | [ScheduleMetrics, ScheduleMetrics, ScheduleMetrics, ScheduleMetrics]
+    | [ScheduleMetrics, ScheduleMetrics, ScheduleMetrics, ScheduleMetrics, ScheduleMetrics]
+    | [ScheduleMetrics, ScheduleMetrics, ScheduleMetrics, ScheduleMetrics, ScheduleMetrics, ScheduleMetrics]
+    | [
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics
+      ]
+    | [
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics
+      ]
+    | [
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics
+      ]
+    | [
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics
+      ]
+    | [
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics
+      ]
+    | [
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics
+      ]
+    | [
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics
+      ]
+    | [
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics
+      ]
+    | [
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics
+      ]
+    | [
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics
+      ]
+    | [
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics
+      ]
+    | [
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics
+      ]
+    | [
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics
+      ]
+    | [
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics,
+        ScheduleMetrics
+      ];
 }
 export interface CompletionMetrics {
   offered: number;
@@ -152,4 +380,25 @@ export interface SimulationSnapshot {
     active: number;
     queued: number;
   }[];
+}
+export interface ScheduleMetrics {
+  scheduleId: string;
+  triggered: number;
+  skipped: number;
+  rejected: number;
+  started: number;
+  succeeded: number;
+  failed: number;
+  unfinished: number;
+  startDelay: LatencySummary;
+  successLatency: LatencySummary;
+  failedLatency: LatencySummary;
+  e2e: ScheduleE2EMetrics;
+}
+export interface ScheduleE2EMetrics {
+  succeeded: number;
+  failed: number;
+  unfinished: number;
+  successLatency: LatencySummary;
+  failedLatency: LatencySummary;
 }

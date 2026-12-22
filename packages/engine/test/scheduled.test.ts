@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import type { Architecture, Component } from '@architecture-simulation/contract';
+import { validateSimulationResult } from '@architecture-simulation/contract';
+import type { Architecture, Component, ScheduleMetrics, SimulationResult } from '@architecture-simulation/contract';
 import { ModelValidationError, Simulation } from '../src/index';
 import type { SimulationOptions } from '../src/index';
 
@@ -47,8 +48,12 @@ function run(model: Architecture, options: SimulationOptions = {}, batch = 10_00
     ...options
   });
   while (!simulation.terminal) simulation.batch(batch);
-  return { simulation, result: simulation.result(), counters: simulation.scheduleCounters(), starts, processed };
+  const result = simulation.result();
+  expect(validateSimulationResult(result).diagnostics).toEqual([]);
+  return { simulation, result, counters: countersOf(result), starts, processed };
 }
+const countersOf = (result: SimulationResult) => (result.schedules ?? []).map(({ scheduleId, triggered, skipped, rejected, started, succeeded, failed, unfinished }) =>
+  ({ scheduleId, triggered, skipped, rejected, started, succeeded, failed, unfinished }));
 const counts = (triggered: number, skipped: number, rejected: number, started: number, succeeded: number, failed: number, unfinished: number) =>
   ({ scheduleId: 'sync', triggered, skipped, rejected, started, succeeded, failed, unfinished });
 
@@ -154,8 +159,10 @@ describe('fixed-interval schedules: terminal states', () => {
     const simulation = new Simulation(jobOnly(25, 1000, 100, wait(5)), { unreleasedSchedules: true });
     simulation.batch(5); simulation.cancel();
     expect(simulation.liveRoots).toBe(2);
-    expect(simulation.result().status).toBe('cancelled');
-    expect(simulation.scheduleCounters()).toEqual([counts(2, 0, 0, 1, 0, 0, 2)]);
+    const result = simulation.result();
+    expect(result.status).toBe('cancelled');
+    expect(validateSimulationResult(result).diagnostics).toEqual([]);
+    expect(countersOf(result)).toEqual([counts(2, 0, 0, 1, 0, 0, 2)]);
   });
   it('reports live runs as unfinished at the event limit', () => {
     const model = jobOnly(25, 1000, 100, wait(5)); model.simulation.budgets.maxEvents = 6;
@@ -287,15 +294,88 @@ describe('per-instance schedules', () => {
     expect(starts).toEqual(Array.from({ length: 11 }, (_, replica) => `sync:${replica}:1/job@0`));
   });
   it('reports live delay runs as unfinished after cancel', () => {
-    const simulation = new Simulation(delayJob(10, 5, 40), { unreleasedSchedules: true });
-    while (simulation.scheduleCounters()[0]!.started < 2) simulation.batch(1);
+    let started = 0;
+    const simulation = new Simulation(delayJob(10, 5, 40), { unreleasedSchedules: true, started: () => { started++; } });
+    while (started < 2) simulation.batch(1);
     simulation.cancel();
-    expect(simulation.scheduleCounters()).toEqual([counts(2, 0, 0, 2, 1, 0, 1)]);
+    const result = simulation.result();
+    expect(validateSimulationResult(result).diagnostics).toEqual([]);
+    expect(countersOf(result)).toEqual([counts(2, 0, 0, 2, 1, 0, 1)]);
   });
   it('gives the same bytes for batch sizes 1 and 10000', () => {
     for (const model of [() => twoInstances(delayed(10), 25), () => lateArrival(10)]) {
       const one = run(model(), {}, 1); const many = run(model());
       expect(JSON.stringify([one.result, one.counters, one.starts])).toBe(JSON.stringify([many.result, many.counters, many.starts]));
     }
+  });
+});
+
+/** A job that publishes to a queue with one slow consumer. */
+function publishingJob(drainMs = 200): Architecture {
+  const model = jobOnly(1, 25, drainMs);
+  const source = load('async-fixed');
+  model.components.push(...source.components.filter(component => component.id !== 'api'));
+  const worker = model.components.find(component => component.id === 'worker')!;
+  if (worker.kind !== 'message-consumer') throw new Error('Consumer fixture required.');
+  worker.config.replicas = 1; worker.config.concurrency = 1; worker.config.processing = { kind: 'fixed', valueMs: 50 };
+  model.flows[0]!.steps = [{ id: 'job_publish', kind: 'publish', targetId: 'events' }];
+  model.flows.push(source.flows.find(flow => flow.id === 'consumer_flow')!);
+  model.subscriptions = source.subscriptions;
+  return model;
+}
+
+describe('schedule results', () => {
+  const only = (result: SimulationResult) => result.schedules![0]!;
+
+  it('reports the versions and the exact latency of each run', () => {
+    const { result } = run(jobOnly(25, 35, 100, wait(1)));
+    expect(result).toMatchObject({ schemaVersion: '1.1.0', engineVersion: '1.1.0' });
+    expect(only(result)).toMatchObject({
+      startDelay: { count: 3, sumUs: '35000', p50Us: 15000, maxUs: 20000 },
+      successLatency: { count: 3, sumUs: '110000', p50Us: 40000, maxUs: 45000 },
+      failedLatency: { count: 0, p50Us: null },
+      e2e: { succeeded: 3, failed: 0, unfinished: 0, successLatency: { sumUs: '110000' } }
+    });
+  });
+  it('separates run completion from job end-to-end completion', () => {
+    expect(only(run(publishingJob()).result)).toMatchObject({
+      successLatency: { count: 3, sumUs: '6000', maxUs: 2000 },
+      e2e: { succeeded: 3, successLatency: { sumUs: '300000', p50Us: 100000, maxUs: 144000 } }
+    });
+    expect(only(run(publishingJob(35)).result)).toMatchObject({ succeeded: 3, unfinished: 0, e2e: { succeeded: 1, failed: 0, unfinished: 2 } });
+  });
+  it('fails end-to-end, but not the run, when a consumer fails', () => {
+    const model = publishingJob(500);
+    model.components.push({ id: 'partner', kind: 'external-service', label: 'Partner', config: { concurrency: 1, queueCapacity: 0, processing: { kind: 'fixed', valueMs: 1 }, failureProbability: 1 } });
+    model.flows[1]!.steps = [{ id: 'consumer_call', kind: 'call', targetId: 'partner' }];
+    expect(only(run(model).result)).toMatchObject({ succeeded: 3, failed: 0, e2e: { succeeded: 0, failed: 3, unfinished: 0 } });
+  });
+  it('counts a denied trigger as an unfinished run without an admitted job', () => {
+    const model = jobOnly(25, 35, 100, wait(5)); model.simulation.budgets.maxActiveRoots = 1;
+    expect(only(run(model).result)).toMatchObject({ unfinished: 2, e2e: { unfinished: 1 } });
+  });
+  it('gives a 1.0.0 result no schedules key', () => {
+    const result = new Simulation(load('http-fixed'));
+    while (!result.terminal) result.batch();
+    expect('schedules' in result.result()).toBe(false);
+  });
+
+  it.each<[string, (result: SimulationResult) => void, string]>([
+    ['different versions', result => { result.engineVersion = '1.0.0'; }, '/engineVersion'],
+    ['schedules in 1.0.0', result => { result.schemaVersion = result.engineVersion = '1.0.0' as const; }, '/schedules'],
+    ['1.1.0 without schedules', result => { delete result.schedules; }, '/schedules'],
+    ['a wrong order', result => { (result.schedules as ScheduleMetrics[]).push({ ...result.schedules![0], scheduleId: 'a' }); }, '/schedules/1/scheduleId'],
+    ['a lost run', result => { result.schedules![0].triggered++; }, '/schedules/0'],
+    ['too few starts', result => { result.schedules![0].started = 2; }, '/schedules/0/started'],
+    ['a missing delay sample', result => { result.schedules![0].startDelay.count = 2; }, '/schedules/0/startDelay/count'],
+    ['end-to-end without a run', result => { result.schedules![0].e2e.succeeded = 4; }, '/schedules/0/e2e'],
+    ['too many admitted runs', result => { result.schedules![0].e2e.unfinished = 1; }, '/schedules/0/e2e/unfinished'],
+    ['an accepted trigger without a job', result => { result.schedules![0].triggered++; result.schedules![0].unfinished++; }, '/schedules']
+  ])('rejects %s', (_, change, path) => {
+    const result = run(jobOnly(25, 35, 100, wait(1))).result;
+    change(result);
+    const checked = validateSimulationResult(result);
+    expect(checked.ok).toBe(false);
+    expect(checked.diagnostics.map(diagnostic => diagnostic.path)).toContain(path);
   });
 });
