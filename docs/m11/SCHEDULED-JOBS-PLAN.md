@@ -205,7 +205,7 @@ SJ06 removed the temporary execution guard (`schedules-not-executable`) and the 
 - **Scope:** schedule events and counters, deterministic sampling of job runs, trigger card and edge, Inspector fields, result table, four languages.
 - **Acceptance:** root totals still equal `http.offered`. Job runs have a separate coverage record. The 128-particle, 2 MiB visualization, and 5 MiB HTML limits hold. A `1.0.0` model looks and behaves as before.
 - **Tests:** collector unit tests, Worker/Node result equality, Chromium, Firefox, and WebKit journeys, offline and CSP checks, keyboard and reduced motion.
-- **State on 2026-12-22:** implemented. Chromium journeys pass. Firefox and WebKit journeys did not run because the required browser versions are not installed.
+- **State on 2026-12-22:** implemented. Chromium and WebKit journeys pass. In Firefox, all journeys pass except one earlier test: a full axe run crashes the Firefox page. The code before SJ06 fails in the same way. The scheduled job test skips the axe scan in Firefox.
 
 ### SJ07 — CLI, Skill, and documents
 
