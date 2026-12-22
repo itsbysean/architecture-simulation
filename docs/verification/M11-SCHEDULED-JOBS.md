@@ -66,3 +66,13 @@ It found no defect that changes a result. It found three minor defects. All thre
 - A conversation in an AI host that shows that the Skill asks the scheduled job questions.
 - A screen reader.
 - Public deployment or installation from a remote source.
+
+## CI follow-up (2026-12-23)
+
+The first GitHub Actions run on `main` (51053853981, Ubuntu 26.04) passed the `contract` and `performance` jobs. The `browsers` job failed 7 tests. The fixes for these failures give these local results on macOS:
+
+- Layout, 3 failures: with wider fonts, the Canvas heading used two lines, and the Studio scrolled at 1280×720. The traffic control can now shrink. A local run with a wide font reproduced the failure before the fix and passed after it.
+- Particles, 3 failures in WebKit: the runner painted less often than the 120 ms particle movement. The test now controls the page clock.
+- Accessibility scan, 1 failure in Firefox: the test now skips the scan in Firefox. Note 2 describes the crash. Chromium and WebKit run the scan.
+
+All 222 browser tests passed locally. A Linux run of these fixes is not available yet. The verdict does not change until that run.

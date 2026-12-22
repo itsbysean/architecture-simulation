@@ -41,16 +41,23 @@ for (const name of ['prompt-v1', 'repository-v1', 'repository-v2']) test(`standa
   const errors: string[] = []; const external: string[] = [];
   page.on('pageerror', error => errors.push(error.message)); page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
   page.on('request', request => { if (/^(https?|wss?):/.test(request.url())) external.push(request.url()); }); page.on('websocket', socket => external.push(socket.url()));
+  // A particle moves for 120 ms. A slow headless renderer can paint less often than that.
+  // The test controls the page clock so that replay frames do not depend on the machine.
+  await page.clock.install({ time: 0 });
   await observeParticles(page); await context.setOffline(true); await page.goto(pathToFileURL(path).href);
-  await expect(page.locator('#run-state')).toHaveAttribute('data-state', 'ready'); await page.locator('#run').click();
+  await expect(page.locator('#run-state')).toHaveAttribute('data-state', 'ready');
+  await page.clock.pauseAt(60_000); await page.locator('#run').click();
   await expect(page.locator('#export-results')).toBeEnabled();
-  await page.waitForFunction(edges => {
-    const probe = (globalThis as typeof globalThis & { particleProbe: Probe }).particleProbe;
-    const samples = Object.values(probe.samples);
+  const moved = (): Promise<boolean> => page.evaluate(edges => {
+    const samples = Object.values((globalThis as typeof globalThis & { particleProbe: Probe }).particleProbe.samples);
     return edges.every(edge => samples.some(sample => sample.edge === edge && sample.positions.length >= 2));
-  }, neededEdges(name), { timeout: 15000 });
+  }, neededEdges(name));
+  // 600 steps of 32 ms give about 19 s of replay time.
+  for (let step = 0; step < 600 && !await moved(); step++) await page.clock.runFor(32);
+  expect(await moved()).toBe(true);
   const probe = await page.evaluate(() => (globalThis as typeof globalThis & { particleProbe: Probe }).particleProbe);
   expect(probe.maxPooled).toBeLessThanOrEqual(128); expect(probe.maxActive).toBeLessThanOrEqual(128); expect(probe.maxActive).toBeGreaterThan(0);
+  await page.clock.resume();
   await playbackDetails(page); await page.getByText('How to read playback', { exact: true }).click();
   await expect(page.getByText('Movement is stretched for display, not latency.', { exact: false })).toBeVisible();
   const download = page.waitForEvent('download'); await toolbarMenu(page, 'Export'); await page.getByRole('button', { name: 'Export results JSON', exact: true }).click();
