@@ -287,9 +287,9 @@ figure { margin: 1rem 0; }
 .inspector-overview .chart-dots.chart-series-0 { fill: var(--kind-accent,var(--architecture-simulation-primary)); }
 .capacity-caption { margin-block-start: 4px; }
 
-.quick-traffic { display:flex; align-items:center; gap:.7rem; flex-wrap:wrap; min-width:0; }
+.quick-traffic { display:flex; flex:1 1 240px; align-items:center; gap:.7rem; flex-wrap:wrap; min-width:0; }
 .quick-traffic label { margin:0; overflow-wrap:anywhere; }
-.quick-traffic input { width:clamp(110px,14vw,220px); padding:0; margin:0; accent-color:var(--architecture-simulation-primary); }
+.quick-traffic input { flex:1 1 72px; min-width:72px; max-width:220px; padding:0; margin:0; accent-color:var(--architecture-simulation-primary); }
 .quick-traffic output { font-variant-numeric:tabular-nums; font-weight:700; }
 .run-signal { background:#fff0c2; color:#602905; border-color:#9b5610; font-weight:650; overflow-wrap:anywhere; }
 .graph-node[data-signal] .node-surface { stroke:#882e0b; stroke-opacity:1; stroke-width:3; stroke-dasharray:8 4; }
@@ -297,7 +297,7 @@ figure { margin: 1rem 0; }
 .studio-results .panel-rail { font-size:.95rem; font-weight:650; background:var(--architecture-simulation-primary-soft); line-height:1.2; padding:3px 6px; }
 @media (max-width:650px) {
   .quick-traffic { flex:1 1 100%; }
-  .quick-traffic input { flex:1; min-width:72px; }
+  .quick-traffic input { flex:1; min-width:72px; max-width:none; }
   .studio-results .panel-rail { overflow:auto; }
 }
 @media (forced-colors:active) {
