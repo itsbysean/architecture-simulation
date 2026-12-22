@@ -1,10 +1,10 @@
 # M11 — Scheduled Jobs plan
 
-Date: 2026-12-22. Baseline: local `main` at `6d23c97`. Direction: [Scheduled Jobs note](README.md). Status: **D1–D8 approved on 2026-12-22 as recommended; SJ01 and SJ02 are complete; SJ03 is authorized**. Exact rules: [scheduled jobs contract](../contracts/scheduled-jobs-v1.md). The contract takes precedence over §4.
+Date: 2026-12-22. Baseline: local `main` at `6d23c97`. Direction: [Scheduled Jobs note](README.md). Status: **D1–D8 approved on 2026-12-22 as recommended; SJ01–SJ03 are complete; SJ04 is authorized**. Exact rules: [scheduled jobs contract](../contracts/scheduled-jobs-v1.md). The contract takes precedence over §4.
 
 ## 1. Authorization
 
-The user approved D1–D8, SJ01, SJ02, and then SJ03 on 2026-12-22. Push, deployment, and Release are not authorized. Each commit needs permission. SJ04 and later tasks need a separate instruction.
+The user approved D1–D8, SJ01, SJ02, SJ03, and then SJ04 on 2026-12-22. Push, deployment, and Release are not authorized. Each commit needs permission. SJ05 and later tasks need a separate instruction.
 
 The label "M11" also names the website and branding work ([plan](PLAN.md), [checkpoint](CHECKPOINT.md)). That checkpoint records an incomplete state. This document does not change those files. Task IDs here use `SJ` to avoid confusion.
 

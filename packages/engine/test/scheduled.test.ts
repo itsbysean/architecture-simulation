@@ -181,10 +181,121 @@ describe('fixed-interval schedules: release guard', () => {
   it('rejects schedules without the unreleased option', () => {
     expect(() => new Simulation(jobOnly(1, 25, 1))).toThrow(ModelValidationError);
   });
-  it('rejects the forms that the engine does not run yet', () => {
-    const delay = jobOnly(1, 25, 1);
-    delay.schedules = [{ id: 'sync', targetId: 'job', execution: 'single', trigger: { kind: 'fixed-delay', initialDelayMs: 0, delayMs: 10 } }];
-    const instances = jobOnly(1, 25, 1); instances.schedules![0].execution = 'per-instance';
-    for (const model of [delay, instances]) expect(() => new Simulation(model, { unreleasedSchedules: true })).toThrow(ModelValidationError);
+});
+
+const delayed = (delayMs: number, execution: Schedule['execution'] = 'single'): Schedule => ({ id: 'sync', targetId: 'job', execution, trigger: { kind: 'fixed-delay', initialDelayMs: 0, delayMs } });
+
+/** Job only, fixed-delay. */
+function delayJob(processingMs: number, delayMs: number, durationMs: number, drainMs = 100): Architecture {
+  const model = jobOnly(processingMs, durationMs, drainMs);
+  model.schedules = [delayed(delayMs)];
+  return model;
+}
+function replicate(model: Architecture, replicas: number, concurrency = 1): Architecture {
+  const target = model.components.find(component => component.id === 'job')!;
+  if (target.kind !== 'processor') throw new Error('Processor required.');
+  target.config.replicas = replicas; target.config.concurrency = concurrency;
+  model.schedules![0].execution = 'per-instance';
+  return model;
+}
+/** Two replicas that share a DB with one slot, so their run times differ. */
+function twoInstances(schedule: Schedule, durationMs: number, drainMs = 100): Architecture {
+  const model = jobOnly(1, durationMs, drainMs);
+  const db = load('http-fixed').components.find(component => component.id === 'db')!;
+  model.components.push(db);
+  model.flows[0]!.steps = [{ id: 'job_db', kind: 'access', targetId: 'db' }];
+  model.schedules = [schedule];
+  return replicate(model, 2);
+}
+/** HTTP arrivals at 100 ms steps and a job whose delay triggers are known only at completion. */
+function lateArrival(delayMs: number): Architecture {
+  const model = load('http-fixed');
+  model.schemaVersion = '1.1.0'; model.engine.version = '1.1.0';
+  model.simulation.durationMs = 150; model.simulation.drainMs = 100;
+  model.components.push(job('job', 10)); model.flows.push({ id: 'job_flow', entryComponentId: 'job', steps: [] });
+  model.schedules = [delayed(delayMs)];
+  return model;
+}
+
+describe('fixed-delay schedules', () => {
+  it('waits for completion before the delay starts', () => {
+    const { result, counters, starts } = run(delayJob(10, 5, 40));
+    expect(starts).toEqual(['sync:1/job@0', 'sync:2/job@15000', 'sync:3/job@30000']);
+    expect(counters).toEqual([counts(3, 0, 0, 3, 3, 0, 0)]);
+    expect(result).toMatchObject({ cutoffReason: 'empty', simulatedUntilUs: 40000 });
+  });
+  it('does not trigger at the duration', () => {
+    const { result, counters } = run(delayJob(10, 10, 20));
+    expect(counters).toEqual([counts(1, 0, 0, 1, 1, 0, 0)]);
+    expect(result.simulatedUntilUs).toBe(10000);
+  });
+  it('schedules the next delay after a failed run', () => {
+    const model = delayJob(1, 5, 10);
+    model.components.push({ id: 'partner', kind: 'external-service', label: 'Partner', config: { concurrency: 1, queueCapacity: 0, processing: { kind: 'fixed', valueMs: 1 }, failureProbability: 1 } });
+    model.flows[0]!.steps = [{ id: 'job_call', kind: 'call', targetId: 'partner' }];
+    const { result, counters, starts } = run(model);
+    expect(starts.filter(start => start.includes('/job@'))).toEqual(['sync:1/job@0', 'sync:2/job@7000']);
+    expect(counters).toEqual([counts(2, 0, 0, 2, 0, 2, 0)]);
+    expect(result.simulatedUntilUs).toBe(9000);
+  });
+  it('runs delay triggers that come before the next known arrival', () => {
+    const { result, counters, starts } = run(lateArrival(5));
+    expect(starts.filter(start => start.includes('/job@'))).toEqual(Array.from({ length: 10 }, (_, index) => `sync:${index + 1}/job@${index * 15000}`));
+    expect(starts).toContain('orders:1/api@100000');
+    expect(counters).toEqual([counts(10, 0, 0, 10, 10, 0, 0)]);
+    expect(result.http).toMatchObject({ offered: 1, succeeded: 1 });
+    expect(result.simulatedUntilUs).toBe(145000);
+  });
+  it('runs an arrival before a delay trigger of the same time', () => {
+    const admitted: string[] = [];
+    run(lateArrival(10), { trace: event => { if (event.timeUs === 100000 && event.label.startsWith('admit:')) admitted.push(event.label); } });
+    expect(admitted).toEqual(['admit:orders:1', 'admit:sync:6']);
+  });
+});
+
+describe('per-instance schedules', () => {
+  it('keeps one delay chain for each replica', () => {
+    const { result, counters, starts } = run(twoInstances(delayed(10), 25));
+    expect(starts.filter(start => start.includes('/job@'))).toEqual(['sync:0:1/job@0', 'sync:1:1/job@0', 'sync:0:2/job@16000', 'sync:1:2/job@21000']);
+    expect(counters).toEqual([counts(4, 0, 0, 4, 4, 0, 0)]);
+    expect(result.simulatedUntilUs).toBe(27000);
+  });
+  it('applies the overlap policy to each replica', () => {
+    const { result, counters, starts } = run(twoInstances(interval('sync', 'job', { policy: 'skip' }), 15));
+    expect(starts.filter(start => start.includes('/job@'))).toEqual(['sync:0:1/job@0', 'sync:1:1/job@0', 'sync:0:2/job@10000']);
+    expect(counters).toEqual([counts(4, 1, 0, 3, 3, 0, 0)]);
+    expect(result.simulatedUntilUs).toBe(16000);
+  });
+  it('counts an unfinished chain at the cutoff', () => {
+    const { result, counters } = run(twoInstances(delayed(10), 25, 0));
+    expect(result).toMatchObject({ cutoffReason: 'drain', simulatedUntilUs: 25000 });
+    expect(counters).toEqual([counts(4, 0, 0, 4, 3, 0, 1)]);
+  });
+  it('keeps each run on the slots of its replica', () => {
+    for (const [maxPending, rejected, times] of [[0, 2, [0, 10, 30]], [1, 0, [0, 10, 25, 35]]] as const) {
+      const slots: [string, number, number][] = [];
+      const model = replicate(jobOnly(25, 35, 100, { policy: 'concurrent', maxPending }, 2), 2, 2);
+      const { counters } = run(model, { started: event => slots.push([event.rootId, event.slot, event.timeUs]) });
+      expect(slots.filter(([, , time]) => time === 0).map(([, slot]) => slot)).toEqual([0, 2]);
+      for (const [rootId, slot] of slots) expect(Math.floor(slot / 2)).toBe(Number(rootId.split(':')[1]));
+      for (const replica of [0, 1]) expect(slots.filter(([rootId]) => rootId.startsWith(`sync:${replica}:`)).map(([, , time]) => time / 1000)).toEqual(times);
+      expect(counters).toEqual([counts(8, 0, rejected, 8 - rejected, 8 - rejected, 0, 0)]);
+    }
+  });
+  it('orders replicas by number', () => {
+    const { starts } = run(replicate(delayJob(1, 100, 5), 11));
+    expect(starts).toEqual(Array.from({ length: 11 }, (_, replica) => `sync:${replica}:1/job@0`));
+  });
+  it('reports live delay runs as unfinished after cancel', () => {
+    const simulation = new Simulation(delayJob(10, 5, 40), { unreleasedSchedules: true });
+    while (simulation.scheduleCounters()[0]!.started < 2) simulation.batch(1);
+    simulation.cancel();
+    expect(simulation.scheduleCounters()).toEqual([counts(2, 0, 0, 2, 1, 0, 1)]);
+  });
+  it('gives the same bytes for batch sizes 1 and 10000', () => {
+    for (const model of [() => twoInstances(delayed(10), 25), () => lateArrival(10)]) {
+      const one = run(model(), {}, 1); const many = run(model());
+      expect(JSON.stringify([one.result, one.counters, one.starts])).toBe(JSON.stringify([many.result, many.counters, many.starts]));
+    }
   });
 });

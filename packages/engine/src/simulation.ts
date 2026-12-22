@@ -136,6 +136,8 @@ export class Simulation {
   private readonly durationUs: number;
   private readonly snapshotIntervalUs: number;
   private readonly schedules: ScheduleRuns<Root>;
+  /** Times of registered source events. The last item is the earliest. */
+  private readonly sourceTimes: number[] = [];
   /** Registered workload arrivals and schedule triggers that did not run yet. */
   private sourceEvents = 0;
   private cachedResult: SimulationResult | undefined;
@@ -145,8 +147,6 @@ export class Simulation {
     // Draft validation differs from execute validation only in the release guard for schedules.
     const validated = validateArchitecture(input, options.unreleasedSchedules ? 'draft' : 'execute');
     if (!validated.ok) throw new ModelValidationError(validated.diagnostics);
-    const unsupported = (validated.model.schedules ?? []).flatMap((schedule, index) => schedule.trigger.kind === 'fixed-interval' && schedule.execution === 'single' ? [] : [index]);
-    if (unsupported.length) throw new ModelValidationError(unsupported.map(index => ({ code: 'schedule-unsupported', path: `/schedules/${index}`, message: 'The engine runs only single fixed-interval schedules yet.', severity: 'error' })));
     this.model = JSON.parse(JSON.stringify(validated.model)) as Architecture;
     this.hash = modelHash(this.model);
     this.durationUs = Math.round(this.model.simulation.durationMs * 1_000);
@@ -226,9 +226,12 @@ export class Simulation {
   private scheduleSources(): void {
     const arrivalUs = this.arrivals.peekTimeUs(); const triggerUs = this.schedules.peekTimeUs();
     const time = arrivalUs === null ? triggerUs : triggerUs === null ? arrivalUs : Math.min(arrivalUs, triggerUs);
-    if (time === null) return;
+    // A delay trigger can come before the registered time. Then it needs its own, earlier event.
+    if (time === null || time >= (this.sourceTimes.at(-1) ?? Infinity)) return;
+    this.sourceTimes.push(time);
     this.kernel.schedule(time, 2, () => {
-      if (arrivalUs === time) {
+      this.sourceTimes.pop();
+      if (this.arrivals.peekTimeUs() === time) {
         const group = this.arrivals.nextBatch(); this.sourceEvents += group.length;
         for (const arrival of group) this.kernel.schedule(time, 2, () => { this.sourceEvents--; this.arrive(arrival); }, `arrival:${arrival.rootId}`);
       }
@@ -262,8 +265,10 @@ export class Simulation {
         scope.active--; scope.counters[outcome.ok ? 'succeeded' : 'failed']++;
         const next = scope.pending.shift();
         if (next) this.launch(scope, next);
+        // Register the next delay trigger before the finish check.
+        if (this.schedules.completed(scope, this.nowUs)) this.scheduleSources();
         this.completeRoot(root);
-      });
+      }, undefined, scope.replica);
     }, `admit:${root.id}`);
   }
 
@@ -307,14 +312,14 @@ export class Simulation {
   }
 
   /** Called at priority 1. Capacity applies before processing, never to running slots. */
-  private request(root: Root, componentId: string, flowId: string, stepId: string, done: Task['done'], origin?: TaskOrigin): void {
+  private request(root: Root, componentId: string, flowId: string, stepId: string, done: Task['done'], origin?: TaskOrigin, replica: number | null = null): void {
     if (++root.hops > LIMITS.hops) throw new RangeError('Root hop budget exceeded.');
     const node = this.nodes.get(componentId)!;
     const task = this.task(root, node, flowId, stepId, done, origin);
     this.integrate(node); node.arrivals++;
     this.observeTask(task, 'entered');
     if (node.component.kind === 'load-balancer') { this.startBalancer(task); return; }
-    const slot = node.slots.indexOf(false);
+    const slot = this.consumerSlot(node, replica);
     if (slot !== -1 && node.queue.length === 0) { this.start(task, slot); return; }
     const capacity = 'queueCapacity' in node.component.config ? node.component.config.queueCapacity : 0;
     if (node.queue.length >= capacity) {
