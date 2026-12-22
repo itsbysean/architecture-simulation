@@ -1,6 +1,6 @@
 import { resolve } from 'node:path';
 import { setImmediate } from 'node:timers/promises';
-import { architectureSchema, canonicalJson, ENGINE_VERSION, LIMITS, MATH_VERSION, modelHash, parseArchitecture, SCHEMA_VERSION, validateSimulationResult } from '@architecture-simulation/contract';
+import { architectureSchema, canonicalJson, ENGINE_VERSION, LIMITS, MATH_VERSION, modelHash, parseArchitecture, SCHEDULE_VERSION, SCHEMA_VERSION, validateSimulationResult } from '@architecture-simulation/contract';
 import type { Diagnostic } from '@architecture-simulation/contract';
 import { Simulation } from '@architecture-simulation/engine';
 import { buildHtml } from '@architecture-simulation/builder';
@@ -75,7 +75,7 @@ export async function main(argv: string[], io: CommandIO = { stdout: text => pro
     if (Number(process.versions.node.split('.')[0]) < 24) throw new CommandError(2, [diagnostic('node-version', '', 'Node.js 24 or newer is required.')]);
     args = argumentsFrom(argv);
     if (args.command === 'help') { emit(true, { help }, [], help); return 0; }
-    if (args.command === 'version') { emit(true, { version: CLI_VERSION, schemaVersion: SCHEMA_VERSION, engineVersion: ENGINE_VERSION, mathVersion: MATH_VERSION }, [], `Architecture Simulation ${CLI_VERSION}\n`); return 0; }
+    if (args.command === 'version') { emit(true, { version: CLI_VERSION, schemaVersion: SCHEMA_VERSION, engineVersion: ENGINE_VERSION, mathVersion: MATH_VERSION, supportedSchemaVersions: [SCHEMA_VERSION, SCHEDULE_VERSION], supportedEngineVersions: [ENGINE_VERSION, SCHEDULE_VERSION] }, [], `Architecture Simulation ${CLI_VERSION}\nModel versions: ${SCHEMA_VERSION}, ${SCHEDULE_VERSION} (scheduled jobs)\n`); return 0; }
     if (args.command === 'schema') { emit(true, architectureSchema, [], canonicalJson(architectureSchema)); return 0; }
     let bytes: Uint8Array;
     try { bytes = await readModelBytes(args.input!, LIMITS.inputBytes); }

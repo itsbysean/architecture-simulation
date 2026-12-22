@@ -39,6 +39,14 @@ try {
     const executable = join(isolated, 'scripts/architecture-simulation.mjs');
     assert.equal(JSON.parse(run(executable, ['validate', '--input', input, '--json'], isolated)).ok, true);
     const result = JSON.parse(run(executable, ['run', '--input', input], isolated)); assert.equal(result.http.succeeded, 9);
+    const scheduled = JSON.parse(await readFile(input, 'utf8'));
+    scheduled.schemaVersion = scheduled.engine.version = '1.1.0';
+    scheduled.components.push({ id: 'job', kind: 'processor', label: 'Job', config: { replicas: 1, concurrency: 1, queueCapacity: 0, processing: { kind: 'fixed', valueMs: 1 } } });
+    scheduled.flows.push({ id: 'job_flow', entryComponentId: 'job', steps: [] });
+    scheduled.schedules = [{ id: 'sync', targetId: 'job', execution: 'single', trigger: { kind: 'fixed-delay', initialDelayMs: 0, delayMs: 1 } }];
+    const scheduledInput = join(isolated, 'scheduled.json'); await writeFile(scheduledInput, JSON.stringify(scheduled));
+    const jobs = JSON.parse(run(executable, ['run', '--input', scheduledInput], isolated)).schedules[0];
+    assert.ok(jobs.succeeded > 0); assert.equal(jobs.failed, 0);
     const preview = join(temporary, copy ? 'copy-preview.html' : 'link-preview.html'); run(executable, ['build', '--input', input, '--output', preview], isolated);
     assert.ok((await readFile(preview, 'utf8')).includes("connect-src &#39;none&#39;") || (await readFile(preview, 'utf8')).includes("connect-src 'none'"));
     report.installs.push({ mode: copy ? 'copy' : 'symlink', canonical: '.agents/skills/architecture-simulation', agent: '.claude/skills/architecture-simulation', isolatedRuntime: 'validate/run/build passed without network or node_modules', installer: output });

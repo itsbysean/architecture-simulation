@@ -12,6 +12,7 @@ Before approval show:
 
 - Explicit repository aliases, files covered, and coverage gaps; or prompt-only scope.
 - Every HTTP path, ordered handler steps, async subscriptions, and the HTTP completion boundary.
+- Each scheduled job: target, steps, trigger, execution across instances, and overlap.
 - All processing distributions with units, replicas, concurrency, queue capacities, rejection policy, and traffic.
 - Assumptions and their effects, unsupported system behavior, and changes from the last version.
 - Calculation hash from `validate --json`, candidate modelVersion, and the exact selected output root and version path.

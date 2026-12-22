@@ -12,6 +12,8 @@ node dist/cli/architecture-simulation.mjs build --input fixtures/valid/async-fix
 node dist/cli/architecture-simulation.mjs publish --input /selected/approved.json --output-root /selected/dedicated-output
 ```
 
+`--version --json` returns `schemaVersion` and `engineVersion` for models without schedules, and `supportedSchemaVersions` and `supportedEngineVersions` (`1.0.0`, `1.1.0`). See the [scheduled jobs contract](scheduled-jobs-v1.md).
+
 Run without `--output` writes canonical results to stdout. With `--output`, it also creates that file exclusively. Parent directories must exist and contain no symlinks. On macOS, resolve OS aliases such as `/tmp` to their physical path if using them as output parents. No command overwrites an existing file; identical input/output paths are rejected. A final input symlink is rejected too.
 
 Drafts run without changing approval. Warnings identify unaccepted assumptions and UNREVIEWED models. These diagnostics are separate from canonical calculation results so view, provenance, and approval metadata do not change numerical replay bytes. CLI results match direct engine results exactly.

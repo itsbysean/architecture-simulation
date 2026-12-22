@@ -1,4 +1,4 @@
-export { SCHEMA_VERSION, ENGINE_VERSION, MATH_VERSION, LIMITS, COMPONENT_KINDS } from './constants';
+export { SCHEMA_VERSION, ENGINE_VERSION, MATH_VERSION, SCHEDULE_VERSION, LIMITS, COMPONENT_KINDS } from './constants';
 export { architectureSchema, parseArchitecture, validateArchitecture } from './validate';
 export type { ValidationResult } from './validate';
 export { canonicalJson, calculationModel, modelHash, fileHash } from './canonical';

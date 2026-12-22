@@ -22,6 +22,7 @@ describe('headless CLI', () => {
     const data = JSON.parse(version.stdout) as { data: { version: string; engineVersion: string } };
     expect(data.data.version).toBe((JSON.parse(readFileSync('package.json', 'utf8')) as { version: string }).version);
     expect(data.data.engineVersion).toBe('1.0.0');
+    expect(data.data).toMatchObject({ supportedSchemaVersions: ['1.0.0', '1.1.0'], supportedEngineVersions: ['1.0.0', '1.1.0'] });
   });
   it('prints the embedded local schema without writing files', () => {
     const result = execute('schema'); expect(result.status).toBe(0); expect(JSON.parse(result.stdout)).toEqual(architectureSchema); expect(result.stderr).toBe('');
@@ -105,5 +106,20 @@ describe('scheduled jobs', () => {
     expect(execute('run', '--input', file, '--output', results).status).toBe(0);
     expect(JSON.parse(readFileSync(results, 'utf8'))).toMatchObject({ schedules: [{ scheduleId: 'sync', failed: 0 }] });
     expect(execute('build', '--input', file, '--output', join(directory, 'scheduled.html')).status).toBe(0);
+  });
+  it('publishes a 1.1.0 model only after approval', () => {
+    const model = JSON.parse(readFileSync(input, 'utf8')) as Architecture;
+    model.schemaVersion = '1.1.0'; model.engine.version = '1.1.0';
+    model.components.push({ id: 'job', kind: 'processor', label: 'Job', config: { replicas: 1, concurrency: 1, queueCapacity: 0, processing: { kind: 'fixed', valueMs: 1 } } });
+    model.flows.push({ id: 'job_flow', entryComponentId: 'job', steps: [] });
+    model.schedules = [{ id: 'sync', targetId: 'job', execution: 'per-instance', trigger: { kind: 'fixed-interval', initialDelayMs: 0, intervalMs: 100 }, overlap: { policy: 'skip' } }];
+    const file = join(directory, 'scheduled-publish.json'); const root = join(directory, 'scheduled-publication');
+    writeFileSync(file, canonicalJson(model));
+    expect(execute('publish', '--input', file, '--output-root', root).status).toBe(2);
+    for (const assumption of model.assumptions) assumption.accepted = true;
+    model.review = { status: 'approved', approvedModelHash: modelHash(model), approvedAt: '2026-12-23T00:00:00Z' };
+    const text = canonicalJson(model); writeFileSync(file, text);
+    expect(execute('publish', '--input', file, '--output-root', root).status).toBe(0);
+    expect(readFileSync(join(root, 'v0001/architecture.json'), 'utf8')).toBe(text);
   });
 });

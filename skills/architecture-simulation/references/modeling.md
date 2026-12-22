@@ -23,6 +23,18 @@ Kafka is the simplified Event Stream preset. It models one group, static ownersh
 
 Distributions are Fixed, Uniform, or Lognormal (arithmetic mean/stddev with mandatory maximum). Traffic is Constant, linear Ramp, or one rectangular Spike. All processing/traffic times are explicit milliseconds in JSON; the engine uses integer microseconds. Capacity and latency are modeled assumptions; occupied slots are not CPU utilization.
 
+## Scheduled jobs
+
+Use a schedule for work that starts by time and not by a request or a message. Model each job as a dedicated Processor with its own flow. The flow can call, invoke, access, use a cache, or publish. Share the DB, broker, and external components with the HTTP paths to show contention.
+
+- Fixed interval: triggers at `initialDelayMs`, then every `intervalMs`, also while a run is active.
+- Fixed delay: the next trigger is `delayMs` after the previous run completes, also after a failed run.
+- `single`: one run for each trigger across all replicas. `per-instance`: each replica triggers and overlaps on its own.
+- `skip` drops a trigger while a run is active or pending. `wait` keeps up to `maxPending` runs and keeps one active run. `concurrent` also runs in free slots of the scope, then keeps pending runs.
+- A trigger exists only before durationMs. Active and pending runs can finish during drain.
+
+A run completes with its synchronous work and publish acknowledgements. Async consumers belong to the job E2E result. There are no retries, cron expressions, calendar rules, lock timing, lock failures, instance crashes, or missed-run recovery. State these limits when the real system depends on them.
+
 ## One application with several roles
 
 When the user or source confirms one deployed application hosts HTTP and consumer handlers, keep separate components and flows. Set `view.applications` to e.g. `[{"label":"Order App","componentIds":["api","worker"]}]` and provide `view.positions` (use `[]` for automatic placement). List each HTTP service, consumer or processor at most once. Do not infer co-location from a shared repository or topic. Omit explicit groups for single roles. Studio automatically draws a folder for the client and each ungrouped component, including queues and databases. This view does not share slots, change replicas or simulate coupled failures.

@@ -1,6 +1,6 @@
 # Scheduled jobs contract 1.1.0
 
-Status: **approved on 2026-12-22 (D1–D8 and the detailed rules); validation implemented; engine execution implemented; result contract implemented; Studio and CLI execution implemented; CLI version report and Skill support not implemented; not released**. The CLI and the Studio run a `1.1.0` model. The Skill does not create one yet. Plan and decisions: [M11 Scheduled Jobs plan](../m11/SCHEDULED-JOBS-PLAN.md). This document adds to [model 1.0.0](model-v1.md) and [engine 1.0.0](engine-v1.md). Rules there stay in force unless this document changes them.
+Status: **approved on 2026-12-22 (D1–D8 and the detailed rules); validation implemented; engine execution implemented; result contract implemented; Studio, CLI, and Skill support implemented; not released**. The CLI and the Studio run a `1.1.0` model. The Skill instructions cover scheduled jobs. `version --json` lists both supported versions. Plan and decisions: [M11 Scheduled Jobs plan](../m11/SCHEDULED-JOBS-PLAN.md). This document adds to [model 1.0.0](model-v1.md) and [engine 1.0.0](engine-v1.md). Rules there stay in force unless this document changes them.
 
 ## 1. Versions
 

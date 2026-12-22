@@ -1,6 +1,8 @@
 export const SCHEMA_VERSION = '1.0.0' as const;
 export const ENGINE_VERSION = '1.0.0' as const;
 export const MATH_VERSION = '1.0.0' as const;
+/** SCHEMA_VERSION and ENGINE_VERSION apply to models without schedules. */
+export const SCHEDULE_VERSION = '1.1.0' as const;
 
 export const LIMITS = Object.freeze({
   inputBytes: 5 * 1024 * 1024,
