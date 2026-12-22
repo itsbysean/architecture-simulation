@@ -7,6 +7,8 @@ import { Fifo } from './fifo';
 import { EventKernel } from './kernel';
 import type { TraceEvent } from './kernel';
 import { CompletionAccumulator } from './metrics';
+import { ScheduleRuns } from './schedules';
+import type { ScheduleCounters, ScheduleScope } from './schedules';
 import { fnv1a, RandomStreams } from './random';
 import { ArrivalSchedule } from './traffic';
 import type { Arrival } from './traffic';
@@ -21,6 +23,8 @@ interface Root {
   hops: number;
   entryId: string;
   observationCalls: number;
+  /** Set for a job run. Job runs do not count in HTTP or E2E metrics. */
+  scope?: ScheduleScope<Root>;
 }
 interface Outcome { ok: boolean; hit?: boolean }
 interface Task {
@@ -96,6 +100,11 @@ export interface Transition {
   arrivals: number; succeeded: number; failed: number;
 }
 export interface SimulationOptions {
+  /**
+   * Internal. Runs 1.1.0 schedules before release. Results do not contain job metrics yet.
+   * CLI and Viewer must not set this option.
+   */
+  unreleasedSchedules?: true;
   /** Display-only observer. Failure disables observation, never the calculation. */
   observation?: (event: SimulationObservation) => void;
   trace?: (event: TraceEvent) => void;
@@ -126,13 +135,18 @@ export class Simulation {
   private readonly snapshots: SimulationSnapshot[] = [];
   private readonly durationUs: number;
   private readonly snapshotIntervalUs: number;
-  private arrivalEvents = 0;
+  private readonly schedules: ScheduleRuns<Root>;
+  /** Registered workload arrivals and schedule triggers that did not run yet. */
+  private sourceEvents = 0;
   private cachedResult: SimulationResult | undefined;
   private observationOrdinal = 0;
   private failedObservation = false;
   constructor(input: unknown, private readonly options: SimulationOptions = {}) {
-    const validated = validateArchitecture(input, 'execute');
+    // Draft validation differs from execute validation only in the release guard for schedules.
+    const validated = validateArchitecture(input, options.unreleasedSchedules ? 'draft' : 'execute');
     if (!validated.ok) throw new ModelValidationError(validated.diagnostics);
+    const unsupported = (validated.model.schedules ?? []).flatMap((schedule, index) => schedule.trigger.kind === 'fixed-interval' && schedule.execution === 'single' ? [] : [index]);
+    if (unsupported.length) throw new ModelValidationError(unsupported.map(index => ({ code: 'schedule-unsupported', path: `/schedules/${index}`, message: 'The engine runs only single fixed-interval schedules yet.', severity: 'error' })));
     this.model = JSON.parse(JSON.stringify(validated.model)) as Architecture;
     this.hash = modelHash(this.model);
     this.durationUs = Math.round(this.model.simulation.durationMs * 1_000);
@@ -177,9 +191,10 @@ export class Simulation {
         replicaLastUs: Array.from({ length: 'replicas' in component.config ? component.config.replicas : 1 }, () => 0)
       });
     }
+    this.schedules = new ScheduleRuns(this.model, this.durationUs);
     this.captureSnapshot();
-    this.scheduleArrivals();
-    if (this.arrivals.peekTimeUs() === null) this.kernel.finish();
+    this.scheduleSources();
+    if (!this.hasSourceWork()) this.kernel.finish();
     else this.scheduleSnapshot(this.snapshotIntervalUs);
   }
 
@@ -189,7 +204,7 @@ export class Simulation {
   get processedEvents(): number { return this.kernel.processedEvents; }
   get observationFailed(): boolean { return this.failedObservation; }
   get liveRoots(): number { return this.roots.size; }
-  get retainedWork(): number { return this.roots.size + this.kernel.pendingEvents + [...this.nodes.values()].reduce((sum, node) => sum + node.queue.length, 0) + [...this.brokers.values()].reduce((sum, broker) => sum + broker.lanes.reduce((count, lane) => count + lane.queue.length, 0), 0); }
+  get retainedWork(): number { return this.roots.size + this.kernel.pendingEvents + this.schedules.pendingRuns + [...this.nodes.values()].reduce((sum, node) => sum + node.queue.length, 0) + [...this.brokers.values()].reduce((sum, broker) => sum + broker.lanes.reduce((count, lane) => count + lane.queue.length, 0), 0); }
   pause(): void { this.kernel.pause(); }
   resume(): void { this.kernel.resume(); }
   cancel(): void { this.kernel.cancel(); }
@@ -207,14 +222,49 @@ export class Simulation {
     this.observe({ type: 'request', phase, rootId: task.root.id, componentId: task.node.component.id, flowId: task.node.flow?.id ?? (task.flowId || null), callId: task.callId, ...task.origin, wasQueued: task.wasQueued, outcome, reason });
   }
 
-  private scheduleArrivals(): void {
-    const time = this.arrivals.peekTimeUs();
+  /** One source event for each time. Arrivals register first, so they run before triggers. */
+  private scheduleSources(): void {
+    const arrivalUs = this.arrivals.peekTimeUs(); const triggerUs = this.schedules.peekTimeUs();
+    const time = arrivalUs === null ? triggerUs : triggerUs === null ? arrivalUs : Math.min(arrivalUs, triggerUs);
     if (time === null) return;
     this.kernel.schedule(time, 2, () => {
-      const group = this.arrivals.nextBatch(); this.arrivalEvents += group.length;
-      for (const arrival of group) this.kernel.schedule(time, 2, () => { this.arrivalEvents--; this.arrive(arrival); }, `arrival:${arrival.rootId}`);
-      this.scheduleArrivals();
-    }, 'arrival-group');
+      if (arrivalUs === time) {
+        const group = this.arrivals.nextBatch(); this.sourceEvents += group.length;
+        for (const arrival of group) this.kernel.schedule(time, 2, () => { this.sourceEvents--; this.arrive(arrival); }, `arrival:${arrival.rootId}`);
+      }
+      for (const scope of this.schedules.takeDue(time)) {
+        this.sourceEvents++;
+        this.kernel.schedule(time, 2, () => { this.sourceEvents--; this.trigger(scope); }, `trigger:${scope.id}`);
+      }
+      this.scheduleSources();
+    }, arrivalUs === time ? 'arrival-group' : 'trigger-group');
+  }
+  private hasSourceWork(): boolean {
+    return this.sourceEvents > 0 || this.arrivals.peekTimeUs() !== null || this.schedules.peekTimeUs() !== null;
+  }
+
+  private trigger(scope: ScheduleScope<Root>): void {
+    const { decision, runId } = this.schedules.decide(scope);
+    if (decision === 'skip' || decision === 'reject' || !this.budgets.reserve('roots')) return;
+    const root: Root = { id: runId, arrivedUs: this.nowUs, httpTerminal: false, failed: false, outstandingAsync: 0, publishOrdinal: 0, hops: 0, entryId: scope.targetId, observationCalls: 0, scope };
+    this.roots.set(root.id, root);
+    if (decision === 'wait') scope.pending.push(root);
+    else this.launch(scope, root);
+  }
+
+  /** Reserves the run state now. The run takes its slot at priority 1. */
+  private launch(scope: ScheduleScope<Root>, root: Root): void {
+    scope.active++;
+    this.kernel.schedule(this.nowUs, 1, () => {
+      scope.counters.started++;
+      this.request(root, scope.targetId, '', '', outcome => {
+        root.httpTerminal = true; root.failed ||= !outcome.ok;
+        scope.active--; scope.counters[outcome.ok ? 'succeeded' : 'failed']++;
+        const next = scope.pending.shift();
+        if (next) this.launch(scope, next);
+        this.completeRoot(root);
+      });
+    }, `admit:${root.id}`);
   }
 
   private arrive(arrival: Arrival): void {
@@ -234,10 +284,12 @@ export class Simulation {
 
   private completeRoot(root: Root): void {
     if (!root.httpTerminal || root.outstandingAsync !== 0) return;
-    this.e2e.complete(!root.failed, root.arrivedUs, this.nowUs);
-    this.observe({ type: 'e2e-completed', rootId: root.id, componentId: root.entryId, outcome: root.failed ? 'failure' : 'success' });
+    if (!root.scope) {
+      this.e2e.complete(!root.failed, root.arrivedUs, this.nowUs);
+      this.observe({ type: 'e2e-completed', rootId: root.id, componentId: root.entryId, outcome: root.failed ? 'failure' : 'success' });
+    }
     this.roots.delete(root.id); this.budgets.release('roots');
-    if (this.roots.size === 0 && this.arrivalEvents === 0 && this.arrivals.peekTimeUs() === null) this.kernel.finish();
+    if (this.roots.size === 0 && !this.hasSourceWork()) this.kernel.finish();
   }
 
   private integrate(node: NodeState): void {
@@ -498,6 +550,9 @@ export class Simulation {
     this.observe({ type: 'checkpoint' });
   }
 
+  /** Job run counters, by schedule ID. The result contract does not include them yet. */
+  scheduleCounters(): ScheduleCounters[] { return this.schedules.counters(); }
+
   result(): SimulationResult {
     if (!this.terminal) throw new Error('A final result requires a terminal run state.');
     if (this.cachedResult) return this.cachedResult;
@@ -536,7 +591,7 @@ export class Simulation {
       components, partitions, consumerReplicas, snapshots: this.snapshots as SimulationResult['snapshots']
     };
     // Keep aggregate counts, not completed roots or terminal task closures.
-    this.roots.clear(); for (const node of this.nodes.values()) node.queue.clear();
+    this.roots.clear(); this.schedules.clear(); for (const node of this.nodes.values()) node.queue.clear();
     for (const broker of this.brokers.values()) for (const lane of broker.lanes) lane.queue.clear();
     return this.cachedResult;
   }

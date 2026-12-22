@@ -1,10 +1,10 @@
 # M11 — Scheduled Jobs plan
 
-Date: 2026-12-22. Baseline: local `main` at `6d23c97`. Direction: [Scheduled Jobs note](README.md). Status: **D1–D8 approved on 2026-12-22 as recommended; SJ01 is complete; SJ02 is authorized**. Exact rules: [scheduled jobs contract](../contracts/scheduled-jobs-v1.md). The contract takes precedence over §4.
+Date: 2026-12-22. Baseline: local `main` at `6d23c97`. Direction: [Scheduled Jobs note](README.md). Status: **D1–D8 approved on 2026-12-22 as recommended; SJ01 and SJ02 are complete; SJ03 is authorized**. Exact rules: [scheduled jobs contract](../contracts/scheduled-jobs-v1.md). The contract takes precedence over §4.
 
 ## 1. Authorization
 
-The user approved D1–D8, SJ01, and then SJ02 on 2026-12-22. Push, deployment, and Release are not authorized. Each commit needs permission. SJ03 and later tasks need a separate instruction.
+The user approved D1–D8, SJ01, SJ02, and then SJ03 on 2026-12-22. Push, deployment, and Release are not authorized. Each commit needs permission. SJ04 and later tasks need a separate instruction.
 
 The label "M11" also names the website and branding work ([plan](PLAN.md), [checkpoint](CHECKPOINT.md)). That checkpoint records an incomplete state. This document does not change those files. Task IDs here use `SJ` to avoid confusion.
 
@@ -155,6 +155,8 @@ SJ02–SJ08 use one integration branch. Merge it into `main` only after SJ08 pas
 The user requires current README files and homepage. The acceptance of each task includes the four README files and the `website/` homepage. Do not describe behavior that does not run yet as supported. Deployment is separate.
 
 `pnpm lint` checks generated files, and CI runs `verify:skill`. Each task that changes the bundle must regenerate the generated files and the distribution. Its acceptance includes `pnpm lint` and `pnpm verify:skill`.
+
+Until the result contract and the Studio support schedules, `validateArchitecture` rejects schedules for execution (`schedules-not-executable`). The engine option `unreleasedSchedules` bypasses this guard for engine tests. SJ06 removes the guard and the option, after SJ05 completes the result contract. Until then, a result of a scheduled model reports versions `1.0.0` and has no job metrics.
 
 ### SJ01 — Contract specification and baseline
 
