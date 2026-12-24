@@ -1,5 +1,5 @@
 {
-  "Every deployment has a folder, even a single queue or client. Select its header to hide or show the counters. Connections stay active during replay.": ["클라이언트나 큐 하나도 배포 단위별로 폴더에 표시합니다. 폴더 제목을 눌러 수치를 숨기거나 다시 표시하세요. 접어도 연결선을 따라 재생이 계속됩니다.", "クライアントやキューが単独でも、デプロイ単位ごとにフォルダーが表示されます。見出しを押すと数値の表示を切り替えられます。折りたたんでも再生は続きます。", "每个部署单元都有一个文件夹，单个客户端或队列也一样。点击标题可隐藏或显示计数。折叠后仍可沿连线查看回放。"],
+  "Every deployment has a folder, even a single queue or client. Select its header to hide or show the counters. Connections stay active during replay. Steps between the same two components share one line.": ["클라이언트나 큐 하나도 배포 단위별로 폴더에 표시합니다. 폴더 제목을 눌러 수치를 숨기거나 다시 표시하세요. 접어도 연결선을 따라 재생이 계속됩니다. 같은 두 component 사이의 step은 선 하나를 함께 사용합니다.", "クライアントやキューが単独でも、デプロイ単位ごとにフォルダーが表示されます。見出しを押すと数値の表示を切り替えられます。折りたたんでも再生は続きます。同じ2つのコンポーネント間のステップは、1本の線を共有します。", "每个部署单元都有一个文件夹，单个客户端或队列也一样。点击标题可隐藏或显示计数。折叠后仍可沿连线查看回放。相同两个组件之间的步骤共用一条连线。"],
   "Skip to content": ["본문으로 이동", "本文へ移動", "跳至正文"],
   "Overview": ["개요", "概要", "概览"],
   "Getting Started": ["시작하기", "はじめに", "快速入门"],

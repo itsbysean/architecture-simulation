@@ -43,6 +43,22 @@ export function connections(model: Architecture): Connection[] {
     return edges.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 }
 export { connectionGeometry } from './graph-geometry';
+/** Steps between the same two components share one drawn line. Each step keeps its own ID. */
+export function bundleConnections(edges: Connection[]): Connection[][] {
+    const bundles = new Map<string, Connection[]>();
+    for (const edge of edges) {
+        const key = JSON.stringify([edge.from, edge.to, edge.async]);
+        const bundle = bundles.get(key);
+        if (bundle) bundle.push(edge); else bundles.set(key, [edge]);
+    }
+    return [...bundles.values()];
+}
+const bundleLabel = (members: Connection[]): string => {
+    const counts = new Map<string, number>();
+    for (const { label } of members) counts.set(label, (counts.get(label) ?? 0) + 1);
+    const steps = [...counts].map(([label, count]) => members.length > 1 ? `${count} × ${label}` : label).join(', ');
+    return `${members[0]!.from} → ${members[0]!.to}: ${steps}`;
+};
 export function layout(model: Architecture): Map<string, {
     x: number;
     y: number;
@@ -103,6 +119,7 @@ export class GraphView {
     private readonly cards = new Map<string, Card>();
     private readonly edges: {
         edge: Connection;
+        members: Connection[];
         path: SVGPathElement;
         hit: SVGPathElement;
         outcome: SVGTextElement;
@@ -160,14 +177,18 @@ export class GraphView {
         const items = [...connections(model), ...clientEdges, ...triggerEdges];
         const compact = new Set<string>();
         const grouped = Boolean(model.view?.applications?.length);
-        const routes = items.map(edge => {
-            const parallel = items.filter(other => other.from === edge.from && other.to === edge.to).sort((a, b) => a.visualizationId < b.visualizationId ? -1 : 1);
+        const bundles = bundleConnections(items);
+        const routes = bundles.map(members => {
+            const edge = members[0]!;
+            const parallel = bundles.map(other => other[0]!).filter(other => other.from === edge.from && other.to === edge.to).sort((a, b) => a.visualizationId < b.visualizationId ? -1 : 1);
             const route = () => connectionGeometry(edge, positions.get(edge.from)!, positions.get(edge.to)!, {
                 positions, index: parallel.indexOf(edge), count: parallel.length, grouped, compact
             });
             const geometry = route();
-            this.geometry.set(edge.visualizationId, geometry);
-            return { route, geometry };
+            // Particles find geometry by step ID. Each step needs its own object with its own ID.
+            const steps = members.map((member, index) => index ? { ...geometry, id: member.visualizationId } : geometry);
+            steps.forEach(step => this.geometry.set(step.id, step));
+            return { route, geometry, steps };
         });
         const ports = svg('g', { class: 'connection-ports', 'aria-hidden': 'true', 'pointer-events': 'none' });
         const paths: SVGPathElement[] = [];
@@ -187,9 +208,10 @@ export class GraphView {
                 attribute(group.querySelector('.node-surface')!, 'height', String(height));
             }, () => {
                 ports.replaceChildren();
-                routes.forEach(({ route, geometry }, index) => {
-                    // Active transitions hold this exact geometry object, including while paused.
-                    Object.assign(geometry, route());
+                routes.forEach(({ route, geometry, steps }, index) => {
+                    // Active transitions hold these exact geometry objects, including while paused.
+                    const next = route();
+                    for (const step of steps) Object.assign(step, next, { id: step.id });
                     attribute(paths[index]!, 'd', geometry.d);
                     const target = this.edges[index];
                     if (target) {
@@ -215,7 +237,8 @@ export class GraphView {
         defs.append(marker);
         this.node.append(defs, ...panels.map(p => p.panel));
         this.updateApplications(model);
-        for (const [edgeIndex, edge] of items.entries()) {
+        for (const [edgeIndex, members] of bundles.entries()) {
+            const edge = members[0]!;
             const geometry = this.geometry.get(edge.visualizationId)!;
             const path = svg('path', { d: geometry.d, class: edge.async ? 'edge edge-async' : 'edge', 'marker-end': `url(#${uid}-arrow)`, 'data-visualization-id': edge.visualizationId });
             paths.push(path);
@@ -227,7 +250,7 @@ export class GraphView {
                     ports.append(svg('circle', { cx: p.x, cy: p.y, r: 4, class: 'connection-port' }));
                 continue;
             }
-            const label = `${edge.from} → ${edge.to}: ${edge.label}`;
+            const label = bundleLabel(members);
             path.append(svg('title', {}, label));
             const hit = svg('path', { d: geometry.d, class: 'edge-hit', role: 'button', tabindex: edgeIndex === 0 ? 0 : -1, 'aria-label': label, 'aria-pressed': 'false', 'data-edge-id': edge.visualizationId });
             const activate = (): void => { if (!this.disposed)
@@ -256,7 +279,7 @@ export class GraphView {
             const middle = geometry.pointAt(.5);
             const outcome = svg('text', { x: middle.x, y: middle.y - 10, class: 'edge-outcome', 'text-anchor': 'middle', 'pointer-events': 'none' });
             this.node.append(path, hit, outcome);
-            this.edges.push({ edge, path, hit, outcome });
+            this.edges.push({ edge, members, path, hit, outcome });
             for (const p of [geometry.start, geometry.end])
                 ports.append(svg('circle', { cx: p.x, cy: p.y, r: 4, class: 'connection-port' }));
         }
@@ -374,9 +397,10 @@ export class GraphView {
     }
     selectEdge(id: string): void { if (this.disposed)
         return; this.selectedEdge = id; for (const item of this.edges) {
-        item.path.classList.toggle('edge-selected', item.edge.visualizationId === id);
-        attribute(item.hit, 'aria-pressed', String(item.edge.visualizationId === id));
-        attribute(item.hit, 'tabindex', item.edge.visualizationId === id || !id && item === this.edges[0] ? '0' : '-1');
+        const selected = item.members.some(member => member.visualizationId === id);
+        item.path.classList.toggle('edge-selected', selected);
+        attribute(item.hit, 'aria-pressed', String(selected));
+        attribute(item.hit, 'tabindex', selected || !id && item === this.edges[0] ? '0' : '-1');
     } }
     private updateApplications(model: Architecture): void {
         const badges = this.node.querySelectorAll('.app-replicas');
@@ -423,8 +447,9 @@ export class GraphView {
         this.paintCards(state);
         const counts = new Map(state.aggregate?.counters.edges.map(c => [c.edgeId, c]));
         for (const item of this.edges) {
-            const c = counts.get(item.edge.visualizationId);
-            text(item.path.querySelector('title')!, `${item.edge.from} → ${item.edge.to}: ${item.edge.label}. ${c ? `Saved counts${state.edgeCountersComplete ? '' : ' (partial updates)'}: entered ${c.entered}, success ${c.completed}, failure ${c.failed} (including ${c.rejected} rejections).` : 'No saved per-edge counts.'}`);
+            const saved = item.members.flatMap(member => counts.get(member.visualizationId) ?? []);
+            const c = saved.length ? saved.reduce((sum, next) => ({ ...sum, entered: sum.entered + next.entered, completed: sum.completed + next.completed, failed: sum.failed + next.failed, rejected: sum.rejected + next.rejected })) : undefined;
+            text(item.path.querySelector('title')!, `${bundleLabel(item.members)}. ${c ? `Saved counts${state.edgeCountersComplete ? '' : ' (partial updates)'}: entered ${c.entered}, success ${c.completed}, failure ${c.failed} (including ${c.rejected} rejections).` : 'No saved per-edge counts.'}`);
             attribute(item.path, 'data-cumulative-failed', c ? String(c.failed) : 'unavailable');
             text(item.outcome, c?.failed ? `× ${c.failed} total` : '');
         }
@@ -512,7 +537,7 @@ export class GraphView {
     get selectedId(): string { return this.selected; }
     get selectedEdgeId(): string { return this.selectedEdge; }
     get zoomScale(): number { return this.scale; }
-    connectedEdges(id: string): string[] { return this.disposed ? [] : this.edges.filter(item => item.edge.from === id || item.edge.to === id).map(item => item.edge.visualizationId); }
+    connectedEdges(id: string): string[] { return this.disposed ? [] : this.edges.filter(item => item.edge.from === id || item.edge.to === id).flatMap(item => item.members.map(member => member.visualizationId)); }
     dispose(): void { if (this.disposed)
         return; this.endPan(); this.disposed = true; this.interactions.abort(); this.particles.dispose(); this.clearReplay(); this.geometry.clear(); this.cameraChanged = undefined; for (const card of this.cards.values()) {
         card.group.setAttribute('tabindex', '-1');

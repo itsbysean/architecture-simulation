@@ -22,7 +22,7 @@ The website and new standalone HTML files support English, Korean, Japanese and 
 
 ## One app, two roles
 
-Every deployment has a folder, even a single queue or client. Select its header to hide or show the counters. Connections stay active during replay.
+Every deployment has a folder, even a single queue or client. Select its header to hide or show the counters. Connections stay active during replay. Steps between the same two components share one line.
 
 In the [order app](website/models/order-app.json), the API and consumer share one paper panel. Click its title or press Enter or Space to fold it during replay. The count appears when both roles have the same replica count. Each role has its own concurrency limit. Group only confirmed roles in the model view.
 

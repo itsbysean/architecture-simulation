@@ -273,3 +273,25 @@ test('Client aggregates multiple workloads and connects once per distinct entry'
     await expect(page.locator('.client-rate')).toHaveText('240 req/s');
     await expect(page.locator('.edge[data-visualization-id^="client:"]')).toHaveCount(2);
 });
+
+test('steps between the same two components share one line and stay selectable one by one', async ({ page }) => {
+    const model = fixture('http-fixed');
+    const flow = model.flows[0]!; const first = flow.steps[0]!;
+    flow.steps = [first, { ...first, id: 'second_step' }, { ...first, id: 'third_step' }];
+    model.review = { status: 'draft', approvedAt: null, approvedModelHash: null };
+    await load(page, model);
+    // Edge counters need one run of the unapproved model.
+    await page.locator('#run').click();
+    await expect(page.locator('#show-results')).toBeEnabled();
+    await page.locator('#show-results').click();
+    await expect(page.locator('.edge-hit')).toHaveCount(2);
+    const line = page.locator(`.edge-hit[aria-label^="${flow.entryComponentId} → "]`);
+    await expect(line).toHaveAttribute('aria-label', `${flow.entryComponentId} → ${first.targetId}: 3 × invoke`);
+    await line.evaluate(n => n.dispatchEvent(new MouseEvent('click', { bubbles: true })));
+    await expect(line).toHaveAttribute('aria-pressed', 'true');
+    const third = `step:${flow.id}:third_step`;
+    await expect(page.locator('#replay-edge option')).toHaveCount(3);
+    await inspectorSection(page, 'Detailed counters and sampled events'); await page.locator('#replay-edge').selectOption(third);
+    await expect(page.locator('.edge-selection')).toContainText(third);
+    await expect(line).toHaveAttribute('aria-pressed', 'true');
+});
