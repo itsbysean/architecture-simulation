@@ -306,7 +306,20 @@ export class GraphView {
             group.append(icon);
             const kind = svg('text', { x: 92, y: 22, class: 'node-kind' }, projection.kind + ' ');
             const name = svg('text', { x: 92, y: 42, class: 'node-label', 'aria-hidden': 'true' });
-            nameLines.forEach((line, index) => name.append(svg('tspan', { x: 92, y: 42 + index * 17 }, line + (index < nameLines.length - 1 ? ' ' : ''))));
+            const setName = (lines: string[]): void => name.replaceChildren(...lines.map((line, index) => svg('tspan', { x: 92, y: 42 + index * 17 }, line + (index < lines.length - 1 ? ' ' : ''))));
+            setName(nameLines);
+            // Fonts differ by system. Measure after attachment, wrap a wide name at a space, then narrow a line that is still wide.
+            queueMicrotask(() => {
+                if (this.disposed) return;
+                const space = shownName.lastIndexOf(' ');
+                if (nameLines.length === 1 && space >= 0 && name.getComputedTextLength?.() > 118)
+                    setName([shownName.slice(0, space), shownName.slice(space + 1)]);
+                for (const line of name.querySelectorAll('tspan'))
+                    if (line.getComputedTextLength?.() > 118) {
+                        line.setAttribute('textLength', '118');
+                        line.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+                    }
+            });
             const clip = svg('clipPath', { id: `${id}-clip` });
             clip.append(svg('rect', { x: 92, y: 6, width: 121, height: 61 }));
             defs.append(clip);

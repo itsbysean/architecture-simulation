@@ -5,7 +5,7 @@ const repo = 'https://github.com/itsbysean/architecture-simulation';
 const escape = text => String(text).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const code = text => `<pre><code>${escape(text)}</code></pre>`;
 const button = (url, text, primary = false) => `<a class="button${primary ? ' primary' : ''}" href="${url}">${text}</a>`;
-const image = (sample, eager = false) => `<img src="./assets/${sample.slug}.webp" width="1440" height="1000" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} alt="Architecture Simulation Studio: ${escape(sample.architecture)}. Real synthetic model; ${sample.offered} offered requests, ${sample.failed} failed.">`;
+const image = (sample, eager = false) => `<img src="./assets/${sample.slug}.webp" width="1313" height="600" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} alt="Architecture Simulation Studio: ${escape(sample.architecture)}. Real synthetic model; ${sample.offered} offered requests, ${sample.failed} failed.">`;
 const prompt = sample => `<blockquote>${escape(sample.prompt)}</blockquote>`;
 const stepNames = ['Architecture input', 'Analysis', 'Adaptive interview', 'Model review', 'User approval', 'Artifact generation', 'Simulation', 'Revision'];
 

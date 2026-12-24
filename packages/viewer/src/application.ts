@@ -43,7 +43,11 @@ export function arrangeApplications(model: Architecture, positions: Map<string, 
     return { x, y: top };
   }
   for (const { componentIds } of apps) {
-    const anchor = componentIds.find(id => fixed.has(id)) ?? componentIds[0]!;
+    const pinned = componentIds.find(id => fixed.has(id));
+    const anchor = pinned ?? componentIds[0]!;
+    // Automatic rows follow component IDs. Start at the highest member so no row above the app stays empty.
+    if (!pinned) positions.set(anchor, { x: positions.get(anchor)!.x, y: Math.min(...componentIds.map(id => positions.get(id)!)
+      .filter(p => p.x === positions.get(anchor)!.x).map(p => p.y)) });
     const { x, y } = place(anchor, componentIds.length);
     componentIds.forEach((id, row) => positions.set(id, { x, y: y + row * pitch }));
   }

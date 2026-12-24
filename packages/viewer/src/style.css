@@ -375,3 +375,16 @@ html:not(:lang(en)) .app-header { gap: 6px; }
 .application:is([data-category="Database"], [data-category="Storage"]) { --paper: #e7f4ed; --tab: #c5e6da; --rim: #8cafa4; }
 .application[data-category="Cache"] { --paper: #f2edfb; --tab: #dfd3f3; --rim: #a99bc1; }
 .application:is([data-category="Network"], [data-category="External system"]) { --paper: #faede8; --tab: #f3d6cb; --rim: #c29d91; }
+
+/* Phones: keep every control, and give the diagram more of the screen. */
+@media (max-width:600px) {
+  .app-header { gap:6px; padding:6px 12px; }
+  .app-header .product-brand { order:-2; flex:1 1 0; max-inline-size:none; margin:0; font-size:.93rem; }
+  .app-header .language-picker { order:-1; }
+  .app-header .model-heading { flex:1 1 100%; }
+  .app-header .run-controls { display:contents; }
+  .app-header :is(button, summary) { padding-inline:8px; font-size:.9rem; }
+  .toolbar-speed label, .canvas-heading h2 { position:absolute; inline-size:1px; block-size:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .canvas-heading { gap:4px 8px; padding-block-start:4px; }
+  .canvas-bar { padding-block:0 4px; }
+}

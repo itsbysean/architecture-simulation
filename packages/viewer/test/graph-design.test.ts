@@ -146,3 +146,14 @@ it('keeps non-BMP names within the same code-point line limit', () => {
   expect(lines[0]).toBe('😀'.repeat(10));
   expect(lines.every(line => [...line].length <= 17)).toBe(true);
 });
+
+it('starts an application at its highest row and keeps a supplied anchor', () => {
+  const model = fixture('http-fixed');
+  // 'batch' sorts after 'api', so it takes the second row of the same column.
+  model.components.push({ ...model.components.find(c => c.id === 'api')!, id: 'batch', label: 'Batch' });
+  model.view = { positions: [], applications: [{ label: 'App', componentIds: ['batch', 'api'] }] };
+  const automatic = layout(model);
+  expect(automatic.get('batch')!.y).toBe(automatic.get('db')!.y);
+  model.view.positions = [{ componentId: 'batch', x: 40, y: 500 }];
+  expect(layout(model).get('batch')).toEqual({ x: 40, y: 500 });
+});
